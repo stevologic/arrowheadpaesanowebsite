@@ -20,7 +20,7 @@
     "pressConferences": "Podium notes ahead of Thu Dec 3"
   },
   "dek": "At 8-3, Kansas City visits the Los Angeles Rams on Thu Dec 3, 7:15 PM CT on Prime Video laying DraftKings 2.5 on a 43.5 total, with ESPN FPI at 45.9 percent for Kansas City and 53.7 for Los Angeles.",
-  "videoHook": "Kansas City is laying 2.5 on a short week, and the model still has the Rams as the side to beat.",
+  "videoHook": "Kansas City is laying 2.5 and the model still has the Rams as the side to beat.",
   "theEdge": "ESPN FPI has Kansas City at 45.9 percent in Los Angeles against 53.7 for the Rams, DraftKings has Kansas City minus 2.5 on a 43.5 total, and the Highmark box that travels is Kansas City at 74 rushing yards, 167 net passing yards, 2-of-11 on third down, and zero giveaways.",
   "editorNotes": [
     "Final is Kansas City 10, Buffalo 13. Do not use the phrase ended 10-13.",
@@ -83,7 +83,7 @@
         "body": "Mahomes was 16-of-29 for 174 yards, 167 net, one sack, rating 73.1, with six hits from Buffalo. Travis Kelce caught 4 passes for 71 yards, including a 24-yard deep left and a 21-yard deep middle on the late second-quarter drive. Cyrus Allen added a 19-yard deep middle in the fourth. Noah Gray had 3 catches. Rashee Rice had 2. Josh Downs, Jalen Royals, and Cyrus Allen each had one catch. Third down was 2-of-11. Kansas City had 13 first downs and 10 drives. Buffalo had 17 first downs and 11 drives."
       },
       {
-        "body": "The finish was kicking and flags. Harrison Butker's 46-yard field goal was no good, wide right, with Jack Winchester snapping and Matt Araiza holding. Buffalo's 54-yard kick tied it at 10, and the 57-yard kick won it. Kingsley Suamataia was flagged for offensive holding and for unnecessary roughness. Travis Kelce's offensive pass interference wiped a play. Hunter Nourzad and Fabien Johnson were flagged in the fourth quarter as well."
+        "body": "The finish was kicking and flags. Harrison Butker's 46-yard field goal was no good, wide right, with Jack Winchester snapping and Matt Araiza holding. Buffalo's 54-yard kick tied it at 10, and the 57-yard kick won it. Kingsley Suamataia was flagged for offensive holding and for unnecessary roughness. Travis Kelce's offensive pass interference wiped a play."
       }
     ],
     "takeaways": [
@@ -110,7 +110,7 @@
       "Kansas City third down at 2-of-11 and 13 first downs",
       "74 team rushing yards and 23:05 of possession against Buffalo's 36:55",
       "Six quarterback hits on Mahomes and one sack taken",
-      "Butker's 46-yard miss, wide right, before Bass's 54- and 57-yard makes",
+      "Butker's 46-yard miss, wide right",
       "Holdings and Kelce's offensive pass interference wiping plays in a one-score game"
     ]
   },
@@ -161,7 +161,7 @@
       },
       {
         "title": "Rush the quarterback without selling out the fit",
-        "body": "Allen was sacked twice and hit three times, and Bolton has the sack on the leader line. Carry the four-man disruption. Add simulated pressure as a call on third-and-medium."
+        "body": "Carry the four-man disruption. Add simulated pressure as a call on third-and-medium."
       },
       {
         "title": "One reliable kick",
@@ -226,17 +226,17 @@
     {
       "tag": "Back",
       "title": "Johnson's 21-touch floor",
-      "body": "Seventeen carries, 72 yards, one touchdown on the leader line, plus four catches. The team rushing total was still 74. The Rams plan starts with him, then has to be more than him."
+      "body": "Seventeen carries, 72 yards, one touchdown, plus four catches. The team rushing total was still 74. The Rams plan starts with him, then has to be more than him."
     },
     {
       "tag": "Tight end",
       "title": "Kelce's 71 in a quiet passing day",
-      "body": "Four catches, 71 yards, on a 167-net-yard team passing line. Arrowhead Addict has him threatening more history at 37. The coaching point is simpler: he was the chain-mover when the down-and-distance offense stalled."
+      "body": "Four catches, 71 yards, on a 167-net-yard team passing line. The coaching point is simpler: he was the chain-mover when the down-and-distance offense stalled."
     },
     {
       "tag": "Front",
       "title": "Allen contained, Cook not",
-      "body": "Arrowhead Addict likes the Josh Allen tape: 10-of-21, rating 18.3, 64 net yards, sacked twice. Cook's 33 touches and Buffalo's 166 rushing yards are the part that still has to be coached before a short week."
+      "body": "Arrowhead Addict likes the Josh Allen tape: 10-of-21, rating 18.3, 64 net yards, sacked twice."
     }
   ],
   "matchups": [
@@ -461,7 +461,6 @@
     {
       "player": "Trey Smith",
       "status": "Missed Sunday practice",
-      "note": "Arrowhead Addict reports Smith missed Sunday's practice ahead of the Rams, with a possible line shuffle on a short week.",
       "source": "Arrowhead Addict"
     },
     {
