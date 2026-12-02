@@ -76,7 +76,7 @@
     "label": "Week 12 · Thu, Nov 26 · 7:20 PM CT",
     "result": "L",
     "score": "KC 10–13",
-    "lede": "Kansas City lost 10-13 at Highmark Stadium. Buffalo's 5-yard touchdown at Q2 14:32 made it 0-7. Buffalo tied it with a 54-yard field goal at Q4 11:58 and won it with a 57-yard field goal at Q4 0:00.",
+    "lede": "Kansas City lost 10-13 at Highmark Stadium. Buffalo's 5-yard touchdown at Q2 14:32 made it 0-7.",
     "analysis": [
       {
         "body": "The down-and-distance story is the possession. Buffalo had 17 first downs, went 9-of-16 on third down, and held the ball for 36:55 across 11 drives. Kansas City had 13 first downs, went 2-of-11 on third down, and held it for 23:05 across 10 drives. Buffalo had 166 rushing yards on 43 attempts and 64 net passing yards, 230 in all, plus two turnovers."
@@ -102,7 +102,7 @@
       },
       {
         "title": "One sack is not the whole pressure story",
-        "body": "Mahomes was sacked once and hit six times on 29 attempts. Bolton had the sack on the stat line. The protection issue is the hit count plus the holdings, not a zero-pressure afternoon that this box does not show."
+        "body": "Mahomes was sacked once and hit six times on 29 attempts. The protection issue is the hit count plus the holdings, not a zero-pressure afternoon that this box does not show."
       }
     ],
     "whatWorked": [
@@ -113,8 +113,7 @@
     "whatDidnt": [
       "2-of-11 on third down and 13 first downs",
       "74 team rushing yards and a 23:05 possession against 43 Buffalo rushes",
-      "Six hits on Mahomes and a cluster of offensive penalties, including Kelce's pass interference",
-      "Butker's 46-yard miss wide right before Buffalo's 54- and 57-yard finishes"
+      "Six hits on Mahomes and a cluster of offensive penalties, including Kelce's pass interference"
     ]
   },
   "currentState": {
@@ -308,7 +307,7 @@
       "title": "Kelce-Rice mesh with a Johnson outlet",
       "situation": "2nd-and-6 to 3rd-and-5 if the Rams sit in man after a fitted run",
       "concept": "mesh",
-      "why": "Kelce had four catches for 71 yards and Rice had two. The Buffalo conversions were scarce. A rub gives Mahomes a throw before the six-hit rush arrives, and Johnson's four catches are already a real outlet.",
+      "why": "Kelce had four catches for 71 yards and Rice had two. A rub gives Mahomes a throw before the six-hit rush arrives, and Johnson's four catches are already a real outlet.",
       "coaching": "Kelce crosses shallow, Rice crosses under him, Gray sits if the linebacker runs with Kelce. Mahomes hitches once and throws the first open window. No scramble hunt.",
       "labels": {
         "x": "clearout",
@@ -412,7 +411,7 @@
       "title": "Zone blitz on second-and-medium",
       "situation": "2nd-and-5 to 2nd-and-7 after a fitted first-down run, SoFi, Rams trying to stay on schedule without Adams and Nacua",
       "concept": "zone_blitz",
-      "why": "Kansas City had three quarterback hits and two sacks of Allen, and the interceptions came on Stafford's opposite number throwing into coverage. A simulated pressure gives Spagnuolo a rush look without emptying the zones Stafford will target once the stars are out.",
+      "why": "A simulated pressure gives Spagnuolo a rush look without emptying the zones Stafford will target once the stars are out.",
       "coaching": "Show heat, drop a defensive lineman into the hook, and rush a second-level player. Karlaftis can be the declared rusher or the decoy depending on the protection. Bolton has to know the drop before the snap. Tackle the checkdown. The call is pressure plus zone, then rally.",
       "labels": {
         "x": "flat drop",
@@ -444,7 +443,7 @@
     },
     {
       "topic": "Spagnuolo's run rules",
-      "detail": "The Buffalo front got the quarterback and lost the clock. Against a Rams team winning through injuries, the first rule is fit the back, then rush."
+      "detail": "Against a Rams team winning through injuries, the first rule is fit the back, then rush."
     },
     {
       "topic": "Bieniemy on a short week",
