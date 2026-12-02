@@ -258,7 +258,7 @@
     "id": "401873119",
     "week": 14,
     "seasonType": "reg",
-    "date": "2026-12-13T21:25:00Z",
+    "date": "2026-12-13T18:00:00Z",
     "opponent": "Cincinnati Bengals",
     "opponentAbbr": "CIN",
     "opponentShort": "Bengals",
@@ -269,7 +269,7 @@
     "inProgress": false,
     "kcScore": null,
     "oppScore": null,
-    "kickoff": "Sun, Dec 13 · 3:25 PM CT"
+    "kickoff": "Sun, Dec 13 · 12:00 PM CT"
   },
   {
     "id": "401873139",
