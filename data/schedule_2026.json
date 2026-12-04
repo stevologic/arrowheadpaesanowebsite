@@ -248,10 +248,10 @@
     "homeAway": "away",
     "venue": "SoFi Stadium",
     "tv": "Prime Video",
-    "completed": false,
+    "completed": true,
     "inProgress": false,
-    "kcScore": null,
-    "oppScore": null,
+    "kcScore": 17,
+    "oppScore": 10,
     "kickoff": "Thu, Dec 3 · 7:15 PM CT"
   },
   {
