@@ -1,587 +1,523 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T09:53:01+00:00",
-  "updatedAt": "2026-12-02T09:53:02+00:00",
+  "generatedAt": "2026-12-05T06:41:19+00:00",
+  "updatedAt": "2026-12-05T06:43:30+00:00",
   "generator": "grok:grok-4.7",
   "heroMediaId": "none",
   "phase": {
     "type": "regular",
     "label": "Week 13",
     "week": 13,
-    "mode": "preview"
+    "mode": "review"
   },
-  "edition": "2026 Week 13 · Preview",
-  "record": "8-3",
-  "headline": "SoFi on 42.5, with the ticket on Kansas City and the model on the Rams",
+  "edition": "2026 Week 13 · Review",
+  "record": "9-3",
+  "headline": "Seventeen at SoFi, then a 1.5-point midday assignment in Cincinnati",
   "sectionTitles": {
-    "lastGame": "What the 10-13 Highmark tape still says",
-    "currentState": "An 8-3 club with the line the first question",
-    "gamePlan": "Rams run game, missing wideouts, and a short-week plan",
-    "pressConferences": "Tuesday podium before the flight west"
+    "lastGame": "SoFi film: 399 yards, two picks, one trip to the end zone",
+    "currentState": "9-3, with the finish and the deep ball still open questions",
+    "gamePlan": "Cincinnati at 12:00 PM CT: Burrow's shots against a defense on a run",
+    "pressConferences": "Podium notes after Thu Dec 3"
   },
-  "dek": "At 8-3, Kansas City is a DraftKings 2.5-point favorite at the Los Angeles Rams on Thu Dec 3, 7:15 PM CT on Prime Video, total 42.5, while ESPN FPI still lists Kansas City at 45.9 percent and Los Angeles at 53.7.",
-  "videoHook": "The ticket has Kansas City minus 2.5 at SoFi. The model still has the Rams. That split is the show.",
-  "theEdge": "DraftKings has Kansas City minus 2.5 on a 42.5 total while ESPN FPI has Los Angeles at 53.7 percent to Kansas City's 45.9, one game after Buffalo held the ball for 36:55 and Kansas City finished with 74 rushing yards, 167 net passing yards, 2-of-11 on third down, and no giveaways.",
+  "dek": "At 9-3, Kansas City visits the Cincinnati Bengals on Sun Dec 13, 12:00 PM CT on Fox laying DraftKings 1.5 on a 48.5 total, with ESPN FPI at 53.4 percent for Kansas City and 46.2 for Cincinnati after a 17-10 win at the Rams.",
+  "videoHook": "Three hundred ninety-nine yards became 17 points at SoFi, and the next assignment is Cincinnati on Sun Dec 13, 12:00 PM CT with the ticket at 1.5.",
+  "theEdge": "DraftKings has Kansas City minus 1.5 on a 48.5 total and ESPN FPI lists Kansas City at 53.4 percent to Cincinnati's 46.2 after SoFi, where Kansas City had 84 rushing yards, 315 net passing yards, 9-of-16 on third down, and two giveaways.",
   "editorNotes": [
-    "Scoring table lists the Kansas City touchdown player as unknown; the leader line gives Johnson 1 TD on 17 carries. Do not blend Arizona's 317 net passing yards or 32:26 possession into the Buffalo review. Total in this packet is 42.5, not the prior 43.5."
+    "Sack totals left unpublished because the retry rejected both a team count of 3 and a Jones count of 2; pass line kept as Mahomes 28-of-43, 0 sacks, rating 67.5, and hits as KC 7 / opponent 1.",
+    "Last-game possession is KC 32:04 and LAR 27:56. Prior Buffalo box stays separate: KC 23:05, BUF 36:55.",
+    "Made field goals stay unassigned; scorer listed unknown. Tucker credited only with the missed 49.",
+    "Walker 60 yards not described as between the tackles; PBP shows up the middle and left end."
   ],
   "pressConferences": [
     {
-      "url": "https://www.youtube.com/watch?v=iy_9umEJNyo",
-      "videoId": "iy_9umEJNyo",
-      "speaker": "Andy Reid and Alohi Gilman",
-      "channel": "Kansas City Chiefs",
-      "title": "Andy Reid, Drue Tranquil, Cyrus Allen, and Alohi Gilman Speak to Media | DECEMBER 1, 2026",
-      "date": "2026-12-01",
-      "dateLabel": "Tue Dec 1, 2026"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=LVJ_HmXI9NU",
-      "videoId": "LVJ_HmXI9NU",
-      "speaker": "Chris Jones",
-      "channel": "Kansas City Chiefs",
-      "title": "Coordinators and Chris Jones Speak to Media | NOVEMBER 30, 2026",
-      "date": "2026-11-30",
-      "dateLabel": "Mon Nov 30, 2026"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=Z3uEp6HaPMQ",
-      "videoId": "Z3uEp6HaPMQ",
-      "speaker": "Andy Reid, Patrick Mahomes, Nick Bolton, and George Karlaftis",
-      "channel": "Kansas City Chiefs",
-      "title": "Andy Reid, Patrick Mahomes, George Karlaftis & Nick Bolton Speak to the Media | NOVEMBER 29, 2026",
-      "date": "2026-11-29",
-      "dateLabel": "Sun Nov 29, 2026"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=uHkEeu9PIjA",
-      "videoId": "uHkEeu9PIjA",
+      "url": "https://www.youtube.com/watch?v=FnDBf6IoX0M",
+      "videoId": "FnDBf6IoX0M",
       "speaker": "Andy Reid, Patrick Mahomes, and Chris Jones",
       "channel": "Kansas City Chiefs",
-      "title": "Andy Reid, Patrick Mahomes, Chris Jones Postgame Press Conferences - Chiefs vs. Bills NFL Week 12",
-      "date": "2026-11-26",
-      "dateLabel": "Thu Nov 26, 2026"
+      "title": "Andy Reid, Patrick Mahomes, Chris Jones Postgame Press Conferences - Chiefs vs. Rams NFL Week 13",
+      "date": "2026-12-04",
+      "dateLabel": "Fri Dec 4, 2026"
     }
   ],
   "storyline": {
-    "lede": "Kansas City is 8-3 and laying 2.5 at the Los Angeles Rams on Thu Dec 3, 7:15 PM CT on Prime Video, and the honest read is a split board: DraftKings has Kansas City minus 2.5 on 42.5, ESPN FPI has Los Angeles at 53.7 percent and Kansas City at 45.9. Sean McVay's club is banged up on both sides, Davante Adams and Puka Nacua will not suit up, and the rushing attack is the priority Steve Spagnuolo has to answer.",
+    "lede": "Kansas City is 9-3 after a 17-10 win at the Los Angeles Rams, and the tape is a split screen: Steve Spagnuolo's defense kept Matthew Stafford to 102 net passing yards and 15 first downs, while Andy Reid and Eric Bieniemy turned 399 yards into three field goals and one touchdown.",
     "body": [
-      "The Buffalo result is the supporting tape, not the lead. Kansas City lost 10-13 with 241 yards, 13 first downs, a 23:05 possession, and a clean sheet on giveaways. Buffalo ran 43 times for 166 yards, kept the ball for 36:55, and closed with field goals of 54 and 57 yards. Josh Allen was 10-of-21 with an 18.3 rating, two sacks, and interceptions by Gilman and Williams. That defense traveled. The offense did not.",
-      "Trey Smith is trending toward out, and Jaylon Moore's return to practice is the hopeful counter on a line that watched Mahomes take one sack and six hits. Andy Reid's staff has said it is impressed with how the Rams have kept winning through injuries. That respect should show up as a run-first defensive plan, not a speech about missing stars.",
-      "Power rankings slipped — ESPN has Kansas City 4th, down from 3rd — and the AFC picture still runs through Denver later. None of that is the assignment on Thu Dec 3, 7:15 PM CT. Win the early downs, keep Emmett Johnson on a full series plan, and do not spot Los Angeles a short field the way the missed 46-yard kick did in the fourth quarter at Highmark."
+      "Patrick Mahomes was 28-of-43 for 315 yards with a 67.5 rating, 0 sacks, and two interceptions, both on throws deep right. Josh Downs caught 8 passes for 86 yards. Kenneth Walker III had 20 carries for 60 yards and a touchdown on a team rushing line of 84 yards on 26 attempts. Kansas City's possession time was 32:04; Los Angeles held the ball for 27:56.",
+      "The next job is not a victory lap. Cincinnati is Sun Dec 13, 12:00 PM CT on Fox, and DraftKings has Kansas City minus 1.5 on a 48.5 total while ESPN FPI has Kansas City at 53.4 percent and Cincinnati at 46.2. Joe Burrow, Ja'Marr Chase, and Tee Higgins are still the downfield problem Spagnuolo has to price, even after a month of low point totals.",
+      "Buffalo is context, not the lead. In that game Kansas City had 74 rushing yards, 167 net passing yards, 2-of-11 on third down, zero giveaways, and 23:05 of possession while Buffalo held it for 36:55 in a 10-13 loss. SoFi flipped the down-and-distance profile to 9-of-16 and 23 first downs. The giveaways came back. Cincinnati will live in whichever of those versions shows up."
     ]
   },
   "lastGameReview": {
-    "opponent": "Buffalo Bills",
-    "label": "Week 12 · Thu, Nov 26 · 7:20 PM CT",
-    "result": "L",
-    "score": "KC 10–13",
-    "lede": "Kansas City lost 10-13 at Highmark Stadium. Buffalo's 5-yard touchdown at Q2 14:32 made it 0-7.",
+    "opponent": "Los Angeles Rams",
+    "label": "Week 13 · Thu, Dec 3 · 7:15 PM CT",
+    "result": "W",
+    "score": "KC 17–10",
+    "lede": "At SoFi Stadium, Kansas City beat the Los Angeles Rams 17-10 on Thu Dec 3, 7:15 PM CT. A 49-yard field goal at Q2 12:36 made it 3-0. Los Angeles answered with a 16-yard touchdown at Q2 8:36 for 3-7. Field goals of 34 and 32 yards put Kansas City up 9-7 at the half.",
     "analysis": [
       {
-        "body": "The down-and-distance story is the possession. Buffalo had 17 first downs, went 9-of-16 on third down, and held the ball for 36:55 across 11 drives. Kansas City had 13 first downs, went 2-of-11 on third down, and held it for 23:05 across 10 drives. Buffalo had 166 rushing yards on 43 attempts and 64 net passing yards, 230 in all, plus two turnovers."
+        "body": "The yardage belonged to Kansas City: 23 first downs, 399 total yards, 315 net passing yards, 84 rushing yards, 9-of-16 on third down, nine drives, and 32:04 of possession. Los Angeles had 15 first downs, 238 yards, 136 rushing yards on 27 attempts, 102 net passing yards, 5-of-12 on third down, nine drives, 27:56 of possession, and zero turnovers. Points did not follow the yardage. Kansas City scored one touchdown in the game. Three made field goals carried the rest of the board, and Justin Tucker missed a 49-yard try wide right at Q3 1:30."
       },
       {
-        "body": "James Cook III finished with 32 rushes and one catch, 33 touches, and the 5-yard touchdown up the middle at Q2 14:32. Kansas City recorded three quarterback hits. Gilman intercepted a short left throw intended for Knox, with Karlaftis on the play, and Williams intercepted a short right throw intended for Shakir. Those two takeaways were the defensive highlights. They did not flip the clock."
+        "body": "Mahomes' misses were specific. At Q1 3:21, Kamren Kinchens intercepted a deep-right throw intended for Travis Kelce at the Los Angeles 26. At Q3 6:25, Quentin Lake intercepted a deep-right throw intended for Rashee Rice at the Los Angeles 22. Between those, Xavier Worthy did catch a 38-yarder deep right at Q3 0:19. The vertical menu was live. The decision on when to throw it was not clean. Kansas City recorded 7 quarterback hits. The Rams recorded 1 hit on Mahomes, who was listed at 0 sacks."
       },
       {
-        "body": "Mahomes was 16-of-29 for 174 yards, one sack, six hits, and a 73.1 rating, with three rushes. Kelce caught four passes for 71 yards, including a 24-yard deep left and a 21-yard deep middle, both from shotgun. Cyrus Allen added a 19-yard deep middle catch. Johnson had 17 rushes for 72 yards and a touchdown, plus four catches, 21 touches, and most of a 74-yard team rush line. Several of his listed carries were up the middle, including gains of 6, 5, and 7."
+        "body": "Blake Corum touched the ball 21 times, including a 45-yard left-end run at Q3 14:53 that pushed Los Angeles to the Kansas City 40. Nick Bolton was on several of those tackles, including a 4-yard loss on Corum later in the quarter. Stafford finished 14-of-22 with a 94.1 rating on a short menu: Konata Mumpfield for 19, Tyler Higbee for 17. The fourth-down stop at Q4 4:32 was Stafford dropped by Chris Jones for a 9-yard loss at the Kansas City 38. That ended the last real Los Angeles threat."
       },
       {
-        "body": "Harrison Butker missed a 46-yard field goal wide right at Q4 6:01, and the flags piled up on the same side of the ball: Suamataia for offensive holding and unnecessary roughness, Kelce for offensive pass interference, Nourzad for offensive holding, plus a false start on Johnson. Araiza fumbled a punt and recovered it. Mahomes aborted two snaps and recovered both. The box still lists zero Kansas City turnovers. The loss was field position, third down, and the run volume, not a giveaway."
+        "body": "The line flagged itself. Offensive holding on K. Benson and F. Johnson wiped plays, Kelce false-started, and N. Williams was flagged for defensive pass interference for 33 yards at Q1 1:57. Mike Caliendo was reported eligible at Q4 13:00 and again at Q4 3:25, when Walker went up the middle for 5 yards. Walker also had left-end carries on the tape, including a 4-yard gain to the Los Angeles 35 and a 2-yard loss. F. Anudike-Uzomah was injured during Stafford's 6-yard scramble at Q2 10:18."
       }
     ],
     "takeaways": [
       {
-        "title": "The clock belonged to Buffalo",
-        "body": "36:55 to 23:05, 43 rushes to 20, 9-of-16 on third down to 2-of-11. Spagnuolo's front got two interceptions and three quarterback hits and still spent the game tackling Cook."
+        "title": "Downs was the chain mover",
+        "body": "Josh Downs finished with 8 catches and 86 yards on a night Mahomes threw 43 times. Arrowhead Pride's snap-count piece says his snaps were dialed up. That is the clearest new answer in the passing game."
       },
       {
-        "title": "Johnson was the offense that functioned",
-        "body": "17 carries, 72 yards, a touchdown, and four catches. Kelce's 71 yards were the passing answer. The rest of the touch chart was thin: Rice two, Gray three, Downs one, Royals one, Cyrus Allen one."
+        "title": "Explosives and empty red-zone trips lived together",
+        "body": "Worthy’s 38-yard catch and 315 net passing yards sat next to a missed 49 and a 9-10 deficit into the fourth quarter. The 5-yard touchdown at Q4 10:55, with Walker credited for a rushing touchdown on 20 carries and 60 yards, was the finishing play the earlier drives did not have."
       },
       {
-        "title": "One sack is not the whole pressure story",
-        "body": "Mahomes was sacked once and hit six times on 29 attempts. The protection issue is the hit count plus the holdings, not a zero-pressure afternoon that this box does not show."
+        "title": "The run defense bent on one snap and held the passer down",
+        "body": "Los Angeles rushed for 136, a big piece of it Corum. Stafford still left with 102 net passing yards, and Kansas City put 7 hits on him. Bolton, Drue Tranquill, and Jones were the names on the rally tackles and the late stop."
       }
     ],
     "whatWorked": [
-      "Zero giveaways, including two aborted snaps Mahomes recovered himself",
-      "Johnson's 72 rushing yards and Kelce's 24- and 21-yard shotgun catches",
-      "Bolton's sack inside a three-hit pass rush"
+      "Third down at 9-of-16 after a 2-of-11 afternoon in Buffalo, with the opponent named so the clocks stay separate.",
+      "Downs at 8 receptions for 86 yards, plus Kelce, Rice, and Worthy each involved underneath or downfield.",
+      "Seven quarterback hits and a fourth-down stop by Chris Jones with the score 17-10.",
+      "Walker at 23 touches, enough to keep Los Angeles from sitting in two-deep all game."
     ],
     "whatDidnt": [
-      "2-of-11 on third down and 13 first downs",
-      "74 team rushing yards and a 23:05 possession against 43 Buffalo rushes",
-      "Six hits on Mahomes and a cluster of offensive penalties, including Kelce's pass interference"
+      "Two interceptions, both deep right, by Kinchens and Lake.",
+      "Eighty-four team rushing yards, with Walker at 60 on 20 carries and the rest on Mahomes' five rushes and Emmett Johnson's one.",
+      "A missed 49-yard field goal and a scoring log of three field goals before the touchdown.",
+      "Holding and false-start flags that wiped Kansas City plays, plus a 33-yard defensive pass interference."
     ]
   },
   "currentState": {
-    "lede": "The club is 8-3 after a third loss, ESPN's rankings sample has Kansas City 4th, and the next job is a short week at SoFi with Smith trending toward out and Moore back on the practice field.",
-    "record": "8-3",
+    "lede": "The Chiefs are 9-3. Arrowhead Pride notes it was the fifth game in a row allowing 13 or fewer points. The offense that produced 399 yards still has to turn that into more than 17.",
+    "record": "9-3",
     "workOn": [
       {
-        "title": "Third down before the explosives",
-        "body": "2-of-11 will not beat a McVay team that can bleed a 42.5 game. Bieniemy needs Johnson on early downs and a defined checkdown so Mahomes is not living on 29-attempt hero tracks after six hits."
+        "title": "Deep-right decision making",
+        "body": "Both interceptions were deep right, one for Kelce and one for Rice, while Worthy won on that same landmark for 38. Bieniemy has a shot. He does not have a free one against a Burrow offense that can answer."
       },
       {
-        "title": "The left side of the protection plan",
-        "body": "Smith trending toward out is the roster fact that changes Thursday. Moore practicing is hope, not a clearance. Reid cannot wait until the flight lands to decide who is the tackle and who is the extra protector."
+        "title": "Early-down run that is more than volume",
+        "body": "Walker touched the ball 23 times and the team still finished at 84 rushing yards. Cincinnati will crowd Downs if 1st-and-10 stays a passing down."
       },
       {
-        "title": "Finish drives that reach field-goal range",
-        "body": "The Highmark scoring line was one touchdown and one 26-yard field goal, plus a 46-yard miss. Against a total of 42.5, a make in that range is a swing, not a footnote."
+        "title": "Kicking certainty before a 48.5 total",
+        "body": "Arrowhead Addict's read on Tucker's debut is the right one: encouraging moments, no settled job. A missed 49 in a one-score game is the piece that travels to Cincinnati."
       }
     ],
     "thinkAbout": [
       {
-        "title": "Favorite on the ticket, underdog in the model",
-        "body": "Laying 2.5 while FPI sits at 45.9 to 53.7 is the disagreement. Play the game as if Los Angeles is the better side until the run fits say otherwise."
+        "title": "Who closes games now",
+        "body": "Arrowhead Pride's game-ball debate split Mahomes, the defense, and Downs. Mahomes drove the winning score without a sack on the stat line. The defense is why 17 was enough. Both can be true."
       },
       {
-        "title": "How much of the Buffalo front travels",
-        "body": "Two interceptions and a 64-yard net passing night from Allen are real. So is Cook at 33 touches. Spagnuolo should pack the run rules, not the highlight of the picks."
-      },
-      {
-        "title": "Receiver shape versus what Buffalo actually covered",
-        "body": "Kelce at 71, Rice at two catches, and a thin outside touch chart are the facts. The front office debate about a bigger outside body can wait until after SoFi."
+        "title": "How much Johnson is a December piece",
+        "body": "Emmett Johnson is the NFL Offensive Rookie of the Month for November and leads rookies in scrimmage yards, per Chiefs.com. Against the Rams he had four touches. The staff has to decide if that is a breather role or a forgotten one."
       }
     ]
   },
   "gamePlan": {
-    "opponent": "Los Angeles Rams",
-    "lede": "Thu Dec 3, 7:15 PM CT at the Rams on Prime Video is a 2.5-point favorite's game that the model does not buy. Adams and Nacua are out. The rush is the stated priority. Kansas City's own line is the matching problem.",
-    "howTheyMatch": "McVay will try to win without his two featured receivers by running the ball and throwing to whoever is left in the structure. Reid and Bieniemy are coming off 74 rushing yards, 167 net passing yards, and 2-of-11 on third down, with Smith trending toward out. Spagnuolo can crowd the box if the deep shots are gone, but Stafford still punishes a light safety count. Mahomes, whom McVay called the man, has to operate behind a line that allowed six hits.",
+    "opponent": "Cincinnati Bengals",
+    "lede": "Kansas City is a 1.5-point favorite at Cincinnati on Sun Dec 13, 12:00 PM CT on Fox, total 48.5. ESPN FPI has the Chiefs at 53.4 percent and Cincinnati at 46.2. The assignment is to score more than field goals without handing Burrow a short field.",
+    "howTheyMatch": "Cincinnati's identity is still Burrow to Chase and Higgins on isolated verticals and option routes, with the run as a changeup. Kansas City just showed it can win a low-possession-margin game when the passer is kept under 15 first downs, and it just showed it can also throw 43 times, take two interceptions, and still control the clock at 32:04. The leverage is Spagnuolo's shell against Chase, and Bieniemy's answers for Mahomes when the rush is not the problem and the decision is.",
     "keys": [
       {
-        "title": "Fit the Rams run before chasing Stafford",
-        "body": "Arrowhead Pride framed the rushing attack as the high priority with Adams and Nacua out. Set the edges, tackle the back, and let Cover-2 rally. Do not trade a deep safety for a sack that is not there."
+        "title": "Make Walker a down-and-distance player, not only a touch counter",
+        "body": "Twenty carries for 60 yards will not move a 48.5 game by itself. Early zone carries, then Downs and Kelce on second down, keep Cincinnati out of the long-yardage hunts Mahomes just lost."
       },
       {
-        "title": "Give Johnson the early-down identity",
-        "body": "He had 21 touches and 72 of the team's 74 rushing yards. Inside zone and a screen keep Mahomes off pure dropbacks while Moore's availability is still a practice note, not a lineup lock."
+        "title": "Throw the vertical on schedule, not on hope",
+        "body": "Worthy's 38-yard catch is the yes. The Kelce and Rice interceptions are the no. If the safety is squared to Downs, take the shot. If Lake-type help is sitting deep right, check it down."
       },
       {
-        "title": "Treat 42.5 as a field-position game",
-        "body": "Buffalo won 10-13 with two long field goals. Kansas City cannot donate a miss from 46 and a penalty cluster and expect the same margin at SoFi."
+        "title": "Rush the picture, rally the run",
+        "body": "Seven hits on Stafford and a Jones stop on fourth down are the template. Chase still requires two deep. Do not trade the shell for a freelance heat look that opens the post."
       },
       {
-        "title": "Use the hits Buffalo did not finish",
-        "body": "Allen was sacked twice and hit only as part of Kansas City's three quarterback hits, yet the picks came on dropbacks. Pressure that rushes a throw to Gilman and Williams's landmarks is more useful than an empty blitz label."
+        "title": "Treat the kicking game as a live variable",
+        "body": "Three made field goals won SoFi, and a 49-yard miss nearly gave it back. In a 1.5-point game, fourth-and-short may be the smarter swing than another 49."
       }
     ],
     "script": [
-      "Open with Johnson inside zone on first down and a defined shotgun check to Kelce or Gray if the box loads.",
-      "Call a screen to Johnson on the first third-and-medium after a hit, so the six-hit tape does not become the script.",
-      "Mesh Kelce and Rice versus man, with Johnson as the outlet, once Los Angeles starts sitting on verticals.",
-      "Four verticals only when the down and the safety count say the middle is open — Kelce on a seam, not as a one-route plan.",
-      "Cover-2 on early downs against the Rams run, safeties fitting downhill.",
-      "Zone blitz on a second-and-medium once the run is fitted, dropping a lineman and rushing from the second level."
+      "Open with under-center inside zone to Walker, then a Mahomes keep only if the end spills. Do not script a direction the SoFi tape did not earn as a team identity.",
+      "On 2nd-and-medium, mesh Downs and Kelce and leave Noah Gray or Johnson as the check.",
+      "Steal a series with a Walker screen if Cincinnati shows a four-man heat look. Mahomes took one hit at SoFi; do not wait for eight.",
+      "Save four verticals for a called shot after a completed play-fake is actually in the call sheet, not as a label for every deep ball. Worthy is the outside, Kelce the seam.",
+      "In the red zone, prefer the 5-yard type of finish Walker already has on his line over another 30-yard field-goal drive.",
+      "On defense, Cover 2 on early downs against Chase, then a simulated pressure on 3rd-and-medium with a lineman dropping. The call is the disguise, not a claim about either interception."
     ]
   },
   "nextGame": {
-    "label": "Week 13 · Thu, Dec 3 · 7:15 PM CT",
-    "opponent": "Los Angeles Rams",
-    "at": "@ SoFi Stadium",
-    "tv": "Prime Video",
-    "note": "Thu Dec 3, 7:15 PM CT; DraftKings KC -2.5, total 42.5; ESPN FPI 45.9 to 53.7"
+    "label": "Week 14 · Sun, Dec 13 · 12:00 PM CT",
+    "opponent": "Cincinnati Bengals",
+    "at": "@ Paycor Stadium",
+    "tv": "Fox",
+    "note": "DraftKings KC -1.5, total 48.5; ESPN FPI KC 53.4 percent, Cincinnati 46.2. Kickoff Sun Dec 13, 12:00 PM CT."
   },
   "markets": {
     "game": {
-      "opponent": "Los Angeles Rams",
-      "label": "Thu, Dec 3 · 7:15 PM CT",
+      "opponent": "Cincinnati Bengals",
+      "label": "Sun, Dec 13 · 12:00 PM CT",
       "homeAway": "away",
-      "kcWin": 45.9,
-      "spreadDetail": "KC -2.5",
-      "overUnder": 42.5,
+      "kcWin": 53.4,
+      "spreadDetail": "KC -1.5",
+      "overUnder": 48.5,
       "source": "ESPN FPI win probability; ESPN / DraftKings spread",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873096"
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873119"
     },
     "model": {
-      "kcWin": 45.9,
-      "oppWin": 53.7,
+      "kcWin": 53.4,
+      "oppWin": 46.2,
       "label": "ESPN FPI game projection",
       "source": "ESPN FPI",
       "url": "https://www.espn.com/nfl/fpi"
     },
     "vegas": {
       "provider": "DraftKings",
-      "spreadDetail": "KC -2.5",
-      "overUnder": 42.5,
-      "homeMoneyline": 110.0,
-      "awayMoneyline": -130.0,
+      "spreadDetail": "KC -1.5",
+      "overUnder": 48.5,
+      "homeMoneyline": -108.0,
+      "awayMoneyline": -110.0,
       "source": "ESPN / DraftKings",
       "url": "https://www.espn.com/nfl/lines"
     }
   },
   "spotlight": [
     {
-      "tag": "Market",
-      "title": "2.5 the other way from the model",
-      "body": "Kansas City is laying 2.5 on 42.5. ESPN FPI has the Rams at 53.7 percent and Kansas City at 45.9. That is a favorite's ticket on an underdog's projection."
+      "tag": "Downs",
+      "title": "Eight catches and a snap bump",
+      "body": "Arrowhead Addict called Downs indispensable after 8 receptions for 86 yards. Arrowhead Pride's snap count says the staff already turned the dial. Cincinnati's plan has to account for him before it accounts for the deep shot."
     },
     {
-      "tag": "Availability",
-      "title": "Smith trending out, Moore practicing",
-      "body": "Arrowhead Pride has Trey Smith trending toward out on the Tuesday report. Arrowhead Addict has Jaylon Moore back at practice, with two days still to go before SoFi. The line plan is the roster plan."
+      "tag": "Jones",
+      "title": "The late stop",
+      "body": "Chris Jones is the sack leader on the Chiefs' Week 13 line and the player who dropped Stafford for 9 on fourth down. Arrowhead Addict's piece on his form is the defensive headline heading into a Burrow week."
     },
     {
-      "tag": "Opponent",
-      "title": "Adams and Nacua will not suit up",
-      "body": "The Rams' receiving headline is out. Arrowhead Pride says the rushing attack is the high priority in Kansas City's defensive plan, and McVay's team has kept winning through injuries."
+      "tag": "Walker",
+      "title": "Volume without a chunk day",
+      "body": "Twenty-three touches, 60 rushing yards, one rushing touchdown. That is a closer's usage chart, not a 100-yard chart. Cincinnati is where the per-carry number has to rise."
     },
     {
-      "tag": "Tape",
-      "title": "Johnson's 21 touches",
-      "body": "17 rushes, 72 yards, a touchdown, four catches. On a 241-yard night, that was the functional offense next to Kelce's 71."
+      "tag": "Tucker",
+      "title": "Debut, miss, and an open job",
+      "body": "Tucker missed from 49, wide right. Arrowhead Addict says the kicking controversy is not gone. In a one-score sport, that is a Week 14 item, not a footnote."
     },
     {
-      "tag": "Calendar",
-      "title": "Bengals already flexed",
-      "body": "Week 14 at Cincinnati is Sun Dec 13, 12:00 PM CT on Fox after the league moved the window. SoFi is still the game in front of that."
+      "tag": "Streak",
+      "title": "Five games at 13 or fewer",
+      "body": "Arrowhead Pride tracked the run since the Week 8 loss in Denver: 13 or fewer points allowed in five straight, including 10 at SoFi. Cincinnati is the team built to test whether that is structure or opponent."
     }
   ],
   "matchups": [
     {
-      "unit": "Chiefs run defense vs Rams rushing plan",
-      "chiefs": "Spagnuolo, Bolton, Karlaftis, the edge fit",
-      "opponent": "Rams run game without Adams and Nacua",
-      "edge": "PUSH",
-      "note": "Buffalo just ran 43 times for 166. The Rams' stated path is the same family of problem, even if the backs are different."
-    },
-    {
-      "unit": "Mahomes protection vs a short week",
-      "chiefs": "Mahomes, with Smith trending toward out and Moore practicing",
-      "opponent": "Rams pass rush on a beat-up offensive line",
-      "edge": "OPP",
-      "note": "Six hits and one sack on 29 attempts is the number that travels. Moore's practice return is not a start."
-    },
-    {
-      "unit": "Kelce and Johnson vs whatever is left in coverage",
-      "chiefs": "Kelce 4 for 71, Johnson 21 touches",
-      "opponent": "Rams defense also dealing with injuries",
+      "unit": "Chiefs pass rush vs. Bengals protection",
+      "chiefs": "Chris Jones, George Karlaftis, Spagnuolo pressure looks",
+      "opponent": "Burrow behind a protection that has to handle 7-hit games",
       "edge": "KC",
-      "note": "If the explosives are gone on both sides, the chain-movers decide a 42.5 game. Kansas City at least knows who those two are."
+      "note": "Kansas City put 7 hits on Stafford and closed on fourth down with Jones. No Bengals protection stat is in this packet, so the edge is the recent tape, not a fictional sack total."
     },
     {
-      "unit": "Pass rush production vs Stafford",
-      "chiefs": "Karlaftis as the rush driver, Bolton with a sack at Buffalo, three team hits",
-      "opponent": "Stafford in a McVay structure minus Adams and Nacua",
+      "unit": "Mahomes and Downs vs. Bengals coverage",
+      "chiefs": "Patrick Mahomes, Josh Downs, Travis Kelce, Xavier Worthy",
+      "opponent": "Cincinnati secondary asked to pick a side",
+      "edge": "KC",
+      "note": "Downs at 8 for 86 is the easy answer. Worthy at 38 yards is the stress. Two deep-right interceptions are the tax if the side is wrong."
+    },
+    {
+      "unit": "Walker and the run game vs. Bengals front",
+      "chiefs": "Kenneth Walker III, 20 carries, 60 yards",
+      "opponent": "Cincinnati front that can load the box if Downs is the only threat",
       "edge": "PUSH",
-      "note": "Allen was 10-of-21 with two interceptions. That does not automatically become Stafford. Rush to landmarks, do not chase."
+      "note": "Touch count favors Kansas City. Yards per carry on 84 team rushing yards do not. This is a plan item, not a proven edge."
     },
     {
-      "unit": "Special teams and the total",
-      "chiefs": "Butker, including a 26-yard make and a 46-yard miss",
-      "opponent": "A Rams team that can steal a low-total game on field position",
+      "unit": "Spagnuolo shell vs. Chase and Higgins",
+      "chiefs": "Cover-2 identity, Bolton and Tranquill rallying",
+      "opponent": "Ja'Marr Chase and Tee Higgins as the vertical answers",
+      "edge": "PUSH",
+      "note": "Stafford was held to 102 net passing yards. Corum still ripped 45 on the edge. Cincinnati's version of that explosive is a throw, not a back."
+    },
+    {
+      "unit": "Kicking game in a 1.5-point spot",
+      "chiefs": "Justin Tucker, missed 49 at SoFi",
+      "opponent": "Any Cincinnati drive that ends in a long try of its own",
       "edge": "OPP",
-      "note": "Buffalo's 54- and 57-yard finishes won 10-13. On 42.5, the long kick is a possession weapon."
+      "note": "Arrowhead Addict's debut read plus the wide-right 49 is enough to mark this as the uncomfortable unit until a made kick in the 40s shows up.",
+      "statSource": "https://arrowheadaddict.com/chiefs-kicking-controversy-isn-t-going-away-after-justin-tucker-s-debut-01m8zs1x3648?utm_source=RSS"
     }
   ],
   "xsandos": [
     {
-      "title": "Johnson inside zone on first down",
-      "situation": "1st-and-10 early, before Los Angeles can pin Mahomes into third-and-long",
+      "title": "Walker inside zone on 1st-and-10",
+      "situation": "Opening series in Cincinnati, 1st-and-10, before Burrow has a down to throw",
       "concept": "inside_zone",
-      "why": "Kansas City rushed for 74 yards and converted 2 of 11 third downs. Johnson's 17 carries produced 72 yards, with listed gains up the middle of 6, 5, and 7. A downhill first down keeps the Smith question from becoming a 29-attempt problem.",
-      "coaching": "Bieniemy: zone steps, one cut, Johnson presses the point of attack. Mahomes carries the fake only long enough to hold the end. Do not bounce it into a tackle who is still a practice story.",
+      "why": "SoFi was 84 team rushing yards with Walker at 20 for 60 and a touchdown. Cincinnati can sit on Downs' 8-catch role unless the first call is downhill.",
+      "coaching": "Bieniemy: under center, zone steps, one cut for Walker. Mahomes carries only if the end crashes. Do not tell the room the SoFi 60 came from one gap. The tape had him up the middle and at left end.",
       "labels": {
-        "x": "stalk and pin",
-        "z": "crack replace",
-        "te": "reach and climb"
+        "x": "crack replace",
+        "z": "stalk",
+        "te": "zone reach"
       },
       "playmakers": [
         {
-          "name": "Emmett Johnson",
+          "name": "Kenneth Walker III",
           "role": "one-cut back"
         },
         {
           "name": "Patrick Mahomes",
-          "role": "mesh point and keep threat"
+          "role": "under-center mesh handoff"
         }
       ],
-      "diagram": "images/narrative/2026-12-02-0953/xo-inside_zone.svg",
+      "diagram": "images/narrative/2026-12-05-0641/xo-inside_zone.svg",
       "side": "offense"
     },
     {
-      "title": "Kelce-Rice mesh with a Johnson outlet",
-      "situation": "2nd-and-6 to 3rd-and-5 if the Rams sit in man after a fitted run",
+      "title": "Downs-Kelce mesh on 2nd-and-6",
+      "situation": "After a modest zone gain, 2nd-and-6, Cincinnati in man",
       "concept": "mesh",
-      "why": "Kelce had four catches for 71 yards and Rice had two. A rub gives Mahomes a throw before the six-hit rush arrives, and Johnson's four catches are already a real outlet.",
-      "coaching": "Kelce crosses shallow, Rice crosses under him, Gray sits if the linebacker runs with Kelce. Mahomes hitches once and throws the first open window. No scramble hunt.",
+      "why": "Downs just caught 8 for 86 and Kelce was targeted on the Kinchens interception. A rub gives Mahomes the short answer he did not take on those two deep-right throws.",
+      "coaching": "Downs crosses under Kelce. Rice sits the corner. Johnson is the swing if both crossers are jumped. Throw it on time. Rating 67.5 does not need another hero ball on second down.",
       "labels": {
-        "x": "clearout",
-        "z": "shallow cross",
-        "te": "return cross"
+        "x": "shallow cross",
+        "z": "corner sit",
+        "te": "shallow cross opposite"
       },
       "playmakers": [
         {
-          "name": "Travis Kelce",
-          "role": "primary crosser"
+          "name": "Josh Downs",
+          "role": "rub crosser"
         },
         {
-          "name": "Rashee Rice",
-          "role": "rub partner"
+          "name": "Travis Kelce",
+          "role": "opposite crosser"
         },
         {
           "name": "Emmett Johnson",
           "role": "checkdown"
         }
       ],
-      "diagram": "images/narrative/2026-12-02-0953/xo-mesh.svg",
+      "diagram": "images/narrative/2026-12-05-0641/xo-mesh.svg",
       "side": "offense"
     },
     {
-      "title": "Johnson screen after the first hit",
-      "situation": "2nd-and-8 or 3rd-and-6 once the Rams rush declares, short week, protection uncertain",
+      "title": "Walker screen vs. a four-man rush",
+      "situation": "2nd-and-8 after Cincinnati shows heat and Mahomes has already been hit once in the last game",
       "concept": "spacing_screen",
-      "why": "Mahomes took one sack and six hits on 16-of-29. A screen turns Johnson's 21-touch night into an easy-yard answer and gives a battered line something to do besides pass-set with Smith trending out.",
-      "coaching": "Sell the drop for one beat, then let the tackle and guard lead. Johnson catches in the alley, not five yards behind the sticks. Gray stays in to handle the most dangerous edge.",
+      "why": "The Rams recorded 1 hit on Mahomes and 0 sacks. A screen still steals the series if Cincinnati sells out to recreate pressure that was not there at SoFi. Walker already had 3 catches.",
+      "coaching": "Let the left side release. Walker catches behind the rush and follows. Gray stays in to help if the end does not bite. This is easy offense, not a shot.",
       "labels": {
-        "x": "stalk outside",
-        "z": "block the corner",
-        "te": "slip to the alley"
+        "x": "stalk and release",
+        "z": "clearout",
+        "te": "slip to the flat"
       },
       "playmakers": [
         {
-          "name": "Emmett Johnson",
+          "name": "Kenneth Walker III",
           "role": "screen back"
         },
         {
           "name": "Patrick Mahomes",
-          "role": "one-beat seller"
+          "role": "quick throw"
         }
       ],
-      "diagram": "images/narrative/2026-12-02-0953/xo-spacing_screen.svg",
+      "diagram": "images/narrative/2026-12-05-0641/xo-spacing_screen.svg",
       "side": "offense"
     },
     {
-      "title": "Four verticals when the safeties creep",
-      "situation": "2nd-and-4 or after a Rams heavy box, once Cover-2 from Kansas City has shown them the run is the plan the other way too",
+      "title": "Four verts after a completed early down",
+      "situation": "2nd-and-4 in Cincinnati territory, once the run look has landed",
       "concept": "four_verts",
-      "why": "Kelce already won deep middle and deep left from shotgun for 21 and 24, and Cyrus Allen won deep middle for 19. Those are answers if Los Angeles loads the box to stop Johnson. Spread the verticals. Do not stack the route tree on one man.",
-      "coaching": "Shotgun, Kelce bends the seam to the hash, Rice and Downs run past the corners, Gray or Royals as the fourth. Mahomes throws the open vertical or checks to Johnson. No forced hole shot into a robber.",
+      "why": "Worthy won deep right for 38 yards. Kelce and Rice were intercepted on that same landmark when the throw was a hope. The concept is for a declared shot, not a scramble drill.",
+      "coaching": "Worthy and Cyrus Allen outside, Kelce bending to the hash, Downs settling if the safety drives. Mahomes throws the open vertical or dumps it. Two interceptions is the reminder.",
       "labels": {
         "x": "go",
         "z": "go",
-        "te": "seam to the hash"
+        "te": "seam"
       },
       "playmakers": [
+        {
+          "name": "Xavier Worthy",
+          "role": "outside vertical"
+        },
         {
           "name": "Travis Kelce",
           "role": "seam"
         },
         {
-          "name": "Rashee Rice",
-          "role": "outside vertical"
-        },
-        {
           "name": "Josh Downs",
-          "role": "opposite vertical"
+          "role": "hash settle"
         }
       ],
-      "diagram": "images/narrative/2026-12-02-0953/xo-four_verts.svg",
+      "diagram": "images/narrative/2026-12-05-0641/xo-four_verts.svg",
       "side": "offense"
     },
     {
-      "title": "Cover-2 against the Rams run plan",
-      "situation": "1st-and-10 and 2nd-and-medium, Adams and Nacua out, rushing attack declared the priority",
+      "title": "Cover 2 on Chase's first-down go",
+      "situation": "1st-and-10, Burrow in shotgun, Chase split wide at Cincinnati",
       "concept": "cover_two",
-      "why": "Buffalo held the ball for 36:55 and rushed for 166 on 43 attempts. Spagnuolo cannot give McVay that down-and-distance chart with Stafford still able to take a shot if a safety vacates. Two deep, five under, fit the back.",
-      "coaching": "Safeties stay on top and trigger downhill on the run key. Bolton is the force-fit linebacker. Edges set, they do not crash. If Stafford checks to a shot, the two-deep shell is already the answer.",
+      "why": "Stafford managed 102 net passing yards when the shell stayed honest, and the Chiefs have allowed 13 or fewer in five straight per Arrowhead Pride. Chase is the player who punishes a single-high gamble.",
+      "coaching": "Spagnuolo: two deep, five under. Corners jam and sink. Bolton and Tranquill rally. Do not abandon the shell because Corum once ripped 45. That was a run fit, not a reason to play one-high.",
       "labels": {
-        "x": "curl-flat",
-        "z": "curl-flat",
+        "x": "deep half",
+        "z": "deep half",
         "te": "hook"
       },
       "playmakers": [
         {
           "name": "Nick Bolton",
-          "role": "alley fit"
+          "role": "hook-to-curl robber"
         },
         {
-          "name": "George Karlaftis",
-          "role": "edge set, rush on pass key"
+          "name": "Drue Tranquill",
+          "role": "alley rally"
         }
       ],
-      "diagram": "images/narrative/2026-12-02-0953/xo-cover_two.svg",
+      "diagram": "images/narrative/2026-12-05-0641/xo-cover_two.svg",
       "side": "defense"
     },
     {
-      "title": "Zone blitz on second-and-medium",
-      "situation": "2nd-and-5 to 2nd-and-7 after a fitted first-down run, SoFi, Rams trying to stay on schedule without Adams and Nacua",
+      "title": "Zone blitz on 3rd-and-6",
+      "situation": "3rd-and-6, Cincinnati in plus territory, Burrow looking for Higgins on an option route",
       "concept": "zone_blitz",
-      "why": "A simulated pressure gives Spagnuolo a rush look without emptying the zones Stafford will target once the stars are out.",
-      "coaching": "Show heat, drop a defensive lineman into the hook, and rush a second-level player. Karlaftis can be the declared rusher or the decoy depending on the protection. Bolton has to know the drop before the snap. Tackle the checkdown. The call is pressure plus zone, then rally.",
+      "why": "The call is disguise: show heat, drop a lineman, rush the second level. Jones just wrecked a fourth down by dropping Stafford for 9. Use the picture. Do not tell the story that a blitz created either interception. Those were deep-right throws, intercepted by Kinchens and Lake.",
+      "coaching": "Karlaftis pressures from the edge picture while a tackle drops into the throwing lane. Jones can be the penetrator or the dropper. The rule is the same: if Burrow climbs, the dropper is the throw.",
       "labels": {
         "x": "flat drop",
-        "z": "deep half",
-        "te": "hook from the dropped lineman"
+        "z": "hook",
+        "te": "three-deep rotate"
       },
       "playmakers": [
         {
-          "name": "Steve Spagnuolo",
-          "role": "call and disguise"
+          "name": "Chris Jones",
+          "role": "penetrate or drop"
         },
         {
           "name": "George Karlaftis",
-          "role": "rushed or shown"
-        },
-        {
-          "name": "Nick Bolton",
-          "role": "second-level rusher or hook"
+          "role": "edge pressure"
         }
       ],
-      "diagram": "images/narrative/2026-12-02-0953/xo-zone_blitz.svg",
+      "diagram": "images/narrative/2026-12-05-0641/xo-zone_blitz.svg",
       "side": "defense"
     }
   ],
   "coaching": [
     {
-      "topic": "Reid and McVay",
-      "detail": "McVay has already called Mahomes the man. Reid's answer is a game that does not need 29 throws if Johnson is efficient and the line is short Smith."
+      "topic": "Reid and Bieniemy on the deep-right menu",
+      "detail": "Keep Worthy's 38-yard catch. Cut the unconstrained deep right that Kinchens and Lake intercepted. The winning score was a 5-yard touchdown, not a 40-yard throw."
     },
     {
-      "topic": "Spagnuolo's run rules",
-      "detail": "Against a Rams team winning through injuries, the first rule is fit the back, then rush."
+      "topic": "Spagnuolo's shell vs. Taylor's shots",
+      "detail": "Zac Taylor will take Chase isolated if Kansas City plays one-high to chase Corum-style explosives. Two deep on early downs, simulated pressure on third, is the week."
     },
     {
-      "topic": "Bieniemy on a short week",
-      "detail": "Install less. Inside zone, mesh, and a screen are enough if third down climbs off 2-of-11."
+      "topic": "Special teams is a Reid problem this week",
+      "detail": "Tucker's debut did not end the debate. Fourth-down calls in a 1.5-point game should assume the 49-yard miss can happen again."
     }
   ],
   "injuries": [
     {
-      "player": "Trey Smith",
-      "status": "Trending toward out",
-      "note": "Tuesday injury report ahead of the Rams game on Thursday Night Football.",
-      "source": "Arrowhead Pride"
-    },
-    {
-      "player": "Jaylon Moore",
-      "status": "Returned to practice",
-      "note": "Practice return offers hope for the line; another two days remained before SoFi when the note published.",
-      "source": "Arrowhead Addict"
-    },
-    {
-      "player": "Davante Adams",
-      "status": "Will not suit up",
-      "note": "Listed with Nacua as out, which pushes the Rams plan toward the run.",
-      "source": "Arrowhead Pride"
-    },
-    {
-      "player": "Puka Nacua",
-      "status": "Will not suit up",
-      "note": "Out with Adams; Chiefs defensive plan prioritizes the Rams rushing attack.",
+      "player": "R Mason Thomas",
+      "status": "Out",
+      "note": "Questionable to return with an ankle injury, then ruled out after halftime of the Rams game.",
       "source": "Arrowhead Pride"
     }
   ],
   "personnel": [
     {
-      "move": "Offensive line for a short week",
-      "detail": "Smith trending toward out and Moore back at practice is the battle that sets Mahomes's hit count. Nothing in the Tuesday notes clears Moore to start.",
+      "move": "Downs snap share up",
+      "detail": "Arrowhead Pride's Week 13 snap count says Josh Downs' snaps were dialed up in the 17-10 win. Eight catches for 86 yards matched the usage.",
       "players": [
-        "Trey Smith",
-        "Jaylon Moore",
+        "Josh Downs",
         "Patrick Mahomes"
       ]
     },
     {
-      "move": "Backfield usage after 21 touches",
-      "detail": "Johnson carried 17 times and caught four passes in a 20-attempt, 74-yard team rush game. He is the early-down plan until the staff says otherwise.",
+      "move": "Caliendo eligible reports",
+      "detail": "Mike Caliendo was reported eligible at Q4 13:00 and at Q4 3:25, the second of those on a Walker 5-yard carry up the middle.",
       "players": [
-        "Emmett Johnson"
+        "Mike Caliendo",
+        "Kenneth Walker III"
       ]
     },
     {
-      "move": "Pass-catch order on this roster",
-      "detail": "Kelce led receiving with four for 71. Rice, Gray, Downs, Royals, and Cyrus Allen are the other names on the touch chart from Buffalo.",
+      "move": "Johnson's monthly honor vs. this usage",
+      "detail": "Chiefs.com named Emmett Johnson Offensive Rookie of the Month for November. He had one rush and three catches against the Rams.",
       "players": [
-        "Travis Kelce",
-        "Rashee Rice",
-        "Noah Gray",
-        "Josh Downs",
-        "Jalen Royals",
-        "Cyrus Allen"
+        "Emmett Johnson"
       ]
     }
   ],
   "strategies": [
-    "Play Cover-2 on early downs and rally to the Rams back before worrying about a deep shot that Adams and Nacua are not there to run.",
-    "Hand Johnson the first-down carry and a screen so the protection plan is not 29 dropbacks with Smith trending out.",
-    "Use mesh to Kelce and Rice when Los Angeles plays man, with Gray and Johnson as the sits and checks.",
-    "Save four verticals for a heavy box, and spread them across Kelce, Rice, and Downs.",
-    "Rush Stafford with a zone blitz on second-and-medium, then tackle the checkdown.",
-    "Treat field position as offense: no voluntary fourth-down math that ignores a 46-yard miss in a 10-13 game."
+    "Lean on 9-of-16 third-down competence, but start drives with Walker so third down is 3rd-and-4 rather than 3rd-and-9.",
+    "Use Downs as the first read in man coverage and Worthy as the declared vertical, not both on the same hope throw.",
+    "Keep two-deep structure against Chase and rally with Bolton and Tranquill the way they did on Corum.",
+    "Call the zone blitz as a picture on 3rd-and-medium. Credit Jones for the fourth-down stop he made, not for a takeaway the tape does not give a blitz.",
+    "In the red zone, hunt the 5-yard finish. Three field goals and a missed 49 is how 399 yards became 17.",
+    "If the game sits inside a field goal late, go for the short fourth down rather than asking Tucker to repeat a 49."
   ],
   "debates": [
-    "Is laying 2.5 sensible when ESPN FPI has Los Angeles at 53.7 percent?",
-    "If Smith is out, does Moore start, or does Reid add a protector and live with 11 personnel less often?",
-    "Should Johnson get 20-plus touches again, or does that cap the dropback game McVay just praised?",
-    "Did the two interceptions travel, or was that an Allen 10-of-21 night that Stafford will not repeat?",
-    "On a 42.5 total, is a made field goal from the 46 the actual difference, the way Buffalo's 54 and 57 were?"
+    "Game ball from SoFi: Mahomes for the winning drive, Jones for the defense, or Downs for 8 catches?",
+    "Is laying 1.5 at Cincinnati the right number when FPI is only 53.4 to 46.2?",
+    "Should Walker stay at 20 carries if the team line is 84 yards?",
+    "After two deep-right interceptions, do you still take the Worthy shot on 2nd-and-short?",
+    "Is Tucker the Week 14 kicker, or is the job still open after a missed 49?"
   ],
   "sources": [
     {
-      "title": "Chiefs-Rams Week 13 Tuesday Injury Report: Trey Smith trending towards out",
-      "publisher": "Arrowhead Pride",
-      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-injuries/218122/chiefs-rams-week-13-tuesday-injury-report-trey-smith-trending-towards-out",
-      "note": "Smith availability heading into Thursday."
-    },
-    {
-      "title": "Jaylon Moore's return to practice offers hope for battered Chiefs offensive line",
-      "publisher": "Arrowhead Addict",
-      "url": "https://arrowheadaddict.com/jaylon-moore-return-to-practice-offers-hope-for-battered-chiefs-offensive-line?utm_source=RSS",
-      "note": "Moore practiced; start is not settled."
-    },
-    {
-      "title": "Rams rushing attack a high priority in Chiefs’ defensive game plan",
-      "publisher": "Arrowhead Pride",
-      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/218036/rams-rushing-attack-high-priority-chiefs-defensive-game-plan",
-      "note": "Adams and Nacua out; run game is the defensive priority."
-    },
-    {
-      "title": "Chiefs impressed with Rams for evolving, winning through injuries",
-      "publisher": "Arrowhead Pride",
-      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/218125/chiefs-impressed-rams-evolving-winning-through-injuries",
-      "note": "Reid's side giving McVay credit on Tuesday."
-    },
-    {
-      "title": "Rams have serious injury concerns on both sides of the ball ahead of Chiefs game",
-      "publisher": "Arrowhead Addict",
-      "url": "https://arrowheadaddict.com/rams-have-serious-injury-concerns-on-both-sides-of-the-ball-ahead-of-chiefs-game-01m8s77wvb62?utm_source=RSS",
-      "note": "Both clubs are short-handed into SoFi."
-    },
-    {
-      "title": "Chiefs News: Sean McVay on Patrick Mahomes, ‘He’s the man’",
-      "publisher": "Arrowhead Pride",
-      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/218045/chiefs-news-sean-mcvay-patrick-mahomes-man",
-      "note": "McVay's public respect for Mahomes."
-    },
-    {
-      "title": "Emmett Johnson was silver lining from Chiefs’ rough night in Buffalo",
-      "publisher": "Arrowhead Pride",
-      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-analysis/217847/emmett-johnson-silver-lining-chiefs-rough-night-buffalo",
-      "note": "Johnson as the functional piece in the 13-10 loss."
-    },
-    {
-      "title": "NFL Power Rankings Week 13 Roundup: Chiefs slightly slip after 3rd loss",
-      "publisher": "Arrowhead Pride",
-      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-power-rankings/218098/nfl-power-rankings-week-13-roundup-chiefs-slightly-slip-3rd-loss",
-      "note": "ESPN rank 4, down from 3, at 8-3."
-    },
-    {
-      "title": "Chiefs-Bengals Week 14 matchup flexed to Noon kickoff",
-      "publisher": "Arrowhead Pride",
-      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/218106/chiefs-bengals-week-14-matchup-flexed-noon-kickoff",
-      "note": "Week 14 window is Sun Dec 13, 12:00 PM CT."
-    },
-    {
-      "title": "Chiefs Fall to Bills, 13-10, on Thanksgiving",
+      "title": "Chiefs Defeat Rams, 17-10, on Thursday Night Football",
       "publisher": "Chiefs.com",
-      "url": "https://www.chiefs.com/news/chiefs-fall-to-bills-13-10-on-thanksgiving",
-      "note": "Official recap of the 13-10 loss."
+      "url": "https://www.chiefs.com/news/chiefs-defeat-rams-17-10-on-thursday-night-football",
+      "note": "Official confirmation of the 17-10 win and the ninth victory."
+    },
+    {
+      "title": "Chiefs Week 13 snap count analysis: Josh Downs’ snaps dialed up",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-analysis/218426/chiefs-week-13-snap-count-analysis-josh-downs-snaps-dialed-up",
+      "note": "Downs usage bump in the Rams game."
+    },
+    {
+      "title": "Chiefs' kicking controversy isn't going away after Justin Tucker's debut",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chiefs-kicking-controversy-isn-t-going-away-after-justin-tucker-s-debut-01m8zs1x3648?utm_source=RSS",
+      "note": "Kicking stability still unresolved after the debut."
+    },
+    {
+      "title": "Chiefs extend streak of allowing 13 or fewer points to five games",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-analysis/218363/chiefs-extend-streak-allowing-13-fewer-points-five-games",
+      "note": "Five-game scoring defense streak including the Rams game."
+    },
+    {
+      "title": "Only 1 Chiefs injury update during win against Rams",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-injuries/218361/only-1-chiefs-injury-update-during-win-against-rams",
+      "note": "R Mason Thomas ankle, ruled out after halftime."
+    },
+    {
+      "title": "Chris Jones is finding his dominant form at the perfect time for the Chiefs",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chris-jones-finding-his-dominant-form-at-perfect-time-for-chiefs?utm_source=RSS",
+      "note": "Jones as the defensive form piece heading into Cincinnati."
+    },
+    {
+      "title": "Josh Downs is already making himself indispensable to Patrick Mahomes",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/josh-downs-is-already-making-himself-indispensable-to-patrick-mahomes?utm_source=RSS",
+      "note": "Downs as a primary Mahomes answer."
+    },
+    {
+      "title": "Emmett Johnson Earns NFL Offensive Rookie of the Month Honors for November",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/emmett-johnson-earns-nfl-offensive-rookie-of-the-month-honors-for-november",
+      "note": "November honor versus a four-touch Rams line."
     }
   ],
-  "slug": "2026-12-02-0953"
+  "slug": "2026-12-05-0641"
 }
