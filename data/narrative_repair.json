@@ -1,19 +1,22 @@
 {
   "droppedSentences": [
-    "Team totals were 74 rushing yards on 20 attempts and 167 net passing yards, 241 in all.",
-    "Josh Allen added seven rushes, including a 9-yard scramble off the right end, and finished 10-of-21 with two sacks and an 18.3 rating.",
-    "Gilman's interception and Williams's interception against a 10-of-21, 18.3-rated Allen",
-    "A 26-yard field goal at Q2 0:02 made it 3-7.",
-    "Kansas City's 1-yard touchdown at Q3 11:28 made it 10-7."
+    "Matthew Stafford was 14-of-22 for 102 net yards, a 94.1 rating, and three sacks, with Kansas City recording 7 quarterback hits and the Rams recording 1 on Mahomes.",
+    "The first points were a 49-yard Kansas City field goal on the Q2 12:36 clock for a 3-0 lead.",
+    "Two sacks on the leader line, seven Kansas City quarterback hits, and a fourth-quarter sack that forced a turnover on downs.",
+    "Stafford stayed efficient.",
+    "The tape supports a defense-first read: 10 points, three sacks, no Los Angeles giveaway required.",
+    "Chris Jones (2 sacks on the leader line), 7 QB hits, 3 sacks of Stafford",
+    "Two sacks on the leader line and a late sack that ended a Rams drive.",
+    "Kansas City field goals of 34 and 32 yards made it 9-7 at the half, a Rams 22-yard field goal at Q3 10:03 made it 10-9, and a 5-yard Kansas City touchdown at Q4 10:55 made the final 17-10."
   ],
-  "correctedSentences": [
-    "The Buffalo result is the supporting tape, not the lead. Kansas City lost 10-13 with 241 yards, 13 first downs, a 23:05 possession, and a clean sheet on giveaways. Buffalo ran 43 times for 166 yards, kept the ball for 36:55, and closed with field goals of 54 and 57 yards. Josh Allen was 10-of-21 with a 18.3 rating, two sacks, and interceptions by Gilman and Williams. That defense traveled. The offense did not. \u2192 The Buffalo result is the supporting tape, not the lead. Kansas City lost 10-13 with 241 yards, 13 first downs, a 23:05 possession, and a clean sheet on giveaways. Buffalo ran 43 times for 166 yards, kept the ball for 36:55, and closed with field goals of 54 and 57 yards. Josh Allen was 10-of-21 with an 18.3 rating, two sacks, and interceptions by Gilman and Williams. That defense traveled. The offense did not.",
-    "James Cook III finished with 32 rushes and one catch, 33 touches, and the 5-yard touchdown up the middle at Q2 14:32. Josh Allen added seven rushes, including a 9-yard scramble off the right end, and finished 10-of-21 with two sacks and a 18.3 rating. Kansas City recorded three quarterback hits. Gilman intercepted a short left throw intended for Knox, with Karlaftis on the play, and Williams intercepted a short right throw intended for Shakir. Those two takeaways were the defensive highlights. They did not flip the clock. \u2192 James Cook III finished with 32 rushes and one catch, 33 touches, and the 5-yard touchdown up the middle at Q2 14:32. Josh Allen added seven rushes, including a 9-yard scramble off the right end, and finished 10-of-21 with two sacks and an 18.3 rating. Kansas City recorded three quarterback hits. Gilman intercepted a short left throw intended for Knox, with Karlaftis on the play, and Williams intercepted a short right throw intended for Shakir. Those two takeaways were the defensive highlights. They did not flip the clock.",
-    "unverifiable opponent Team totals; holding"
+  "correctedSentences": [],
+  "leftoverIssues": [
+    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('He did not stay on schedule.'); orphan opener after repair ('He did not stay on schedule.')",
+    "Chiefs Narrative fact-check repair left 2969 words; floor is 3000.",
+    "replay not run"
   ],
-  "leftoverIssues": [],
   "holdOnlySentinels": [],
   "headlineOrLedeTouched": true,
-  "wordShortfall": 541,
+  "wordShortfall": 919,
   "holdAutomerge": true
 }
