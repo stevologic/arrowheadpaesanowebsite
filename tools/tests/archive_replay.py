@@ -5,6 +5,7 @@ import copy
 import json
 import re
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.chiefs_narrative import facts
@@ -21,6 +22,7 @@ _EVENT_BY_OPP = {
     "miami dolphins": "401872952",
     "las vegas raiders": "401872976",
     "new york jets": "401873045",
+    "los angeles rams": "401873096",
 }
 # Regular-season rematches that share an opponent with an earlier fixture.
 _EXTRA_EVENTS_BY_OPP = {
@@ -28,6 +30,7 @@ _EXTRA_EVENTS_BY_OPP = {
     "denver broncos": ("401873033",),
 }
 _PRIOR = {
+    "401873096": "401873082",
     "401873045": "401873033",
     "401873033": "401873022",
     "401873022": "401873006",
@@ -44,6 +47,7 @@ _FIXTURE_OPPONENT = {
     "401873006": ("Los Angeles Chargers", "LAC"),
     "401873033": ("Denver Broncos", "DEN"),
     "401873045": ("New York Jets", "NYJ"),
+    "401873082": ("Buffalo Bills", "BUF"),
 }
 _SCORE = re.compile(r"(\d+)\s*[–-]\s*(\d+)")
 
@@ -144,6 +148,90 @@ def _events_for_opponent(opp: str) -> list[str]:
     return out
 
 
+def parse_instant(value) -> datetime | None:
+    """Parse an ISO stamp to UTC. Z, offsets, and naive values are instants.
+
+    String compare is not used: '2026-12-04T01:15:00Z' and
+    '2026-12-04T01:15:00+00:00' sort differently as text.
+    """
+    text = str(value or "").strip()
+    if not text:
+        return None
+    if text.endswith("Z") or text.endswith("z"):
+        text = text[:-1] + "+00:00"
+    try:
+        stamp = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.astimezone(timezone.utc)
+
+
+def edition_as_of(edition: dict | None) -> datetime | None:
+    """updatedAt, else generatedAt. Neither yields None (defined, not a crash)."""
+    payload = edition or {}
+    return parse_instant(payload.get("updatedAt")) or parse_instant(
+        payload.get("generatedAt")
+    )
+
+
+_EDITION_PHASE_TO_SLATE = {
+    "regular": "reg",
+    "preseason": "pre",
+    "training-camp": "pre",
+    "offseason": "pre",
+    "playoff": "post",
+    "playoffs": "post",
+    "postseason": "post",
+}
+
+
+def slate_season_for_edition(edition: dict | None) -> str | None:
+    """Map edition phase.type to a slate seasonType. Unknown is None, not a wildcard."""
+    phase = (edition or {}).get("phase") or {}
+    raw = str(phase.get("type") or "").strip().lower()
+    return _EDITION_PHASE_TO_SLATE.get(raw)
+
+
+def _is_usable_completed(game: dict | None) -> bool:
+    if not game or not isinstance(game, dict):
+        return False
+    if not game.get("completed") or game.get("inProgress"):
+        return False
+    return game.get("kcScore") is not None and game.get("oppScore") is not None
+
+
+def _fallback_last_game(edition: dict, schedule: list, opp: str) -> dict | None:
+    """Latest completed same-opponent row with kickoff strictly before edition time.
+
+    Before is strict: kickoff == edition time is not eligible. Preseason rows
+    stay reachable (Week 1 Previews after 401873305). Missing edition time
+    returns None rather than crashing or picking a future row.
+    """
+    as_of = edition_as_of(edition)
+    if as_of is None:
+        return None
+    picked = None
+    picked_kickoff = None
+    for game in schedule or []:
+        if not isinstance(game, dict):
+            continue
+        if (game.get("opponent") or "").strip().lower() != opp:
+            continue
+        if not _is_usable_completed(game):
+            continue
+        kickoff = parse_instant(game.get("date"))
+        if kickoff is None or not (kickoff < as_of):
+            continue
+        if picked_kickoff is None or kickoff > picked_kickoff:
+            picked = game
+            picked_kickoff = kickoff
+    if picked is None:
+        return None
+    return dict(picked)
+
+
 def last_game_for_edition(edition: dict, schedule: list) -> dict | None:
     review = edition.get("lastGameReview") or {}
     opp = (review.get("opponent") or "").strip().lower()
@@ -170,16 +258,11 @@ def last_game_for_edition(edition: dict, schedule: list) -> dict | None:
             }
     event_id = _EVENT_BY_OPP.get(opp)
     for game in schedule or []:
-        if str(game.get("id")) == event_id:
+        if str(game.get("id")) == event_id and _is_usable_completed(game):
             return dict(game)
-        if (game.get("opponent") or "").strip().lower() == opp and game.get(
-            "completed"
-        ):
-            event_id = str(game.get("id") or event_id or "")
-            row = dict(game)
-            if event_id:
-                row.setdefault("id", event_id)
-            return row
+    fallback = _fallback_last_game(edition, schedule, opp)
+    if fallback:
+        return fallback
     if event_id:
         return {
             "id": event_id,
