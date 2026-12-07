@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-07T09:48:37+00:00",
-  "updatedAt": "2026-12-07T09:48:39+00:00",
+  "updatedAt": "2026-12-07T16:45:00+00:00",
   "generator": "grok:grok-4.7",
   "heroMediaId": "none",
   "phase": {
@@ -24,7 +24,7 @@
   "theEdge": "DraftKings has Kansas City minus 1.5 on a 48.5 total and ESPN FPI has Kansas City at 56.6 percent to Cincinnati's 43.1 after a SoFi win of 315 net passing yards, 84 rushing yards, 9-of-16 on third down, and two giveaways.",
   "editorNotes": [
     "Last-game kickoff was Thu Dec 3, 7:15 PM CT, so night is accurate only for that Rams game. Next kickoff string is Sun Dec 13, 12:00 PM CT; do not substitute noon.",
-    "Made field goals are listed unknown; only the missed 49 is Justin Tucker. Do not assign the 49, 34, or 32 makes.",
+    "ESPN credits Justin Tucker with all three made field goals at SoFi (3 of 4, long 49: 49 at Q2 12:36, 34 at Q2 3:46, 32 at Q2 0:04) plus the 49-yard miss wide right at Q3 1:30. ESPN injuries feed Dec 7, 2026: Tucker reverted to the Chiefs' practice squad Friday, Dec 4. Do not assume he kicks at Paycor on Dec 13.",
     "Do not attach 1st-and-10 or 2nd-and-6 to the Mumpfield or Higbee catches. Those downs are not in the supplied play list.",
     "Walker 1 TD on the leader line matches the lone KC touchdown (5 yards). Team rush is 84, not Walker's 60. KC possession vs LAR is 32:04; Buffalo 36:55 stays with Buffalo and 23:05 stays with the prior KC line.",
     "Bengals individual names are not in the packet, so play cards use only supplied Chiefs and Rams names."
@@ -44,8 +44,8 @@
     "lede": "Kansas City is 9-3, a DraftKings 1.5-point favorite at Cincinnati on Sun Dec 13, 12:00 PM CT on Fox, and ESPN FPI finally has the Chiefs on the right side of a projection at 56.6 percent to 43.1. That is the story of this edition. The 17-10 win at the Los Angeles Rams is the receipt, not the lead.",
     "body": [
       "Andy Reid and Eric Bieniemy just put up 399 yards, 23 first downs, and 32:04 of possession against a Rams team that managed 238 yards and zero giveaways. Patrick Mahomes was 28-of-43 for 315 with a 67.5 rating, zero sacks, and one hit. The scoreboard still needed three field goals and a Kenneth Walker III 5-yard touchdown to get to 17. Cincinnati, 8-4, will not be impressed by yardage that cashed as six points until the fourth quarter.",
-      "Steve Spagnuolo's group did the complementary work: three sacks and seven quarterback hits on Matthew Stafford, who finished 14-of-22 for 102 net yards and a 94.1 rating, plus a fourth-quarter turnover on downs when Chris Jones dropped Stafford for a 9-yard sack. The leak was the run. Los Angeles rushed 27 times for 136 yards, with Blake Corum at 21 touches and a 45-yard gain. That is the defensive carry-item into Paycor, alongside a kicking operation Arrowhead Addict already calls unresolved after Justin Tucker's debut.",
-      "The division math moved the other way even as the record improved. Arrowhead Pride has Kansas City back in a Wild Card spot after Denver, also 9-3 and 4-1 in the AFC West, retook the division lead. A one-score road favorite with a 48.5 total is not a coronation. It is a chance to show the 9-of-16 third-down tape can travel, and that the two interceptions — Kamren Kinchens on a deep ball intended for Travis Kelce, Quentin Lake on one intended for Rashee Rice — were the exception."
+      "Steve Spagnuolo's group did the complementary work: three sacks and seven quarterback hits on Matthew Stafford, who finished 14-of-22 for 102 net yards and a 94.1 rating, plus a fourth-quarter turnover on downs when Chris Jones dropped Stafford for a 9-yard sack. The leak was the run. Los Angeles rushed 27 times for 136 yards, with Blake Corum at 21 touches and a 45-yard gain. That is the defensive carry-item into Paycor, alongside a kicking operation Arrowhead Addict already calls unresolved after Justin Tucker's debut, before he reverted to the practice squad Friday, Dec 4.",
+      "The division math moved the other way even as the record improved. Denver is also 9-3 and 3-1 in the division after the Broncos beat Miami 41-10, and Arrowhead Pride has the Broncos back in the division lead. Kansas City is 9-3 and 3-1 in the AFC West, in the Wild Card lane. A one-score road favorite with a 48.5 total is not a coronation. It is a chance to show the 9-of-16 third-down tape can travel, and that the two interceptions — Kamren Kinchens on a deep ball intended for Travis Kelce, Quentin Lake on one intended for Rashee Rice — were the exception."
     ]
   },
   "lastGameReview": {
@@ -53,7 +53,7 @@
     "label": "Week 13 · Thu, Dec 3 · 7:15 PM CT",
     "result": "W",
     "score": "KC 17–10",
-    "lede": "Kansas City beat the Rams 17-10 at SoFi on Thu Dec 3, 7:15 PM CT. Los Angeles answered with a 16-yard touchdown at Q2 8:36. A 22-yard Rams field goal at Q3 10:03 put Los Angeles up 10-9, and Walker’s 5-yard touchdown at Q4 10:55 finished it at 17-10.",
+    "lede": "Kansas City beat the Rams 17-10 at SoFi on Thu Dec 3, 7:15 PM CT. Justin Tucker opened the scoring with a 49-yard field goal at Q2 12:36, and Kansas City was up 3-0. Los Angeles answered with a 16-yard touchdown at Q2 8:36, KC 3-7 in the second quarter. Tucker then added a 34-yard field goal at Q2 3:46, KC 6-7 in the second quarter, and a 32-yard field goal at Q2 0:04, with Kansas City up 9-7 heading into the half. A 22-yard Rams field goal at Q3 10:03 left KC 9-10 in the third quarter, and Walker’s 5-yard touchdown at Q4 10:55 finished it at 17-10.",
     "analysis": [
       {
         "body": "This was a possession game Kansas City controlled and a finishing game it barely closed. Nine drives, 23 first downs, 9-of-16 on third down, 32:04 with the ball, 315 net passing yards and 84 rushing yards. The Rams matched the drive count at nine, went 5-of-12 on third down, held the ball for 27:56, and protected it: zero turnovers to Kansas City’s two. Each team scored one touchdown. The rest of a 17-10 final was field goals."
@@ -91,7 +91,7 @@
     "whatDidnt": [
       "Two interceptions, both deep right, and a 67.5 passer rating on 43 attempts",
       "84 rushing yards on 26 attempts, with Walker at 60 on 20 before the touchdown salvaged the identity",
-      "A 49-yard Tucker miss wide right in the third quarter, on a day the made field goals had to carry the first 55 minutes",
+      "A 49-yard Tucker miss wide right in the third quarter, on a day the made field goals had to carry the first 55 minutes. After that miss, KC 9-10 in the third quarter was a chase, not a lead.",
       "136 rushing yards allowed, including Corum’s 45-yard run, plus a holding and false-start cluster that wiped multiple snaps"
     ]
   },
@@ -113,13 +113,13 @@
       },
       {
         "title": "The kicking operation",
-        "body": "Tucker’s 49-yard try was wide right. Arrowhead Addict’s read is that the debut did not end the search for stability. At a one-point game for most of the second half, that miss was a possession, not a footnote."
+        "body": "Tucker made three of four at SoFi, including the 49, 34, and 32, and the 49-yard try in the third quarter was wide right. ESPN’s injuries feed on Dec 7 lists him as reverted to the Chiefs’ practice squad Friday, Dec 4. Arrowhead Addict’s read of the debut is last week’s story; this edition does not name a Paycor kicker."
       }
     ],
     "thinkAbout": [
       {
         "title": "Division lead versus Wild Card comfort",
-        "body": "Both Kansas City and Denver are 9-3 and 4-1 in the West. A road win at an 8-4 Cincinnati team keeps the Chiefs in the pack. It does not, by itself, put the division back in their hands."
+        "body": "Both Kansas City and Denver are 9-3 and 3-1 in the West. A road win at an 8-4 Cincinnati team keeps the Chiefs in the pack. It does not, by itself, put the division back in their hands."
       },
       {
         "title": "Walker’s carries against Johnson’s November",
@@ -134,7 +134,7 @@
   "gamePlan": {
     "opponent": "Cincinnati Bengals",
     "lede": "Kansas City is laying 1.5 at Paycor Stadium on Sun Dec 13, 12:00 PM CT on Fox, total 48.5, with FPI at 56.6 percent.",
-    "howTheyMatch": "Kansas City brings the more efficient recent down-and-distance tape — 9-of-16 on third down, 32:04, 23 first downs — and a quarterback who just threw for 315 without being sacked. Cincinnati brings a home date, an 8-4 record, and a total that says the market expects more points than SoFi produced. The Chiefs’ edge is Mahomes plus a pass rush that just put seven hits and three sacks on Stafford. The shared problem is explosives: Kansas City gave up a 45-yard run and threw two interceptions. If this stays a field-goal game, 1.5 is a sweaty number. If Bieniemy cashes the 399-yard profile, the model’s 56.6 percent starts to look conservative.",
+    "howTheyMatch": "Kansas City brings the more efficient recent down-and-distance tape — 9-of-16 on third down, 32:04, 23 first downs — and a quarterback who just threw for 315 without being sacked. Cincinnati brings a home date, an 8-4 record, and a total that says the market expects more points than SoFi produced. The Chiefs’ edge is Mahomes plus a pass rush that just put seven hits and three sacks on Stafford. The shared problem is explosives: Kansas City gave up a 45-yard run and threw two interceptions. If this stays a field-goal game, 1.5 is a sweaty number. If Bieniemy cashes the 399-yard profile, the model’s 56.6 percent starts to look conservative. The assignment is Cincinnati, 8-4 and at home: turn the SoFi possession profile into points, not by pretending a 17-10 win was clean.",
     "keys": [
       {
         "title": "Early-down runs that are not 3.0 yards a touch",
@@ -150,7 +150,7 @@
       },
       {
         "title": "Treat the tee as a last resort",
-        "body": "Tucker missed from 49. The made kicks were from 49, 34, and 32, and the scoring table does not name the kicker. Regardless of who swings the leg, a 48.5 game is a bad week to need four kicks to win by a field goal."
+        "body": "At SoFi, Tucker made from 49, 34, and 32 and missed a 49. He reverted to the practice squad on Friday, Dec 4, so Paycor is not a named-kicker matchup. A 48.5 game is a bad week to need four kicks to win by a field goal."
       }
     ],
     "script": [
@@ -191,8 +191,8 @@
       "provider": "Draft Kings",
       "spreadDetail": "KC -1.5",
       "overUnder": 48.5,
-      "homeMoneyline": 105.0,
-      "awayMoneyline": -124.0,
+      "homeMoneyline": 108.0,
+      "awayMoneyline": -128.0,
       "source": "ESPN / Draft Kings",
       "url": "https://www.espn.com/nfl/lines"
     }
@@ -206,7 +206,7 @@
     {
       "tag": "Standings",
       "title": "Wild Card yes, division lead no",
-      "body": "Arrowhead Pride has the Chiefs back in a Wild Card spot after Denver’s 41-10 win over Miami. Both clubs are 9-3 and 4-1 in the West, and the Broncos hold the division lead again. Paycor is a resume game, not a clincher."
+      "body": "Arrowhead Pride has the Chiefs back in a Wild Card spot after Denver’s 41-10 win over Miami. Both clubs are 9-3 and 3-1 in the West, and the Broncos hold the division lead again. Paycor is a resume game, not a clincher."
     },
     {
       "tag": "Quarterback",
@@ -220,8 +220,8 @@
     },
     {
       "tag": "Kicker",
-      "title": "Tucker’s debut did not settle it",
-      "body": "The missed 49 in the third quarter is on the tape, wide right. Arrowhead Addict says the kicking controversy is still open."
+      "title": "Tucker’s SoFi tape, then the practice squad",
+      "body": "Tucker made three of four at SoFi, long 49, and missed a 49 wide right in the third quarter. ESPN’s injuries feed on Dec 7 says he reverted to the Chiefs’ practice squad Friday, Dec 4. Arrowhead Addict’s kicking-controversy frame is last week’s story, not a named Paycor kicker."
     }
   ],
   "matchups": [
@@ -248,6 +248,7 @@
     },
     {
       "unit": "Jones, Karlaftis, and the rush vs. Cincinnati protection",
+      "chiefs": "Stafford went down three times, Jones got to him twice, and Los Angeles took seven quarterback hits, including the minus-9 on 4th-and-2 at Q4 4:32",
       "opponent": "Home offense that just watched Stafford go 14-of-22 for 102 net yards",
       "edge": "KC",
       "note": "Spagnuolo has a rush that can end a drive without a takeaway. Use it. Do not tell the story as if a blitz created either interception — those were Mahomes throws."
@@ -261,10 +262,10 @@
     },
     {
       "unit": "Special teams in a one-score script",
-      "chiefs": "Tucker missed a 49 wide right; three made field goals decided the first three Kansas City scores",
+      "chiefs": "At SoFi, Tucker made from 49, 34, and 32 and missed a 49 wide right; he reverted to the practice squad Friday, Dec 4",
       "opponent": "A home team that can live in a 17-10 kind of game",
       "edge": "PUSH",
-      "note": "If Paycor is as tight as SoFi, the tee is a matchup. The debut did not retire the question."
+      "note": "If Paycor is as tight as SoFi, the tee is a matchup. This edition does not name a Dec 13 kicker."
     }
   ],
   "xsandos": [
@@ -469,8 +470,8 @@
       ]
     },
     {
-      "move": "Tucker in the kicking conversation",
-      "detail": "His debut included a 49-yard miss wide right. The made field goals on the scoring table are not assigned to a named kicker. Stability is still an open roster question.",
+      "move": "Tucker’s SoFi day, then a practice-squad revert",
+      "detail": "ESPN credits Justin Tucker with all three made field goals in the Rams game (3 of 4, long 49: 49, 34, and 32) plus the 49-yard miss wide right at Q3 1:30. ESPN’s injuries feed on Dec 7, 2026 lists him as reverted to the Chiefs’ practice squad Friday, Dec 4. He is not assumed to kick at Paycor on Dec 13.",
       "players": [
         "Justin Tucker"
       ]
@@ -488,10 +489,34 @@
     "Is minus 1.5 at an 8-4 Cincinnati team the right side when FPI is only at 56.6 percent?",
     "Should Bieniemy force more Johnson touches after a four-touch SoFi game, or ride Walker’s 23?",
     "Does a 315-yard, 67.5-rating line count as growth or as a warning before a 48.5 total?",
-    "Is the kicking job actually settled, or did the wide-right 49 keep the controversy open?",
+    "With Tucker back on the practice squad after Friday, Dec 4, is the kicking job for Paycor still an open roster question?",
     "Does reclaiming a Wild Card spot matter this week if Denver still holds the West at 9-3?"
   ],
   "sources": [
+    {
+      "title": "Chiefs at Rams box score, scoring plays, and play-by-play",
+      "publisher": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873096",
+      "note": "Thu Dec 3 final 17-10 at SoFi; scoring plays KC-first 3-0 (Tucker 49 Q2 12:36), 3-7, 6-7 (Tucker 34 Q2 3:46), 9-7 (Tucker 32 Q2 0:04), 9-10 (McManus 22 Q3 10:03), 17-10 (Walker 5 Q4 10:55 plus Mahomes-to-Kelce two-point); Tucker 3/4 FG long 49, miss 49 wide right Q3 1:30; KC 399 yards, 23 first downs, 32:04 possession, 28/43 315 net 67.5, 0 sacks taken, 2 INT, rush 84 on 26, Walker 20-60-1, Downs 8-86, Worthy long 38; LAR 238 yards, Stafford 14/22 126 gross 102 net 94.1, Corum 19-107 long 45, LAR 27 carries 136; 3 sacks, 7 QB hits, Jones 2 including minus-9 at Q4 4:32 on 4th-and-2"
+    },
+    {
+      "title": "NFL standings, 2026 regular season",
+      "publisher": "ESPN",
+      "url": "https://www.espn.com/nfl/standings/_/season/2026",
+      "note": "Fetched Dec 7, 2026: KC 9-3, AFC West 3-1, seed 5, road 4-3; DEN 9-3, AFC West 3-1, seed 2; CIN 8-4, division 2-2; BUF 10-2. Denver beat Miami 41-10 on Dec 6 (ESPN DEN schedule)."
+    },
+    {
+      "title": "Chiefs at Bengals Week 14 gamecast",
+      "publisher": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873119",
+      "note": "Sun Dec 13, 2026-12-13T18:00Z = 12:00 PM CT, Fox national, Paycor Stadium, KC away; DraftKings KC -1.5, total 48.5, ML KC -128 / CIN +108; ESPN FPI matchup predictor KC 56.6 / CIN 43.1"
+    },
+    {
+      "title": "NFL injuries",
+      "publisher": "ESPN",
+      "url": "https://www.espn.com/nfl/injuries",
+      "note": "Fetched Dec 7, 2026: Justin Tucker reverted to the Chiefs practice squad Friday, Dec 4, per the NFL transaction log on the ESPN injuries feed; Harrison Butker Out (coach's decision) for the Rams game; R Mason Thomas Questionable (ankle); Tee Higgins Out (hamstring) for Cincinnati vs Cleveland Dec 6. This edition names practice-squad status only for Tucker."
+    },
     {
       "title": "Chiefs playoff picture: Kansas City back into Wild Card position after Broncos win",
       "publisher": "Arrowhead Pride",
