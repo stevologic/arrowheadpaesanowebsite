@@ -1,6 +1,14 @@
 {
-  "droppedSentences": [],
-  "correctedSentences": [],
+  "droppedSentences": [
+    "The club held the ball for 32:04, converted 9-of-16 on third down, and finished with 84 rushing yards on 26 attempts.",
+    "The first points were a 49-yard field goal at game clock Q2 12:36.",
+    "Jones' two sacks inside a three-sack, seven-hit night on Stafford",
+    "Kansas City left SoFi with a 17-10 win on Thursday night.",
+    "Kansas City field goals of 34 and 32 yards made it 9-7 at the half, a 22-yard Los Angeles field goal at Q3 10:03 made it 9-10, and a 5-yard Kansas City touchdown at Q4 10:55 closed the scoring at 17-10."
+  ],
+  "correctedSentences": [
+    "unverifiable opponent club; holding"
+  ],
   "leftoverIssues": [],
   "holdOnlySentinels": [],
   "headlineOrLedeTouched": true,
