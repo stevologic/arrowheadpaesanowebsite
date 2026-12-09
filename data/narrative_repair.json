@@ -1,17 +1,16 @@
 {
   "droppedSentences": [
-    "The club held the ball for 32:04, converted 9-of-16 on third down, and finished with 84 rushing yards on 26 attempts.",
-    "The first points were a 49-yard field goal at game clock Q2 12:36.",
-    "Jones' two sacks inside a three-sack, seven-hit night on Stafford",
-    "Kansas City left SoFi with a 17-10 win on Thursday night.",
-    "Kansas City field goals of 34 and 32 yards made it 9-7 at the half, a 22-yard Los Angeles field goal at Q3 10:03 made it 9-10, and a 5-yard Kansas City touchdown at Q4 10:55 closed the scoring at 17-10."
+    "Cincinnati just lost 27-10, Tee Higgins is the availability question, and Andy Reid is laying 2.5 with a quarterback who threw for 315 and still posted a 67.5 rating.",
+    "The first points were a 49-yard field goal at Q2 12:36.",
+    "Stafford was 14-of-22 for 102 net yards, a 94.1 rating, three sacks, and seven quarterback hits, with Chris Jones credited for two sacks.",
+    "Kansas City is laying 2.5 on Sun Dec 13, 12:00 PM CT on Fox against an 8-4 offense defined by Burrow, Chase, and Higgins, one week after Cincinnati lost 27-10 in Cleveland."
   ],
-  "correctedSentences": [
-    "unverifiable opponent club; holding"
+  "correctedSentences": [],
+  "leftoverIssues": [
+    "KC field-goal count 3 disagrees with ESPN 0 ('three made Kansas City field goals')"
   ],
-  "leftoverIssues": [],
   "holdOnlySentinels": [],
   "headlineOrLedeTouched": true,
-  "wordShortfall": 0,
+  "wordShortfall": 487,
   "holdAutomerge": true
 }
