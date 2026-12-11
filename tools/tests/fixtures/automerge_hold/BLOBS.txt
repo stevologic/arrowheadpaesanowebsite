@@ -1,0 +1,9 @@
+# Pinned git blob shas for SPEC-2 / FROZEN-AM2 fixtures (full 40-char).
+73d244210c2690b4c214771677faafa59b48e8be  #424 base 2026-11-25-0947
+de42d83844f7f58b6d1a3ba0f48d7b73f3280c64  #424 head 2026-11-25-0947
+7caf86c2e53ff10b7016819fe4805c87c44c2715  #424 base 2026-11-24-0948
+baddc6862a43b970ae528a06e651b08d6d09e4cb  #424 head 2026-11-24-0948
+bfe92735c975a60976ac88d19c47e5f1057cd3a9  #425 base 11-26
+33b1f6f87937336bedf8de93bee1eb695e1459a2  #425 head 11-26
+f59d12865513c8e1d0c707b3c9ee7c7170cdf5be  #470 base narrative.json
+67de4650de5a7efec155293afaee1bf9f6812db6  #470 head narrative.json + added edition
