@@ -6,6 +6,7 @@ Named run_*.py so unittest discover does not collect the mutant loop.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import importlib.util
 import io
@@ -28,6 +29,10 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 CI_PATH = REPO / ".github" / "workflows" / "ci.yml"
 HARNESS_MODULE = "tools.tests.run_publication_compatibility_download_harness"
+AUTOMERGE_REFUSE_STEP = (
+    "Refuse automerge: off the allowlist or Review edition changed"
+)
+BASELINE_AUTOMERGE_REFUSE_STEP = "Refuse unsigned Review editions"
 SCRIPT_MODULE = "tools.chiefs_narrative.download_publication_compatibility"
 NOT_FOUND_MESSAGE = "Artifact not found for name: publication-compatibility"
 RUN_ID = "45053692704"
@@ -264,14 +269,42 @@ def assert_pinned_list_url(url: str, run_id: str = RUN_ID) -> None:
         raise AssertionError(f"glob in list url {url}")
 
 
+def _normalize_automerge_job(job: dict[str, Any]) -> dict[str, Any]:
+    """Compare automerge to origin/develop except the PR 1 refuse step name."""
+    normalized = copy.deepcopy(job)
+    for step in normalized.get("steps") or []:
+        if not isinstance(step, dict):
+            continue
+        if step.get("name") in {
+            AUTOMERGE_REFUSE_STEP,
+            BASELINE_AUTOMERGE_REFUSE_STEP,
+        }:
+            step["name"] = BASELINE_AUTOMERGE_REFUSE_STEP
+    return normalized
+
+
 def case_r1_scope() -> None:
     current_text = _ci_text()
     current = _load_yaml(current_text)
     baseline = _load_yaml(_baseline_ci_text())
     if current.get("permissions") != {"contents": "read"}:
         raise AssertionError(f"workflow permissions changed: {current.get('permissions')}")
-    if current["jobs"]["automerge"] != baseline["jobs"]["automerge"]:
-        raise AssertionError("automerge job is not byte-identical to origin/develop")
+    current_am = current["jobs"]["automerge"]
+    baseline_am = baseline["jobs"]["automerge"]
+    am_names = [
+        step.get("name")
+        for step in current_am.get("steps") or []
+        if isinstance(step, dict)
+    ]
+    if AUTOMERGE_REFUSE_STEP not in am_names:
+        raise AssertionError("automerge refuse step name is not the frozen PR 1 name")
+    if BASELINE_AUTOMERGE_REFUSE_STEP in am_names:
+        raise AssertionError("automerge job still uses the pages-era step name")
+    if _normalize_automerge_job(current_am) != _normalize_automerge_job(baseline_am):
+        raise AssertionError(
+            "automerge job is not byte-identical to origin/develop "
+            "aside from the refuse step name"
+        )
     baseline_gates = baseline["jobs"]["gates"]
     gates = current["jobs"]["gates"]
     if gates.get("runs-on") != baseline_gates.get("runs-on"):
@@ -879,7 +912,7 @@ CASES: dict[str, Callable] = {
 
 
 RECEIPTS = {
-    "R1": "Upload/Verify/automerge match origin/develop; download is the REST script; job actions:read only",
+    "R1": "Upload/Verify/automerge match origin/develop except the PR 1 refuse step name; download is the REST script; job actions:read only",
     "R2": "list URL pinned to /actions/runs/{run_id}/artifacts?name=publication-compatibility",
     "R3": "matching digest extracts; mismatch fails with 0 retries; upload-artifact stays SHA-pinned",
     "R4": "digest/403/401/5xx-after-download/bad-zip fail immediately with 0 retries",
