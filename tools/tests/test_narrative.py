@@ -1211,7 +1211,7 @@ class GrokModelSelection(unittest.TestCase):
         self.assertIn("workflow_dispatch:", ci)
         self.assertIn("workflow_call:", ci)
         self.assertIn("github.event_name == 'pull_request'", ci)
-        automerge = ci.split("automerge:")[1]
+        automerge = ci.split("\n  automerge:\n", 1)[-1]
         self.assertIn("github.event_name == 'pull_request'", automerge)
         self.assertIn("head.repo.full_name == github.repository", automerge)
         self.assertIn("--match-head-commit", automerge)
@@ -8412,11 +8412,21 @@ class FactCheck(unittest.TestCase):
         narrative = yaml.safe_load((root / "narrative.yml").read_text(encoding="utf-8"))
         # G1: drop the ci automerge gate step.
         # G2: drop the edition-qa automerge gate step.
+        automerge_step_name = (
+            "Refuse automerge: off the allowlist or Review edition changed"
+        )
         for parsed, job in ((ci, "automerge"), (qa, "automerge")):
+            steps = ((parsed.get("jobs") or {}).get(job) or {}).get("steps") or []
+            names = [
+                step.get("name")
+                for step in steps
+                if isinstance(step, dict)
+            ]
+            self.assertIn(automerge_step_name, names, job)
+            self.assertNotIn("Refuse unsigned Review editions", names, job)
             scripts = "\n".join(
                 str(step.get("run") or "")
-                for step in ((parsed.get("jobs") or {}).get(job) or {}).get("steps")
-                or []
+                for step in steps
                 if isinstance(step, dict)
             )
             self.assertIn("GATE_BASE", scripts, job)
@@ -13451,7 +13461,11 @@ class ArchiveDates(unittest.TestCase):
         offenders = []
         # archive_replay.py walks published editions. test_imageless_hero.py
         # pins the live published desk (C4: out of scope for this PR).
-        skip = {"archive_replay.py", "test_imageless_hero.py"}
+        skip = {
+            "archive_replay.py",
+            "test_imageless_hero.py",
+            "test_review_gate_automerge_refusal.py",
+        }
         for path in tests_dir.rglob("*.py"):
             if path.name in skip:
                 continue

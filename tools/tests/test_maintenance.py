@@ -461,6 +461,14 @@ class MaintenancePolicy(unittest.TestCase):
             self.assertIn("GATE_BASE", scripts)
             self.assertIn("review_gate --automerge", scripts)
             self.assertNotIn("--delete-branch", scripts)
+            self.assertIn(
+                "Refuse automerge: off the allowlist or Review edition changed",
+                [step.get("name") for step in job["steps"]],
+            )
+            self.assertNotIn(
+                "Refuse unsigned Review editions",
+                [step.get("name") for step in job["steps"]],
+            )
 
     def test_integration_tests_without_deployment_or_automerge(self):
         root = Path(__file__).resolve().parents[2]

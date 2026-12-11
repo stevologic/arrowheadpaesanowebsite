@@ -745,6 +745,123 @@ def automerge_blocked(paths, *, root: Path | None = None) -> bool:
     return False
 
 
+def _path_rel_to(root: Path, path: Path) -> str:
+    try:
+        return _posix_rel(path.relative_to(root).as_posix())
+    except ValueError:
+        return _posix_rel(os.path.relpath(path, root))
+
+
+def _extra_publish_surface_rels(root: Path) -> list[str]:
+    """Tree files that make ``extra_publish_surface`` true.
+
+    Private listing helper. ``extra_publish_surface`` stays a bool.
+    """
+    base = Path(root)
+    found: set[str] = set()
+    if not base.is_dir():
+        return []
+    for name in _BLOCKED_HUGO_CONFIGS:
+        if (base / name).is_file():
+            found.add(_posix_rel(name))
+    for child in base.iterdir():
+        if not child.is_file():
+            continue
+        lower = child.name.lower()
+        if lower.startswith("hugo.") and lower != "hugo.yaml":
+            found.add(_posix_rel(child.name))
+    config_dir = base / "config"
+    if config_dir.is_dir():
+        for path in config_dir.rglob("*"):
+            if path.is_file():
+                found.add(_path_rel_to(base, path))
+    data = base / "data"
+    if data.is_dir():
+        for path in data.rglob("*"):
+            if path.is_file() and not path.name.endswith(".json"):
+                found.add(_path_rel_to(base, path))
+    return sorted(found, key=lambda item: item.encode("utf-8"))
+
+
+def _byte_sorted_unique(paths) -> list[str]:
+    return sorted(set(paths), key=lambda item: item.encode("utf-8"))
+
+
+def _automerge_offlist_paths(paths, *, root: Path) -> list[str]:
+    """Changed off-list / extra-publish paths plus C-SURFACE tree files."""
+    found: set[str] = set()
+    for raw in paths or []:
+        rel = _posix_rel(raw)
+        if not automerge_allowlisted(rel) or extra_publish_path(rel):
+            found.add(rel)
+    base = Path(root)
+    if extra_publish_surface(base):
+        found.update(_extra_publish_surface_rels(base))
+    return _byte_sorted_unique(found)
+
+
+def _automerge_refusal_reviews(
+    paths, *, root: Path
+) -> list[tuple[str, dict, Path]]:
+    """Changed allowlisted edition files whose payload is a Review.
+
+    ``GateError`` while loading is swallowed so a run already blocked by
+    ``automerge_blocked`` cannot turn into fail-closed text.
+    """
+    base = Path(root)
+    found: list[tuple[str, dict, Path]] = []
+    for raw in paths or []:
+        rel = _posix_rel(raw)
+        if rel != "data/narrative.json" and not _editions_json_path(rel):
+            continue
+        edition_file = base / rel
+        try:
+            payload = load_payload(edition_file)
+        except GateError:
+            continue
+        if payload_is_review(payload):
+            found.append((rel, payload or {}, edition_file))
+    return found
+
+
+def _automerge_review_signoff_label(
+    reviews: list[tuple[str, dict, Path]], *, root: Path
+) -> str:
+    """Karen-signed only when every changed Review verifies.
+
+    File presence is not enough. A ``GateError`` while computing the
+    label prints unsigned and keeps exit 1.
+    """
+    if not reviews:
+        return "unsigned"
+    try:
+        for _rel, payload, edition_file in reviews:
+            if not review_signed_off(
+                payload, root=root, edition_file=edition_file
+            ):
+                return "unsigned"
+    except GateError:
+        return "unsigned"
+    return "Karen-signed"
+
+
+def _emit_automerge_refusal(paths, *, root: Path) -> None:
+    """Split --automerge stderr. Exit codes and block predicates stay put."""
+    offlist = _automerge_offlist_paths(paths, root=root)
+    if offlist or extra_publish_surface(Path(root)):
+        print(
+            "off the automerge allowlist: " + ", ".join(offlist),
+            file=sys.stderr,
+        )
+    reviews = _automerge_refusal_reviews(paths, root=root)
+    if reviews:
+        label = _automerge_review_signoff_label(reviews, root=root)
+        print(
+            f"Review edition changed: human merge required ({label})",
+            file=sys.stderr,
+        )
+
+
 def _published_edition_files(root: Path) -> list[Path]:
     """Every JSON Hugo can render as ``/narrative/`` or ``/narrative/<slug>/``.
 
@@ -1103,12 +1220,7 @@ def main(argv: list[str] | None = None) -> int:
             if not paths:
                 paths = _git_changed(args.base or "origin/main", root)
             if automerge_blocked(paths, root=root):
-                print(
-                    "Review edition requires Karen's ed25519 sign-off "
-                    f"({SIGNOFF_DIR}/<slug>.json + <slug>.sig), "
-                    "or this PR is off the automerge allowlist",
-                    file=sys.stderr,
-                )
+                _emit_automerge_refusal(paths, root=root)
                 return 1
             return 0
         if args.pages:
