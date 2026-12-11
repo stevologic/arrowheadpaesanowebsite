@@ -8412,11 +8412,21 @@ class FactCheck(unittest.TestCase):
         narrative = yaml.safe_load((root / "narrative.yml").read_text(encoding="utf-8"))
         # G1: drop the ci automerge gate step.
         # G2: drop the edition-qa automerge gate step.
+        automerge_step_name = (
+            "Refuse automerge: off the allowlist or Review edition changed"
+        )
         for parsed, job in ((ci, "automerge"), (qa, "automerge")):
+            steps = ((parsed.get("jobs") or {}).get(job) or {}).get("steps") or []
+            names = [
+                step.get("name")
+                for step in steps
+                if isinstance(step, dict)
+            ]
+            self.assertIn(automerge_step_name, names, job)
+            self.assertNotIn("Refuse unsigned Review editions", names, job)
             scripts = "\n".join(
                 str(step.get("run") or "")
-                for step in ((parsed.get("jobs") or {}).get(job) or {}).get("steps")
-                or []
+                for step in steps
                 if isinstance(step, dict)
             )
             self.assertIn("GATE_BASE", scripts, job)

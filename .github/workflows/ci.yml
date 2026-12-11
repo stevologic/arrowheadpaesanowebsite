@@ -232,7 +232,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Refuse unsigned Review editions
+      - name: "Refuse automerge: off the allowlist or Review edition changed"
         run: |
           set -euo pipefail
           git fetch --no-tags origin "${{ github.base_ref }}"
