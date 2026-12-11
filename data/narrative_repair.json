@@ -1,15 +1,28 @@
 {
   "droppedSentences": [
-    "Nine conversions in 16 attempts kept nine drives alive while Mahomes threw two interceptions on 43 attempts.",
-    "Jones with two sacks inside a seven-hit pass rush that finished with a fourth-down stop",
-    "Chris Jones, 2 sacks; defense recorded 7 QB hits and 3 sacks of Stafford",
-    "At 9-3, Kansas City has the better model number and the shorter injury list entering Cincinnati, but the offense is arriving with a 28-of-43, two-interception quarterback line and an 84-yard team rush.",
-    "The Chiefs' edge is health trending the other way and a defense that just held Matthew Stafford to 102 net passing yards."
+    "Three sacks of Stafford and seven quarterback hits, with Jones credited for two sacks, kept a 136-yard rushing day from becoming a shootout.",
+    "Kansas City brings the more stable quarterback tape from last week \u2014 28-of-43, zero sacks, one hit \u2014 and a defense that held Stafford to 102 net passing yards while recording seven hits and three sacks.",
+    "Early down calls have to vary the picture, including Caliendo as an eligible when Reid wants a heavier surface, without pretending every heavy snap is the same look.",
+    "Chris Jones (two sacks at SoFi), George Karlaftis, and seven quarterback hits with three sacks of Stafford.",
+    "Bieniemy cannot ask Mahomes to carry another 43-attempt day if the run is stuck at Walker's 60 yards on 20 carries.",
+    "Worthy already won a 38-yard deep right at SoFi, and Rice was the intended receiver on Lake's interception.",
+    "The same site calls Cincinnati the NFL's best passing attack and the toughest look yet for a Chiefs secondary that just held Stafford to 102 net passing yards.",
+    "Credit the opponent.",
+    "Tucker then made from 34 at Q2 3:46 and from 32 at Q2 0:04, so Kansas City led 9-7 at halftime.",
+    "A 22-yard Rams field goal at Q3 10:03 made it 9-10."
   ],
   "correctedSentences": [],
-  "leftoverIssues": [],
-  "holdOnlySentinels": [],
+  "leftoverIssues": [
+    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('The same upgraded Bengals blocking unit.')"
+  ],
+  "holdOnlySentinels": [
+    {
+      "code": "SALVAGE_NOISY",
+      "text": "salvage dropped enough to hold automerge",
+      "holdOnly": true
+    }
+  ],
   "headlineOrLedeTouched": false,
-  "wordShortfall": 344,
-  "holdAutomerge": false
+  "wordShortfall": 0,
+  "holdAutomerge": true
 }
