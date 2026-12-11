@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -576,10 +577,31 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
                 cwd=root,
             )
             argv = _run_new(["--automerge", "--root", str(root), rel])
-        self.assertEqual(proc.returncode, 0)
-        self.assertEqual(proc.stdout + proc.stderr, "")
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(proc.stdout, "")
+        self.assertEqual(
+            proc.stderr,
+            "edition identity or readability fail-closed: human merge required "
+            f"({rel}: deleted)\n",
+        )
         self.assertEqual(argv.returncode, 0)
         self.assertEqual(argv.stdout + argv.stderr, "")
+
+    def _assert_pr1_parse_line_prefix(self, new, old, rel: str) -> None:
+        self.assertEqual(old.returncode, 1, old.stderr)
+        self.assertEqual(new.returncode, 1, new.stderr)
+        self.assertEqual(new.stdout, "")
+        self.assertEqual(old.stdout, "")
+        self.assertTrue(
+            old.stderr.startswith("review gate failed closed: cannot parse "),
+            old.stderr,
+        )
+        self.assertTrue(
+            new.stderr.startswith(old.stderr),
+            f"old={old.stderr!r}\nnew={new.stderr!r}",
+        )
+        self.assertIn(rel, new.stderr)
+        self.assertNotIn("off the automerge allowlist", new.stderr)
 
     def test_am19_malformed_allowlisted_edition_failclosed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -589,14 +611,110 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
             args = ["--automerge", "--root", ".", rel]
             new = _run_new(args, cwd=root)
             old = _run_base(args, cwd=root)
-        self.assertEqual(old.returncode, 1)
-        self.assertEqual(new.returncode, old.returncode)
-        self.assertEqual(new.stdout, old.stdout)
-        self.assertEqual(new.stderr, old.stderr)
-        self.assertTrue(new.stderr.startswith("review gate failed closed: cannot parse "))
-        self.assertIn(rel, new.stderr)
+        self._assert_pr1_parse_line_prefix(new, old, rel)
         self.assertIn("Expecting property name enclosed in double quotes", new.stderr)
-        self.assertNotIn("off the automerge allowlist", new.stderr)
+
+    def test_am19b_malformed_narrative_json_failclosed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "data/narrative.json"
+            _write_text(root, rel, "{bad")
+            args = ["--automerge", "--root", ".", rel]
+            new = _run_new(args, cwd=root)
+            old = _run_base(args, cwd=root)
+        self._assert_pr1_parse_line_prefix(new, old, rel)
+
+    def test_am19c_malformed_review_edition_failclosed(self):
+        """Review-phase parse: real HEAD_428 Review blob, last brace dropped.
+
+        Intact bytes are payload_is_review (phase.mode == review). Only the
+        closing ``}`` is removed so JSON fails; the file is not overwritten
+        with ``{bad``.
+
+        Proof this is the Review-scan catch in main (not PR2 holds, which
+        never raise GateError): patch automerge_blocked to record the
+        GateError it raises, and patch load_payload to record the path.
+        main's ``except GateError`` around automerge_blocked is that same
+        exception, and load_payload was called on this Review edition.
+        """
+        rel = f"data/narrative_editions/{SLUG_428}.json"
+        intact = _git_show(HEAD_428, rel)
+        payload = json.loads(intact)
+        self.assertTrue(
+            review_gate.payload_is_review(payload),
+            payload.get("phase"),
+        )
+        stripped = intact.decode("utf-8").rstrip()
+        self.assertTrue(stripped.endswith("}"))
+        broken = stripped[:-1] + "\n"
+        self.assertIn('"mode": "review"', broken)
+        self.assertNotEqual(broken.strip(), "{bad")
+        with self.assertRaises(json.JSONDecodeError):
+            json.loads(broken)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            root = tmp_path / "tree"
+            root.mkdir()
+            _write_text(root, rel, broken)
+            load_paths: list[str] = []
+            caught: list[review_gate.GateError] = []
+            orig_load = review_gate.load_payload
+            orig_blocked = review_gate.automerge_blocked
+
+            def tracing_load(path):
+                load_paths.append(os.fspath(path))
+                return orig_load(path)
+
+            def tracing_blocked(*args, **kwargs):
+                try:
+                    return orig_blocked(*args, **kwargs)
+                except review_gate.GateError as exc:
+                    caught.append(exc)
+                    raise
+
+            with patch.object(
+                review_gate, "load_payload", side_effect=tracing_load
+            ), patch.object(
+                review_gate, "automerge_blocked", side_effect=tracing_blocked
+            ):
+                inproc = review_gate.main(
+                    ["--automerge", "--root", str(root), rel]
+                )
+            self.assertEqual(inproc, 1)
+            self.assertEqual(len(caught), 1, caught)
+            self.assertTrue(
+                str(caught[0]).startswith("cannot parse "),
+                caught[0],
+            )
+            self.assertTrue(
+                any(rel in path for path in load_paths),
+                load_paths,
+            )
+            self.assertIn(rel, str(caught[0]))
+            args = ["--automerge", "--root", ".", rel]
+            new = _run_new(args, cwd=root)
+            dest = tmp_path / "develop-gate" / "tools" / "chiefs_narrative"
+            dest.mkdir(parents=True)
+            shutil.copy2(
+                REPO / "tools" / "chiefs_narrative" / "__init__.py",
+                dest / "__init__.py",
+            )
+            shutil.copy2(
+                REPO / "tools" / "chiefs_narrative" / "config.py",
+                dest / "config.py",
+            )
+            (dest / "review_gate.py").write_bytes(
+                subprocess.check_output(
+                    [
+                        "git",
+                        "show",
+                        "origin/develop:tools/chiefs_narrative/review_gate.py",
+                    ],
+                    cwd=REPO,
+                )
+            )
+            old = _run(args, src=dest.parents[1], cwd=root)
+        self._assert_pr1_parse_line_prefix(new, old, rel)
 
     def test_am20_bad_base_ref_failclosed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -635,11 +753,13 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
             )
         self.assertEqual(listed.stdout.strip().splitlines(), [dest])
         self.assertEqual(old.returncode, 0)
-        self.assertEqual(new.returncode, 0)
+        self.assertEqual(new.returncode, 1)
         self.assertEqual(new.stdout, "")
-        self.assertEqual(new.stderr, "")
-        self.assertEqual(new.returncode, old.returncode)
-        self.assertEqual(new.stderr, old.stderr)
+        self.assertEqual(
+            new.stderr,
+            "edition identity or readability fail-closed: human merge required "
+            f"({dest}: rename-from-non-edition)\n",
+        )
 
     def test_am22_path_with_space(self):
         with tempfile.TemporaryDirectory() as tmp:
