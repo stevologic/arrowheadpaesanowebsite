@@ -306,6 +306,16 @@ MUTANTS["M-B1-DROP-PARSE"] = replace_once(
     "                return True\n",
     "M-B1-DROP-PARSE",
 )
+MUTANTS["M-B1-DROP-PRINT"] = replace_once(
+    SRC,
+    "                if parse_error is not None:\n"
+    "                    print(\n"
+    "                        f\"review gate failed closed: {parse_error}\",\n"
+    "                        file=sys.stderr,\n"
+    "                    )\n",
+    "",
+    "M-B1-DROP-PRINT",
+)
 MUTANTS["MC-REGIONS-PASS"] = replace_once(
     SRC,
     "        if base_regions is None or head_regions is None:\n"
@@ -316,6 +326,32 @@ MUTANTS["MC-REGIONS-PASS"] = replace_once(
     "MC-REGIONS-PASS",
 )
 PARSE_LINE = "review gate failed closed: cannot parse"
+REVIEW_EDITION_REL = "data/narrative_editions/2026-11-27-0949.json"
+REVIEW_EDITION_SHA = "7e2d0a993537386e322f31fe7e0bad3a8a8d2de5"
+
+
+def _truncated_review_blob() -> tuple[bytes, bytes]:
+    """HEAD_428 Review edition with only the closing brace removed."""
+    intact = subprocess.check_output(
+        ["git", "show", f"{REVIEW_EDITION_SHA}:{REVIEW_EDITION_REL}"],
+        cwd=REPO,
+    )
+    stripped = intact.decode("utf-8").rstrip()
+    if not stripped.endswith("}"):
+        raise SystemExit("review edition blob does not end with }")
+    broken = (stripped[:-1] + "\n").encode("utf-8")
+    return intact, broken
+
+
+def _parse_line_survived(proc) -> bool:
+    """True when the PR1 parse line remains, or the mutant crashed.
+
+    Crash kills do not count: a traceback / unexpected exit is survived.
+    """
+    text = (proc.stdout or "") + (proc.stderr or "")
+    if proc.returncode not in (0, 1) or "Traceback (most recent call last)" in text:
+        return True
+    return PARSE_LINE in proc.stderr
 
 
 def expect_flag_h1(proc, mutant):
@@ -838,23 +874,30 @@ def run() -> int:
         "PR1 cannot-parse prefix",
         PARSE_LINE in proc.stderr,
     )
-    review = {
-        "slug": "2026-10-05-0937",
-        "edition": "2026 Week 6 · Week 4 Review",
-        "phase": {"mode": "review"},
-        "headline": "Review",
-    }
+    intact, broken = _truncated_review_blob()
     proc = _scratch_cli(
         MUTANTS["M-B1-DROP-PARSE"],
-        {E25: _dumps(review)},
-        {E25: b"{bad"},
+        {REVIEW_EDITION_REL: intact},
+        {REVIEW_EDITION_REL: broken},
     )
     rec(
         "M-B1-REVIEW",
-        "drop PR1 cannot-parse line (Review-phase edition)",
+        "restore try/except GateError swallow (Review-phase edition)",
         "AM19c",
         "PR1 cannot-parse prefix",
-        PARSE_LINE in proc.stderr,
+        _parse_line_survived(proc),
+    )
+    proc = _scratch_cli(
+        MUTANTS["M-B1-DROP-PRINT"],
+        {REVIEW_EDITION_REL: intact},
+        {REVIEW_EDITION_REL: broken},
+    )
+    rec(
+        "M-B1-DROP-PRINT",
+        "delete PR1 cannot-parse print (Review-phase edition)",
+        "AM19c",
+        "PR1 cannot-parse prefix",
+        _parse_line_survived(proc),
     )
 
     payload = _load_json("bfe92735")
@@ -915,10 +958,14 @@ def print_kill_receipts() -> None:
     """Swap review_gate.py for each required mutant and paste unittest FAIL output."""
     pairs = [
         (
+            "M-B1-DROP-PRINT",
+            [
+                "tools.tests.test_review_gate_automerge_refusal.ReviewGateAutomergeRefusal.test_am19c_malformed_review_edition_failclosed",
+            ],
+        ),
+        (
             "M-B1-DROP-PARSE",
             [
-                "tools.tests.test_review_gate_automerge_refusal.ReviewGateAutomergeRefusal.test_am19_malformed_allowlisted_edition_failclosed",
-                "tools.tests.test_review_gate_automerge_refusal.ReviewGateAutomergeRefusal.test_am19b_malformed_narrative_json_failclosed",
                 "tools.tests.test_review_gate_automerge_refusal.ReviewGateAutomergeRefusal.test_am19c_malformed_review_edition_failclosed",
             ],
         ),

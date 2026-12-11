@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -624,20 +625,95 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
         self._assert_pr1_parse_line_prefix(new, old, rel)
 
     def test_am19c_malformed_review_edition_failclosed(self):
+        """Review-phase parse: real HEAD_428 Review blob, last brace dropped.
+
+        Intact bytes are payload_is_review (phase.mode == review). Only the
+        closing ``}`` is removed so JSON fails; the file is not overwritten
+        with ``{bad``.
+
+        Proof this is the Review-scan catch in main (not PR2 holds, which
+        never raise GateError): patch automerge_blocked to record the
+        GateError it raises, and patch load_payload to record the path.
+        main's ``except GateError`` around automerge_blocked is that same
+        exception, and load_payload was called on this Review edition.
+        """
+        rel = f"data/narrative_editions/{SLUG_428}.json"
+        intact = _git_show(HEAD_428, rel)
+        payload = json.loads(intact)
+        self.assertTrue(
+            review_gate.payload_is_review(payload),
+            payload.get("phase"),
+        )
+        stripped = intact.decode("utf-8").rstrip()
+        self.assertTrue(stripped.endswith("}"))
+        broken = stripped[:-1] + "\n"
+        self.assertIn('"mode": "review"', broken)
+        self.assertNotEqual(broken.strip(), "{bad")
+        with self.assertRaises(json.JSONDecodeError):
+            json.loads(broken)
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            rel = "data/narrative_editions/2026-10-05-0937.json"
-            review = {
-                "slug": "2026-10-05-0937",
-                "edition": "2026 Week 6 · Week 4 Review",
-                "phase": {"mode": "review"},
-                "headline": "Review",
-            }
-            _write_text(root, rel, json.dumps(review) + "\n")
-            _write_text(root, rel, "{bad")
+            tmp_path = Path(tmp)
+            root = tmp_path / "tree"
+            root.mkdir()
+            _write_text(root, rel, broken)
+            load_paths: list[str] = []
+            caught: list[review_gate.GateError] = []
+            orig_load = review_gate.load_payload
+            orig_blocked = review_gate.automerge_blocked
+
+            def tracing_load(path):
+                load_paths.append(os.fspath(path))
+                return orig_load(path)
+
+            def tracing_blocked(*args, **kwargs):
+                try:
+                    return orig_blocked(*args, **kwargs)
+                except review_gate.GateError as exc:
+                    caught.append(exc)
+                    raise
+
+            with patch.object(
+                review_gate, "load_payload", side_effect=tracing_load
+            ), patch.object(
+                review_gate, "automerge_blocked", side_effect=tracing_blocked
+            ):
+                inproc = review_gate.main(
+                    ["--automerge", "--root", str(root), rel]
+                )
+            self.assertEqual(inproc, 1)
+            self.assertEqual(len(caught), 1, caught)
+            self.assertTrue(
+                str(caught[0]).startswith("cannot parse "),
+                caught[0],
+            )
+            self.assertTrue(
+                any(rel in path for path in load_paths),
+                load_paths,
+            )
+            self.assertIn(rel, str(caught[0]))
             args = ["--automerge", "--root", ".", rel]
             new = _run_new(args, cwd=root)
-            old = _run_base(args, cwd=root)
+            dest = tmp_path / "develop-gate" / "tools" / "chiefs_narrative"
+            dest.mkdir(parents=True)
+            shutil.copy2(
+                REPO / "tools" / "chiefs_narrative" / "__init__.py",
+                dest / "__init__.py",
+            )
+            shutil.copy2(
+                REPO / "tools" / "chiefs_narrative" / "config.py",
+                dest / "config.py",
+            )
+            (dest / "review_gate.py").write_bytes(
+                subprocess.check_output(
+                    [
+                        "git",
+                        "show",
+                        "origin/develop:tools/chiefs_narrative/review_gate.py",
+                    ],
+                    cwd=REPO,
+                )
+            )
+            old = _run(args, src=dest.parents[1], cwd=root)
         self._assert_pr1_parse_line_prefix(new, old, rel)
 
     def test_am20_bad_base_ref_failclosed(self):
