@@ -1,0 +1,58 @@
+#198	base_exit=1	pr2_hold=False	already 1; no hold line	
+#205	base_exit=1	pr2_hold=False	already 1; no hold line	
+#208	base_exit=1	pr2_hold=False	already 1; no hold line	
+#209	base_exit=1	pr2_hold=False	already 1; no hold line	
+#212	base_exit=1	pr2_hold=False	already 1; no hold line	
+#214	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#217	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#219	base_exit=1	pr2_hold=False	already 1; no hold line	
+#224	base_exit=1	pr2_hold=False	already 1; no hold line	
+#228	base_exit=1	pr2_hold=False	already 1; no hold line	
+#234	base_exit=1	pr2_hold=False	already 1; no hold line	
+#240	base_exit=1	pr2_hold=False	already 1; no hold line	
+#243	base_exit=1	pr2_hold=False	already 1; no hold line	
+#245	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#248	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#251	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#253	base_exit=1	pr2_hold=False	already 1; no hold line	
+#268	base_exit=1	pr2_hold=False	already 1; no hold line	
+#271	base_exit=1	pr2_hold=False	already 1; no hold line	
+#273	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#279	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#281	base_exit=1	pr2_hold=False	already 1; no hold line	
+#283	base_exit=1	pr2_hold=False	already 1; no hold line	
+#285	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#288	base_exit=1	pr2_hold=False	already 1; no hold line	
+#289	base_exit=1	pr2_hold=False	already 1; no hold line	
+#291	base_exit=1	pr2_hold=False	already 1; no hold line	
+#293	base_exit=1	pr2_hold=False	already 1; no hold line	
+#295	base_exit=1	pr2_hold=False	already 1; no hold line	
+#297	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#300	base_exit=1	pr2_hold=False	already 1; no hold line	
+#302	base_exit=1	pr2_hold=False	already 1; no hold line	
+#305	base_exit=1	pr2_hold=False	already 1; no hold line	
+#324	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#333	base_exit=1	pr2_hold=False	already 1; no hold line	
+#336	base_exit=1	pr2_hold=False	already 1; no hold line	
+#340	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#343	base_exit=0	pr2_hold=False	stays 0	
+#345	base_exit=1	pr2_hold=False	already 1; no hold line	
+#363	base_exit=1	pr2_hold=False	already 1; no hold line	
+#379	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#382	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#388	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#394	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#401	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#408	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#411	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#415	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#418	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#424	base_exit=0	pr2_hold=True	FLIP 0->1	protected:2026-11-25-0947.json:lastGameReview.lede
+#425	base_exit=0	pr2_hold=False	stays 0	
+#428	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#433	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:holdAutomerge=true
+#439	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#444	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#450	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#463	base_exit=1	pr2_hold=True	already 1; adds hold line	flag:narrative_repair.json:headlineOrLedeTouched=true+holdAutomerge=true
+#470	base_exit=1	pr2_hold=False	already 1; no hold line	

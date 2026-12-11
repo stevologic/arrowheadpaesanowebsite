@@ -698,6 +698,416 @@ def _editions_json_path(rel: str) -> bool:
     )
 
 
+_AUTOMERGE_HOLD_FLAGS = ("headlineOrLedeTouched", "holdAutomerge")
+_AUTOMERGE_REPAIR_REL = "data/narrative_repair.json"
+_PROTECTED_FIELD_ORDER = ("headline", "lede", "lastGameReview.lede")
+
+
+def _automerge_edition_rel(rel: str) -> bool:
+    return rel == "data/narrative.json" or _editions_json_path(rel)
+
+
+def _automerge_hold_rel(rel: str) -> bool:
+    return _automerge_edition_rel(rel) or rel == _AUTOMERGE_REPAIR_REL
+
+
+def _automerge_primary_body_text(value) -> str:
+    """Copy of facts._primary_body_text. Whole-field; strips; dict → .lede."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        return str(value.get("lede") or "").strip()
+    return str(value).strip()
+
+
+def _automerge_phase_mode(narrative: dict | None) -> str:
+    """Copy of facts._narrative_phase_mode."""
+    phase = (narrative or {}).get("phase")
+    if isinstance(phase, dict):
+        return str(phase.get("mode") or "").strip().lower()
+    if isinstance(phase, str):
+        return phase.strip().lower()
+    return ""
+
+
+def automerge_protected_text(narrative: dict | None):
+    """Copied extractor: (headline, render_lede_whole, lgr_lede_whole).
+
+    Headline is compared as stored (not stripped). Missing → "". Present
+    and not a string → None so the caller fail-closes. Lede fields use
+    whole-field _primary_body_text semantics (strip only; no paragraph
+    split, no whitespace collapse).
+    """
+    payload = narrative or {}
+    headline = payload.get("headline")
+    if headline is None:
+        stored = ""
+    elif isinstance(headline, str):
+        stored = headline
+    else:
+        stored = None
+    dek = _automerge_primary_body_text(payload.get("dek"))
+    edge = _automerge_primary_body_text(payload.get("theEdge"))
+    review = _automerge_primary_body_text(payload.get("lastGameReview"))
+    state = _automerge_primary_body_text(payload.get("currentState"))
+    plan = _automerge_primary_body_text(payload.get("gamePlan"))
+    story = _automerge_primary_body_text(payload.get("storyline"))
+    if _automerge_phase_mode(payload) == "preview":
+        ordered = (dek, edge, state, plan, review, story)
+    else:
+        ordered = (dek, edge, review, state, plan, story)
+    render_lede_whole = next((text for text in ordered if text), "")
+    return (stored, render_lede_whole, review)
+
+
+def _automerge_copy_regions(payload: dict) -> dict[str, str] | None:
+    headline, render_lede, lgr_lede = automerge_protected_text(payload)
+    if headline is None:
+        return None
+    return {
+        "headline": headline,
+        "lede": render_lede,
+        "lastGameReview.lede": lgr_lede,
+    }
+
+
+def _automerge_parse_blob(raw: bytes | None) -> tuple[str, dict | None]:
+    if raw is None:
+        return "absent", None
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return "unparseable", None
+    if not isinstance(data, dict):
+        return "nonobject", None
+    return "ok", data
+
+
+def _automerge_read_root_bytes(root: Path, rel: str) -> bytes | None:
+    path = Path(root) / rel
+    if not path.is_file():
+        return None
+    try:
+        return path.read_bytes()
+    except OSError:
+        return None
+
+
+def _automerge_git_bytes(root: Path, ref: str, rel: str) -> bytes | None:
+    try:
+        return subprocess.check_output(
+            ["git", "show", f"{ref}:{rel}"],
+            cwd=root,
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def _automerge_git_merge_base(root: Path, base: str) -> str | None:
+    try:
+        out = subprocess.check_output(
+            ["git", "merge-base", base, "HEAD"],
+            cwd=root,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    token = out.strip()
+    return token or None
+
+
+def _automerge_git_name_status(
+    root: Path, base: str
+) -> list[tuple[str, str, str]] | None:
+    try:
+        out = subprocess.check_output(
+            ["git", "diff", "--name-status", "-M", f"{base}...HEAD"],
+            cwd=root,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    records: list[tuple[str, str, str]] = []
+    for line in out.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split("\t")
+        code = parts[0]
+        kind = code[0] if code else ""
+        if kind in {"R", "C"} and len(parts) >= 3:
+            records.append((kind, parts[1], parts[2]))
+            continue
+        if len(parts) < 2:
+            continue
+        records.append((kind, parts[1], parts[1]))
+    return records
+
+
+def _automerge_slug_of(payload: dict | None) -> str | None:
+    if not isinstance(payload, dict):
+        return None
+    slug = payload.get("slug")
+    if isinstance(slug, str) and slug:
+        return slug
+    return None
+
+
+def _automerge_base_slug_index(root: Path, merge_base: str) -> dict[str, list[str]]:
+    index: dict[str, list[str]] = {}
+    try:
+        out = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", merge_base, "data/"],
+            cwd=root,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return index
+    for rel in out.splitlines():
+        rel = rel.strip()
+        if not _automerge_edition_rel(rel):
+            continue
+        status, payload = _automerge_parse_blob(
+            _automerge_git_bytes(root, merge_base, rel)
+        )
+        slug = _automerge_slug_of(payload) if status == "ok" else None
+        if slug is None:
+            continue
+        index.setdefault(slug, []).append(rel)
+    return index
+
+
+def _automerge_flag_details(payload: dict) -> list[str]:
+    found: list[str] = []
+    for key in _AUTOMERGE_HOLD_FLAGS:
+        if key not in payload:
+            continue
+        value = payload[key]
+        if value is True or value is not False:
+            found.append(key)
+    return found
+
+
+def _automerge_join_entries(entries: list[tuple[str, str]]) -> str:
+    ordered = sorted(entries, key=lambda item: item[0].encode("utf-8"))
+    return ", ".join(f"{path}: {detail}" for path, detail in ordered)
+
+
+def _automerge_pr2_holds_from_paths(
+    paths, root: Path
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]], list[tuple[str, str]]]:
+    """Flag / readability holds for an explicit path list (no git pairing)."""
+    flags: list[tuple[str, str]] = []
+    identity: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for raw in paths or []:
+        rel = _posix_rel(raw)
+        if rel in seen or not _automerge_hold_rel(rel):
+            continue
+        seen.add(rel)
+        blob = _automerge_read_root_bytes(root, rel)
+        if blob is None:
+            continue
+        status, payload = _automerge_parse_blob(blob)
+        if status != "ok" or payload is None:
+            reason = "unparseable" if status != "nonobject" else "nonobject"
+            identity.append((rel, reason))
+            continue
+        names = _automerge_flag_details(payload)
+        if names:
+            flags.append((rel, "+".join(names)))
+    return flags, [], identity
+
+
+def _automerge_pr2_holds_from_git(
+    root: Path, base: str
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]], list[tuple[str, str]]]:
+    records = _automerge_git_name_status(root, base)
+    if records is None:
+        return [], [], []
+    merge_base = _automerge_git_merge_base(root, base) or base
+    watched = [
+        item
+        for item in records
+        if _automerge_hold_rel(item[1]) or _automerge_hold_rel(item[2])
+    ]
+    deleted_eds: list[tuple[str, bytes | None]] = []
+    added_eds: list[tuple[str, bytes | None]] = []
+    for kind, src, dst in watched:
+        if kind == "D" and _automerge_edition_rel(src):
+            deleted_eds.append((src, _automerge_git_bytes(root, merge_base, src)))
+        if kind == "A" and _automerge_edition_rel(dst):
+            added_eds.append((dst, _automerge_read_root_bytes(root, dst)))
+    paired_deleted: set[str] = set()
+    paired_added: dict[str, str] = {}
+    for deleted_path, deleted_blob in deleted_eds:
+        deleted_status, deleted_payload = _automerge_parse_blob(deleted_blob)
+        deleted_slug = (
+            _automerge_slug_of(deleted_payload) if deleted_status == "ok" else None
+        )
+        if deleted_slug is None:
+            continue
+        for added_path, added_blob in added_eds:
+            if added_path in paired_added:
+                continue
+            added_status, added_payload = _automerge_parse_blob(added_blob)
+            if (
+                added_status == "ok"
+                and _automerge_slug_of(added_payload) == deleted_slug
+            ):
+                paired_added[added_path] = deleted_path
+                paired_deleted.add(deleted_path)
+                break
+
+    flags: list[tuple[str, str]] = []
+    protected: list[tuple[str, str]] = []
+    identity: list[tuple[str, str]] = []
+    base_index = _automerge_base_slug_index(root, merge_base)
+    head_narr_status, head_narr = _automerge_parse_blob(
+        _automerge_read_root_bytes(root, "data/narrative.json")
+    )
+    head_narr_slug = (
+        _automerge_slug_of(head_narr) if head_narr_status == "ok" else None
+    )
+
+    def compare_pair(base_payload: dict, head_payload: dict, label: str) -> None:
+        base_regions = _automerge_copy_regions(base_payload)
+        head_regions = _automerge_copy_regions(head_payload)
+        if base_regions is None or head_regions is None:
+            identity.append((label, "unparseable"))
+            return
+        diff = [
+            field
+            for field in _PROTECTED_FIELD_ORDER
+            if base_regions[field] != head_regions[field]
+        ]
+        if diff:
+            protected.append((label, "+".join(diff)))
+
+    for kind, src, dst in watched:
+        label = dst
+        if kind == "D":
+            if _automerge_edition_rel(src) and src in paired_deleted:
+                continue
+            identity.append((src, "deleted"))
+            continue
+        blob = _automerge_read_root_bytes(root, dst)
+        status, payload = _automerge_parse_blob(blob)
+        if status != "ok" or payload is None:
+            reason = "nonobject" if status == "nonobject" else "unparseable"
+            identity.append((label, reason))
+            continue
+        names = _automerge_flag_details(payload)
+        if names:
+            flags.append((label, "+".join(names)))
+        if not _automerge_edition_rel(dst):
+            continue
+        if kind in {"R", "C"}:
+            if not _automerge_edition_rel(src):
+                identity.append((label, "rename-from-non-edition"))
+            base_status, base_payload = _automerge_parse_blob(
+                _automerge_git_bytes(root, merge_base, src)
+            )
+            if base_status != "ok" or base_payload is None:
+                identity.append((src, "base-unreadable"))
+                continue
+            base_slug = _automerge_slug_of(base_payload)
+            head_slug = _automerge_slug_of(payload)
+            if base_slug is None or head_slug is None:
+                identity.append((label, "slug-missing"))
+                continue
+            if base_slug != head_slug:
+                identity.append((label, "slug-changed-on-rename"))
+                continue
+            compare_pair(base_payload, payload, label)
+            continue
+        if kind == "A":
+            head_slug = _automerge_slug_of(payload)
+            if head_slug is None:
+                identity.append((label, "slug-missing"))
+                continue
+            if dst in paired_added:
+                src = paired_added[dst]
+                base_status, base_payload = _automerge_parse_blob(
+                    _automerge_git_bytes(root, merge_base, src)
+                )
+                if base_status != "ok" or base_payload is None:
+                    identity.append((src, "base-unreadable"))
+                    continue
+                compare_pair(base_payload, payload, label)
+                continue
+            if dst != "data/narrative.json" and head_slug in base_index:
+                identity.append((label, "added-slug-exists-on-base"))
+                continue
+            if dst != "data/narrative.json" and head_narr_slug != head_slug:
+                identity.append((label, "slug-mismatch"))
+            continue
+        base_status, base_payload = _automerge_parse_blob(
+            _automerge_git_bytes(root, merge_base, dst)
+        )
+        if base_status == "absent":
+            identity.append((label, "base-unreadable"))
+            continue
+        if base_status != "ok" or base_payload is None:
+            identity.append((label, "base-unreadable"))
+            continue
+        base_slug = _automerge_slug_of(base_payload)
+        head_slug = _automerge_slug_of(payload)
+        if base_slug is None or head_slug is None:
+            identity.append((label, "slug-missing"))
+            continue
+        if base_slug != head_slug:
+            if dst == "data/narrative.json":
+                if head_slug in base_index and any(
+                    other != "data/narrative.json" for other in base_index[head_slug]
+                ):
+                    identity.append((label, "reused-slug"))
+                continue
+            identity.append((label, "slug-changed-same-path"))
+            continue
+        compare_pair(base_payload, payload, label)
+    return flags, protected, identity
+
+
+def _automerge_pr2_holds(
+    paths, *, root: Path, base: str | None
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]], list[tuple[str, str]]]:
+    if base:
+        return _automerge_pr2_holds_from_git(root, base)
+    return _automerge_pr2_holds_from_paths(paths, root)
+
+
+def _automerge_pr2_hold_lines(
+    paths, *, root: Path, base: str | None
+) -> list[str]:
+    flags, protected, identity = _automerge_pr2_holds(paths, root=root, base=base)
+    lines: list[str] = []
+    if flags:
+        lines.append(
+            "headline/lede touched or holdAutomerge set: human merge required ("
+            + _automerge_join_entries(flags)
+            + ")"
+        )
+    if protected:
+        lines.append(
+            "protected text changed: human merge required ("
+            + _automerge_join_entries(protected)
+            + ")"
+        )
+    if identity:
+        lines.append(
+            "edition identity or readability fail-closed: human merge required ("
+            + _automerge_join_entries(identity)
+            + ")"
+        )
+    return lines
+
+
 def automerge_allowlisted(path: str | Path) -> bool:
     """True only for generated Preview edition JSON. Never for executable paths."""
     rel = _posix_rel(path)
@@ -723,26 +1133,35 @@ def requires_human_merge(paths, *, root: Path | None = None) -> bool:
     return False
 
 
-def automerge_blocked(paths, *, root: Path | None = None) -> bool:
-    """True when the PR is off the allowlist or a Review edition changed.
+def automerge_blocked(
+    paths, *, root: Path | None = None, base: str | None = None
+) -> bool:
+    """True when the PR is off the allowlist, a Review changed, or PR 2 holds.
 
     Signed Reviews still need a human merge. Only Preview edition JSON
-    may automerge.
+    may automerge. Flag, protected-text, and fail-closed identity holds
+    block whatever the allowlist says.
     """
     if requires_human_merge(paths, root=root):
         return True
-    base = Path(root) if root is not None else config.REPO_ROOT
-    if extra_publish_surface(base):
+    tree = Path(root) if root is not None else config.REPO_ROOT
+    if extra_publish_surface(tree):
         return True
     for raw in paths or []:
         if extra_publish_path(raw):
             return True
         rel = _posix_rel(raw)
         if rel == "data/narrative.json" or _editions_json_path(rel):
-            payload = load_payload(base / rel)
+            try:
+                payload = load_payload(tree / rel)
+            except GateError:
+                return True
             if payload_is_review(payload):
                 return True
-    return False
+    flags, protected, identity = _automerge_pr2_holds(
+        paths, root=tree, base=base
+    )
+    return bool(flags or protected or identity)
 
 
 def _path_rel_to(root: Path, path: Path) -> str:
@@ -845,7 +1264,9 @@ def _automerge_review_signoff_label(
     return "Karen-signed"
 
 
-def _emit_automerge_refusal(paths, *, root: Path) -> None:
+def _emit_automerge_refusal(
+    paths, *, root: Path, base: str | None = None
+) -> None:
     """Split --automerge stderr. Exit codes and block predicates stay put."""
     offlist = _automerge_offlist_paths(paths, root=root)
     if offlist or extra_publish_surface(Path(root)):
@@ -860,6 +1281,8 @@ def _emit_automerge_refusal(paths, *, root: Path) -> None:
             f"Review edition changed: human merge required ({label})",
             file=sys.stderr,
         )
+    for line in _automerge_pr2_hold_lines(paths, root=Path(root), base=base):
+        print(line, file=sys.stderr)
 
 
 def _published_edition_files(root: Path) -> list[Path]:
@@ -1217,10 +1640,11 @@ def main(argv: list[str] | None = None) -> int:
     paths = list(args.paths)
     try:
         if args.automerge:
+            git_base = args.base or ("origin/main" if not paths else None)
             if not paths:
-                paths = _git_changed(args.base or "origin/main", root)
-            if automerge_blocked(paths, root=root):
-                _emit_automerge_refusal(paths, root=root)
+                paths = _git_changed(git_base or "origin/main", root)
+            if automerge_blocked(paths, root=root, base=git_base):
+                _emit_automerge_refusal(paths, root=root, base=git_base)
                 return 1
             return 0
         if args.pages:

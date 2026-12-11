@@ -576,8 +576,13 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
                 cwd=root,
             )
             argv = _run_new(["--automerge", "--root", str(root), rel])
-        self.assertEqual(proc.returncode, 0)
-        self.assertEqual(proc.stdout + proc.stderr, "")
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(proc.stdout, "")
+        self.assertEqual(
+            proc.stderr,
+            "edition identity or readability fail-closed: human merge required "
+            f"({rel}: deleted)\n",
+        )
         self.assertEqual(argv.returncode, 0)
         self.assertEqual(argv.stdout + argv.stderr, "")
 
@@ -590,12 +595,14 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
             new = _run_new(args, cwd=root)
             old = _run_base(args, cwd=root)
         self.assertEqual(old.returncode, 1)
-        self.assertEqual(new.returncode, old.returncode)
-        self.assertEqual(new.stdout, old.stdout)
-        self.assertEqual(new.stderr, old.stderr)
-        self.assertTrue(new.stderr.startswith("review gate failed closed: cannot parse "))
-        self.assertIn(rel, new.stderr)
-        self.assertIn("Expecting property name enclosed in double quotes", new.stderr)
+        self.assertEqual(new.returncode, 1)
+        self.assertEqual(new.stdout, "")
+        self.assertTrue(old.stderr.startswith("review gate failed closed: cannot parse "))
+        self.assertEqual(
+            new.stderr,
+            "edition identity or readability fail-closed: human merge required "
+            f"({rel}: unparseable)\n",
+        )
         self.assertNotIn("off the automerge allowlist", new.stderr)
 
     def test_am20_bad_base_ref_failclosed(self):
@@ -635,11 +642,13 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
             )
         self.assertEqual(listed.stdout.strip().splitlines(), [dest])
         self.assertEqual(old.returncode, 0)
-        self.assertEqual(new.returncode, 0)
+        self.assertEqual(new.returncode, 1)
         self.assertEqual(new.stdout, "")
-        self.assertEqual(new.stderr, "")
-        self.assertEqual(new.returncode, old.returncode)
-        self.assertEqual(new.stderr, old.stderr)
+        self.assertEqual(
+            new.stderr,
+            "edition identity or readability fail-closed: human merge required "
+            f"({dest}: rename-from-non-edition)\n",
+        )
 
     def test_am22_path_with_space(self):
         with tempfile.TemporaryDirectory() as tmp:

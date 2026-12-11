@@ -13465,6 +13465,8 @@ class ArchiveDates(unittest.TestCase):
             "archive_replay.py",
             "test_imageless_hero.py",
             "test_review_gate_automerge_refusal.py",
+            "test_review_gate_automerge_hold.py",
+            "run_pr2_hold_mutants.py",
         }
         for path in tests_dir.rglob("*.py"):
             if path.name in skip:
