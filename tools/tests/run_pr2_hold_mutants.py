@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -289,6 +291,31 @@ MUTANTS["PIN-BL1"] = replace_once(
     '        return str(value.get("body") or value.get("lede") or "").strip()',
     "PIN-BL1",
 )
+MUTANTS["M-B1-DROP-PARSE"] = replace_once(
+    SRC,
+    "        if rel == \"data/narrative.json\" or _editions_json_path(rel):\n"
+    "            payload = load_payload(tree / rel)\n"
+    "            if payload_is_review(payload):\n"
+    "                return True\n",
+    "        if rel == \"data/narrative.json\" or _editions_json_path(rel):\n"
+    "            try:\n"
+    "                payload = load_payload(tree / rel)\n"
+    "            except GateError:\n"
+    "                return True\n"
+    "            if payload_is_review(payload):\n"
+    "                return True\n",
+    "M-B1-DROP-PARSE",
+)
+MUTANTS["MC-REGIONS-PASS"] = replace_once(
+    SRC,
+    "        if base_regions is None or head_regions is None:\n"
+    "            identity.append((label, \"unparseable\"))\n"
+    "            return\n",
+    "        if base_regions is None or head_regions is None:\n"
+    "            return\n",
+    "MC-REGIONS-PASS",
+)
+PARSE_LINE = "review gate failed closed: cannot parse"
 
 
 def expect_flag_h1(proc, mutant):
@@ -787,13 +814,145 @@ def run() -> int:
         not textpin,
     )
 
+    proc = _scratch_cli(
+        MUTANTS["M-B1-DROP-PARSE"],
+        {E25: _blob("73d24421"), NARR: _dumps(_preview_payload())},
+        {E25: b"{bad", NARR: _dumps(_preview_payload())},
+    )
+    rec(
+        "M-B1-EDITION",
+        "drop PR1 cannot-parse line (modified edition)",
+        "AM19",
+        "PR1 cannot-parse prefix",
+        PARSE_LINE in proc.stderr,
+    )
+    proc = _scratch_cli(
+        MUTANTS["M-B1-DROP-PARSE"],
+        {NARR: _dumps(_preview_payload())},
+        {NARR: b"{bad"},
+    )
+    rec(
+        "M-B1-NARR",
+        "drop PR1 cannot-parse line (narrative.json)",
+        "AM19b",
+        "PR1 cannot-parse prefix",
+        PARSE_LINE in proc.stderr,
+    )
+    review = {
+        "slug": "2026-10-05-0937",
+        "edition": "2026 Week 6 · Week 4 Review",
+        "phase": {"mode": "review"},
+        "headline": "Review",
+    }
+    proc = _scratch_cli(
+        MUTANTS["M-B1-DROP-PARSE"],
+        {E25: _dumps(review)},
+        {E25: b"{bad"},
+    )
+    rec(
+        "M-B1-REVIEW",
+        "drop PR1 cannot-parse line (Review-phase edition)",
+        "AM19c",
+        "PR1 cannot-parse prefix",
+        PARSE_LINE in proc.stderr,
+    )
+
+    payload = _load_json("bfe92735")
+    payload["headline"] = 123
+    proc = _scratch_cli(
+        MUTANTS["MC-REGIONS-PASS"],
+        {E26: _blob("bfe92735")},
+        {E26: _dumps(payload)},
+    )
+    rec(
+        "MC-REGIONS-PASS-int",
+        "non-string headline stops holding",
+        "T1-int",
+        "identity unparseable",
+        IDENTITY_LINE in proc.stderr and "unparseable" in proc.stderr,
+    )
+    payload = _load_json("bfe92735")
+    payload["headline"] = ["x"]
+    proc = _scratch_cli(
+        MUTANTS["MC-REGIONS-PASS"],
+        {E26: _blob("bfe92735")},
+        {E26: _dumps(payload)},
+    )
+    rec(
+        "MC-REGIONS-PASS-list",
+        "non-string headline stops holding",
+        "T1-list",
+        "identity unparseable",
+        IDENTITY_LINE in proc.stderr and "unparseable" in proc.stderr,
+    )
+    payload = _load_json("bfe92735")
+    payload["headline"] = {"t": "x"}
+    proc = _scratch_cli(
+        MUTANTS["MC-REGIONS-PASS"],
+        {E26: _blob("bfe92735")},
+        {E26: _dumps(payload)},
+    )
+    rec(
+        "MC-REGIONS-PASS-object",
+        "non-string headline stops holding",
+        "T1-object",
+        "identity unparseable",
+        IDENTITY_LINE in proc.stderr and "unparseable" in proc.stderr,
+    )
+
     survivors = [row for row in rows if row[4]]
     print("MUTANT_KILL_TABLE")
     for mid, diff, killer, assertion, survived in rows:
         status = "SURVIVED" if survived else "KILLED"
         print(f"{status}\t{mid}\t{diff}\t{killer}\t{assertion}")
     print(f"SUMMARY killed={sum(1 for r in rows if not r[4])}/{len(rows)} survivors={[r[0] for r in survivors]}")
+    if "--receipts" in sys.argv:
+        print_kill_receipts()
     return 1 if survivors else 0
+
+
+def print_kill_receipts() -> None:
+    """Swap review_gate.py for each required mutant and paste unittest FAIL output."""
+    pairs = [
+        (
+            "M-B1-DROP-PARSE",
+            [
+                "tools.tests.test_review_gate_automerge_refusal.ReviewGateAutomergeRefusal.test_am19_malformed_allowlisted_edition_failclosed",
+                "tools.tests.test_review_gate_automerge_refusal.ReviewGateAutomergeRefusal.test_am19b_malformed_narrative_json_failclosed",
+                "tools.tests.test_review_gate_automerge_refusal.ReviewGateAutomergeRefusal.test_am19c_malformed_review_edition_failclosed",
+            ],
+        ),
+        (
+            "MC-REGIONS-PASS",
+            [
+                "tools.tests.test_review_gate_automerge_hold.RowsT1HeadlineType.test_t1_headline_int",
+                "tools.tests.test_review_gate_automerge_hold.RowsT1HeadlineType.test_t1_headline_list",
+                "tools.tests.test_review_gate_automerge_hold.RowsT1HeadlineType.test_t1_headline_object",
+            ],
+        ),
+    ]
+    gate = REPO / "tools/chiefs_narrative/review_gate.py"
+    orig = gate.read_text(encoding="utf-8")
+    print("KILL_RECEIPTS")
+    try:
+        for mid, tests in pairs:
+            gate.write_text(MUTANTS[mid], encoding="utf-8")
+            for test_id in tests:
+                env = dict(os.environ)
+                env["PYTHONPATH"] = str(REPO)
+                proc = subprocess.run(
+                    [sys.executable, "-P", "-m", "unittest", test_id, "-v"],
+                    cwd=str(REPO),
+                    capture_output=True,
+                    text=True,
+                    env=env,
+                )
+                print(f"----- {mid} vs {test_id} exit={proc.returncode} -----")
+                print(proc.stderr)
+                if proc.stdout.strip():
+                    print(proc.stdout)
+    finally:
+        gate.write_text(orig, encoding="utf-8")
 
 
 if __name__ == "__main__":

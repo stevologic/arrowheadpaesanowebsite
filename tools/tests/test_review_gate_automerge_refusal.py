@@ -586,6 +586,22 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
         self.assertEqual(argv.returncode, 0)
         self.assertEqual(argv.stdout + argv.stderr, "")
 
+    def _assert_pr1_parse_line_prefix(self, new, old, rel: str) -> None:
+        self.assertEqual(old.returncode, 1, old.stderr)
+        self.assertEqual(new.returncode, 1, new.stderr)
+        self.assertEqual(new.stdout, "")
+        self.assertEqual(old.stdout, "")
+        self.assertTrue(
+            old.stderr.startswith("review gate failed closed: cannot parse "),
+            old.stderr,
+        )
+        self.assertTrue(
+            new.stderr.startswith(old.stderr),
+            f"old={old.stderr!r}\nnew={new.stderr!r}",
+        )
+        self.assertIn(rel, new.stderr)
+        self.assertNotIn("off the automerge allowlist", new.stderr)
+
     def test_am19_malformed_allowlisted_edition_failclosed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -594,16 +610,35 @@ class ReviewGateAutomergeRefusal(unittest.TestCase):
             args = ["--automerge", "--root", ".", rel]
             new = _run_new(args, cwd=root)
             old = _run_base(args, cwd=root)
-        self.assertEqual(old.returncode, 1)
-        self.assertEqual(new.returncode, 1)
-        self.assertEqual(new.stdout, "")
-        self.assertTrue(old.stderr.startswith("review gate failed closed: cannot parse "))
-        self.assertEqual(
-            new.stderr,
-            "edition identity or readability fail-closed: human merge required "
-            f"({rel}: unparseable)\n",
-        )
-        self.assertNotIn("off the automerge allowlist", new.stderr)
+        self._assert_pr1_parse_line_prefix(new, old, rel)
+        self.assertIn("Expecting property name enclosed in double quotes", new.stderr)
+
+    def test_am19b_malformed_narrative_json_failclosed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "data/narrative.json"
+            _write_text(root, rel, "{bad")
+            args = ["--automerge", "--root", ".", rel]
+            new = _run_new(args, cwd=root)
+            old = _run_base(args, cwd=root)
+        self._assert_pr1_parse_line_prefix(new, old, rel)
+
+    def test_am19c_malformed_review_edition_failclosed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "data/narrative_editions/2026-10-05-0937.json"
+            review = {
+                "slug": "2026-10-05-0937",
+                "edition": "2026 Week 6 · Week 4 Review",
+                "phase": {"mode": "review"},
+                "headline": "Review",
+            }
+            _write_text(root, rel, json.dumps(review) + "\n")
+            _write_text(root, rel, "{bad")
+            args = ["--automerge", "--root", ".", rel]
+            new = _run_new(args, cwd=root)
+            old = _run_base(args, cwd=root)
+        self._assert_pr1_parse_line_prefix(new, old, rel)
 
     def test_am20_bad_base_ref_failclosed(self):
         with tempfile.TemporaryDirectory() as tmp:

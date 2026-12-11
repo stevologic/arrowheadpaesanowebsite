@@ -265,6 +265,21 @@ def _copy_gate_package(dest: Path) -> None:
         shutil.copy2(src / name, target / name)
 
 
+def _pr1_gate_pkg(tmp: Path) -> Path:
+    """Install the PR 1 review_gate.py under tmp for old-code CLI controls."""
+    dest = tmp / "tools" / "chiefs_narrative"
+    dest.mkdir(parents=True, exist_ok=True)
+    src = REPO / "tools" / "chiefs_narrative"
+    shutil.copy2(src / "__init__.py", dest / "__init__.py")
+    shutil.copy2(src / "config.py", dest / "config.py")
+    blob = subprocess.check_output(
+        ["git", "show", f"{PR1_GATE_SHA}:tools/chiefs_narrative/review_gate.py"],
+        cwd=REPO,
+    )
+    (dest / "review_gate.py").write_bytes(blob)
+    return tmp
+
+
 @contextmanager
 def _worktree(sha: str):
     tmp = tempfile.mkdtemp(prefix="pr2-wt-")
@@ -1359,6 +1374,49 @@ class RowsHistoricalAndPages(unittest.TestCase):
                         )
                     )
         self.assertEqual(mismatches, [])
+
+
+class RowsT1HeadlineType(unittest.TestCase):
+    """FROZEN-AM2 §2: present non-string headline → hold, fail closed."""
+
+    def _only_headline(self, value):
+        payload = _load_json("bfe92735")
+        payload["headline"] = value
+        return payload
+
+    def _run_new_and_old(self, payload: dict):
+        with _scratch({E26: _blob("bfe92735")}, {E26: _dumps(payload)}) as (
+            root,
+            _base,
+        ):
+            new = _automerge(root)
+            with tempfile.TemporaryDirectory(prefix="pr1-gate-") as tmp:
+                old = _automerge(root, src=_pr1_gate_pkg(Path(tmp)))
+        return new, old
+
+    def test_t1_headline_int(self):
+        new, old = self._run_new_and_old(self._only_headline(123))
+        self.assertEqual(old.returncode, 0, old.stderr)
+        self.assertEqual(old.stderr, "")
+        self.assertEqual(new.returncode, 1, new.stderr)
+        self.assertIn(IDENTITY_LINE, new.stderr)
+        self.assertIn(f"{E26}: unparseable", new.stderr)
+
+    def test_t1_headline_list(self):
+        new, old = self._run_new_and_old(self._only_headline(["x"]))
+        self.assertEqual(old.returncode, 0, old.stderr)
+        self.assertEqual(old.stderr, "")
+        self.assertEqual(new.returncode, 1, new.stderr)
+        self.assertIn(IDENTITY_LINE, new.stderr)
+        self.assertIn(f"{E26}: unparseable", new.stderr)
+
+    def test_t1_headline_object(self):
+        new, old = self._run_new_and_old(self._only_headline({"t": "x"}))
+        self.assertEqual(old.returncode, 0, old.stderr)
+        self.assertEqual(old.stderr, "")
+        self.assertEqual(new.returncode, 1, new.stderr)
+        self.assertIn(IDENTITY_LINE, new.stderr)
+        self.assertIn(f"{E26}: unparseable", new.stderr)
 
 
 if __name__ == "__main__":

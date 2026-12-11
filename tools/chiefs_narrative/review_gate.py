@@ -1152,10 +1152,7 @@ def automerge_blocked(
             return True
         rel = _posix_rel(raw)
         if rel == "data/narrative.json" or _editions_json_path(rel):
-            try:
-                payload = load_payload(tree / rel)
-            except GateError:
-                return True
+            payload = load_payload(tree / rel)
             if payload_is_review(payload):
                 return True
     flags, protected, identity = _automerge_pr2_holds(
@@ -1643,7 +1640,18 @@ def main(argv: list[str] | None = None) -> int:
             git_base = args.base or ("origin/main" if not paths else None)
             if not paths:
                 paths = _git_changed(git_base or "origin/main", root)
-            if automerge_blocked(paths, root=root, base=git_base):
+            parse_error: GateError | None = None
+            try:
+                blocked = automerge_blocked(paths, root=root, base=git_base)
+            except GateError as exc:
+                parse_error = exc
+                blocked = True
+            if blocked:
+                if parse_error is not None:
+                    print(
+                        f"review gate failed closed: {parse_error}",
+                        file=sys.stderr,
+                    )
                 _emit_automerge_refusal(paths, root=root, base=git_base)
                 return 1
             return 0
