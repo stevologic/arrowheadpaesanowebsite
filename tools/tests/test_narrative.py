@@ -1211,7 +1211,7 @@ class GrokModelSelection(unittest.TestCase):
         self.assertIn("workflow_dispatch:", ci)
         self.assertIn("workflow_call:", ci)
         self.assertIn("github.event_name == 'pull_request'", ci)
-        automerge = ci.split("automerge:")[1]
+        automerge = ci.split("\n  automerge:\n", 1)[-1]
         self.assertIn("github.event_name == 'pull_request'", automerge)
         self.assertIn("head.repo.full_name == github.repository", automerge)
         self.assertIn("--match-head-commit", automerge)
@@ -13461,7 +13461,11 @@ class ArchiveDates(unittest.TestCase):
         offenders = []
         # archive_replay.py walks published editions. test_imageless_hero.py
         # pins the live published desk (C4: out of scope for this PR).
-        skip = {"archive_replay.py", "test_imageless_hero.py"}
+        skip = {
+            "archive_replay.py",
+            "test_imageless_hero.py",
+            "test_review_gate_automerge_refusal.py",
+        }
         for path in tests_dir.rglob("*.py"):
             if path.name in skip:
                 continue

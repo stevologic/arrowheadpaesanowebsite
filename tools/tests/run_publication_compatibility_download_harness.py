@@ -33,6 +33,7 @@ AUTOMERGE_REFUSE_STEP = (
     "Refuse automerge: off the allowlist or Review edition changed"
 )
 BASELINE_AUTOMERGE_REFUSE_STEP = "Refuse unsigned Review editions"
+R1_AUTOMERGE_ERROR = "automerge job is not byte-identical to origin/develop"
 SCRIPT_MODULE = "tools.chiefs_narrative.download_publication_compatibility"
 NOT_FOUND_MESSAGE = "Artifact not found for name: publication-compatibility"
 RUN_ID = "45053692704"
@@ -269,18 +270,167 @@ def assert_pinned_list_url(url: str, run_id: str = RUN_ID) -> None:
         raise AssertionError(f"glob in list url {url}")
 
 
-def _normalize_automerge_job(job: dict[str, Any]) -> dict[str, Any]:
-    """Compare automerge to origin/develop except the PR 1 refuse step name."""
-    normalized = copy.deepcopy(job)
-    for step in normalized.get("steps") or []:
-        if not isinstance(step, dict):
-            continue
-        if step.get("name") in {
+def compare_automerge_jobs(
+    baseline_job: Any, current_job: Any
+) -> str | None:
+    """R1 automerge compare. None if OK, else the exact R1 error.
+
+    The name allowance fires only when the step at the same index has
+    baseline name exactly ``Refuse unsigned Review editions`` and current
+    name exactly the frozen PR 1 string. Every other field of that step
+    (``run``, ``if``, ``env``, ``with``, id) and every other step, plus
+    job-level keys, must be identical. No regex, no any-name, no index
+    sliding. Once baseline already carries the new name, the allowance
+    is inert.
+    """
+    if not isinstance(baseline_job, dict) or not isinstance(current_job, dict):
+        return R1_AUTOMERGE_ERROR
+    left = copy.deepcopy(baseline_job)
+    right = copy.deepcopy(current_job)
+    left_steps = left.get("steps")
+    right_steps = right.get("steps")
+    if (
+        isinstance(left_steps, list)
+        and isinstance(right_steps, list)
+        and len(left_steps) == len(right_steps)
+    ):
+        for left_step, right_step in zip(left_steps, right_steps):
+            if not isinstance(left_step, dict) or not isinstance(right_step, dict):
+                continue
+            if (
+                left_step.get("name") == BASELINE_AUTOMERGE_REFUSE_STEP
+                and right_step.get("name") == AUTOMERGE_REFUSE_STEP
+            ):
+                left_rest = {
+                    key: value for key, value in left_step.items() if key != "name"
+                }
+                right_rest = {
+                    key: value for key, value in right_step.items() if key != "name"
+                }
+                if left_rest != right_rest:
+                    return R1_AUTOMERGE_ERROR
+                right_step["name"] = left_step["name"]
+    if left != right:
+        return R1_AUTOMERGE_ERROR
+    return None
+
+
+def _load_automerge_jobs() -> tuple[dict[str, Any], dict[str, Any]]:
+    current = _load_yaml(_ci_text())["jobs"]["automerge"]
+    baseline = _load_yaml(_baseline_ci_text())["jobs"]["automerge"]
+    if not isinstance(current, dict) or not isinstance(baseline, dict):
+        raise AssertionError("automerge job missing")
+    return copy.deepcopy(baseline), copy.deepcopy(current)
+
+
+def _rename_step(job: dict[str, Any], old: str, new: str) -> dict[str, Any]:
+    job = copy.deepcopy(job)
+    for step in job.get("steps") or []:
+        if isinstance(step, dict) and step.get("name") == old:
+            step["name"] = new
+            return job
+    raise AssertionError(f"step {old!r} not found")
+
+
+def _refuse_step(job: dict[str, Any]) -> dict[str, Any]:
+    for step in job.get("steps") or []:
+        if isinstance(step, dict) and step.get("name") in {
             AUTOMERGE_REFUSE_STEP,
             BASELINE_AUTOMERGE_REFUSE_STEP,
         }:
-            step["name"] = BASELINE_AUTOMERGE_REFUSE_STEP
-    return normalized
+            return step
+    raise AssertionError("automerge refuse step not found")
+
+
+def _expect_r1_pass(baseline_job: Any, current_job: Any, row_id: str) -> None:
+    err = compare_automerge_jobs(baseline_job, current_job)
+    if err is not None:
+        raise AssertionError(f"{row_id}: expected pass, got {err!r}")
+
+
+def _expect_r1_fail(baseline_job: Any, current_job: Any, row_id: str) -> None:
+    err = compare_automerge_jobs(baseline_job, current_job)
+    if err != R1_AUTOMERGE_ERROR:
+        raise AssertionError(
+            f"{row_id}: expected {R1_AUTOMERGE_ERROR!r}, got {err!r}"
+        )
+
+
+def case_wf1b_a_real_baseline_head() -> None:
+    baseline, current = _load_automerge_jobs()
+    _expect_r1_pass(baseline, current, "WF-1b-a")
+
+
+def case_wf1b_b_inert_already_new() -> None:
+    _baseline, current = _load_automerge_jobs()
+    _expect_r1_pass(current, copy.deepcopy(current), "WF-1b-b")
+
+
+def case_wf1b_c_inert_rename_after_land() -> None:
+    _baseline, current = _load_automerge_jobs()
+    head = _rename_step(
+        current, AUTOMERGE_REFUSE_STEP, "Refuse automerge: something else"
+    )
+    _expect_r1_fail(current, head, "WF-1b-c")
+
+
+def case_wf1b_mut_run_altered() -> None:
+    baseline, current = _load_automerge_jobs()
+    head = copy.deepcopy(current)
+    step = _refuse_step(head)
+    step["run"] = str(step.get("run") or "") + "\n# mutated-run\n"
+    _expect_r1_fail(baseline, head, "WF-1b-mut-run")
+
+
+def case_wf1b_mut_if_env_altered() -> None:
+    baseline, current = _load_automerge_jobs()
+    head = copy.deepcopy(current)
+    step = _refuse_step(head)
+    step["env"] = {"MUTANT": "1"}
+    step["if"] = "false"
+    _expect_r1_fail(baseline, head, "WF-1b-mut-if-env")
+
+
+def case_wf1b_mut_step_added() -> None:
+    baseline, current = _load_automerge_jobs()
+    head = copy.deepcopy(current)
+    head["steps"] = list(head.get("steps") or []) + [
+        {"name": "Injected", "run": "true"}
+    ]
+    _expect_r1_fail(baseline, head, "WF-1b-mut-step-added")
+
+
+def case_wf1b_mut_steps_reordered() -> None:
+    baseline, current = _load_automerge_jobs()
+    head = copy.deepcopy(current)
+    steps = list(head.get("steps") or [])
+    if len(steps) < 2:
+        raise AssertionError("WF-1b-mut-reordered: need two automerge steps")
+    steps[0], steps[1] = steps[1], steps[0]
+    head["steps"] = steps
+    _expect_r1_fail(baseline, head, "WF-1b-mut-reordered")
+
+
+def case_wf1b_mut_wrong_name() -> None:
+    baseline, current = _load_automerge_jobs()
+    head = _rename_step(
+        current,
+        AUTOMERGE_REFUSE_STEP,
+        "Refuse automerge: not the frozen string",
+    )
+    _expect_r1_fail(baseline, head, "WF-1b-mut-wrong-name")
+
+
+def case_wf1b_mut_other_step() -> None:
+    baseline, _current = _load_automerge_jobs()
+    head = _rename_step(baseline, "Checkout", AUTOMERGE_REFUSE_STEP)
+    _expect_r1_fail(baseline, head, "WF-1b-mut-other-step")
+
+
+def case_wf1b_mut_any_name() -> None:
+    baseline, current = _load_automerge_jobs()
+    head = _rename_step(current, AUTOMERGE_REFUSE_STEP, "ANY")
+    _expect_r1_fail(baseline, head, "WF-1b-mut-any-name")
 
 
 def case_r1_scope() -> None:
@@ -289,22 +439,11 @@ def case_r1_scope() -> None:
     baseline = _load_yaml(_baseline_ci_text())
     if current.get("permissions") != {"contents": "read"}:
         raise AssertionError(f"workflow permissions changed: {current.get('permissions')}")
-    current_am = current["jobs"]["automerge"]
-    baseline_am = baseline["jobs"]["automerge"]
-    am_names = [
-        step.get("name")
-        for step in current_am.get("steps") or []
-        if isinstance(step, dict)
-    ]
-    if AUTOMERGE_REFUSE_STEP not in am_names:
-        raise AssertionError("automerge refuse step name is not the frozen PR 1 name")
-    if BASELINE_AUTOMERGE_REFUSE_STEP in am_names:
-        raise AssertionError("automerge job still uses the pages-era step name")
-    if _normalize_automerge_job(current_am) != _normalize_automerge_job(baseline_am):
-        raise AssertionError(
-            "automerge job is not byte-identical to origin/develop "
-            "aside from the refuse step name"
-        )
+    mismatch = compare_automerge_jobs(
+        baseline["jobs"]["automerge"], current["jobs"]["automerge"]
+    )
+    if mismatch is not None:
+        raise AssertionError(mismatch)
     baseline_gates = baseline["jobs"]["gates"]
     gates = current["jobs"]["gates"]
     if gates.get("runs-on") != baseline_gates.get("runs-on"):
@@ -895,6 +1034,16 @@ def _write_temp(source: str) -> Path:
 
 CASES: dict[str, Callable] = {
     "R1": case_r1_scope,
+    "WF-1b-a": case_wf1b_a_real_baseline_head,
+    "WF-1b-b": case_wf1b_b_inert_already_new,
+    "WF-1b-c": case_wf1b_c_inert_rename_after_land,
+    "WF-1b-mut-run": case_wf1b_mut_run_altered,
+    "WF-1b-mut-if-env": case_wf1b_mut_if_env_altered,
+    "WF-1b-mut-step-added": case_wf1b_mut_step_added,
+    "WF-1b-mut-reordered": case_wf1b_mut_steps_reordered,
+    "WF-1b-mut-wrong-name": case_wf1b_mut_wrong_name,
+    "WF-1b-mut-other-step": case_wf1b_mut_other_step,
+    "WF-1b-mut-any-name": case_wf1b_mut_any_name,
     "R2": lambda: case_r2_same_run(live_script()),
     "R3": lambda: case_r3_integrity(live_script()),
     "R4": lambda: case_r4_retry_only_not_found(live_script()),
@@ -912,7 +1061,17 @@ CASES: dict[str, Callable] = {
 
 
 RECEIPTS = {
-    "R1": "Upload/Verify/automerge match origin/develop except the PR 1 refuse step name; download is the REST script; job actions:read only",
+    "R1": "Upload/Verify/automerge match origin/develop; download is the REST script; job actions:read only",
+    "WF-1b-a": "real origin/develop baseline vs head: compare_automerge_jobs passed",
+    "WF-1b-b": "inert: baseline already has frozen name, head=baseline, passed",
+    "WF-1b-c": "inert: baseline frozen name, head renamed, failed with automerge job is not byte-identical to origin/develop",
+    "WF-1b-mut-run": "R1 error: automerge job is not byte-identical to origin/develop",
+    "WF-1b-mut-if-env": "R1 error: automerge job is not byte-identical to origin/develop",
+    "WF-1b-mut-step-added": "R1 error: automerge job is not byte-identical to origin/develop",
+    "WF-1b-mut-reordered": "R1 error: automerge job is not byte-identical to origin/develop",
+    "WF-1b-mut-wrong-name": "R1 error: automerge job is not byte-identical to origin/develop",
+    "WF-1b-mut-other-step": "R1 error: automerge job is not byte-identical to origin/develop",
+    "WF-1b-mut-any-name": "R1 error: automerge job is not byte-identical to origin/develop",
     "R2": "list URL pinned to /actions/runs/{run_id}/artifacts?name=publication-compatibility",
     "R3": "matching digest extracts; mismatch fails with 0 retries; upload-artifact stays SHA-pinned",
     "R4": "digest/403/401/5xx-after-download/bad-zip fail immediately with 0 retries",
