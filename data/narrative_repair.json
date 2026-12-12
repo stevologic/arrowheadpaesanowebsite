@@ -1,28 +1,22 @@
 {
   "droppedSentences": [
-    "Three sacks of Stafford and seven quarterback hits, with Jones credited for two sacks, kept a 136-yard rushing day from becoming a shootout.",
-    "Kansas City brings the more stable quarterback tape from last week \u2014 28-of-43, zero sacks, one hit \u2014 and a defense that held Stafford to 102 net passing yards while recording seven hits and three sacks.",
-    "Early down calls have to vary the picture, including Caliendo as an eligible when Reid wants a heavier surface, without pretending every heavy snap is the same look.",
-    "Chris Jones (two sacks at SoFi), George Karlaftis, and seven quarterback hits with three sacks of Stafford.",
-    "Bieniemy cannot ask Mahomes to carry another 43-attempt day if the run is stuck at Walker's 60 yards on 20 carries.",
-    "Worthy already won a 38-yard deep right at SoFi, and Rice was the intended receiver on Lake's interception.",
-    "The same site calls Cincinnati the NFL's best passing attack and the toughest look yet for a Chiefs secondary that just held Stafford to 102 net passing yards.",
-    "Credit the opponent.",
-    "Tucker then made from 34 at Q2 3:46 and from 32 at Q2 0:04, so Kansas City led 9-7 at halftime.",
-    "A 22-yard Rams field goal at Q3 10:03 made it 9-10."
+    "The 14 sacks allowed all season, and Mahomes turning just 8.8 percent of pressures into sacks, is the offensive counter.",
+    "The first points were a 49-yard field goal at Q2 12:36 for a 3-0 lead.",
+    "Stafford's three sacks and seven hits, with Jones for two sacks and the fourth-quarter sack on downs, are the defensive receipt.",
+    "Jones' two sacks inside a three-sack, seven-hit night on Stafford",
+    "Fourteen sacks allowed, fewest in the league, and an 8.8 percent pressure-to-sack rate are season facts.",
+    "14 sacks allowed; 8.8% of pressures become sacks",
+    "The supporting tape is the Thursday night win at SoFi Stadium, 17-10.",
+    "Kansas City field goals of 34 and 32 yards made it 9-7 at the half, a 22-yard Rams field goal at Q3 10:03 put Los Angeles up 10-9, and Walker's 5-yard touchdown at Q4 10:55 finished it 17-10."
   ],
-  "correctedSentences": [],
+  "correctedSentences": [
+    "Eric Bieniemy does not need a fireworks script to cover 2.5. He needs early-down carries for Kenneth Walker III after a 84-yard team rushing day, defined answers for Kelce, Rashee Rice, and Josh Downs, and a pocket Mahomes can keep clean the way he did on that 28-of-43 line. Spagnuolo needs Chase and Higgins funneled, not hunted down the sideline, while Chris Jones, George Karlaftis, and Ashton Gillotte deal with a better Cincinnati front. \u2192 Eric Bieniemy does not need a fireworks script to cover 2.5. He needs early-down carries for Kenneth Walker III after an 84-yard team rushing day, defined answers for Kelce, Rashee Rice, and Josh Downs, and a pocket Mahomes can keep clean the way he did on that 28-of-43 line. Spagnuolo needs Chase and Higgins funneled, not hunted down the sideline, while Chris Jones, George Karlaftis, and Ashton Gillotte deal with a better Cincinnati front."
+  ],
   "leftoverIssues": [
-    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('The same upgraded Bengals blocking unit.')"
+    "Chiefs Narrative fact-check left fragments after repair: fragment after repair ('https://www.arrowheadpride.com/kansas-city-chiefs-news/218956/chiefs-news-patrick-mahomes-avoids-sacks-well-anybody')"
   ],
-  "holdOnlySentinels": [
-    {
-      "code": "SALVAGE_NOISY",
-      "text": "salvage dropped enough to hold automerge",
-      "holdOnly": true
-    }
-  ],
-  "headlineOrLedeTouched": false,
-  "wordShortfall": 0,
+  "holdOnlySentinels": [],
+  "headlineOrLedeTouched": true,
+  "wordShortfall": 370,
   "holdAutomerge": true
 }
