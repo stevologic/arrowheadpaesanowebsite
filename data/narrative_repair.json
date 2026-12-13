@@ -1,19 +1,24 @@
 {
   "droppedSentences": [
-    "Three sacks of Stafford and seven quarterback hits, with Jones credited for two sacks, kept a 136-yard rushing day from becoming a shootout.",
-    "Kansas City brings the more stable quarterback tape from last week \u2014 28-of-43, zero sacks, one hit \u2014 and a defense that held Stafford to 102 net passing yards while recording seven hits and three sacks.",
-    "Early down calls have to vary the picture, including Caliendo as an eligible when Reid wants a heavier surface, without pretending every heavy snap is the same look.",
-    "Chris Jones (two sacks at SoFi), George Karlaftis, and seven quarterback hits with three sacks of Stafford.",
-    "Bieniemy cannot ask Mahomes to carry another 43-attempt day if the run is stuck at Walker's 60 yards on 20 carries.",
-    "Worthy already won a 38-yard deep right at SoFi, and Rice was the intended receiver on Lake's interception.",
-    "The same site calls Cincinnati the NFL's best passing attack and the toughest look yet for a Chiefs secondary that just held Stafford to 102 net passing yards.",
-    "Credit the opponent.",
-    "Tucker then made from 34 at Q2 3:46 and from 32 at Q2 0:04, so Kansas City led 9-7 at halftime.",
-    "A 22-yard Rams field goal at Q3 10:03 made it 9-10."
+    "Kansas City scored 20, tied the game twice after halftime, and still left Paycor at 20-30 because three turnovers and a 25:28 possession share let Joe Burrow's offense live on the field.",
+    "The drive chart was not: 10 Kansas City drives, 19 first downs, and Cincinnati at 27 first downs in 34:32.",
+    "Cook's interception and Lawrence's sack-fumble touchdown decided the last 10 minutes.",
+    "Cook's interception and Lawrence's sack-fumble came after Kansas City had already tied the game.",
+    "If Walker is at 19 carries again, the goal is more than 59 yards and a possession share closer to the 32:04 from the Rams game than the 25:28 from Paycor.",
+    "Kelce's 21-yard touchdown at Q3 10:33 made it 13-13.",
+    "Brown's 1-yard touchdown up the middle at Q3 2:22 made it 13-20.",
+    "Cyrus Allen's 38-yard touchdown on a deep-right throw at Q3 0:14 made it 20-20, and Justin Tucker kicked that extra point.",
+    "The slate record is 9-4 after a road loss that followed the 17-10 win at the Los Angeles Rams.",
+    "That Rams box is a separate tape: 315 net passing yards, 84 rushing yards, 9-of-16 on third down, and 32:04 of possession."
   ],
-  "correctedSentences": [],
+  "correctedSentences": [
+    "The passing game never found a clean rhythm. Mahomes missed Xavier Worthy deep middle, Cyrus Allen deep right, and Josh Downs deep left in the first quarter. At Q2 7:39, a deep-middle throw intended for Downs was intercepted by J.Battle. Cincinnati's own giveaway came at Q2 6:31, when Burrow was sacked for a loss of 6 and the fumble was recovered by G.Karlaftis. That recovery did not flip the half. Burrow was 20-of-31 for a 85.0 rating, with Ja'Marr Chase catching 7 balls and Tee Higgins taking a 20-yard deep-right completion on the opening drive. \u2192 The passing game never found a clean rhythm. Mahomes missed Xavier Worthy deep middle, Cyrus Allen deep right, and Josh Downs deep left in the first quarter. At Q2 7:39, a deep-middle throw intended for Downs was intercepted by J.Battle. Cincinnati's own giveaway came at Q2 6:31, when Burrow was sacked for a loss of 6 and the fumble was recovered by G.Karlaftis. That recovery did not flip the half. Burrow was 20-of-31 for an 85.0 rating, with Ja'Marr Chase catching 7 balls and Tee Higgins taking a 20-yard deep-right completion on the opening drive.",
+    "Walker carried 19 times for 59 yards in a 85-yard team rushing day, and Cincinnati owned 34:32. Bieniemy needs a downhill identity so Mahomes is not throwing on every long down after five hits. \u2192 Walker carried 19 times for 59 yards in an 85-yard team rushing day, and Cincinnati owned 34:32. Bieniemy needs a downhill identity so Mahomes is not throwing on every long down after five hits.",
+    "unverifiable opponent drive chart; holding"
+  ],
   "leftoverIssues": [
-    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('The same upgraded Bengals blocking unit.')"
+    "total drives 2 disagrees with ESPN 10 for KC ('two drives')",
+    "replay not run"
   ],
   "holdOnlySentinels": [
     {
@@ -23,6 +28,6 @@
     }
   ],
   "headlineOrLedeTouched": false,
-  "wordShortfall": 0,
+  "wordShortfall": 520,
   "holdAutomerge": true
 }
