@@ -1,28 +1,14 @@
 {
   "droppedSentences": [
-    "Three sacks of Stafford and seven quarterback hits, with Jones credited for two sacks, kept a 136-yard rushing day from becoming a shootout.",
-    "Kansas City brings the more stable quarterback tape from last week \u2014 28-of-43, zero sacks, one hit \u2014 and a defense that held Stafford to 102 net passing yards while recording seven hits and three sacks.",
-    "Early down calls have to vary the picture, including Caliendo as an eligible when Reid wants a heavier surface, without pretending every heavy snap is the same look.",
-    "Chris Jones (two sacks at SoFi), George Karlaftis, and seven quarterback hits with three sacks of Stafford.",
-    "Bieniemy cannot ask Mahomes to carry another 43-attempt day if the run is stuck at Walker's 60 yards on 20 carries.",
-    "Worthy already won a 38-yard deep right at SoFi, and Rice was the intended receiver on Lake's interception.",
-    "The same site calls Cincinnati the NFL's best passing attack and the toughest look yet for a Chiefs secondary that just held Stafford to 102 net passing yards.",
-    "Credit the opponent.",
-    "Tucker then made from 34 at Q2 3:46 and from 32 at Q2 0:04, so Kansas City led 9-7 at halftime.",
-    "A 22-yard Rams field goal at Q3 10:03 made it 9-10."
+    "Spagnuolo can rotate him behind Jones, who had two sacks at SoFi, without pretending the Rams front is Burrow's.",
+    "Chris Jones 2 sacks; Kansas City 7 QB hits; Stafford sacked 3 times"
   ],
   "correctedSentences": [],
   "leftoverIssues": [
-    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('The same upgraded Bengals blocking unit.')"
+    "Chiefs Narrative fact-check left fragments after repair: fragment after repair ('Joe Burrow')"
   ],
-  "holdOnlySentinels": [
-    {
-      "code": "SALVAGE_NOISY",
-      "text": "salvage dropped enough to hold automerge",
-      "holdOnly": true
-    }
-  ],
+  "holdOnlySentinels": [],
   "headlineOrLedeTouched": false,
-  "wordShortfall": 0,
+  "wordShortfall": 984,
   "holdAutomerge": true
 }
