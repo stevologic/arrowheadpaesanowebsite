@@ -265,10 +265,10 @@
     "homeAway": "away",
     "venue": "Paycor Stadium",
     "tv": "Fox",
-    "completed": false,
+    "completed": true,
     "inProgress": false,
-    "kcScore": null,
-    "oppScore": null,
+    "kcScore": 20,
+    "oppScore": 30,
     "kickoff": "Sun, Dec 13 · 12:00 PM CT"
   },
   {
