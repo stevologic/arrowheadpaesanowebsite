@@ -57,13 +57,13 @@
         "body": "The first-half script was field position and flags. Burrow hit Tee Higgins deep right for 20 on the opening series, Chase Brown ripped a left-end gain of 10, and Cincinnati still stalled on downs at Q1 2:24 on an incomplete to Higgins. Kansas City's own drive chart was choppy: Walker had left-end and right-end gains of 9, 7, and 2 before a 41-yard field goal, then Mahomes missed Xavier Worthy deep middle, Cyrus Allen deep right, and Josh Downs deep left. Cincinnati cashed a 1-yard Burrow run up the middle at Q2 10:06 for 3-10, added a 46-yard field goal at Q2 1:53, and led 13-6 after a 32-yard Kansas City field goal at Q2 0:03."
       },
       {
-        "body": "Steve Spagnuolo's secondary spent the middle of the game in penalty trouble. Kristian Fulton was flagged for defensive pass interference at Q2 11:00, Drue Tranquill at Q2 7:28, Christian Roland-Wallace for illegal contact at Q2 6:36, and Mike Delane for a 33-yard interference at Q2 2:58. Arrowhead Pride counted 14 penalties for 129 yards, eight of them on the secondary for interference, holding, or illegal contact. Nohl Williams drew holding and interference in the fourth quarter as well. Reid declined to blast the crew afterward, telling reporters it was Christmas. The flags are still on the film."
+        "body": "Steve Spagnuolo's secondary spent the middle of the game in penalty trouble. Kristian Fulton was flagged for defensive pass interference at Q2 11:00, Drue Tranquill at Q2 7:28, Chris Roland-Wallace for illegal contact at Q2 6:36, and Mansoor Delane for a 33-yard interference at Q2 2:58. Arrowhead Pride counted 14 penalties for 129 yards, eight of them on the secondary for interference, holding, or illegal contact. Nohl Williams drew holding and interference in the fourth quarter as well. Reid declined to blast the crew afterward, telling reporters it was Christmas. The flags are still on the film."
       },
       {
         "body": "The turnovers decided the margin more than the yardage split. Mahomes threw deep middle for Downs at Q2 7:39 and Jordan Battle intercepted, with B.J. Hill in the pressure tag on the play. George Karlaftis recovered Burrow's fumble at Q2 6:31 after a sack at the Kansas City 43, a takeaway that did not become points before halftime. Kansas City's 10 drives produced 319 yards and an 8-of-13 third-down rate. Cincinnati's nine drives produced 330 yards and went 5-of-10 on third down. Net passing favored Kansas City 234-200. The rush and the clock did not."
       },
       {
-        "body": "The third quarter briefly looked like a Reid comeback. A 21-yard touchdown at Q3 10:33 tied it 13-13. Brown's 1-yard run up the middle at Q3 2:22 put Cincinnati back in front, 20-13. Mahomes scrambled for 11 later in the quarter, Noah Gray caught a 25-yarder, and the drive died at Q4 3:59 when Brady Cook intercepted a short-middle throw intended for Travis Kelce at the Cincinnati goal line, a touchback. At Q4 0:02 DeMarcus Lawrence sacked Mahomes, forced the fumble, recovered it, and scored. That is the 20-30. Mahomes finished 19-of-34 for 243 yards, two touchdowns, two interceptions, two sacks, and a 73.5 rating, with five quarterback hits charged to Cincinnati. Kansas City recorded four hits and two sacks on Burrow, who was 20-of-31 with an 85.0 rating."
+        "body": "The third quarter briefly looked like a Reid comeback. A 21-yard touchdown at Q3 10:33 tied it 13-13. Brown's 1-yard run up the middle at Q3 2:22 put Cincinnati back in front, 20-13. Mahomes scrambled for 11 later in the quarter, Noah Gray caught a 25-yarder, and the drive died at Q4 3:59 when Bryan Cook intercepted a short-middle throw intended for Travis Kelce at the Cincinnati goal line, a touchback. At Q4 0:02 Dexter Lawrence II sacked Mahomes, forced the fumble, recovered it, and scored. That is the 20-30. Mahomes finished 19-of-34 for 243 yards, two touchdowns, two interceptions, two sacks, and a 73.5 rating, with five quarterback hits charged to Cincinnati. Kansas City recorded four hits and two sacks on Burrow, who was 20-of-31 with an 85.0 rating."
       }
     ],
     "takeaways": [
@@ -125,7 +125,7 @@
   },
   "gamePlan": {
     "opponent": "New England Patriots",
-    "lede": "Monday at GEHA Field at Arrowhead Stadium, Mon Dec 21, 7:15 PM CT on ESPN, is a 10.5-point home spot against a 7-6 Patriots team coming off a 10-9 loss at Minnesota. Kansas City has to look like the favorite on the ground and on the quarterback, not just on the FPI sheet.",
+    "lede": "Monday at GEHA Field at Arrowhead Stadium, Mon Dec 21, 7:15 PM CT on ESPN and ABC, is a 10.5-point home spot against a 7-6 Patriots team coming off a 10-9 loss to Minnesota at Gillette Stadium. Kansas City has to look like the favorite on the ground and on the quarterback, not just on the FPI sheet.",
     "howTheyMatch": "Kansas City's offense just posted 319 yards, two touchdown passes, and three giveaways on the road. New England's recent game was a one-score slog. Arrowhead Addict reports the Patriots could be down to a third-string quarterback, which would tilt Spagnuolo's plan toward tackling and rally rather than a track meet with Ja'Marr Chase. The Chiefs' own worry is the five hits Mahomes absorbed and a left-tackle reshuffle. Style matchup: Bieniemy needs Walker to create early downs so Kelce, Rashee Rice, and Gray are not asked to play hero ball on every series. New England will try to shrink the game under 39.5. Kansas City should refuse that clock if the rush is there.",
     "keys": [
       {
@@ -154,7 +154,7 @@
     "label": "Week 15 · Mon, Dec 21 · 7:15 PM CT",
     "opponent": "New England Patriots",
     "at": "Arrowhead Stadium",
-    "tv": "ESPN",
+    "tv": "ESPN and ABC",
     "note": "DraftKings has Kansas City minus 10.5 on a 39.5 total; ESPN FPI is 85.7 percent to 14.2. No result exists yet."
   },
   "markets": {
@@ -246,7 +246,7 @@
     {
       "unit": "Hidden yardage",
       "chiefs": "Secondary penalty cluster",
-      "opponent": "A team that just won a 10-9 game",
+      "opponent": "A team that just lost by a point at home",
       "edge": "OPP",
       "note": "Fourteen penalties for 129 yards, eight on the secondary, will beat a 10.5 spread if they travel home. New England does not need explosives if Kansas City hands out automatic first downs.",
       "chiefsStat": "14 penalties, 129 yards",
@@ -375,7 +375,7 @@
           "role": "deep half"
         },
         {
-          "name": "Mike Delane",
+          "name": "Mansoor Delane",
           "role": "other deep half"
         },
         {
@@ -407,7 +407,7 @@
           "role": "second-level rush or hook drop"
         },
         {
-          "name": "Christian Roland-Wallace",
+          "name": "Chris Roland-Wallace",
           "role": "flat defender in the shell"
         }
       ],

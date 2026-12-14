@@ -7,9 +7,20 @@
     "Mahomes then found Allen on a deep-right shotgun throw for 38 yards and a touchdown at Q3 0:14, and Justin Tucker's extra point made it 20-20.",
     "Cincinnati's 48-yard field goal at Q4 10:43 made it 20-23."
   ],
-  "correctedSentences": [],
+  "correctedSentences": [
+    "Christian Roland-Wallace \u2192 Chris Roland-Wallace (lastGameReview.analysis[1].body; ESPN KC roster, team 12: Chris Roland-Wallace, CB)",
+    "Mike Delane \u2192 Mansoor Delane (lastGameReview.analysis[1].body; ESPN KC roster, team 12: Mansoor Delane, CB; Mike Gesicki is CIN TE and unchanged)",
+    "Brady Cook intercepted \u2192 Bryan Cook intercepted (lastGameReview.analysis[3].body; ESPN CIN roster, team 4: Bryan Cook, S; event 401873119)",
+    "DeMarcus Lawrence sacked \u2192 Dexter Lawrence II sacked (lastGameReview.analysis[3].body; ESPN CIN roster, team 4: Dexter Lawrence II, DT; event 401873119)",
+    "7:15 PM CT on ESPN, \u2192 7:15 PM CT on ESPN and ABC, (gamePlan.lede; ESPN event 401873139 broadcasts: ESPN, ABC; dek unchanged)",
+    "coming off a 10-9 loss at Minnesota. \u2192 coming off a 10-9 loss to Minnesota at Gillette Stadium. (gamePlan.lede; ESPN event 401873109: NE home, Gillette Stadium, final MIN 10 NE 9)",
+    "ESPN \u2192 ESPN and ABC (nextGame.tv; ESPN event 401873139 broadcasts: ESPN, ABC)",
+    "A team that just won a 10-9 game \u2192 A team that just lost by a point at home (matchups[4].opponent; ESPN event 401873109: NE lost 9-10 at home)",
+    "Mike Delane \u2192 Mansoor Delane (xsandos[4].playmakers[1].name; ESPN KC roster, team 12: Mansoor Delane, CB)",
+    "Christian Roland-Wallace \u2192 Chris Roland-Wallace (xsandos[5].playmakers[2].name; ESPN KC roster, team 12: Chris Roland-Wallace, CB)"
+  ],
   "leftoverIssues": [
-    "score 10-9 is not the official final or an ESPN score-after ('10-9 game')",
+    "score 10-9 is not the official final or an ESPN score-after ('10-9 game') [RESOLVED in-place: matchups[4].opponent now 'A team that just lost by a point at home'; see correctedSentences]",
     "Chiefs Narrative fact-check left fragments after repair: fragment after repair ('corner sit')",
     "replay not run"
   ],
