@@ -1,31 +1,18 @@
 {
   "droppedSentences": [
-    "Three turnovers, including Cook's interception in the end-zone area and Lawrence's strip score.",
-    "The Paycor interception is the teaching tape, not the call sheet.",
-    "Arrowhead Pride places Kansas City behind the 10-3 Broncos after the 30-20 loss.",
-    "The fourth-quarter drive that reached the goal line ended in Cook's interception.",
-    "Mahomes then found Allen on a deep-right shotgun throw for 38 yards and a touchdown at Q3 0:14, and Justin Tucker's extra point made it 20-20.",
-    "Cincinnati's 48-yard field goal at Q4 10:43 made it 20-23."
+    "Those lines kept Kansas City in a 20-20 game into the fourth quarter.",
+    "At Paycor Stadium, Cincinnati led 13-6 at halftime, Kansas City tied it at 13-13 and again at 20-20, and the Bengals closed 30-20.",
+    "Burrow's 1-yard run at Q2 10:06 made it 3-10, a 46-yard field goal at Q2 1:53 made it 3-13, and a 32-yard field goal at Q2 0:03 left it 6-13.",
+    "From 20-20, a 48-yard field goal at Q4 10:43 made it 20-23."
   ],
   "correctedSentences": [
-    "Christian Roland-Wallace \u2192 Chris Roland-Wallace (lastGameReview.analysis[1].body; ESPN KC roster, team 12: Chris Roland-Wallace, CB)",
-    "Mike Delane \u2192 Mansoor Delane (lastGameReview.analysis[1].body; ESPN KC roster, team 12: Mansoor Delane, CB; Mike Gesicki is CIN TE and unchanged)",
-    "Brady Cook intercepted \u2192 Bryan Cook intercepted (lastGameReview.analysis[3].body; ESPN CIN roster, team 4: Bryan Cook, S; event 401873119)",
-    "DeMarcus Lawrence sacked \u2192 Dexter Lawrence II sacked (lastGameReview.analysis[3].body; ESPN CIN roster, team 4: Dexter Lawrence II, DT; event 401873119)",
-    "7:15 PM CT on ESPN, \u2192 7:15 PM CT on ESPN and ABC, (gamePlan.lede; ESPN event 401873139 broadcasts: ESPN, ABC; dek unchanged)",
-    "coming off a 10-9 loss at Minnesota. \u2192 coming off a 10-9 loss to Minnesota at Gillette Stadium. (gamePlan.lede; ESPN event 401873109: NE home, Gillette Stadium, final MIN 10 NE 9)",
-    "ESPN \u2192 ESPN and ABC (nextGame.tv; ESPN event 401873139 broadcasts: ESPN, ABC)",
-    "A team that just won a 10-9 game \u2192 A team that just lost by a point at home (matchups[4].opponent; ESPN event 401873109: NE lost 9-10 at home)",
-    "Mike Delane \u2192 Mansoor Delane (xsandos[4].playmakers[1].name; ESPN KC roster, team 12: Mansoor Delane, CB)",
-    "Christian Roland-Wallace \u2192 Chris Roland-Wallace (xsandos[5].playmakers[2].name; ESPN KC roster, team 12: Chris Roland-Wallace, CB)"
+    "The supporting tape is the 20-30 loss at Cincinnati. Kansas City had 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, 319 total yards, 8-of-13 on third down, 10 drives, and 25:28 of possession. Cincinnati had 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, 330 total yards, 5-of-10 on third down, nine drives, one turnover, and 34:32 of possession. Joe Burrow was 20-of-31 with two sacks and a 85.0 rating. Chase Brown's 21 touches and Ja'Marr Chase's seven catches were the engine. \u2192 The supporting tape is the 20-30 loss at Cincinnati. Kansas City had 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, 319 total yards, 8-of-13 on third down, 10 drives, and 25:28 of possession. Cincinnati had 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, 330 total yards, 5-of-10 on third down, nine drives, one turnover, and 34:32 of possession. Joe Burrow was 20-of-31 with two sacks and an 85.0 rating. Chase Brown's 21 touches and Ja'Marr Chase's seven catches were the engine."
   ],
   "leftoverIssues": [
-    "score 10-9 is not the official final or an ESPN score-after ('10-9 game') [RESOLVED in-place: matchups[4].opponent now 'A team that just lost by a point at home'; see correctedSentences]",
-    "Chiefs Narrative fact-check left fragments after repair: fragment after repair ('corner sit')",
-    "replay not run"
+    "Chiefs Narrative fact-check repair left 2929 words; floor is 3000."
   ],
   "holdOnlySentinels": [],
-  "headlineOrLedeTouched": false,
-  "wordShortfall": 322,
+  "headlineOrLedeTouched": true,
+  "wordShortfall": 959,
   "holdAutomerge": true
 }
