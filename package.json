@@ -25,5 +25,8 @@
   },
   "allowScripts": {
     "hugo-bin@0.165.0": true
+  },
+  "overrides": {
+    "semver": "7.8.6"
   }
 }
