@@ -1004,6 +1004,385 @@ _ORPHAN_VERB = re.compile(
     r"\b(?:is|was|were|are|won|lost|had|has|scored|made|hit)\b",
     re.IGNORECASE,
 )
+# Finite-verb classes for _has_finite_verb (V2/V8). Distinct so each class
+# can be removed independently. Past participle "broken" is not simple past.
+# VERB_CLASS:irregular_past
+_FINITE_IRREGULAR_PAST = re.compile(
+    r"^(?:threw|ran|caught|took|beat|led|held|kept|fell|"
+    r"went|came|gave|got|left|found|broke|drove|built|"
+    r"won|lost|made|had|hit|did|was|were)$"
+)
+# VERB_CLASS:regular_ed
+# Stem of 4+ letters so "speed" / "need" do not count as past tense.
+_FINITE_REGULAR_ED = re.compile(r"^[a-z]{4,}ed$")
+# VERB_CLASS:present_s
+# Closed list: a generic [a-z]{3,}s match treats "pass"/"snaps" as verbs.
+_FINITE_PRESENT_S = re.compile(
+    r"^(?:throws|hits|runs|stops|drives|looks)$"
+)
+# VERB_CLASS:auxiliary
+_FINITE_AUX = re.compile(
+    r"^(?:is|was|were|are|has|had|did|does|"
+    r"will|would|can|could|should|must|may|might)$"
+)
+# VERB_CLASS:negated_contraction
+_FINITE_NEGATED = re.compile(
+    r"^(?:didn|wasn|weren|isn|aren|hasn|haven|hadn|"
+    r"can|couldn|won|wouldn|shouldn|doesn|don)['\u2019]t$"
+)
+_QUANTIFIER_MODIFIERS = frozenset(
+    {
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "one",
+        "big",
+        "late",
+        "key",
+        "early",
+        "quick",
+        "short",
+        "long",
+        "deep",
+        "heavy",
+        "third-down",
+        "fourth-down",
+        "red-zone",
+        "blitz",
+        "more",
+        "many",
+        "few",
+        "several",
+        "no",
+        "zero",
+        "all",
+        "both",
+        "some",
+        "any",
+    }
+)
+_SUBJECT_PRONOUNS = frozenset(
+    {"he", "she", "they", "it", "we", "i", "who", "that"}
+)
+_LEFT_COMPLEMENT = frozenset(
+    {
+        "the",
+        "a",
+        "an",
+        "his",
+        "her",
+        "their",
+        "its",
+        "our",
+        "with",
+        "after",
+        "before",
+        "early",
+        "late",
+        "for",
+        "on",
+        "in",
+        "to",
+        "from",
+        "at",
+        "by",
+        "practice",
+        "camp",
+        "game",
+        "field",
+        "pocket",
+    }
+)
+_ED_PREDECESSOR_BLOCK = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "as",
+        "plus",
+        "or",
+        "and",
+        "then",
+        "with",
+        "vs",
+        "versus",
+        "of",
+        "for",
+        "to",
+        "from",
+        "by",
+        "on",
+        "in",
+        "at",
+        "into",
+        "onto",
+        "over",
+        "under",
+        "after",
+        "before",
+        "than",
+        "but",
+        "if",
+        "when",
+        "while",
+        "via",
+        "per",
+        "like",
+        "unlike",
+        "including",
+        "this",
+        "that",
+        "these",
+        "those",
+        "its",
+        "his",
+        "her",
+        "their",
+        "our",
+    }
+)
+_INTRANSITIVE_ED = frozenset(
+    {
+        "started",
+        "exploded",
+        "returned",
+        "arrived",
+        "recovered",
+        "stayed",
+        "finished",
+        "sounded",
+        "downplayed",
+        "traveled",
+        "travelled",
+        "cashed",
+        "worked",
+        "played",
+        "rushed",
+        "scored",
+        "cleared",
+    }
+)
+_ADJECTIVE_ED = frozenset(
+    {
+        "unfinished",
+        "unrestricted",
+        "uncovered",
+        "injured",
+        "limited",
+        "expected",
+        "improved",
+        "contained",
+        "managed",
+        "scripted",
+        "simulated",
+        "designated",
+        "battered",
+        "loaded",
+        "thinned",
+        "implied",
+        "featured",
+        "extended",
+        "monitored",
+        "collected",
+        "allowed",
+        "missed",
+        "changed",
+        "signed",
+        "dropped",
+        "closed",
+        "identified",
+        "cleared",
+        "contained",
+    }
+)
+
+
+def _finite_tokens(sentence: str) -> list[tuple[str, bool]]:
+    """Whitespace tokens with wrapping punctuation stripped.
+
+    Second item is True when the raw token was parenthetical — those are
+    adjectives/asides, not finite verbs ("Patrick Mahomes (cleared)").
+    """
+    out: list[tuple[str, bool]] = []
+    for raw in (sentence or "").split():
+        parenthetical = raw.startswith("(") or raw.endswith(")")
+        tok = raw.strip(".,;:!?\"“”()[]")
+        if tok:
+            out.append((tok, parenthetical))
+    return out
+
+
+def _is_quantifier_modifier(token: str) -> bool:
+    low = (token or "").lower()
+    if not low:
+        return False
+    if low in _QUANTIFIER_MODIFIERS:
+        return True
+    if low.isdigit():
+        return True
+    return False
+
+
+def _is_title_case_token(token: str) -> bool:
+    if not token or not token[0].isalpha():
+        return False
+    return token[0].isupper() and token != token.upper()
+
+
+def _is_possessive_token(token: str) -> bool:
+    low = (token or "").lower()
+    return low.endswith("'s") or low.endswith("\u2019s")
+
+
+def _quantifier_blocks_verb(tokens: list[str], idx: int) -> bool:
+    """Rule B: reject a verb inside a quantifier/modifier-headed noun phrase."""
+    if idx < 1:
+        return True
+    if _is_quantifier_modifier(tokens[idx - 1]):
+        return True
+    # "Ten minutes left." / "Two timeouts left.": number + noun + terminal participle.
+    if (
+        idx == len(tokens) - 1
+        and len(tokens) >= 3
+        and _is_quantifier_modifier(tokens[0])
+    ):
+        return True
+    return False
+
+
+def _left_is_finite(tokens: list[str], idx: int) -> bool:
+    """'left' is a verb only with a verbal complement, not 'left tackle'."""
+    if idx >= len(tokens) - 1:
+        return False
+    nxt = tokens[idx + 1]
+    if _is_title_case_token(nxt):
+        return True
+    return nxt.lower() in _LEFT_COMPLEMENT
+
+
+def _regular_ed_is_finite(tokens: list[str], idx: int, tok: str) -> bool:
+    """Drop adjective participles: det/prep + -ed, possessive-N + -ed, 2-word heading -ed."""
+    if tok in _ADJECTIVE_ED:
+        # Still a verb with a verbal complement ("Sneed forced a fumble." uses
+        # forced, not this list; "Takeaways covered it." is covered.)
+        nxt = tokens[idx + 1] if idx < len(tokens) - 1 else ""
+        nxt_low = nxt.lower()
+        verbal_follow = nxt_low in {
+            "the",
+            "a",
+            "an",
+            "it",
+            "them",
+            "him",
+            "her",
+            "his",
+            "their",
+            "for",
+            "with",
+            "from",
+            "on",
+            "in",
+            "at",
+            "by",
+            "after",
+            "before",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "one",
+        }
+        if not verbal_follow:
+            return False
+    prev = tokens[idx - 1]
+    if _is_possessive_token(prev):
+        return False
+    if not prev[0].isalpha():
+        return False
+    if prev.lower().strip(",") in _ED_PREDECESSOR_BLOCK:
+        return False
+    if idx == len(tokens) - 1:
+        if len(tokens) <= 2 and tok not in _INTRANSITIVE_ED:
+            return False
+        if not _is_title_case_token(prev) and tok not in _INTRANSITIVE_ED:
+            return False
+    return True
+
+
+def _present_s_has_subject(tokens: list[str], idx: int) -> bool:
+    """Rule C extra: present -s needs a Title-Case or pronoun subject, not 'rhythm throws'."""
+    prev = tokens[idx - 1]
+    if prev.lower() in _SUBJECT_PRONOUNS:
+        return True
+    return _is_title_case_token(prev)
+
+
+def _has_finite_verb(sentence: str) -> bool:
+    """True when a lowercase finite verb sits at token index >= 1.
+
+    Rule A: candidate is all-lowercase and not sentence-initial (a subject
+    token precedes it). Title-Case names and heading leftovers fail this.
+    Rule B: a quantifier/modifier before the candidate (or a number-headed
+    noun phrase with a terminal participle) is an adjective/NP, not a verb.
+    Rule C: present -s homographs also need a following complement and a
+    real subject (Title-Case or pronoun), not a lowercase noun.
+    Historical `_ORPHAN_VERB` hits still count so this helper cannot add
+    flags relative to the pre-#499 IGNORECASE list (V7).
+    """
+    tagged = _finite_tokens(sentence)
+    tokens = [tok for tok, _paren in tagged]
+    paren = [paren for _tok, paren in tagged]
+    for idx, tok in enumerate(tokens):
+        if idx < 1:
+            continue
+        if paren[idx]:
+            continue
+        if not tok or tok != tok.lower():
+            continue
+        if not tok[0].isalpha():
+            continue
+        is_aux = bool(_FINITE_AUX.fullmatch(tok))
+        is_neg = bool(_FINITE_NEGATED.fullmatch(tok))
+        if not is_aux and not is_neg and _quantifier_blocks_verb(tokens, idx):
+            continue
+        if tok == "left":
+            if _left_is_finite(tokens, idx):
+                return True
+            continue
+        if tok == "took" and idx == len(tokens) - 1:
+            continue
+        if _FINITE_IRREGULAR_PAST.fullmatch(tok):
+            return True
+        if _FINITE_REGULAR_ED.fullmatch(tok) and _regular_ed_is_finite(
+            tokens, idx, tok
+        ):
+            return True
+        if is_aux or is_neg:
+            return True
+        # Rule C: present -s must be non-final with a real subject.
+        nxt_low = tokens[idx + 1].lower() if idx < len(tokens) - 1 else ""
+        if nxt_low in {"and", "or", "but"}:
+            continue
+        if (
+            idx < len(tokens) - 1
+            and _FINITE_PRESENT_S.fullmatch(tok)
+            and _present_s_has_subject(tokens, idx)
+        ):
+            return True
+    return bool(_ORPHAN_VERB.search(sentence))
+
+
 _CLOCK_SNIPPET = re.compile(r"^\d{1,2}:\d{2}$")
 # Historical salvage cap. Drop-pass publish is gated by leftover errors
 # and OFFLINE_WORD_FLOOR, not by how many sentences were removed.
@@ -1014,12 +1393,12 @@ _MAX_REPAIR_DROPS = MAX_REPAIR_DROPS
 # A8/A10: ceiling 8. Nine drops is the N+1 hold. Body drops at or under
 # the ceiling ship when the remainder is clean (K3 relaxed).
 HOLD_REPAIR_DROPS = 8
-PUBLISH_WORD_FLOOR = 3900
+PUBLISH_WORD_FLOOR = config.PUBLISH_WORD_FLOOR
 # A12: 85% of 3900. Applies only to drop-reduced editions whose
 # dangling-reference check and C1-C4 leftovers are clean.
 DROP_REDUCED_WORD_FLOOR = 3315
-DROPS_ISSUE_LABEL = "narrative-drops"
-DROPS_ISSUE_TITLE_PREFIX = "Chiefs Narrative dropped lines:"
+DROPS_ISSUE_LABEL = config.DROPS_ISSUE_LABEL
+DROPS_ISSUE_TITLE_PREFIX = config.DROPS_ISSUE_TITLE_PREFIX
 # J1: hold-only sentinels are flagged by code, not by matching their text.
 HOLD_ONLY_SALVAGE_NOISY = "SALVAGE_NOISY"
 HOLD_ONLY_SALVAGE_WOULD_DROP = "SALVAGE_WOULD_DROP"
@@ -9023,7 +9402,7 @@ def _orphan_issue(sentence: str) -> str | None:
         return f"orphan opener after repair ({sentence!r})"
     if _DANGLING_NAME.match(sentence):
         return f"dangling name after repair ({sentence!r})"
-    if len(words) <= 4 and not _ORPHAN_VERB.search(sentence):
+    if len(words) <= 4 and not _has_finite_verb(sentence):
         return f"fragment after repair ({sentence!r})"
     return None
 
@@ -9280,7 +9659,7 @@ def _is_heading_leftover(sentence: str) -> bool:
     words = (sentence or "").split()
     if not words:
         return True
-    return len(words) <= 4 and not _ORPHAN_VERB.search(sentence)
+    return len(words) <= 4 and not _has_finite_verb(sentence)
 
 
 def _card_body_sentences(card: dict) -> list[str]:

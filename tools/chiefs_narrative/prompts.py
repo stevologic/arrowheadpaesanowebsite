@@ -529,11 +529,22 @@ def _concept_menu() -> str:
     return "\n".join(lines)
 
 
-def _schema_hint(phase: dict, record: str = "") -> str:
+def _schema_hint(phase: dict, record: str = "", is_game_day: bool = False) -> str:
     record_hint = (
         record
         or "current slate W-L from completed regular-season games — never last season"
     )
+    if is_game_day:
+        analysis_hint = [
+            "brief last-game context under the 120-word cap; shift depth to "
+            "gamePlan, matchups, storyline, and xsandos — not a film-room minimum"
+        ]
+        takeaway_body = "brief takeaways that fit the 120-word last-game cap"
+    else:
+        analysis_hint = [
+            "4-5 film-room paragraphs of analysis — not a box-score recitation"
+        ]
+        takeaway_body = "4-5 takeaways, 3-4 sentences each"
     return json.dumps(
         {
             "edition": "omit — the desk writes the edition header",
@@ -548,7 +559,9 @@ def _schema_hint(phase: dict, record: str = "") -> str:
             ],
             "storyline": {
                 "lede": "the evolving story, one strong paragraph",
-                "body": ["2-4 more paragraphs building the arc, looking ahead"],
+                "body": [
+                    "4-5 substantive paragraphs (~100-130 words each) building the arc, looking ahead"
+                ],
             },
             "lastGameReview": {
                 "opponent": "last opponent",
@@ -556,15 +569,13 @@ def _schema_hint(phase: dict, record: str = "") -> str:
                 "result": "W | L | T",
                 "score": "KC 24–17",
                 "lede": "one-paragraph recap of what actually happened",
-                "analysis": [
-                    "2-4 paragraphs of film-room analysis — not a box-score recitation"
-                ],
-                "takeaways": [{"title": "takeaway", "body": "2-3 sentences"}],
+                "analysis": analysis_hint,
+                "takeaways": [{"title": "takeaway", "body": takeaway_body}],
                 "whatWorked": ["concrete things that held up"],
                 "whatDidnt": ["concrete things that broke or lagged"],
             },
             "currentState": {
-                "lede": "where the Chiefs are right now after that result",
+                "lede": "where the Chiefs are right now after that result — 3-4 substantive paragraphs across this section",
                 "record": "current relevant record",
                 "workOn": [
                     {"title": "fix or install", "body": "why it matters this week"}
@@ -576,11 +587,11 @@ def _schema_hint(phase: dict, record: str = "") -> str:
             "gamePlan": {
                 "opponent": "next opponent",
                 "lede": "the assignment and the stakes",
-                "howTheyMatch": "how the two teams match up — styles, personnel, leverage",
+                "howTheyMatch": "how the two teams match up — styles, personnel, leverage — fuller howTheyMatch",
                 "keys": [
                     {"title": "game-plan key", "body": "how KC attacks or takes it away"}
                 ],
-                "script": ["3-6 concrete calls / adjustments for next Sunday"],
+                "script": ["5-6 items, 2-3 sentences each — concrete calls / adjustments for next Sunday"],
             },
             "nextGame": {
                 "label": "Week N · Day Mon DD",
@@ -590,7 +601,7 @@ def _schema_hint(phase: dict, record: str = "") -> str:
                 "note": "one line of stakes",
             },
             "spotlight": [
-                {"tag": "short label", "title": "storyline title", "body": "2-3 sentences"}
+                {"tag": "short label", "title": "storyline title", "body": "5-6 items, 3-4 sentences each"}
             ],
             "matchups": [
                 {
@@ -598,7 +609,7 @@ def _schema_hint(phase: dict, record: str = "") -> str:
                     "chiefs": "KC side",
                     "opponent": "opp side",
                     "edge": "KC | OPP | PUSH",
-                    "note": "why",
+                    "note": "5-6 matchups, 3-4 sentences per note",
                     "chiefsStat": "optional exact sourced stat, else empty",
                     "opponentStat": "optional exact sourced stat, else empty",
                     "statSource": "provided source URL for both stats, else empty",
@@ -612,20 +623,20 @@ def _schema_hint(phase: dict, record: str = "") -> str:
                     "concept": "one allowed concept key — each of the 6 cards uses a different key",
                     "why": "why this call wins NOW — tie it to named players, current "
                            "injuries/availability, personnel battles, and the matchup "
-                           "edges in this edition",
+                           "edges in this edition — 3-4 sentences",
                     "coaching": "the film-room coaching point, specific to the players "
-                                "who will execute it",
+                                "who will execute it — 3-4 sentences",
                     "labels": {"x": "route", "z": "route", "te": "route"},
                     "playmakers": [{"name":"verified player", "role":"proposed schematic role"}],
                 }
             ],
-            "coaching": [{"topic": "coaching matchup/staff note", "detail": "1-2 sentences"}],
+            "coaching": [{"topic": "coaching matchup/staff note", "detail": "3-4 sentences"}],
             "injuries": [
                 {"player": "name", "status": "e.g. PUP/Questionable/Out", "note": "context", "source": "publisher"}
             ],
-            "personnel": [{"move": "roster move/battle", "detail": "1-2 sentences", "players":["verified full player name"]}],
-            "strategies": ["3-6 concrete strategies KC could deploy"],
-            "debates": ["3-5 fan/viewer debate questions"],
+            "personnel": [{"move": "roster move/battle", "detail": "3-4 sentences", "players":["verified full player name"]}],
+            "strategies": ["5-6 items, 2-3 sentences each"],
+            "debates": ["5-6 items, 2-3 sentences each"],
             "runOfShow": [],
             "sources": [
                 {"title": "headline", "publisher": "name", "url": "url", "note": "why it matters"}
@@ -723,18 +734,28 @@ def _prior_titles_block(prior_editions: list[dict] | None) -> str:
     return "\n".join(lines)
 
 
-def preview_guidance(phase: dict, next_games: list[dict], now=None) -> str:
-    """Shift space toward the approaching game without changing phase detection."""
+def _hours_until_kickoff(phase: dict, next_games: list[dict], now=None) -> float | None:
+    """Hours from `now` to the next-game kickoff, or None when unknown."""
     now = now or datetime.now(timezone.utc)
-    game = phase.get("nextGame") or next(iter(next_games), {})
-    hours = None
+    game = phase.get("nextGame") or next(iter(next_games or []), {})
     try:
         kickoff = datetime.fromisoformat(str(game.get("date", "")).replace("Z", "+00:00"))
         if kickoff.tzinfo is not None:
-            hours = (kickoff - now).total_seconds() / 3600
+            return (kickoff - now).total_seconds() / 3600
     except (ValueError, TypeError):
-        pass
-    if hours is not None and 0 <= hours <= 24:
+        return None
+    return None
+
+
+def is_game_day_preview(phase: dict, next_games: list[dict], now=None) -> bool:
+    """True when kickoff is in [0, 24] hours, inclusive of the exact 24h boundary."""
+    hours = _hours_until_kickoff(phase, next_games, now=now)
+    return hours is not None and 0 <= hours <= 24
+
+
+def preview_guidance(phase: dict, next_games: list[dict], now=None) -> str:
+    """Shift space toward the approaching game without changing phase detection."""
+    if is_game_day_preview(phase, next_games, now=now):
         return ("GAME-DAY PREVIEW: lead with the upcoming opponent, verified availability, "
                 "matchup keys and what to watch. Devote at least three quarters of the analysis "
                 "to the current/upcoming game. Limit last-game context to at most 120 words; "
@@ -750,6 +771,7 @@ def build_user_prompt(
     phase: dict,
     next_games: list[dict],
     prior_editions: list[dict] | None = None,
+    now=None,
 ) -> str:
     team = config.TEAM
     slate_record = phase_mod.current_record(signals.get("schedule") or [], phase)
@@ -791,8 +813,10 @@ def build_user_prompt(
         "proved, what still needs answering, and how the pieces point toward the opener.",
     }.get(phase.get("type"), "Advance the Chiefs story and look ahead.")
 
+    game_day = False
     if str(phase.get("mode") or "").lower() == "preview":
-        guidance = preview_guidance(phase, next_games)
+        game_day = is_game_day_preview(phase, next_games, now=now)
+        guidance = preview_guidance(phase, next_games, now=now)
     chunks = [
         facts,
         phase_line,
@@ -809,7 +833,9 @@ def build_user_prompt(
             _news_brief(signals.get("news", [])),
             _concept_menu(),
             "Return JSON with EXACTLY these keys (values are hints, replace them):\n"
-            + _schema_hint(phase, slate_record),
+            + _schema_hint(phase, slate_record, is_game_day=game_day),
+            "LENGTH TARGET: 4,200–4,800 prose words before drops, comfortably "
+            "above the 3,900-word publish floor.\n"
             "KICKOFF FACT: every game line includes its official America/Chicago "
             "kickoff (e.g. 'Sun Oct 4, 3:25 PM CT') and a KICKOFF WINDOW part of "
             "day. Use only that supplied string for the window.\n"
@@ -822,8 +848,8 @@ def build_user_prompt(
             "and availability, personnel/camp battles, coaching tendencies, and "
             "the strengths and weaknesses driving your matchup edges — and name "
             "the specific players or coaches involved. No generic filler that "
-            "could run any week. 4-6 matchups. "
-            "5-8 spotlight/strategies/debates. Every injuries[].source and every "
+            "could run any week. 5-6 matchups. "
+            "5-6 spotlight/strategies/debates. Every injuries[].source and every "
             "sources[] entry must correspond to a provided news item or be omitted. "
             "Do not invent or include X/Twitter status URLs — the desk "
             "attaches official embeds and locker-room posts after oEmbed "

@@ -12094,7 +12094,7 @@ class FactCheck(unittest.TestCase):
             "matchups": [
                 {
                     "unit": "Spagnuolo vs. Kubiak / Bowers",
-                    "note": drop + " Miami converted 8-of-16.",
+                    "note": drop + " Third down blitz.",
                 }
             ],
             "xsandos": [
@@ -12132,7 +12132,7 @@ class FactCheck(unittest.TestCase):
         matchups = repaired.get("matchups") or []
         self.assertFalse(
             any(
-                "8-of-16" in str((card or {}).get("note") or "")
+                "Third down blitz" in str((card or {}).get("note") or "")
                 for card in matchups
             ),
             matchups,

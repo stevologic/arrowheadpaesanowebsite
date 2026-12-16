@@ -23,6 +23,12 @@ REPAIR_JSON = DATA_DIR / "narrative_repair.json"
 
 SCHEMA_VERSION = 1
 
+# Tracking-issue + publish-floor constants shared with drop_issues (stdlib-only)
+# and re-exported from facts so facts.X is config.X.
+DROPS_ISSUE_LABEL = "narrative-drops"
+DROPS_ISSUE_TITLE_PREFIX = "Chiefs Narrative dropped lines:"
+PUBLISH_WORD_FLOOR = 3900
+
 # ---------------------------------------------------------------------------
 # Team facts (stable across a season; safe defaults for the writer to lean on)
 # ---------------------------------------------------------------------------
