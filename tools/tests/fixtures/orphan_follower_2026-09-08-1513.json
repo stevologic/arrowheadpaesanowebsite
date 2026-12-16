@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-08T15:13:41+00:00",
+  "generator": "grok:grok-4.6",
+  "phase": {
+    "type": "regular",
+    "label": "Week 1",
+    "week": 1,
+    "mode": "preview"
+  },
+  "edition": "2026 Week 1 Preview",
+  "record": "6-11",
+  "headline": "21 first downs, three kicks, and a Monday night that resets the 6-11 tape",
+  "dek": "Kansas City’s preseason finale was a 353-yard control game that never found the paint; now Mahomes and a rebuilt staff open the real season against Sean Payton at Arrowhead.",
+  "videoHook": "They ran it for 155, they sat on the ball for 33 minutes, and they still walked off in a 9-9 tie. That was the last dress rehearsal. Denver is real, Payton is on the other sideline, and the red zone is the whole show.",
+  "theEdge": "National writers parked Kansas City in the middle of the pack, but the opener is still theirs to lose if the red-zone finishing from the Seattle tape carries into Monday night.",
+  "storyline": {
+    "lede": "The 2025 hangover is still the number on the wall — 6-11 — but the last tape Kansas City put on the field was a possession identity that refused to pay off. Against Seattle they stacked 21 first downs, 353 yards, and 33:12 of clock, then settled for Harrison Butker from 28, 24, and 19. That box score is the entire offseason argument in one night: Eric Bieniemy’s downhill stuff is back on the grass, and the finishing is not. Monday night against Denver is the first snap that will actually be remembered.",
+    "body": [
+      "Andy Reid did not spend the spring reuniting with Bieniemy so the offense could live on field goals. Travis Kelce has already made the point that the coordinator reunion matters to how this room works, and the Seattle finale was the first clean look at the identity: under-center runs, third-down conversion (9-of-17), and a clock that never came back to the visitors. The problem is the last 20 yards. Three red-zone trips, three Butker makes, zero touchdowns. Sean Payton will not leave the extra point on the board the way Seattle did.",
+      "The market is treating Arrowhead like Arrowhead. ESPN FPI has Kansas City at 58.5 percent, DraftKings has them -3 with a 43.5 total, and the building still does the rest on a national ESPN window. That is not a Super Bowl price — Polymarket has the Chiefs at 6.2 percent to win the 2027 title and 10.5 percent to take the AFC — and it should not be read as one. National power rankings have them in the middle of the pack, NFL.com at 14, which is exactly where a 6-11 tape plus a run-heavy preseason close should live.",
+      "What has to change by kickoff is not the clock. It is the paint. Brett Veach’s tackle room is still a live argument, Josh Simmons is still a cloud, and the wideout market is not about to be solved by a name that does not fit. Spagnuolo’s defense, freshly topped up with two waiver claims, has to be the adult in the room while Mahomes ramps off leg surgery Payton himself does not expect to limit him. Win the trenches, finish the possessions, and Week 1 is a statement. Kick another three field goals, and the 6-11 hangover still owns the night."
+    ]
+  },
+  "lastGameReview": {
+    "opponent": "Seattle Seahawks",
+    "label": "Pre Week 4 · Sat Aug 29",
+    "result": "T",
+    "score": "KC 9-9",
+    "lede": "Kansas City closed the preseason at Arrowhead in a 9-9 draw that looked like a win everywhere except the scoreboard. The Chiefs out-gained Seattle 353-266, ran it 155-54, converted 9-of-17 third downs, and held the ball for 33:12, then walked off with three Harrison Butker field goals and one turnover. Seattle’s only touchdown was a 4-yard Jalen Milroe toss to Nick Vannett in the third; the PAT failed, which is the only reason this game stayed tied.",
+    "analysis": [
+      "The tape is a Bieniemy tape. First downs (21 to 13) and rushing yards (155 to 54) are not accidents; they are under-center zone, extra hats in the box, and a backfield that kept the chains moving. Brashard Smith’s 16 carries for 72 yards were the featured look, not a changeup, and the offense never had to abandon it. When you sit on the ball for 33 minutes against a preseason defense, you are telling the building what next month is supposed to look like.",
+      "The finishing is the indictment. Butker from 28, 24, and 19 means Kansas City repeatedly got into scoring range and could not punch it. That is not a special-teams story. That is a red-zone sequencing story: too many early downs that did not threaten the goal line, too little play-action leverage once Seattle sat on the run, and a passing game that topped out at Garrett Nussmeier’s 22-of-34 for 198 with an interception. Andrew Armstrong’s 5-for-54 was the only receiver who consistently won, which is not a Week 1 answer against Payton.",
+      "Defensively, Steve Spagnuolo’s group did what a preseason close is supposed to do. Seattle managed 13 first downs and 4-of-11 on third down, the run game was dead at 54 yards, and R. Mason Thomas came off the edge for a sack. The Milroe-to-Vannett score is the clip that will bother the room — a short-yardage leak in the red area, not a structural collapse. Give Seattle credit for the 46-yard Jason Myers opener and for stealing a touchdown when Kansas City could not. The PAT miss is luck. The 9-9 is earned on both sides of the finishing problem.",
+      "Context matters: this was the fourth preseason game, Nussmeier was the quarterback of record, and you do not overfit a finale to Mahomes. What you can take is the identity. If Bieniemy is going to be the coordinator again, this is the contract — run it, convert third down, own the clock — and the fine print is that none of it counts until somebody scores a touchdown."
+    ],
+    "takeaways": [
+      {
+        "title": "The run game is a real install, not a camp slogan",
+        "body": "155 rushing yards and 21 first downs against Seattle are the cleanest evidence yet that Bieniemy’s downhill identity survived the spring. Smith’s 16-for-72 was volume, not a cameo, and the 33:12 possession time is what Reid will want to live in against Denver."
+      },
+      {
+        "title": "Red-zone offense is still a field-goal factory",
+        "body": "Three Butker makes from inside 30 and zero touchdowns is the whole problem. Payton’s Broncos will not miss the extra point and will not let Kansas City keep settling. If the same sequencing shows up Monday, a 9-9 tape becomes a loss."
+      },
+      {
+        "title": "The defense can travel if the offense stops leaking points",
+        "body": "Seattle’s 266 yards, 54 on the ground, and 4-of-11 on third down is a Spagnuolo close. Thomas’s sack is a nice clip. The assignment now is to do it against a Payton script, not a preseason backup drive."
+      }
+    ],
+    "whatWorked": [
+      "Under-center run game: 155 rushing yards, Smith as the featured back",
+      "Third-down offense: 9-of-17 kept the chains and the clock",
+      "Time of possession: 33:12 to 26:48, 21 first downs to 13",
+      "Spagnuolo’s run fit: Seattle stuck on 54 rushing yards and 4-of-11 third downs",
+      "R. Mason Thomas as an edge answer (1 sack)"
+    ],
+    "whatDidnt": [
+      "Red-zone finishing: three trips, three field goals, no touchdowns",
+      "Explosive passing: Nussmeier’s 198 yards came without a score and with an interception",
+      "Receiver depth behind Armstrong’s 5-for-54",
+      "The one short-yardage leak that became Milroe-to-Vannett",
+      "Turning a 353-yard night into more than 9 points"
+    ]
+  },
+  "currentState": {
+    "lede": "Kansas City is a 6-11 team with a new-old offensive coordinator, a quarterback coming off leg surgery, a tackle room that still makes people nervous, and a preseason close that proved the clock can be won without the game being won. Week 1 is not a referendum on the next decade of Arrowhead. It is a test of whether Bieniemy’s identity actually scores.",
+    "record": "6-11",
+    "workOn": [
+      {
+        "title": "Red-zone sequencing, not just red-zone volume",
+        "body": "The Seattle tape got them to the 10-yard line and then went small. Against Payton, early-down play-action, tight end leverage, and a designed quarterback movement have to replace the three-kicks plan or the -3 number is a trap."
+      },
+      {
+        "title": "Tackle protection that does not need Mahomes to scramble for his life",
+        "body": "Josh Simmons is still a cloud, and the Veach tackle bet is the offseason argument that will not die. Screens, boots, and a committed run game are the schematic answers if the edges are still a work in progress Monday."
+      },
+      {
+        "title": "A defined wideout hierarchy that is not a free-agent rumor",
+        "body": "Darius Slayton is not the answer to the receiver problem, and Armstrong’s 54-yard preseason night is a clip, not a WR1. Kelce and the run game have to carry the open until somebody else wins."
+      },
+      {
+        "title": "Spagnuolo’s first-15 answers to a Payton script",
+        "body": "Two waiver additions on defense are depth, not a scheme change. The staff has to decide which simulated pressures they will actually call on early downs versus a coordinator who lives to punish the first look."
+      }
+    ],
+    "thinkAbout": [
+      {
+        "title": "How limited is Mahomes, really?",
+        "body": "Sean Payton is on record that he does not expect Mahomes to be limited after the offseason leg surgery. That is an opponent’s scouting report, not a medical. Reid’s call sheet should still protect the first 20 snaps with under-center runs and movement throws."
+      },
+      {
+        "title": "Is the offensive line actually 23rd, or is that tape from last year?",
+        "body": "ESPN’s ranking of the line as 23rd is the national view of a 6-11 season. The Seattle run tape and the local pushback say the interior can move people. Monday night is the first snap that settles the argument."
+      },
+      {
+        "title": "Which side of the ball is allowed to rank higher in 2026?",
+        "body": "The building is already debating whether the Bieniemy offense or the Spagnuolo defense will be the better unit. The honest answer after 9-9 is that the defense is closer to finished and the offense is the one with the scoring debt."
+      },
+      {
+        "title": "How much of Arrowhead’s edge is still real?",
+        "body": "The countdown to the last games in this building is on, with roughly 40 remaining before the Kansas move. That is atmosphere, not a coverage. It still matters on ESPN in Week 1, and it will not cover a red-zone drought."
+      }
+    ]
+  },
+  "gamePlan": {
+    "opponent": "Denver Broncos",
+    "lede": "Monday night at Arrowhead is an AFC West opener on ESPN, a 7:15 window, and the first real snap of the Bieniemy-Mahomes pairing against Sean Payton. Kansas City is a short home favorite. The assignment is to make the Seattle clock look like a plan instead of a preseason curiosity.",
+    "howTheyMatch": "This is a coordinator game before it is a star game. Payton will script the first 15 and hunt the first coverage he does not like. Reid and Bieniemy will try to take the air out of that script with under-center zone, play-action boots, and Kelce on early downs. Both quarterbacks are coming off leg surgery; Payton does not expect Mahomes to be limited, which means Denver will not play him as a statue. Kansas City’s leverage is the run tape (155 yards, 33 minutes) and home field. Denver’s leverage is Kansas City’s red-zone finishing and a tackle room that is still a live question. Do not give Payton cheap early-down explosives and do not let this become a track meet at 43.5.",
+    "keys": [
+      {
+        "title": "Establish inside zone on first down so the boot is a threat, not a tell",
+        "body": "If Denver can sit on play-action because the run is a suggestion, Mahomes is throwing from a well. Smith and the under-center looks have to win the first two series the way they won the Seattle clock."
+      },
+      {
+        "title": "Make Kelce the red-zone answer, not Butker",
+        "body": "Three field goals against Seattle is the clip Payton will show. Mesh, glance, and tight end leverage inside the 15 have to replace the kick. If Kelce is covered, the back has to be a checkdown that still scores."
+      },
+      {
+        "title": "Do not let Payton’s first script get the crowd out of it",
+        "body": "Spagnuolo should open in a two-deep shell, then mix the simulated pressure on second-and-medium. The waiver additions are extra bodies. The plan is still disguise, not blitzing the building empty."
+      },
+      {
+        "title": "Protect the edges without asking Mahomes to be 2018",
+        "body": "Simmons uncertainty and the tackle bet mean the call sheet needs screens, sprints, and a running back who can pick up the first rusher. If the pocket collapses, the 3-point number evaporates."
+      }
+    ],
+    "script": [
+      "Open in 12 personnel, under-center inside zone to the closed side — test Denver’s first-down fit and get Smith the same volume look he had against Seattle.",
+      "Second series: play-action boot off the zone look, Mahomes on the move, Kelce as the first read in the flat-to-intermediate window.",
+      "Third-and-5 or shorter: mesh with Kelce as the primary rub, Armstrong or the Z as the corner/sit, back as the outlet. Do not live on isolations.",
+      "If Denver pins its ears back, spacing screen to the running back — let the line get to the second level instead of asking the tackles to hold a four-man rush for 3.2 seconds.",
+      "Defensively, first series in a Cover-2 shell. Take away the deep shot Payton wants to script and rally to the checkdown.",
+      "On the first second-and-medium, zone-blitz: show five, drop a lineman, bring a linebacker. Make Payton’s protection slide the wrong way before he can get to the shot play."
+    ]
+  },
+  "nextGame": {
+    "id": "",
+    "label": "Week 1 · Mon Sep 14",
+    "opponent": "Denver Broncos",
+    "at": "GEHA Field at Arrowhead Stadium",
+    "tv": "ESPN",
+    "note": "AFC West opener on Monday Night Football — short home favorite, first real snap of the Bieniemy-Mahomes year."
+  },
+  "markets": {
+    "game": {
+      "opponent": "Denver Broncos",
+      "label": "Mon, Sep 14 · 7:15 PM CT",
+      "homeAway": "home",
+      "kcWin": 58.5,
+      "spreadDetail": "KC -3",
+      "overUnder": 43.5,
+      "source": "ESPN FPI game projection",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401872931"
+    },
+    "model": {
+      "kcWin": 58.5,
+      "oppWin": 41.2,
+      "label": "ESPN FPI game projection",
+      "source": "ESPN FPI",
+      "url": "https://www.espn.com/nfl/fpi"
+    },
+    "vegas": {
+      "provider": "Draft Kings",
+      "spreadDetail": "KC -3",
+      "overUnder": 43.5,
+      "homeMoneyline": -148.0,
+      "awayMoneyline": 124.0,
+      "source": "ESPN / Draft Kings",
+      "url": "https://www.espn.com/nfl/lines"
+    },
+    "consensus": null,
+    "futures": [
+      {
+        "label": "Pro Football: 2027 Champion",
+        "chiefsPct": 6.2,
+        "source": "Polymarket",
+        "url": "https://polymarket.com/event/pro-football-2027-champion-20260729185915366"
+      },
+      {
+        "label": "Pro Football: 2027 AFC Champion",
+        "chiefsPct": 10.5,
+        "source": "Polymarket",
+        "url": "https://polymarket.com/event/pro-football-2027-afc-champion"
+      }
+    ]
+  },
+  "spotlight": [
+    {
+      "tag": "Coordinator",
+      "title": "Bieniemy is back. The red zone has to prove it.",
+      "body": "Kelce has already explained why the reunion matters to this offense. The Seattle tape gave him the clock and the run game. Monday is the first night the reunion is judged on touchdowns instead of first downs."
+    },
+    {
+      "tag": "QB",
+      "title": "Payton does not expect Mahomes to be limited. Plan like he might be anyway.",
+      "body": "Both quarterbacks are coming off offseason leg surgery. Payton’s public read is that Mahomes will not be limited. Reid should still script movement throws and under-center runs until the first drive proves the legs are live."
+    },
+    {
+      "tag": "O-line",
+      "title": "The 23rd ranking vs. the 155-yard tape",
+      "body": "ESPN parked the Chiefs offensive line 23rd. The local counter is that the ranking is selling last year’s tape. Simmons’ status is the swing vote. If the edges hold, the run identity is real. If they do not, Veach’s tackle bet is the story of the night."
+    },
+    {
+      "tag": "WR",
+      "title": "Slayton is not the fix",
+      "body": "The receiver need is real and the free-agent board had a name. The marriage with Darius Slayton does not fit what this offense wants. Until somebody else wins, Kelce, the backs, and play-action have to be the passing game."
+    },
+    {
+      "tag": "Front office",
+      "title": "Two waiver bodies and a still-open tackle argument",
+      "body": "Kansas City claimed two defensive players on waivers and quietly restored some of the roster margin it lost this offseason. That is depth for Spagnuolo. It does not answer the edges on offense."
+    },
+    {
+      "tag": "Building",
+      "title": "The clock on Arrowhead is already running",
+      "body": "There are roughly 40 games left in this stadium before the Kansas move. Monday night is one of them. Atmosphere is not a coverage, but it is still a real edge on ESPN if the offense does not waste it."
+    }
+  ],
+  "matchups": [
+    {
+      "unit": "Chiefs run game vs. Broncos front",
+      "chiefs": "Bieniemy under-center zone, Brashard Smith volume",
+      "opponent": "Payton’s first-down fit and extra hats",
+      "edge": "KC",
+      "note": "The 155-yard, 21-first-down Seattle tape is the cleanest evidence Kansas City has. Denver will be stouter than a preseason close, but the identity is real enough to be the opening bet."
+    },
+    {
+      "unit": "Mahomes (off the boot) vs. Payton’s rush lanes",
+      "chiefs": "Play-action movement, Kelce in the flat",
+      "opponent": "Disciplined backside contain",
+      "edge": "PUSH",
+      "note": "Payton does not expect Mahomes to be limited, so Denver will not treat him as a statue. If the run is real, the boot is money. If the run is a suggestion, Mahomes is throwing into a well."
+    },
+    {
+      "unit": "Chiefs offensive tackles vs. Broncos pass rush",
+      "chiefs": "Simmons cloud, Veach’s offseason bet",
+      "opponent": "Payton’s timed upfield rush",
+      "edge": "OPP",
+      "note": "The tackle room is the live argument of the summer. Screens, boots, and a committed run game are the schematic patch. If Kansas City has to drop back and pick it up, the -3 is in trouble."
+    },
+    {
+      "unit": "Spagnuolo coverage vs. Payton script",
+      "chiefs": "Cover-2 openers, simulated pressure on second down",
+      "opponent": "Payton’s first 15 and play-action shots",
+      "edge": "PUSH",
+      "note": "This is the chess match. Spagnuolo will try to take away the deep ball and steal a negative down. Payton will hunt the first disguise he does not like. Neither side has earned an edge on one preseason tape."
+    },
+    {
+      "unit": "Red-zone offense vs. red-zone defense",
+      "chiefs": "Three Butker kicks, no TDs vs. Seattle",
+      "opponent": "Payton’s red-area rules, no missed PATs this time",
+      "edge": "OPP",
+      "note": "Kansas City’s last game produced 353 yards and 9 points. That is the matchup Denver wants. Kelce has to be the closer or the clock advantage dies at the 10-yard line."
+    },
+    {
+      "unit": "Clock / third down",
+      "chiefs": "9-of-17, 33:12 possession",
+      "opponent": "Payton’s ability to steal short fields",
+      "edge": "KC",
+      "note": "If the Chiefs convert early downs the way they did against Seattle, they can keep Mahomes on schedule and keep Payton’s script on the sideline. That is the whole home-favorite case."
+    }
+  ],
+  "xsandos": [
+    {
+      "title": "Under-center inside zone, closed side",
+      "situation": "1st-and-10, opening script vs. Denver — 12 personnel, Arrowhead, ESPN",
+      "concept": "inside_zone",
+      "why": "The Seattle finale was 155 rushing yards, 21 first downs, and 33:12 of clock with Brashard Smith on 16 carries. That is the identity Bieniemy brought back, and it is the only way to make Payton defend the boot later. Kansas City cannot open in empty and ask a cloudy tackle room to pass-protect Mahomes off leg surgery.",
+      "coaching": "Reid and Bieniemy: zone steps, one cut, do not bounce it into Simmons’ edge if that side is the question. Smith has to press the line of scrimmage and trust the double. If the first two plays gain 4 and 5, the entire Payton script slows down.",
+      "labels": {
+        "x": "crack / stalk",
+        "z": "cut off backside LB",
+        "te": "down block to backer"
+      },
+      "diagram": "images/narrative/2026-09-08-1513/xo-inside_zone.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Play-action boot off the zone look",
+      "situation": "2nd-and-6 after a real run, early series vs. Payton’s contain",
+      "concept": "play_action_boot",
+      "why": "Payton has already said he does not expect Mahomes to be limited, which means Denver will respect the keep. Selling the same under-center zone that just gained yards puts Mahomes on the perimeter with easy reads and keeps the tackles from having to hold a four-man rush. Kelce in the flat is the answer to the red-zone debt from the 9-9 tape.",
+      "coaching": "Mahomes: sell the handoff, do not peek the rush, throw on time to Kelce or the crossing intermediate. Bieniemy has to call this off a gain, not a 2nd-and-11, or Payton’s backside end will sit on it.",
+      "labels": {
+        "x": "over route / deep cross",
+        "z": "run off the corner",
+        "te": "flat / arrow"
+      },
+      "diagram": "images/narrative/2026-09-08-1513/xo-play_action_boot.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Mesh vs. man in the scoring area",
+      "situation": "3rd-and-5 or red-zone 2nd-and-7 — the down Kansas City kicked from against Seattle",
+      "concept": "mesh",
+      "why": "Three Butker field goals from 28, 24, and 19 are the clip Denver will pin up. Kansas City does not have a solved wideout room — Slayton is the wrong answer, Armstrong’s 5-for-54 is a preseason clip — so the rub game with Kelce as the primary is the grown-up way to score. Man coverage is where mesh pays; if Denver zones it, the back is the outlet.",
+      "coaching": "Kelce sets the rub, does not hunt contact for its own sake. The Z has to finish the corner/sit so Mahomes has a high-low. Nussmeier’s finale interception is the warning: do not force the first crosser if the backer sits. Check it down and live.",
+      "labels": {
+        "x": "shallow cross",
+        "z": "corner / sit",
+        "te": "opposite shallow (Kelce)"
+      },
+      "diagram": "images/narrative/2026-09-08-1513/xo-mesh.svg",
+      "side": "offense"
+    },
+    {
+      "title": "RB spacing screen, easy offense",
+      "situation": "2nd-and-long or obvious passing down if Denver pins its ears back",
+      "concept": "spacing_screen",
+      "why": "Veach’s tackle gamble and the Simmons cloud are the protection problem of the summer. If Kansas City has to drop back and pick up Payton’s timed rush, the -3 number is a lie. The Seattle night already showed a backfield that can win in space; get the line into the second level and take the pressure off Mahomes’ legs.",
+      "coaching": "Smith (or the listed back): hitch, show the pass, do not leave early. Guards have to get to the second level, not dance with the first rusher. Reid should have this in the first 12 calls so Denver cannot tee off on the edges.",
+      "labels": {
+        "x": "clear-out vertical",
+        "z": "clear-out vertical",
+        "te": "chip to leak"
+      },
+      "diagram": "images/narrative/2026-09-08-1513/xo-spacing_screen.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Cover-2 shell, first series",
+      "situation": "Denver’s opening script, 1st-and-10, take away the shot Payton wants on ESPN",
+      "concept": "cover_two",
+      "why": "Payton will script a play-action shot if he smells a single-high look. Spagnuolo’s two-deep, five-under opener matches the Seattle close — 266 yards allowed, 54 on the ground, 4-of-11 on third down — and keeps the crowd in it. The two waiver additions are extra bodies to rally and tackle, not a reason to get cute on snap one.",
+      "coaching": "Spagnuolo to the safeties: split the post, no one gets over the top on the first series. Corners sink, linebackers rally to the checkdown. R. Mason Thomas and the edge set the run first; do not let a Payton boot become a 20-yard gain because somebody chased the quarterback.",
+      "labels": {
+        "x": "corner sink / flat",
+        "z": "corner sink / flat",
+        "te": "hook-to-curl drop"
+      },
+      "diagram": "images/narrative/2026-09-08-1513/xo-cover_two.svg",
+      "side": "defense"
+    },
+    {
+      "title": "Simulated pressure, second-and-medium",
+      "situation": "2nd-and-7 vs. Payton after the first-series shell — steal a negative down",
+      "concept": "zone_blitz",
+      "why": "Payton lives to punish the first look he has already seen. After a Cover-2 opener, Spagnuolo’s signature is the fake heat: show five, drop a lineman, bring a second-level rusher. That is how you make a post-surgery quarterback throw hot without emptying the building and giving up the shot that wrecked the 6-11 tape last year.",
+      "coaching": "Show the five-man picture, drop the end into the hook, bring the backer off the slot. Thomas can be the pictured rusher who actually peels. Secondary must play the throw on time — this call dies if the hole shot is late getting filled.",
+      "labels": {
+        "x": "hot / flat responsibility",
+        "z": "deep half",
+        "te": "hook drop from the line"
+      },
+      "diagram": "images/narrative/2026-09-08-1513/xo-zone_blitz.svg",
+      "side": "defense"
+    }
+  ],
+  "coaching": [
+    {
+      "topic": "Andy Reid vs. Sean Payton",
+      "detail": "This is a script game. Payton will hunt the first coverage he does not like; Reid has to answer with 12-personnel runs and boots so the ESPN open does not become a track meet at 43.5."
+    },
+    {
+      "topic": "Eric Bieniemy’s identity test",
+      "detail": "The Seattle clock was the install. Monday is the exam. If the under-center zone does not show up on first down, the boot is a tell and the red zone stays a field-goal factory."
+    },
+    {
+      "topic": "Steve Spagnuolo’s first 15",
+      "detail": "Open in two-deep, steal a down with simulated pressure, and do not blitz the building empty against a coordinator who scripts the shot. The waiver claims are depth for that plan, not a new plan."
+    },
+    {
+      "topic": "Mahomes’ call-sheet protection",
+      "detail": "Payton does not expect him limited after the leg surgery. Reid should still start him on the move and under center until the first drive proves the legs are live."
+    }
+  ],
+  "injuries": [
+    {
+      "player": "Patrick Mahomes",
+      "status": "Available / ramping",
+      "note": "Coming off offseason leg surgery; Sean Payton said he does not expect Mahomes to be limited in the opener. Still a reason to script runs and movement throws early.",
+      "source": "Arrowhead Pride"
+    },
+    {
+      "player": "Josh Simmons",
+      "status": "Uncertain",
+      "note": "The casual updates have not matched the live question around his status, which keeps the tackle room as the swing factor for Monday night.",
+      "source": "Arrowhead Addict"
+    }
+  ],
+  "personnel": [
+    {
+      "move": "Two defensive waiver claims",
+      "detail": "Kansas City put in a pair of waiver claims for defensive players, adding bodies for Spagnuolo heading into the Broncos opener. Depth, not a scheme change."
+    },
+    {
+      "move": "Practice squad and other roster moves",
+      "detail": "The club announced the 2026 practice squad and additional roster updates as the regular-season week opened. The 53 is set; the tackle argument is not."
+    },
+    {
+      "move": "Quiet restoration of roster margin",
+      "detail": "A handful of Labor Day-weekend transactions restored some of the roster advantage Kansas City had lost this offseason, most useful as depth against a short week of real snaps."
+    },
+    {
+      "move": "Wide receiver market, Slayton passed over",
+      "detail": "The need is real and Darius Slayton hit the board, but the fit is wrong for what this offense wants. Kelce and the run game have to carry the open."
+    },
+    {
+      "move": "Offensive tackle bet left on the table",
+      "detail": "Veach did not re-litigate the edges this offseason. Combined with the Simmons cloud, that is the protection plan Bieniemy has to scheme around on Monday."
+    }
+  ],
+  "strategies": [
+    "Win first down with under-center inside zone so the rest of the call sheet is play-action, not obvious passing.",
+    "Use 12 personnel as the base to hide the tackle questions and get Kelce matched on a linebacker.",
+    "Script two boots and one running-back screen in the first 15 plays to keep Mahomes moving and Denver’s rush honest.",
+    "Open defensively in Cover-2, then zone-blitz the first second-and-medium to wreck Payton’s protection slide.",
+    "Live in the 43.5 total — sit on the ball the way the Seattle tape did, and do not turn this into an explosives game.",
+    "Make Kelce the red-zone closer; three Butker kicks is not a plan against a coach who will finish."
+  ],
+  "debates": [
+    "If Mahomes looks healthy on the first drive, do you still keep him on the move, or do you drop back and let him cook?",
+    "Is ESPN’s 23rd-ranked offensive line a 6-11 hangover, or is the Simmons cloud the tell that the ranking is right?",
+    "Should Kansas City even entertain a veteran wideout this week, or is the Slayton non-fit the end of that conversation?",
+    "Which unit is actually ahead entering Week 1 — Bieniemy’s offense or Spagnuolo’s defense?",
+    "Is -3 at home a fair number for a 6-11 tape, or is Arrowhead on ESPN still worth more than the roster?"
+  ],
+  "runOfShow": [
+    {
+      "segment": "Cold open",
+      "length": "0:00-1:20",
+      "talkTrack": "155 yards. 33 minutes. Three field goals. Nine-nine. That was the last fake snap. Payton is next, and the red zone is the show."
+    },
+    {
+      "segment": "Seattle film room",
+      "length": "1:20-6:30",
+      "talkTrack": "Walk the box: 21 first downs, 9-of-17, Smith 16-for-72, Nussmeier 198 and a pick, Butker from 28-24-19. Possession identity, finishing problem. Give Seattle the Milroe-to-Vannett leak and the missed PAT."
+    },
+    {
+      "segment": "Where the 6-11 tape still lives",
+      "length": "6:30-10:00",
+      "talkTrack": "Power rankings middle of the pack, NFL.com at 14. Tackle bet, Simmons cloud, WR need that is not Slayton. Waiver bodies for Spagnuolo. Mahomes off the leg, Payton saying he will not be limited."
+    },
+    {
+      "segment": "Denver game plan",
+      "length": "10:00-15:30",
+      "talkTrack": "Reid vs. Payton, Bieniemy identity, Spagnuolo first 15. FPI 58.5, DraftKings -3 / 43.5. How they match, the four keys, the script: zone, boot, mesh, screen, Cover-2, zone blitz."
+    },
+    {
+      "segment": "Xs and Os board",
+      "length": "15:30-20:00",
+      "talkTrack": "Six cards, named players, this opponent only. Why the boot needs a real run, why mesh is the red-zone answer, why the screen exists for the tackle room."
+    },
+    {
+      "segment": "Matchups and the number",
+      "length": "20:00-23:00",
+      "talkTrack": "Run game lean KC, tackles lean Denver, red zone lean Denver, clock lean KC, coordinators a push. Do not oversell 58.5 percent."
+    },
+    {
+      "segment": "Debates and look-ahead",
+      "length": "23:00-25:30",
+      "talkTrack": "Mahomes’ legs, the line ranking, the WR board, which side ranks higher. Then Colts at home on NBC in Week 2. Close on the paint, not the clock."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NFL Power Rankings Week 1 Roundup: Chiefs start in middle of pack",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-power-rankings/209637/nfl-power-rankings-week-1-roundup-chiefs-middle-pack",
+      "note": "National view of a 6-11 roster, including NFL.com at 14, heading into the Broncos opener."
+    },
+    {
+      "title": "Chiefs begin week as favorites over the Broncos in Week 1",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-odds/209628/chiefs-broncos-week-1-odds-kansas-city-favorites",
+      "note": "MNF window, 7:15 kick, ABC/ESPN, Kansas City as a home favorite."
+    },
+    {
+      "title": "Chiefs News: Sean Payton not expecting Patrick Mahomes to be limited",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/209552/chiefs-news-sean-payton-not-expecting-patrick-mahomes-to-be-limited",
+      "note": "Both quarterbacks coming off offseason leg surgery; Payton’s public read on Mahomes."
+    },
+    {
+      "title": "Chiefs’ cloud of uncertainty around Josh Simmons isn’t going away",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chiefs-cloud-uncertainty-around-josh-simmons-isnt-going-away?utm_source=RSS",
+      "note": "Tackle-room swing factor for Week 1 protection."
+    },
+    {
+      "title": "Brett Veach's offensive tackle gamble could come back to haunt the Chiefs",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/brett-veach-offensive-tackle-gamble-could-come-back-haunt-kc-chiefs?utm_source=RSS",
+      "note": "Offseason choice not to re-litigate the edges, which shapes the screen-and-boot plan."
+    },
+    {
+      "title": "ESPN’s ranking of the Chiefs offensive line sells Kansas City far too short",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/espn-ranking-of-kc-chiefs-offensive-line-sells-kansas-city-far-too-short?utm_source=RSS",
+      "note": "The 23rd-ranked line debate against the run-tape counterargument."
+    },
+    {
+      "title": "Darius Slayton is the wrong answer to the Chiefs wide receiver problem",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/darius-slayton-is-wrong-answer-chiefs-wide-receiver-problem?utm_source=RSS",
+      "note": "WR need is real; this particular free-agent fit is not."
+    },
+    {
+      "title": "Travis Kelce explains why Eric Bieniemy's return matters to Chiefs",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/travis-kelce-explains-why-eric-bieniemy-s-return-matters-to-chiefs-01m1ppb3p41t?utm_source=RSS",
+      "note": "Locker-room case for the coordinator reunion that the Seattle clock just previewed."
+    },
+    {
+      "title": "Chiefs Add Two Defensive Players via Waivers",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/chiefs-add-two-defensive-players-via-waivers",
+      "note": "Spagnuolo depth heading into the opener."
+    },
+    {
+      "title": "Chiefs Announce 2026 Practice Squad and Other Roster Moves",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/chiefs-announce-2026-practice-squad-and-other-roster-moves",
+      "note": "53-man week is here; the roster is set for Denver."
+    },
+    {
+      "title": "Chiefs News: There are roughly 40 games left at Arrowhead Stadium",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/209622/chiefs-news-there-are-roughly-40-games-left-at-arrowhead-stadium",
+      "note": "Atmosphere context for a Monday nighter in a building on a clock."
+    },
+    {
+      "title": "5 burning questions facing the Chiefs before their Week 1 Broncos clash",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/5-burning-questions-facing-kc-chiefs-before-their-week-1-broncos-clash?utm_source=RSS",
+      "note": "Mahomes’ readiness and Reid’s adaptability as the openers for the week."
+    }
+  ],
+  "slug": "2026-09-08-1513"
+}

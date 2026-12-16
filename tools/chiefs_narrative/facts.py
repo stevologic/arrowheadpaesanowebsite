@@ -9063,6 +9063,108 @@ def _correction_antecedents(corrections: list[str] | None) -> list[str]:
     return out
 
 
+# Non-prose leaves that must not be treated as orphan followers. Exact
+# (nearest enclosing dict key, leaf key) pairs; list indices are
+# transparent. Matching is case-sensitive with no normalization.
+# xsandos[].labels is skipped as a subtree, not via this set.
+_ORPHAN_SKIP_PAIRS = frozenset(
+    {
+        ("xsandos", "concept"),
+        ("xsandos", "side"),
+        ("xsandos", "diagram"),
+        ("playmakers", "name"),
+        ("playmakers", "role"),
+        ("pressConferences", "url"),
+        ("pressConferences", "speaker"),
+        ("pressConferences", "videoId"),
+        ("pressConferences", "channel"),
+        ("pressConferences", "date"),
+        ("pressConferences", "dateLabel"),
+        ("nextGame", "id"),
+        ("lockerRoom", "handle"),
+        ("lockerRoom", "statusId"),
+        ("lockerRoom", "url"),
+        ("lockerRoom", "team"),
+        ("injuries", "image"),
+        ("injuries", "imageSource"),
+        ("injuries", "source"),
+        ("injuries", "status"),
+        ("injuries", "player"),
+        ("lastGameReview", "label"),
+        ("lastGameReview", "result"),
+        ("lastGameReview", "score"),
+        ("runOfShow", "length"),
+        ("matchups", "edge"),
+        ("spotlight", "tag"),
+    }
+)
+
+
+def _walk_orphan_followers(
+    value,
+    parts: list[str],
+    *,
+    top_key: str,
+    parent_key: str,
+    in_xsandos_labels: bool = False,
+) -> None:
+    """Same order as ``_walk_prose``, skipping structured orphan followers.
+
+    Used only by ``check_repair_orphans``. ``new_sents`` still uses the
+    full walk. A labels dict is skipped only when it is the ``labels``
+    key of an xsandos list item (``top_key == parent_key == "xsandos"``).
+    """
+    if value is None or isinstance(value, (int, float, bool)):
+        return
+    if isinstance(value, str):
+        if value.strip() and not in_xsandos_labels:
+            parts.append(value)
+        return
+    if isinstance(value, dict):
+        for key, item in value.items():
+            next_labels = in_xsandos_labels or (
+                top_key == "xsandos" and parent_key == "xsandos" and key == "labels"
+            )
+            if isinstance(item, str):
+                if not item.strip():
+                    continue
+                if next_labels:
+                    continue
+                if (parent_key, key) in _ORPHAN_SKIP_PAIRS:
+                    continue
+                parts.append(item)
+                continue
+            _walk_orphan_followers(
+                item,
+                parts,
+                top_key=top_key,
+                parent_key=key,
+                in_xsandos_labels=next_labels,
+            )
+        return
+    if isinstance(value, list):
+        for item in value:
+            _walk_orphan_followers(
+                item,
+                parts,
+                top_key=top_key,
+                parent_key=parent_key,
+                in_xsandos_labels=in_xsandos_labels,
+            )
+
+
+def _orphan_follower_sentences(value, top_key: str) -> list[str]:
+    """Sentence walk for orphan-follower lookup. Skips structured leaves."""
+    parts: list[str] = []
+    _walk_orphan_followers(
+        value, parts, top_key=top_key, parent_key=top_key
+    )
+    out: list[str] = []
+    for part in parts:
+        out.extend(_split_sentences(part))
+    return [s for s in out if s]
+
+
 def check_repair_orphans(
     narrative: dict | None,
     dropped: list[str],
@@ -9083,7 +9185,7 @@ def check_repair_orphans(
                 issues.append(note)
         return issues
     for key in _EDITION_KEYS:
-        old_sents = _prose_sentences(before.get(key))
+        old_sents = _orphan_follower_sentences(before.get(key), key)
         new_sents = {s.strip() for s in _prose_sentences((narrative or {}).get(key))}
         live_heads = _live_heading_sentences((narrative or {}).get(key))
         for i, sent in enumerate(old_sents):
