@@ -1,0 +1,37 @@
+{
+  "c21ad7d1_narrative": {
+    "edition_text_sha256": "509a4cbb087fa595a5e8151830b277ffe0be810c8205ede4197186bcf543e871",
+    "edition_fields_sha256": "6c4b461d91267558950755e02090ddaddd9c432f677f84429d80f74f2af9cafc",
+    "prose_text_sha256": "c228a8945c25b49c10264f7532ff6d18a10080ec48b233201322638709881380",
+    "check_review": [],
+    "check_review_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "develop_497b7b53_narrative": {
+    "edition_text_sha256": "eb600ad17f2fe30a092ccae3c368976ef1aec0f53b0733d588ae55c07276ade8",
+    "edition_fields_sha256": "fbbaf5306388941cf652effe3d4294abc307493704e33bf45b36c9e624eca14b",
+    "prose_text_sha256": "4a7f3c592c4e290f4a24cc982fb2ddcc65816800960f4f658cbb202b11a77939",
+    "check_review": [],
+    "check_review_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "edition_2026-10-20-1737": {
+    "edition_text_sha256": "221f2a7091282cfd42fd2ae6925167a448d5ea62198d4447d58236742df85edf",
+    "edition_fields_sha256": "4ebbb2a0ec629e73d03a22e5ef39577cd322cd28cf941100b64c7235ae129f5a",
+    "prose_text_sha256": "630ddbdf7e33ea054638d3444cc768fe11413795647d3d9473e3b5d49f546c79",
+    "check_review": [],
+    "check_review_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "edition_2026-10-25-2027": {
+    "edition_text_sha256": "0e3c9b0ea417b7f56696328c824daddf358005799ff4f97624be0b543e5d54b1",
+    "edition_fields_sha256": "29295ddeb487bef3c1754de807c7d913e220adb963bcd1aceaecdb5a8241a540",
+    "prose_text_sha256": "f2ed5a649704f31a2419c39f7af4ce6415dd6f808151c6b83eda9bfd0d60d78d",
+    "check_review": [],
+    "check_review_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "edition_2026-09-08-1513": {
+    "edition_text_sha256": "0aca75762bb3dfd1e089282c2fa5ab79a393a4423333c413847bf0a4aac3fa63",
+    "edition_fields_sha256": "698664ba0cac8d494c6f1ab5fa9e2c4c48f0775ee352f4bc4f5abdfdfcd4b078",
+    "prose_text_sha256": "d85a4d47e16739c88d1191ac65a2f58ceb5957aae858ab26e1300c1c15785d76",
+    "check_review": [],
+    "check_review_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}
