@@ -280,6 +280,11 @@ class V2VerbClasses(unittest.TestCase):
     def test_v2_regular_ed_forced_clears(self):
         self.assertTrue(_clears("The defense forced fumbles."))
 
+    def test_v2_regular_ed_after_subject_adverb_clears(self):
+        sentence = "Mahomes quickly adjusted coverage."
+        self.assertEqual(len(sentence.split()), 4)
+        self.assertTrue(_clears(sentence), _both(sentence))
+
     def test_v2_present_s_throws_clears(self):
         self.assertTrue(_clears("Mahomes throws two interceptions."))
 
@@ -367,6 +372,12 @@ class V3bParticipleHomographs(unittest.TestCase):
 
     def test_v3b_key_injured_starters_flags_both_callers(self):
         self.assertTrue(_flags_fragment("Key injured starters."))
+
+    def test_v3b_newly_drafted_rookie_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("The newly drafted rookie."))
+
+    def test_v3b_heavily_blitzed_quarterback_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("A heavily blitzed quarterback."))
 
 
 class V4LengthCap(unittest.TestCase):

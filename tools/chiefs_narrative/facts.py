@@ -1099,6 +1099,25 @@ _LEFT_COMPLEMENT = frozenset(
         "pocket",
     }
 )
+_DETERMINERS = frozenset({"the", "a", "an", "this", "that", "these", "those"})
+_ADVERBS = frozenset(
+    {
+        "very",
+        "too",
+        "so",
+        "just",
+        "still",
+        "already",
+        "almost",
+        "nearly",
+        "well",
+        "once",
+        "never",
+        "always",
+        "also",
+        "even",
+    }
+)
 _ED_PREDECESSOR_BLOCK = frozenset(
     {
         "a",
@@ -1256,6 +1275,33 @@ def _quantifier_blocks_verb(tokens: list[str], idx: int) -> bool:
     return False
 
 
+def _is_adverb_token(token: str) -> bool:
+    low = (token or "").lower()
+    if not low:
+        return False
+    if low in _ADVERBS:
+        return True
+    return len(low) > 3 and low.endswith("ly")
+
+
+def _adverb_ed_is_attributive(tokens: list[str], idx: int, prev: str) -> bool:
+    """True for leftover NPs like 'The newly drafted rookie.' / 'A heavily blitzed quarterback.'
+
+    Determiner/quantifier + adverb + -ed is attributive. A Title-Case or pronoun
+    subject before the adverb keeps a real finite verb ('Mahomes quickly adjusted coverage.').
+    """
+    if not _is_adverb_token(prev):
+        return False
+    if idx < 2:
+        return True
+    opener = tokens[idx - 2]
+    if opener.lower() in _DETERMINERS or _is_quantifier_modifier(opener):
+        return True
+    if _is_title_case_token(opener) or opener.lower() in _SUBJECT_PRONOUNS:
+        return False
+    return True
+
+
 def _left_is_finite(tokens: list[str], idx: int) -> bool:
     """'left' is a verb only with a verbal complement, not 'left tackle'."""
     if idx >= len(tokens) - 1:
@@ -1311,6 +1357,8 @@ def _regular_ed_is_finite(tokens: list[str], idx: int, tok: str) -> bool:
     if not prev[0].isalpha():
         return False
     if prev.lower().strip(",") in _ED_PREDECESSOR_BLOCK:
+        return False
+    if _adverb_ed_is_attributive(tokens, idx, prev):
         return False
     if idx == len(tokens) - 1:
         if len(tokens) <= 2 and tok not in _INTRANSITIVE_ED:
