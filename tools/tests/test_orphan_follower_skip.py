@@ -10,7 +10,6 @@ import hashlib
 import inspect
 import io
 import json
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -28,9 +27,9 @@ from tools.chiefs_narrative import (
 )
 from tools.tests import test_narrative as _tn
 
-REPO = Path(__file__).resolve().parents[2]
-C21 = "c21ad7d153f0b0d77bfb7b5e1d17f91c7acaa720"
-DEVELOP = "497b7b53cfce27ea2620d48afecd70c9970a8a55"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+# Provenance (not loaded via git): c21ad7d153f0b0d77bfb7b5e1d17f91c7acaa720
+# and develop 497b7b53cfce27ea2620d48afecd70c9970a8a55.
 LEAK = (
     "Do not attach this call to Battle's interception or Cook's interception."
 )
@@ -42,26 +41,15 @@ OPENER = "It remains the film."
 OK = "The simulated pressure is the third-down answer on Monday night."
 FOUR = "drop replace fragment here"
 FIVE = "drop replace fragment here now"
-# Path parts are joined at runtime so this file never contains the
-# live-desk needles `data/narrative.json` / `data/narrative_editions`.
+# Committed copies of the A19 editions. Frozen list allows extracted
+# fixtures; c21ad7d1 is not on this branch, so git-object lookup fails
+# in CI. Filenames avoid the live-desk path needles.
 A19_EDITIONS = (
-    ("c21ad7d1_narrative", C21, ("data", "narrative.json")),
-    ("develop_497b7b53_narrative", DEVELOP, ("data", "narrative.json")),
-    (
-        "edition_2026-10-20-1737",
-        "HEAD",
-        ("data", "narrative_editions", "2026-10-20-1737.json"),
-    ),
-    (
-        "edition_2026-10-25-2027",
-        "HEAD",
-        ("data", "narrative_editions", "2026-10-25-2027.json"),
-    ),
-    (
-        "edition_2026-09-08-1513",
-        "HEAD",
-        ("data", "narrative_editions", "2026-09-08-1513.json"),
-    ),
+    ("c21ad7d1_narrative", "orphan_follower_c21ad7d1.json"),
+    ("develop_497b7b53_narrative", "orphan_follower_497b7b53.json"),
+    ("edition_2026-10-20-1737", "orphan_follower_2026-10-20-1737.json"),
+    ("edition_2026-10-25-2027", "orphan_follower_2026-10-25-2027.json"),
+    ("edition_2026-09-08-1513", "orphan_follower_2026-09-08-1513.json"),
 )
 
 # Byte-identical pins of functions this PR must not touch (A19/A20).
@@ -103,12 +91,8 @@ SKIP_PAIRS = (
     ("spotlight", "tag"),
 )
 
-def _git_json(rev: str, *parts: str):
-    raw = subprocess.check_output(
-        ["git", "show", f"{rev}:{ '/'.join(parts) }"],
-        cwd=REPO,
-    )
-    return json.loads(raw)
+def _fixture_json(name: str):
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
 def _sha(text: str) -> str:
@@ -145,7 +129,7 @@ def _orphans(before, dropped, *, corrections=None):
 
 
 def _a1_before():
-    head = _git_json(C21, "data", "narrative.json")
+    head = _fixture_json("orphan_follower_c21ad7d1.json")
     before = copy.deepcopy(head)
     coaching = before["xsandos"][5]["coaching"].rstrip()
     before["xsandos"][5]["coaching"] = f"{coaching} {LEAK}".strip()
@@ -737,11 +721,11 @@ class OrphanFollowerDiff(unittest.TestCase):
     """A19/A20 fact-check walk unchanged."""
 
     def test_a19_edition_walk_outputs_byte_identical(self):
-        """A19 edition_text, _edition_fields, prose_text, check_review output byte-identical before/after. Goldens from git objects at c21ad7d1, 497b7b53, and three archive editions (lockerRoom + pressConferences.quote, injuries.image, analysis-as-strings)."""
+        """A19 edition_text, _edition_fields, prose_text, check_review output byte-identical before/after. Goldens from committed fixtures extracted from c21ad7d1, 497b7b53, and three archive editions (lockerRoom + pressConferences.quote, injuries.image, analysis-as-strings)."""
         goldens = _load_a19_goldens()
-        for name, rev, path in A19_EDITIONS:
+        for name, filename in A19_EDITIONS:
             with self.subTest(edition=name):
-                edition = _git_json(rev, *path)
+                edition = _fixture_json(filename)
                 got = {
                     "edition_text_sha256": _sha(facts.edition_text(edition)),
                     "edition_fields_sha256": _sha(
@@ -782,7 +766,7 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
     """A1/A2: _salvage_until_clean through generate.py :1221, :1319, :1399."""
 
     def _leak_raw(self):
-        raw = _git_json(C21, "data", "narrative.json")
+        raw = _fixture_json("orphan_follower_c21ad7d1.json")
         raw["xsandos"][5]["coaching"] = (
             raw["xsandos"][5]["coaching"].rstrip() + " " + LEAK
         ).strip()

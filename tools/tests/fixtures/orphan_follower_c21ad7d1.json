@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T09:48:59+00:00",
+  "updatedAt": "2026-12-16T09:49:00+00:00",
+  "generator": "grok:grok-4.7",
+  "heroMediaId": "none",
+  "phase": {
+    "type": "regular",
+    "label": "Week 15",
+    "week": 15,
+    "mode": "preview"
+  },
+  "edition": "2026 Week 15 · Preview",
+  "record": "9-4",
+  "headline": "New England gets Arrowhead at minus 10.5, and the giveaways travel with Kansas City",
+  "sectionTitles": {
+    "lastGame": "A 20-30 Paycor afternoon that never got the run",
+    "currentState": "One game back of Denver, still the Wild Card front",
+    "gamePlan": "What minus 10.5 actually has to beat",
+    "pressConferences": "Reid after the Cincinnati loss"
+  },
+  "dek": "Kansas City is 9-4 and a DraftKings 10.5-point favorite against New England on Mon Dec 21, 7:15 PM CT on ESPN, total 38.5, with ESPN FPI at 85.9 percent to 14.0.",
+  "videoHook": "New England is the assignment at GEHA Field at Arrowhead Stadium on Mon Dec 21, 7:15 PM CT, and a 10.5-point ticket does not wash out a 20-30 afternoon at Paycor.",
+  "theEdge": "The market has Kansas City at 85.9 percent and minus 10.5 on 38.5; the box that still has to be answered is Kansas City at 85 rushing yards, 234 net passing yards, 19 first downs, 25:28 of possession, and three giveaways.",
+  "editorNotes": [
+    "KC rush 85, CIN rush 130. KC drives 10, CIN drives 9. KC TOP 25:28, CIN TOP 34:32. Do not blend SoFi 315 or 32:04.",
+    "Allen 38-yard TD is Q3 0:14, score 20-20, before Cook INT at Q4 3:59 and before the Lawrence fumble TD at Q4 0:02.",
+    "Interceptors are J.Battle and B.Cook. Karlaftis recovered the Burrow fumble. Lawrence forced and recovered the closing fumble.",
+    "Eligible reports: Nourzad Q2 8:12, Caliendo Q4 4:08. Separate snaps.",
+    "No night/nights wording. Zone blitz is an install, not takeaway credit. Scoring-table TD/FG scorers listed unknown except where PBP names Burrow, Brown, and Allen."
+  ],
+  "pressConferences": [
+    {
+      "url": "https://www.youtube.com/watch?v=t2PJaulybgU",
+      "videoId": "t2PJaulybgU",
+      "speaker": "Andy Reid",
+      "channel": "Kansas City Chiefs",
+      "title": "Andy Reid Speaks to the Media | DECEMBER 14, 2026",
+      "date": "2026-12-14",
+      "dateLabel": "Mon Dec 14, 2026"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eAIxjgg6NUA",
+      "videoId": "eAIxjgg6NUA",
+      "speaker": "Andy Reid, Patrick Mahomes, and Chris Jones",
+      "channel": "Kansas City Chiefs",
+      "title": "Andy Reid, Patrick Mahomes, Chris Jones Postgame Press Conferences - Chiefs vs. Bengals NFL Week 14",
+      "date": "2026-12-13",
+      "dateLabel": "Sun Dec 13, 2026"
+    }
+  ],
+  "storyline": {
+    "lede": "New England comes to GEHA Field at Arrowhead Stadium on Mon Dec 21, 7:15 PM CT on ESPN as a 14.0 percent side in ESPN FPI, with DraftKings laying Kansas City 10.5 on a 38.5 total. That number is the story of the week. The supporting tape is a 20-30 loss at Paycor, not a reason to treat the Patriots as a walkover.",
+    "body": [
+      "Andy Reid's team is 9-4 and one game back of Denver in the AFC West. Arrowhead Pride still has Kansas City atop the AFC Wild Card standings after Jacksonville's 27-9 win over Pittsburgh. The margin is real either way: lose this one and the West gap and the seeding chart both get louder.",
+      "Cincinnati kept the ball for 34:32, posted 27 first downs, and rushed for 130 yards on 31 attempts. Kansas City had 10 drives, 19 first downs, 25:28 of possession, 85 rushing yards on 24 attempts, and 234 net passing yards. Patrick Mahomes was 19-of-34 for 243 yards, two touchdowns, two interceptions, a 73.5 rating, two sacks, and five hits. Joe Burrow was 20-of-31 with an 85.0 rating, two sacks, and four hits from Kansas City.",
+      "Eric Bieniemy does not get a free reset just because the ticket moved to double digits. Kenneth Walker III carried 19 times for 59 yards and finished with 22 touches. Travis Kelce caught 7 passes for 100 yards and a touchdown. The explosives were there. The early-down run and the ball security were not.",
+      "Steve Spagnuolo's next problem is schematic, not a invented Patriots injury list. Cincinnati completed deep throws to Tee Higgins, Ja'Marr Chase, and Mike Gesicki, and Chase Brown finished with 21 touches. Cover-2 and a called zone blitz are the two defensive answers on the card. Neither is a claim about how the Paycor takeaways happened."
+    ]
+  },
+  "lastGameReview": {
+    "opponent": "Cincinnati Bengals",
+    "label": "Week 14 · Sun, Dec 13 · 12:00 PM CT",
+    "result": "L",
+    "score": "KC 20–30",
+    "lede": "At Paycor Stadium, Cincinnati opened with a 56-yard field goal at Q1 10:21, 4:39 into the game, and closed with a touchdown at Q4 0:02. Kansas City scored twice through the air and twice with field goals, tied the game at 20-20 on Cyrus Allen's 38-yard touchdown at Q3 0:14, and still left with three giveaways in a 20-30 loss.",
+    "analysis": [
+      {
+        "body": "The scoring order is the film. A 21-yard Kansas City touchdown at Q3 10:33 tied it at 13-13. Chase Brown's 1-yard run at Q3 2:22 put Cincinnati ahead 20-13. Allen's 38-yard score at Q3 0:14, extra point by Justin Tucker, tied it at 20-20. The last play of the scoring sequence was the Lawrence sack-fumble touchdown."
+      },
+      {
+        "body": "Mahomes threw two interceptions, and neither catcher is the interceptor. At Q2 7:39, a deep-middle throw intended for Josh Downs was intercepted by J.Battle. At Q4 3:59, after Cincinnati had already gone ahead 23-20, a short-middle throw intended for Travis Kelce was intercepted by B.Cook. George Karlaftis recovered Burrow's fumble at Q2 6:31 after a sack at the Kansas City 43. At Q4 0:02, D.Lawrence sacked Mahomes, forced the fumble, and recovered it for the touchdown that made it 20-30. Mahomes also aborted a fumble at Q4 9:28 and recovered it himself."
+      },
+      {
+        "body": "The run tape matches the box, not a single back's line. Kansas City rushed 24 times for 85 yards. Walker had 19 carries for 59, including a left-end gain of 9 and a right-end gain of 7 in the first quarter, and a right-end loss of 2 at Q4 4:08 after Mike Caliendo reported eligible. Hunter Nourzad had a separate eligible report at Q2 8:12. Cincinnati rushed 31 times for 130. Brown had 17 rushes and 4 catches. Burrow scrambled up the middle for 5 in the first quarter and again for 9 late in the third."
+      },
+      {
+        "body": "Flags kept handing Cincinnati free movement. Kristian Fulton was called for defensive pass interference at Q2 11:00. M.Delane drew defensive pass interference for 33 yards at Q2 2:58 and illegal contact at Q3 7:21. N.Williams had a neutral-zone infraction, then defensive holding and defensive pass interference in the fourth quarter. Kansas City still converted 8 of 13 third downs. Cincinnati was 5 of 10, with 9 drives to Kansas City's 10. Arrowhead Pride's Kingdom Keys piece said the club failed to establish the run, failed to pressure Burrow without living on the blitz, and failed to win third down on both sides. The box supports the run failure. It also shows an offense that was 8-of-13, so the third-down story is not a blank."
+      }
+    ],
+    "takeaways": [
+      {
+        "title": "85 yards on the ground",
+        "body": "Walker touched the ball 22 times and still the team run game finished at 85 yards. Kelce was shown asking Reid to run it. That conversation is now a Week 15 problem, not a broadcast aside."
+      },
+      {
+        "title": "Two picks, one lost fumble",
+        "body": "Battle and Cook made the interceptions. Lawrence forced and recovered the closing fumble. Karlaftis recovered Burrow's earlier fumble. Credit stays with those names."
+      },
+      {
+        "title": "Explosives without control of the clock",
+        "body": "Kelce's 100 yards and Allen's 38-yard touchdown were real. Cincinnati still held the ball for 34:32 and finished with 330 total yards to Kansas City's 319."
+      }
+    ],
+    "whatWorked": [
+      "Kelce, 7 catches, 100 yards, one touchdown, was the reliable middle target.",
+      "Allen's 38-yard touchdown at Q3 0:14 tied the game at 20-20.",
+      "Kansas City was 8-of-13 on third down and Noah Gray had a 25-yard catch in the fourth quarter.",
+      "Karlaftis recovered Burrow's fumble, and the defense recorded 4 quarterback hits and 2 sacks."
+    ],
+    "whatDidnt": [
+      "Team rushing stayed at 85 yards on 24 attempts, with Walker at 59 of those yards.",
+      "Mahomes was 19-of-34 with two interceptions, two sacks, and five hits.",
+      "Defensive pass interference and holding on Fulton, Delane, Williams, Tranquill, and Canady extended Cincinnati drives.",
+      "The Lawrence sack-fumble at Q4 0:02 ended a game that had been 20-23."
+    ]
+  },
+  "currentState": {
+    "lede": "At 9-4, Kansas City is a game behind Denver in the West and, per Arrowhead Pride, the current top Wild Card team. Arrowhead Addict's updated picture is the same warning: little margin down the stretch. National rankings have the club out of the top five after the 20-30 loss.",
+    "record": "9-4",
+    "workOn": [
+      {
+        "title": "Early-down run identity",
+        "body": "Twenty-four carries for 85 yards will not support a 10.5-point home ticket. Walker needs a cleaner first-down menu before Bieniemy is asking Mahomes to throw 34 times again."
+      },
+      {
+        "title": "Defined throws after two interceptions",
+        "body": "Battle took a deep-middle ball intended for Downs. Cook took a short-middle ball intended for Kelce. Mesh and screens are the correction, not a deeper menu into the same windows."
+      },
+      {
+        "title": "Line continuity",
+        "body": "Arrowhead Addict reports Reid is not ready to lock the same starting line he used in Cincinnati. Nourzad's Q2 8:12 eligible report and Caliendo's Q4 4:08 report were different snaps. Ezeudu's holding wiped a Mahomes scramble."
+      }
+    ],
+    "thinkAbout": [
+      {
+        "title": "December roster patience",
+        "body": "Arrowhead Addict says Brett Veach's history argues against counting on late reinforcements, even with veterans hitting the wire. Jarvis Brownlee is a waiver name, not a signed corner."
+      },
+      {
+        "title": "How much of the 10.5 is real",
+        "body": "FPI at 85.9 percent is a strong lean. A 38.5 total says the market does not expect a track meet. Kansas City has to earn the number with possession, not with the brand."
+      }
+    ]
+  },
+  "gamePlan": {
+    "opponent": "New England Patriots",
+    "lede": "The week is New England at Arrowhead, Mon Dec 21, 7:15 PM CT, ESPN, Kansas City minus 10.5 on 38.5. Give the Patriots the 14.0 percent. Then take away the things Cincinnati just used: long drives, a 130-yard run game, and three Kansas City giveaways.",
+    "howTheyMatch": "Kansas City has the quarterback edge on paper and the market edge in fact. New England does not need to out-talent Mahomes to make this uncomfortable. A low total and a double-digit spread means field position, tackling, and empty possessions decide whether 10.5 is a price or a trap. Spagnuolo can live in Cover-2 and add a called zone blitz. Bieniemy has to give Walker the early downs Kelce was asking for, then use Kelce, Rashee Rice, Josh Downs, Noah Gray, and Cyrus Allen on defined concepts instead of another 19-of-34 afternoon with two picks.",
+    "keys": [
+      {
+        "title": "Own the first down",
+        "body": "Inside zone for Walker on early downs. If Kansas City is again at 85 rushing yards, the 10.5 is a story the Patriots can play from behind the chains."
+      },
+      {
+        "title": "No vacant-middle throws",
+        "body": "Mesh and a running-back screen before another deep-middle or short-middle interception. Downs and Kelce stay the targets. Battle and Cook are the reminder, not the defenders New England will roll out."
+      },
+      {
+        "title": "Two-deep, then a called simulated pressure",
+        "body": "Cover-2 takes the deep right and deep middle that Higgins, Chase, and Gesicki found. The zone blitz is a third-down call so the rush is not only a four-man hope. It is not a credit line for the Karlaftis recovery."
+      },
+      {
+        "title": "Finish the drive that starts tied or down three",
+        "body": "Paycor was 20-20, then 20-23, then 20-30. A 38.5 total means one empty red-zone trip can miss the number even in a win."
+      }
+    ],
+    "script": [
+      "Open in under-center inside zone to Walker, with Kelce and Gray attached, and stay on it for a full series.",
+      "On second and medium, mesh Kelce and Rice with Downs as the sit and Walker as the checkdown.",
+      "If the rush shows five hits worth of heat again, throw the screen behind it. Mahomes took two sacks and five hits at Paycor.",
+      "Save four verticals for a confirmed single-high look, with Worthy and Allen outside and Kelce on a seam. Do not label any Cincinnati throw as play-action.",
+      "Defense opens in Cover-2. On third and medium, call the zone blitz: show heat, drop a lineman, rush a second-level player. Karlaftis, Bolton, and Tranquill are the names. Do not tell that call as the story of either interception."
+    ]
+  },
+  "nextGame": {
+    "label": "Week 15 · Mon, Dec 21 · 7:15 PM CT",
+    "opponent": "New England Patriots",
+    "at": "Arrowhead Stadium",
+    "tv": "ESPN",
+    "note": "Mon Dec 21, 7:15 PM CT. DraftKings KC -10.5, total 38.5. ESPN FPI 85.9 percent to 14.0. West race and Wild Card seeding both sit on it."
+  },
+  "markets": {
+    "game": {
+      "opponent": "New England Patriots",
+      "label": "Mon, Dec 21 · 7:15 PM CT",
+      "homeAway": "home",
+      "kcWin": 85.9,
+      "spreadDetail": "KC -10.5",
+      "overUnder": 38.5,
+      "source": "ESPN FPI win probability; ESPN / DraftKings spread",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873139"
+    },
+    "model": {
+      "kcWin": 85.9,
+      "oppWin": 14.0,
+      "label": "ESPN FPI game projection",
+      "source": "ESPN FPI",
+      "url": "https://www.espn.com/nfl/fpi"
+    },
+    "vegas": {
+      "provider": "DraftKings",
+      "spreadDetail": "KC -10.5",
+      "overUnder": 38.5,
+      "homeMoneyline": -600.0,
+      "awayMoneyline": 447.0,
+      "source": "ESPN / DraftKings",
+      "url": "https://www.espn.com/nfl/lines"
+    }
+  },
+  "spotlight": [
+    {
+      "tag": "Market",
+      "title": "10.5 on 38.5 is a possession game",
+      "body": "ESPN FPI has Kansas City at 85.9 percent and New England at 14.0. DraftKings has the home side minus 10.5 on 38.5. A low total next to a big spread means empty drives hurt more than style points help."
+    },
+    {
+      "tag": "Run game",
+      "title": "Kelce asked, the box answered 85",
+      "body": "Arrowhead Pride reported Kelce speaking toward Reid about running the ball, with Bieniemy answering on the sideline. Walker had 19 carries for 59. The team line was 24 for 85. That is the install, not a quote to brush off twice."
+    },
+    {
+      "tag": "Ball security",
+      "title": "Battle, Cook, and Lawrence",
+      "body": "Two interceptions and a lost fumble made the turnover count three. Downs and Kelce were the intended receivers, not the interceptors. Lawrence forced and recovered the fumble that became the last touchdown."
+    },
+    {
+      "tag": "Standings",
+      "title": "West gap, Wild Card chair",
+      "body": "Arrowhead Addict has Kansas City one game back of Denver. Arrowhead Pride has the 9-4 Chiefs on top of the Wild Card list for now. Both can be true on Monday morning and neither survives a careless home loss."
+    }
+  ],
+  "matchups": [
+    {
+      "unit": "Chiefs run game vs. the chains",
+      "chiefs": "Kenneth Walker III and a 24-carry, 85-yard team line",
+      "opponent": "A Patriots front that only has to keep Kansas City behind schedule",
+      "edge": "PUSH",
+      "note": "Walker had 22 touches and 59 rushing yards. Until the early-down run travels, the 10.5 is not an offensive identity.",
+      "chiefsStat": "85 rushing yards, 24 attempts",
+      "statSource": "https://www.chiefs.com/news/chiefs-fall-to-bengals-30-20-on-sunday-afternoon",
+      "statDate": "2026-12-13"
+    },
+    {
+      "unit": "Mahomes vs. empty possessions",
+      "chiefs": "Patrick Mahomes, 19-of-34, 73.5 rating, 2 INT",
+      "opponent": "Any defense that sits on deep middle and short middle",
+      "edge": "OPP",
+      "note": "Battle and Cook took those two throws. Five hits and two sacks are the rush count. Do not dress 19-of-34 up as control."
+    },
+    {
+      "unit": "Spagnuolo's shell vs. explosives",
+      "chiefs": "Cover-2 with Delane, Williams, Roland-Wallace, and Bolton",
+      "opponent": "A quarterback who can take the shots Burrow took to Higgins and Chase",
+      "edge": "PUSH",
+      "note": "Cincinnati finished at 200 net passing yards, but the DPI list handed them field position. Two-deep is the call so flags are not the coverage plan."
+    },
+    {
+      "unit": "Offensive line stability",
+      "chiefs": "Reid has not committed to the Cincinnati starting five",
+      "opponent": "A pass rush that only needs two sacks to tilt a 38.5 game",
+      "edge": "PUSH",
+      "note": "Addict reports the line experiment is still open. Caliendo and Nourzad each reported eligible on their own snap.",
+      "statSource": "https://arrowheadaddict.com/chiefs-offensive-line-experiment-far-from-over-after-bengals-loss?utm_source=RSS"
+    },
+    {
+      "unit": "Market vs. the West race",
+      "chiefs": "9-4, ESPN FPI 85.9 percent",
+      "opponent": "New England, ESPN FPI 14.0 percent",
+      "edge": "KC",
+      "note": "The number is Kansas City's. The standings say a loss costs more than a cover. Denver is one game up. The Wild Card chair is not a cushion."
+    }
+  ],
+  "xsandos": [
+    {
+      "title": "Walker on under-center inside zone",
+      "situation": "First and second down at Arrowhead, before New England can play Kansas City into another 34-attempt passing day.",
+      "concept": "inside_zone",
+      "why": "The Paycor team line was 24 rushes for 85 yards, and Walker was 19 for 59. Kelce asked Reid to run it. A 10.5-point home ticket on a 38.5 total needs that carry chart to move.",
+      "coaching": "Bieniemy calls zone steps and one cut for Walker. Kelce and Gray fit the edges. Do not wait for a second-half speech to find the run.",
+      "labels": {
+        "x": "stalk",
+        "z": "crack",
+        "te": "zone fit"
+      },
+      "playmakers": [
+        {
+          "name": "Kenneth Walker III",
+          "role": "one-cut back"
+        },
+        {
+          "name": "Travis Kelce",
+          "role": "point-of-attack tight end"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-16-0948/xo-inside_zone.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Mesh for Kelce and Rice",
+      "situation": "Third and 4 to 7, after two interceptions on middle throws intended for Downs and Kelce.",
+      "concept": "mesh",
+      "why": "Mahomes was 19-of-34 with a 73.5 rating. Rub windows for Kelce, Rice, and Downs give him a throw he can see, with Walker as the outlet.",
+      "coaching": "Bieniemy sets the crossers shallow. Downs sits. If the rub is muddy, Mahomes takes Walker. No hero ball into a vacant middle.",
+      "labels": {
+        "x": "cross",
+        "z": "corner sit",
+        "te": "shallow cross"
+      },
+      "playmakers": [
+        {
+          "name": "Travis Kelce",
+          "role": "mesh crosser"
+        },
+        {
+          "name": "Rashee Rice",
+          "role": "opposite crosser"
+        },
+        {
+          "name": "Josh Downs",
+          "role": "sit option"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-16-0948/xo-mesh.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Walker screen against the heat",
+      "situation": "Any down after a five-man presentation, with Mahomes already at two sacks and five hits in the last game.",
+      "concept": "spacing_screen",
+      "why": "Lawrence's sack became the closing touchdown. A screen to Walker, who already had 3 catches in a 22-touch day, lets the line get in space and takes the next hit off the quarterback.",
+      "coaching": "Reid has not locked the line. Whoever is in, the screen path has to be clean. Ezeudu's holding flag already wiped a scramble at Paycor.",
+      "labels": {
+        "x": "clear",
+        "z": "clear",
+        "te": "arc"
+      },
+      "playmakers": [
+        {
+          "name": "Kenneth Walker III",
+          "role": "screen back"
+        },
+        {
+          "name": "Patrick Mahomes",
+          "role": "quick throw"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-16-0948/xo-spacing_screen.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Four verticals if the shell is single-high",
+      "situation": "Second and long at Arrowhead if New England spins a single-high coverage.",
+      "concept": "four_verts",
+      "why": "Allen scored from 38 on a deep-right throw at Q3 0:14. Worthy and Downs were targeted deep and those balls fell incomplete. The vertical menu is for a confirmed single-high look, with Kelce bending a seam.",
+      "coaching": "Mahomes checks the middle safety before he lets it go. Worthy and Allen own the outside verticals. If the shell is two-high, this call comes off.",
+      "labels": {
+        "x": "go",
+        "z": "go",
+        "te": "seam"
+      },
+      "playmakers": [
+        {
+          "name": "Cyrus Allen",
+          "role": "outside vertical"
+        },
+        {
+          "name": "Xavier Worthy",
+          "role": "opposite vertical"
+        },
+        {
+          "name": "Travis Kelce",
+          "role": "seam"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-16-0948/xo-four_verts.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Spagnuolo Cover-2 on early downs",
+      "situation": "First and second down against a quarterback who can take the deep right and deep middle the way Burrow did.",
+      "concept": "cover_two",
+      "why": "Higgins caught a 20-yard deep right. Chase had a 17-yard deep right and a 17-yard deep left. Gesicki caught a 17-yard deep middle. Two-deep, five-under takes that shot and asks the second level to tackle a Brown-type back.",
+      "coaching": "Delane, Williams, and Roland-Wallace rally. The Paycor penalty sheet already has DPI and illegal contact on that group. Cover-2 only works if the flags stop.",
+      "labels": {
+        "x": "deep half",
+        "z": "deep half",
+        "te": "hook"
+      },
+      "playmakers": [
+        {
+          "name": "Nick Bolton",
+          "role": "hook rally"
+        },
+        {
+          "name": "Christian Roland-Wallace",
+          "role": "flat to curl"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-16-0948/xo-cover_two.svg",
+      "side": "defense"
+    },
+    {
+      "title": "Called zone blitz on third down",
+      "situation": "Third and 6 to 10 at Arrowhead, as a Spagnuolo call, not as the explanation for any Paycor takeaway.",
+      "concept": "zone_blitz",
+      "why": "Kansas City had 4 hits and 2 sacks on Burrow, and Karlaftis is listed at 0.5 sack. Pride wanted pressure that did not live on the blitz. Monday the simulated pressure is available so the four-man rush is not the whole plan.",
+      "coaching": "Show heat, drop a lineman, rush a second-level player. Karlaftis, Bolton, and Tranquill have to know who is coming and who is replacing.",
+      "labels": {
+        "x": "drop replace",
+        "z": "quarter flat",
+        "te": "hook"
+      },
+      "playmakers": [
+        {
+          "name": "George Karlaftis",
+          "role": "rush or drop, depending on the call"
+        },
+        {
+          "name": "Drue Tranquill",
+          "role": "second-level rusher or hook"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-16-0948/xo-zone_blitz.svg",
+      "side": "defense"
+    }
+  ],
+  "coaching": [
+    {
+      "topic": "Reid and the run request",
+      "detail": "Kelce was shown asking Reid to run the ball, and Bieniemy came in with the reply. Reid brushed it off in the reporting. The 85-yard team rushing line says the request still belongs on the call sheet."
+    },
+    {
+      "topic": "Bieniemy and the 19-of-34",
+      "detail": "Two touchdowns to Allen and on Kelce's line do not cancel two interceptions and a 73.5 rating. The next script has to be shorter throws and a real run count."
+    },
+    {
+      "topic": "Spagnuolo's two cards",
+      "detail": "Cover-2 for the deep ball, zone blitz as a third-down call. Cincinnati had 27 first downs and 34:32 of possession. The shell has to tackle, and the pressure call cannot be narrated as the fumble."
+    }
+  ],
+  "personnel": [
+    {
+      "move": "Offensive line still unsettled",
+      "detail": "Arrowhead Addict says Reid is not ready to commit to the same starting line against New England after the Week 14 changes.",
+      "players": [
+        "Hunter Nourzad",
+        "Mike Caliendo",
+        "Joshua Ezeudu"
+      ]
+    },
+    {
+      "move": "Waiver name, not a signing",
+      "detail": "Arrowhead Addict notes the Jets released Jarvis Brownlee and frames him as a possible future corner if he clears waivers. That is not a roster addition.",
+      "players": [
+        "Jarvis Brownlee"
+      ]
+    },
+    {
+      "move": "December additions are a long shot",
+      "detail": "The same site says Veach's history argues against counting on significant December reinforcements as veterans become available.",
+      "players": [
+        "Brett Veach"
+      ]
+    }
+  ],
+  "strategies": [
+    "Give Walker under-center inside zone on the first series and stay with it if the box is light.",
+    "Use mesh to Kelce, Rice, and Downs so the middle throws that Battle and Cook intercepted have a different picture.",
+    "Call the Walker screen when the rush shows the kind of heat that produced two sacks and five hits on Mahomes.",
+    "Open in Cover-2 and rally to the ball so a Brown-style 21-touch day does not control 34 minutes again.",
+    "Add the zone blitz on third and medium as a call. Keep the four recorded hits from becoming the whole pass-rush story.",
+    "Protect the 10.5 with field goals if the red zone stalls. A 38.5 total does not require a shootout."
+  ],
+  "debates": [
+    "Does minus 10.5 on 38.5 overrate a team that just rushed for 85 yards and turned it over three times?",
+    "Should Bieniemy open with the run Kelce asked for, even if New England loads the box?",
+    "Is the offensive line experiment a feature or a leak heading into a double-digit home number?",
+    "Can Spagnuolo pressure without the penalty sheet that followed Fulton, Delane, and Williams at Paycor?",
+    "If Kansas City wins and fails to cover, is that enough for a West race that already sits one game back of Denver?"
+  ],
+  "sources": [
+    {
+      "title": "Chiefs Fall to Bengals, 30-20, on Sunday Afternoon",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/chiefs-fall-to-bengals-30-20-on-sunday-afternoon",
+      "note": "Official recap of the 20-30 Sunday afternoon loss."
+    },
+    {
+      "title": "Kingdom Keys revisited: Chiefs fail all three objectives in Cincinnati",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-analysis/219406/kingdom-keys-revisited-chiefs-fail-all-three-loss-bengals",
+      "note": "Run game, pressure plan, and third-down keys after the loss."
+    },
+    {
+      "title": "Andy Reid brushes off Travis Kelce imploring him to run the ball",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/219331/andy-reid-brushes-off-travis-kelce-imploring-him-run-ball",
+      "note": "Sideline run-game exchange between Kelce, Reid, and Bieniemy."
+    },
+    {
+      "title": "Chiefs' offensive line experiment is far from over after Bengals loss",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chiefs-offensive-line-experiment-far-from-over-after-bengals-loss?utm_source=RSS",
+      "note": "Reid has not committed to the same line against New England."
+    },
+    {
+      "title": "Updated AFC playoff picture leaves Chiefs with little margin for error down the stretch",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/updated-afc-playoff-picture-leaves-chiefs-with-little-margin-error-down-stretch?utm_source=RSS",
+      "note": "One game back of Denver after the Week 14 loss."
+    },
+    {
+      "title": "Chiefs playoff picture: Kansas City tops Wild Card standings after Week 14",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-nfl-playoffs/218986/chiefs-playoff-picture-afc-west-race-wild-card-standings",
+      "note": "9-4 Chiefs atop the Wild Card list after Jacksonville beat Pittsburgh 27-9."
+    },
+    {
+      "title": "NFL Power Rankings Week 15 Roundup: Chiefs fall out of Top 5",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-power-rankings/219389/nfl-power-rankings-week-15-roundup-chiefs-fall-out-of-top-5",
+      "note": "National rankings drop after the 30-20 loss."
+    },
+    {
+      "title": "Chiefs fans shouldn't count on December reinforcements from Brett Veach",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chiefs-fans-shouldnt-count-on-december-reinforcements-from-brett-veach?utm_source=RSS",
+      "note": "Late-season addition history, including the Brownlee waiver note in a companion item."
+    }
+  ],
+  "slug": "2026-12-16-0948"
+}
