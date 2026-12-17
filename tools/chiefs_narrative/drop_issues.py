@@ -14,10 +14,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.chiefs_narrative import config, facts
+from tools.chiefs_narrative import config
 
-ISSUE_LABEL = facts.DROPS_ISSUE_LABEL
-TITLE_PREFIX = facts.DROPS_ISSUE_TITLE_PREFIX
+ISSUE_LABEL = config.DROPS_ISSUE_LABEL
+TITLE_PREFIX = config.DROPS_ISSUE_TITLE_PREFIX
 
 
 def issue_title(slug: str) -> str:
@@ -71,7 +71,7 @@ def build_issue_body(
                 "## Word-count shortfall",
                 "",
                 f"Remainder is {shortfall} words under PUBLISH_WORD_FLOOR "
-                f"({facts.PUBLISH_WORD_FLOOR}).",
+                f"({config.PUBLISH_WORD_FLOOR}).",
                 "",
             ]
         )
