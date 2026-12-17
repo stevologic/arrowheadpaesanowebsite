@@ -1,16 +1,23 @@
 {
-  "droppedSentences": [],
-  "correctedSentences": [
-    "The supporting tape is the 20-30 loss at Cincinnati. Kansas City had 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, 319 total yards, 8-of-13 on third down, 10 drives, and 25:28 of possession. Cincinnati had 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, 330 total yards, 5-of-10 on third down, nine drives, one turnover, and 34:32 of possession. Joe Burrow was 20-of-31 with two sacks and a 85.0 rating. Chase Brown's 21 touches and Ja'Marr Chase's seven catches were the engine. \u2192 The supporting tape is the 20-30 loss at Cincinnati. Kansas City had 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, 319 total yards, 8-of-13 on third down, 10 drives, and 25:28 of possession. Cincinnati had 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, 330 total yards, 5-of-10 on third down, nine drives, one turnover, and 34:32 of possession. Joe Burrow was 20-of-31 with two sacks and an 85.0 rating. Chase Brown's 21 touches and Ja'Marr Chase's seven catches were the engine.",
-    "J. Battle \u2192 Jordan Battle (lastGameReview.analysis[0].body; ESPN CIN PBP event 401873119)",
-    "Karlaftis \u2192 George Karlaftis (lastGameReview / xsandos; ESPN KC roster DE)",
-    "B. Cook \u2192 Bryan Cook (lastGameReview.analysis[2].body; ESPN CIN PBP event 401873119)",
-    "D. Lawrence \u2192 Dexter Lawrence II (lastGameReview.analysis[2].body; ESPN CIN PBP event 401873119)",
-    "J. Ezeudu \u2192 Joshua Ezeudu (lastGameReview.analysis[3].body; ESPN KC roster G)"
+  "droppedSentences": [
+    "Cincinnati finished with 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, and 34:32 of possession against Kansas City's 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, and 25:28.",
+    "The play-by-play also shows a 39-yard deep-right completion to A. Iosivas that was wiped by a face-mask penalty on O. Brown.",
+    "The Cincinnati lesson is that 24 attempts for 85 yards cannot be the home script.",
+    "Walker led Kansas City with 59 rushing yards and three catches.",
+    "The last box was 85 rushing yards, 234 net passing yards, and three giveaways.",
+    "Joe Burrow's 1-yard run made it 3-10, a 46-yard Cincinnati field goal made it 3-13, and a 32-yard Kansas City field goal at Q2 0:03 made it 6-13.",
+    "The third quarter tied the game twice on the scoreboard path from 13-13 to 13-20 to 20-20, then a 48-yard Cincinnati field goal at Q4 10:43 made it 20-23 before the closing touchdown."
   ],
-  "leftoverIssues": [],
+  "correctedSentences": [
+    "Cincinnati's air game was efficient rather than huge: Joe Burrow was 20-of-31 with two sacks, a 85.0 rating, and 200 net passing yards. Ja'Marr Chase caught seven passes. Tee Higgins caught three, including a 20-yard deep-right completion against Nohl Williams on the opening drive. Mike Gesicki had a 17-yard deep-middle catch against Chris Roland-Wallace. The play-by-play also shows a 39-yard deep-right completion to A. Iosivas that was wiped by a face-mask penalty on O. Brown. Kansas City's coverage penalties did plenty of the dirty work that the completions did not have to finish. Kristian Fulton was flagged for defensive pass interference. Drue Tranquill was flagged for defensive pass interference. Mansoor Delane drew a 33-yard pass-interference flag and an illegal-contact flag. Nohl Williams had a neutral-zone infraction, defensive holding, and defensive pass interference. Chris Roland-Wallace was called for illegal contact. Jadon Canady was called for defensive holding. That is how a defense can record four quarterback hits, split a sack credit to George Karlaftis at 0.5 on the leader sheet, and still watch the opponent post 27 first downs. \u2192 Cincinnati's air game was efficient rather than huge: Joe Burrow was 20-of-31 with two sacks, an 85.0 rating, and 200 net passing yards. Ja'Marr Chase caught seven passes. Tee Higgins caught three, including a 20-yard deep-right completion against Nohl Williams on the opening drive. Mike Gesicki had a 17-yard deep-middle catch against Chris Roland-Wallace. The play-by-play also shows a 39-yard deep-right completion to A. Iosivas that was wiped by a face-mask penalty on O. Brown. Kansas City's coverage penalties did plenty of the dirty work that the completions did not have to finish. Kristian Fulton was flagged for defensive pass interference. Drue Tranquill was flagged for defensive pass interference. Mansoor Delane drew a 33-yard pass-interference flag and an illegal-contact flag. Nohl Williams had a neutral-zone infraction, defensive holding, and defensive pass interference. Chris Roland-Wallace was called for illegal contact. Jadon Canady was called for defensive holding. That is how a defense can record four quarterback hits, split a sack credit to George Karlaftis at 0.5 on the leader sheet, and still watch the opponent post 27 first downs.",
+    "unverifiable opponent last box; holding"
+  ],
+  "leftoverIssues": [
+    "KC touchdown count 2 disagrees with ESPN 0 ('Two Kansas City touchdowns')",
+    "total drives 3 disagrees with ESPN 10 for KC ('three drives')"
+  ],
   "holdOnlySentinels": [],
   "headlineOrLedeTouched": false,
-  "wordShortfall": 865,
+  "wordShortfall": 0,
   "holdAutomerge": true
 }
