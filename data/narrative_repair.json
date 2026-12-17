@@ -1,23 +1,18 @@
 {
   "droppedSentences": [
-    "Cincinnati finished with 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, and 34:32 of possession against Kansas City's 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, and 25:28.",
-    "The play-by-play also shows a 39-yard deep-right completion to A. Iosivas that was wiped by a face-mask penalty on O. Brown.",
-    "The Cincinnati lesson is that 24 attempts for 85 yards cannot be the home script.",
-    "Walker led Kansas City with 59 rushing yards and three catches.",
-    "The last box was 85 rushing yards, 234 net passing yards, and three giveaways.",
-    "Joe Burrow's 1-yard run made it 3-10, a 46-yard Cincinnati field goal made it 3-13, and a 32-yard Kansas City field goal at Q2 0:03 made it 6-13.",
-    "The third quarter tied the game twice on the scoreboard path from 13-13 to 13-20 to 20-20, then a 48-yard Cincinnati field goal at Q4 10:43 made it 20-23 before the closing touchdown."
+    "Cincinnati finished with 330 total yards to Kansas City's 319, 130 rushing yards on 31 attempts, 200 net passing yards, 27 first downs, nine drives, and 34:32 of possession.",
+    "Those are not the same number, and neither of them is a 40-attempt invention.",
+    "It is not a caption on either Cincinnati interception.",
+    "Briningstool was on the field in the Downs interception return area, which is a reminder that the tight end has to be a route runner and a protector.",
+    "A 1-yard Cincinnati touchdown at Q2 10:06 made it 3-10.",
+    "A 46-yard Cincinnati field goal at Q2 1:53 made it 3-13.",
+    "A 32-yard Kansas City field goal at Q2 0:03 made it 6-13.",
+    "A 48-yard Cincinnati field goal at Q4 10:43 made it 20-23."
   ],
-  "correctedSentences": [
-    "Cincinnati's air game was efficient rather than huge: Joe Burrow was 20-of-31 with two sacks, a 85.0 rating, and 200 net passing yards. Ja'Marr Chase caught seven passes. Tee Higgins caught three, including a 20-yard deep-right completion against Nohl Williams on the opening drive. Mike Gesicki had a 17-yard deep-middle catch against Chris Roland-Wallace. The play-by-play also shows a 39-yard deep-right completion to A. Iosivas that was wiped by a face-mask penalty on O. Brown. Kansas City's coverage penalties did plenty of the dirty work that the completions did not have to finish. Kristian Fulton was flagged for defensive pass interference. Drue Tranquill was flagged for defensive pass interference. Mansoor Delane drew a 33-yard pass-interference flag and an illegal-contact flag. Nohl Williams had a neutral-zone infraction, defensive holding, and defensive pass interference. Chris Roland-Wallace was called for illegal contact. Jadon Canady was called for defensive holding. That is how a defense can record four quarterback hits, split a sack credit to George Karlaftis at 0.5 on the leader sheet, and still watch the opponent post 27 first downs. \u2192 Cincinnati's air game was efficient rather than huge: Joe Burrow was 20-of-31 with two sacks, an 85.0 rating, and 200 net passing yards. Ja'Marr Chase caught seven passes. Tee Higgins caught three, including a 20-yard deep-right completion against Nohl Williams on the opening drive. Mike Gesicki had a 17-yard deep-middle catch against Chris Roland-Wallace. The play-by-play also shows a 39-yard deep-right completion to A. Iosivas that was wiped by a face-mask penalty on O. Brown. Kansas City's coverage penalties did plenty of the dirty work that the completions did not have to finish. Kristian Fulton was flagged for defensive pass interference. Drue Tranquill was flagged for defensive pass interference. Mansoor Delane drew a 33-yard pass-interference flag and an illegal-contact flag. Nohl Williams had a neutral-zone infraction, defensive holding, and defensive pass interference. Chris Roland-Wallace was called for illegal contact. Jadon Canady was called for defensive holding. That is how a defense can record four quarterback hits, split a sack credit to George Karlaftis at 0.5 on the leader sheet, and still watch the opponent post 27 first downs.",
-    "unverifiable opponent last box; holding"
-  ],
-  "leftoverIssues": [
-    "KC touchdown count 2 disagrees with ESPN 0 ('Two Kansas City touchdowns')",
-    "total drives 3 disagrees with ESPN 10 for KC ('three drives')"
-  ],
+  "correctedSentences": [],
+  "leftoverIssues": [],
   "holdOnlySentinels": [],
   "headlineOrLedeTouched": false,
   "wordShortfall": 0,
-  "holdAutomerge": true
+  "holdAutomerge": false
 }
