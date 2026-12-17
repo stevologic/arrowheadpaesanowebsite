@@ -9629,10 +9629,7 @@ def _check_roster_identity(
             first = match.group("first")
             if _is_closed_class_first(first):
                 continue
-            full = f"{first.rstrip('.')} {roster_last}".strip()
-            if full.lower() in _HISTORICAL_FULL_NAMES or _is_historical_or_staff(
-                first, roster_last
-            ):
+            if _is_historical_or_staff(first, roster_last):
                 continue
             if (row.get("fullName") or "").strip().lower() == (
                 f"{first.rstrip('.')} {roster_last}"

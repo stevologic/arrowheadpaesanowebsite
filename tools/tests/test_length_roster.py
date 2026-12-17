@@ -53,6 +53,16 @@ FROZEN_ROSTER = [
     {"fullName": "Mike Caliendo", "position": "G", "group": "offense"},
 ]
 
+# Live Chiefs last-name collisions with staff / historical figures. Used so
+# `_is_historical_or_staff` is load-bearing (M7): Hunt/Reid/Thomas appear as
+# unique roster last names, so Clark Hunt / Andy Reid / Derrick Thomas must
+# be exempted rather than skipped because the last name is absent.
+COLLISION_ROSTER = FROZEN_ROSTER + [
+    {"fullName": "Kareem Hunt", "position": "RB", "group": "offense"},
+    {"fullName": "Justin Reid", "position": "S", "group": "defense"},
+    {"fullName": "R Mason Thomas", "position": "DE", "group": "defense"},
+]
+
 ESPN_ROSTER_PAYLOAD = {
     "athletes": [
         {
@@ -869,6 +879,29 @@ class R4NameIdentityGate(unittest.TestCase):
         ):
             issues = _review_issues(sentence)
             self.assertEqual(issues, [], sentence)
+
+    def test_r4_pass_staff_and_historical_when_roster_last_collides(self):
+        first, last = collect.split_player_full_name("R Mason Thomas")
+        self.assertEqual((first, last), ("R Mason", "Thomas"))
+        for sentence in (
+            "Chiefs owner Clark Hunt addressed the team.",
+            "Chiefs coach Andy Reid kept the play in.",
+            "Derrick Thomas is the standard on the edge.",
+            "Chiefs defensive coordinator Steve Spagnuolo spun the safety.",
+        ):
+            issues = _review_issues(sentence, roster=COLLISION_ROSTER)
+            self.assertEqual(issues, [], sentence)
+        for name in ("Kareem Hunt", "Justin Reid", "R Mason Thomas"):
+            issues = _review_issues(f"{name} made the play.", roster=COLLISION_ROSTER)
+            self.assertEqual(issues, [], name)
+
+    def test_r4_flag_wrong_first_name_on_colliding_staff_last(self):
+        issues = _review_issues("Pete Reid played safety.", roster=COLLISION_ROSTER)
+        self.assertTrue(any("Reid" in item for item in issues), issues)
+        issues = _review_issues("Mike Hunt took the carry.", roster=COLLISION_ROSTER)
+        self.assertTrue(any("Hunt" in item for item in issues), issues)
+        issues = _review_issues("Christian Thomas set the edge.", roster=COLLISION_ROSTER)
+        self.assertTrue(any("Thomas" in item for item in issues), issues)
 
     def test_r4_pass_historical_and_venue_nouns(self):
         for sentence in (

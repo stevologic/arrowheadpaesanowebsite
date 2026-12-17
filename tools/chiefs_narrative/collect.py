@@ -1194,6 +1194,10 @@ def split_player_full_name(full_name: str) -> tuple[str, str]:
     parts = text.split()
     if len(parts) == 1:
         return "", parts[0]
+    # "R Mason Thomas": a single-letter given-name particle stays with the
+    # given name so the family name is Thomas, not "Mason Thomas".
+    if len(parts) >= 3 and len(parts[0].rstrip(".")) == 1:
+        return " ".join(parts[:-1]), parts[-1]
     return parts[0], " ".join(parts[1:])
 
 
