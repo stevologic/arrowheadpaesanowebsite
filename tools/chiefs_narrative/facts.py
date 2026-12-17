@@ -1460,6 +1460,19 @@ _MAX_REPAIR_DROPS = MAX_REPAIR_DROPS
 # the ceiling ship when the remainder is clean (K3 relaxed).
 HOLD_REPAIR_DROPS = 8
 PUBLISH_WORD_FLOOR = config.PUBLISH_WORD_FLOOR
+# Desk sections Retry 2/2 (run 49954160523) dropped. L3/L4 presence + expansion.
+REQUIRED_DESK_SECTIONS = (
+    "matchups",
+    "spotlight",
+    "strategies",
+    "debates",
+    "coaching",
+    "personnel",
+    "sources",
+    "injuries",
+)
+# L2 retry restatement also names gamePlan and xsandos.
+RETRY_DESK_SECTIONS = REQUIRED_DESK_SECTIONS[:-1] + ("gamePlan", "xsandos")
 # A12: 85% of 3900. Applies only to drop-reduced editions whose
 # dangling-reference check and C1-C4 leftovers are clean.
 DROP_REDUCED_WORD_FLOOR = 3315
@@ -8579,6 +8592,58 @@ def edition_word_count(narrative: dict | None) -> int:
     return len(edition_text(narrative).split())
 
 
+def _desk_section_empty(value) -> bool:
+    """True for missing/empty desk-section shapes, including ``[{}]``."""
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return not value.strip()
+    if isinstance(value, dict):
+        if not value:
+            return True
+        return all(_desk_section_empty(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        if not value:
+            return True
+        return all(_desk_section_empty(item) for item in value)
+    return False
+
+
+def missing_desk_sections(narrative: dict | None) -> list[str]:
+    """Required desk sections that are missing, empty, or only empty rows."""
+    payload = narrative or {}
+    missing = []
+    for key in REQUIRED_DESK_SECTIONS:
+        if key not in payload or _desk_section_empty(payload.get(key)):
+            missing.append(key)
+    return missing
+
+
+def needs_length_expansion(narrative: dict | None) -> bool:
+    """True when words are under the publish floor or a required desk is empty.
+
+    N-1 (3899) triggers. N (3900) with zero missing desks does not.
+    One missing desk triggers even at or above the floor.
+    """
+    if missing_desk_sections(narrative):
+        return True
+    return edition_word_count(narrative) < PUBLISH_WORD_FLOOR
+
+
+def section_word_counts(narrative: dict | None) -> dict[str, int]:
+    """Whitespace-separated words per generated section, including desk keys."""
+    payload = narrative or {}
+    keys = list(_EDITION_KEYS) + [
+        key for key in REQUIRED_DESK_SECTIONS if key not in _EDITION_KEYS
+    ]
+    counts: dict[str, int] = {}
+    for key in keys:
+        parts: list[str] = []
+        _walk_prose(payload.get(key), parts)
+        counts[key] = len(" ".join(parts).split()) if parts else 0
+    return counts
+
+
 def record_token(value: str) -> str:
     """Normalize '3-0', '3-0-0', or 'Preseason 0-1' for comparison."""
     text = (value or "").strip()
@@ -9204,6 +9269,304 @@ def _check_prediction_markets(narrative: dict | None) -> list[str]:
     return issues
 
 
+# Explicit nicknames keyed by roster first name. "Christian" is not a
+# nickname for Chris Roland-Wallace.
+ROSTER_NICKNAMES = {
+    "patrick": frozenset({"pat"}),
+    "mike": frozenset({"michael"}),
+    "chris": frozenset(),
+    "christopher": frozenset({"chris"}),
+    "william": frozenset({"will", "bill"}),
+    "robert": frozenset({"rob", "bob"}),
+    "joshua": frozenset({"josh"}),
+    "joseph": frozenset({"joe"}),
+    "thomas": frozenset({"tom"}),
+    "anthony": frozenset({"tony"}),
+    "richard": frozenset({"rick", "rich"}),
+    "james": frozenset({"jim", "jimmy"}),
+    "alexander": frozenset({"alex"}),
+    "nicholas": frozenset({"nick"}),
+    "benjamin": frozenset({"ben"}),
+    "samuel": frozenset({"sam"}),
+    "daniel": frozenset({"dan", "danny"}),
+    "matthew": frozenset({"matt"}),
+    "jonathan": frozenset({"jon", "john"}),
+    "john": frozenset({"jon"}),
+    "michael": frozenset({"mike"}),
+    "charles": frozenset({"chuck", "charlie"}),
+    "kenneth": frozenset({"ken"}),
+    "edward": frozenset({"ed", "eddie"}),
+    "andrew": frozenset({"andy"}),
+    "george": frozenset(),
+    "mansoor": frozenset(),
+    "travis": frozenset(),
+}
+# Historical / venue / event names that share last names with live players
+# or are non-player proper nouns the desk is allowed to keep.
+_HISTORICAL_FULL_NAMES = frozenset(
+    {
+        "len dawson",
+        "derrick thomas",
+        "tony gonzalez",
+        "priest holmes",
+        "jamaal charles",
+        "joe montana",
+        "marcus allen",
+        "willie lanier",
+        "bobby bell",
+        "hank stram",
+        "lamar hunt",
+        "arrowhead stadium",
+        "kansas city chiefs",
+        "super bowl",
+        "andy reid",
+        "steve spagnuolo",
+        "matt nagy",
+        "brett veach",
+        "clark hunt",
+        "dave toub",
+        "eric bieniemy",
+        "tom melvin",
+        "joe bleymaier",
+    }
+)
+_PLAYER_ROLE_WORDS = (
+    "linebacker",
+    "cornerback",
+    "corner",
+    "safety",
+    "quarterback",
+    "running back",
+    "wide receiver",
+    "receiver",
+    "tight end",
+    "tackle",
+    "guard",
+    "center",
+    "edge",
+    "defensive end",
+    "defensive tackle",
+    "nose tackle",
+    "kicker",
+    "punter",
+    "long snapper",
+    "returner",
+    "pass rusher",
+    "defensive back",
+    "nickel",
+    "slot",
+    "fullback",
+    "offensive lineman",
+    "defensive lineman",
+    "rusher",
+    "blitzer",
+    "coverage man",
+    "cover man",
+)
+_CHIEFS_ROLE_PLAYER = re.compile(
+    r"\b(?:the\s+)?(?:Kansas City|Chiefs|KC)\s+"
+    r"(?P<role>"
+    + "|".join(re.escape(role) for role in sorted(_PLAYER_ROLE_WORDS, key=len, reverse=True))
+    + r")s?\s+"
+    r"(?P<name>[A-Z][A-Za-z'.\-]+(?:\s+[A-Z][A-Za-z'.\-]+){0,2})\b"
+)
+_NFL_TEAM_CUE = re.compile(
+    r"\b(?:Patriots|Bengals|Broncos|Raiders|Chargers|Dolphins|Bills|Jets|"
+    r"Dolphins|Steelers|Ravens|Browns|Texans|Colts|Jaguars|Titans|"
+    r"Chiefs\s+opponent|opponent|opposing|New England|Cincinnati|"
+    r"Denver|Las Vegas|Los Angeles|Miami|Buffalo|Pittsburgh|Baltimore|"
+    r"Cleveland|Houston|Indianapolis|Jacksonville|Tennessee|Seattle|"
+    r"Seahawks|49ers|Niners|Rams|Cardinals|Packers|Vikings|Bears|Lions|"
+    r"Cowboys|Giants|Eagles|Commanders|Saints|Falcons|Panthers|Buccaneers|"
+    r"Bucs|Falcons|Cowboys|Eagles)\b",
+    re.IGNORECASE,
+)
+def _roster_rows(roster) -> list[dict]:
+    if not isinstance(roster, list):
+        return []
+    return [row for row in roster if isinstance(row, dict) and row.get("fullName")]
+
+
+def _resolve_roster(narrative: dict | None, recap: dict | None, roster) -> list[dict]:
+    if roster:
+        return _roster_rows(roster)
+    recap = recap or {}
+    payload = narrative or {}
+    for candidate in (
+        recap.get("kcRoster"),
+        payload.get("kcRoster"),
+        recap.get("roster"),
+        payload.get("roster"),
+    ):
+        rows = _roster_rows(candidate)
+        if rows:
+            return rows
+    return []
+
+
+def _unique_last_index(rows: list[dict]) -> dict[str, dict]:
+    buckets: dict[str, list[dict]] = {}
+    for row in rows:
+        _first, last = collect.split_player_full_name(row.get("fullName") or "")
+        if not last:
+            continue
+        buckets.setdefault(last.lower(), []).append(row)
+    return {key: vals[0] for key, vals in buckets.items() if len(vals) == 1}
+
+
+def _allowed_first_names(row: dict) -> set[str]:
+    first, _last = collect.split_player_full_name(row.get("fullName") or "")
+    allowed = {first.lower()} if first else set()
+    if first:
+        allowed.update(ROSTER_NICKNAMES.get(first.lower()) or ())
+        # Multi-word given names ("R Mason"): last token is also allowed.
+        tokens = first.split()
+        if len(tokens) > 1:
+            allowed.add(tokens[-1].lower())
+            if tokens[0].endswith("."):
+                allowed.add(tokens[0].rstrip(".").lower())
+    return {token for token in allowed if token}
+
+
+def _first_matches_roster(first: str, row: dict) -> bool:
+    token = (first or "").strip().rstrip(".")
+    if not token:
+        return False
+    allowed = _allowed_first_names(row)
+    roster_first, _last = collect.split_player_full_name(row.get("fullName") or "")
+    if len(token) == 1:
+        return bool(roster_first) and token.lower() == roster_first[0].lower()
+    return token.lower() in allowed
+
+
+def _is_historical_or_staff(first: str, last: str) -> bool:
+    full = f"{(first or '').rstrip('.')} {last}".strip().lower()
+    if full in _HISTORICAL_FULL_NAMES:
+        return True
+    staff = {
+        (config.TEAM.get("head_coach") or "").lower(),
+        (config.TEAM.get("offensive_coordinator") or "").lower(),
+        (config.TEAM.get("defensive_coordinator") or "").lower(),
+    }
+    return full in staff
+
+
+def _sentence_has_opponent_cue(sentence: str) -> bool:
+    return bool(_NFL_TEAM_CUE.search(sentence or "")) and not re.search(
+        r"\b(?:Kansas City|Chiefs|KC)\b", sentence or "", re.IGNORECASE
+    )
+
+
+def _roster_full_lookup(rows: list[dict]) -> dict[str, dict]:
+    out = {}
+    for row in rows:
+        full = (row.get("fullName") or "").strip().lower()
+        if full:
+            out[full] = row
+    return out
+
+
+def _check_roster_identity(
+    text: str,
+    narrative: dict | None,
+    recap: dict | None,
+    roster=None,
+) -> list[str]:
+    """Flag wrong first names / unrostered Chiefs-attributed players.
+
+    Gate-only: never rewrites copy. Empty/absent roster skips with no flags.
+    """
+    rows = _resolve_roster(narrative, recap, roster)
+    if not rows:
+        return []
+    blob = text or edition_text(narrative)
+    if not blob.strip():
+        return []
+    issues: list[str] = []
+    unique_last = _unique_last_index(rows)
+    full_lookup = _roster_full_lookup(rows)
+    opp_rows = [
+        {"fullName": name}
+        for name in collect.opponent_box_full_names(recap)
+        if name and " " in name.strip()
+    ]
+    unique_opp = _unique_last_index(opp_rows)
+
+    last_names_by_len = sorted(unique_last.keys(), key=len, reverse=True)
+    for last in last_names_by_len:
+        row = unique_last[last]
+        roster_last = collect.split_player_full_name(row.get("fullName") or "")[1]
+        if not roster_last:
+            continue
+        pattern = re.compile(
+            rf"\b(?P<first>[A-Z][a-zA-Z']+|[A-Z]\.)\s*{re.escape(roster_last)}\b"
+        )
+        for match in pattern.finditer(blob):
+            first = match.group("first")
+            full = f"{first.rstrip('.')} {roster_last}".strip()
+            if full.lower() in _HISTORICAL_FULL_NAMES or _is_historical_or_staff(
+                first, roster_last
+            ):
+                continue
+            if (row.get("fullName") or "").strip().lower() == (
+                f"{first.rstrip('.')} {roster_last}"
+            ).strip().lower():
+                continue
+            if _first_matches_roster(first, row):
+                continue
+            sentence = _sentence_at(blob, match.start())
+            if _sentence_has_opponent_cue(sentence):
+                continue
+            opp_row = unique_opp.get(roster_last.lower())
+            if opp_row and _first_matches_roster(first, opp_row):
+                continue
+            kind = "initial" if len(first.rstrip(".")) == 1 else "first name"
+            issues.append(
+                f"roster identity {kind} disagrees with {row.get('fullName')} "
+                f"({match.group(0)!r})"
+            )
+
+    for match in _CHIEFS_ROLE_PLAYER.finditer(blob):
+        name = (match.group("name") or "").strip()
+        if not name:
+            continue
+        if name.lower() in _HISTORICAL_FULL_NAMES:
+            continue
+        if name.lower() in full_lookup:
+            continue
+        first, last = collect.split_player_full_name(name)
+        if last.lower() in unique_last and _first_matches_roster(
+            first, unique_last[last.lower()]
+        ):
+            continue
+        if not first:
+            continue
+        issues.append(
+            f"roster identity unrostered Chiefs player ({match.group(0)!r})"
+        )
+
+    for last, opp_row in unique_opp.items():
+        if last in unique_last:
+            continue
+        roster_last = collect.split_player_full_name(opp_row.get("fullName") or "")[1]
+        if not roster_last:
+            continue
+        pattern = re.compile(
+            rf"\b(?P<first>[A-Z][a-zA-Z']+|[A-Z]\.)\s*{re.escape(roster_last)}\b"
+        )
+        for match in pattern.finditer(blob):
+            first = match.group("first")
+            if _first_matches_roster(first, opp_row):
+                continue
+            if _is_historical_or_staff(first, roster_last):
+                continue
+            issues.append(
+                f"roster identity opponent first name disagrees with "
+                f"{opp_row.get('fullName')} ({match.group(0)!r})"
+            )
+    return issues
+
+
 def check_review(
     narrative: dict | None,
     last_game: dict | None,
@@ -9212,6 +9575,7 @@ def check_review(
     schedule=None,
     copy_gates: bool = False,
     changed: bool | None = None,
+    roster=None,
 ) -> list[str]:
     """Return human-readable violations, or an empty list when the edition is clean.
 
@@ -9287,6 +9651,14 @@ def check_review(
     issues.extend(_check_offseason_slate(narrative, schedule))
     issues.extend(_check_playoff_next_unknown(narrative, schedule))
     issues.extend(known_errors.check_payload(narrative, recap or {}))
+    issues.extend(
+        _check_roster_identity(
+            edition_text(narrative),
+            narrative,
+            recap,
+            roster=roster,
+        )
+    )
     if copy_gates:
         issues.extend(check_copy_gates(narrative, schedule))
     # Dedup while keeping order.
@@ -9332,14 +9704,31 @@ def _retry_stat_table(recap: dict | None) -> str:
     return "\n".join(lines)
 
 
-def retry_instruction(violations: list[str], recap: dict | None = None) -> str:
+def retry_instruction(
+    violations: list[str],
+    recap: dict | None = None,
+    roster: list | None = None,
+) -> str:
     bullets = "\n".join(f"- {v}" for v in violations)
+    roster_rows = _roster_rows(roster) or _roster_rows((recap or {}).get("kcRoster"))
+    full_names = ", ".join(
+        row["fullName"] for row in roster_rows if row.get("fullName")
+    )
+    name_rule = (
+        "On first mention use the exact KC roster full names"
+        + (f" ({full_names})" if full_names else "")
+        + "."
+    )
+    desk = ", ".join(RETRY_DESK_SECTIONS)
     return (
         "FACT CHECK RETRY: the generated edition disagrees with the ESPN box "
         "and scoring plays we supplied. Each bullet is a specific rejection "
         "you must fix before rewriting — do not repeat the flagged wording:\n"
         f"{bullets}\n"
         f"{_retry_stat_table(recap)}\n"
+        "LENGTH TARGET: 4,200–4,800 prose words before drops, comfortably "
+        "above the 3,900-word publish floor. Required desk sections: "
+        f"{desk}. "
         "Rewrite every section (lastGameReview, storyline, currentState, "
         "gamePlan, xsandos, matchups, strategies) so every final score, "
         "in-game score, player stat line, TD/FG yardage, and FG/TD count "
@@ -9347,7 +9736,8 @@ def retry_instruction(violations: list[str], recap: dict | None = None) -> str:
         "call a morning/midday/afternoon kickoff a night unless you are "
         "writing about a prior night game by name. Credit only the "
         "player ESPN lists as forcing or recovering a fumble. Team rushing "
-        "is 88 in Miami, not 18. Use last names (Karlaftis, not George). "
+        "is 88 in Miami, not 18. "
+        f"{name_rule} "
         "Do not write only/first/never/lone play claims the play-by-play "
         "cannot support. A score 'after' or 'following' a play must bind "
         "to the play that clause actually names. Possession clocks stay "

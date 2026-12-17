@@ -190,6 +190,24 @@ def llm_deadline() -> int:
         return 420
 
 
+def _normalized_usage(usage) -> dict:
+    """Always emit completion_tokens and reasoning_tokens, including 0/absent."""
+    data = dict(usage) if isinstance(usage, dict) else {}
+    completion = data.get("completion_tokens")
+    if completion is None:
+        completion = 0
+    reasoning = data.get("reasoning_tokens")
+    if reasoning is None:
+        details = data.get("completion_tokens_details")
+        if isinstance(details, dict) and details.get("reasoning_tokens") is not None:
+            reasoning = details["reasoning_tokens"]
+        else:
+            reasoning = 0
+    data["completion_tokens"] = completion
+    data["reasoning_tokens"] = reasoning
+    return data
+
+
 def _log_stream_stats(label: str, started: float, ttft: float | None, nbytes: int) -> None:
     elapsed = time.monotonic() - started
     ttft_part = f"{ttft:.1f}s" if ttft is not None else "none"
@@ -294,9 +312,10 @@ def _read_stream(label: str, resp, started: float | None = None) -> str:
             raise ProviderError(f"{label}: empty streamed reply")
         if not complete:
             raise ProviderError(f"{label}: stream ended before [DONE]")
-        if usage is not None:
-            # Log provider measurements only; do not estimate dollars or tokens.
-            print(f"  [writer] {label} token usage: {json.dumps(usage, sort_keys=True)}")
+        print(
+            f"  [writer] {label} token usage: "
+            f"{json.dumps(_normalized_usage(usage), sort_keys=True)}"
+        )
         return text
     finally:
         _log_stream_stats(label, started, ttft, nbytes[0])
