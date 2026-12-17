@@ -557,19 +557,17 @@ class L4ExpansionBoundaries(_BuildHarness):
             {"tag": "x", "title": "t", "body": ("gatewords " * 80).strip()}
         ]
         llm = Mock(side_effect=[(first, "grok"), (second, "grok")])
-        real = generate._review_issues
+        real = generate.archive_replay_issues
 
-        def wrapped(*args, **kwargs):
-            issues = real(*args, **kwargs)
-            if kwargs.get("changed") is True:
-                narrative = args[0]
-                if "gatewords" in facts.edition_text(narrative):
-                    return list(issues) + ["published-edition gate extra"]
+        def wrapped(narrative, schedule=None):
+            issues = real(narrative, schedule)
+            if "gatewords" in facts.edition_text(narrative):
+                return list(issues) + ["published-edition gate extra"]
             return issues
 
         with tempfile.TemporaryDirectory() as tmp:
             archive, editions = self._seed_archive(Path(tmp))
-            extra = [patch.object(generate, "_review_issues", wrapped)]
+            extra = [patch.object(generate, "archive_replay_issues", wrapped)]
             with self._generation_stack(
                 llm=llm, archive=archive, editions=editions, extra=extra
             ):
@@ -844,6 +842,21 @@ class R4NameIdentityGate(unittest.TestCase):
         for name in ("Delane", "Roland-Wallace", "Karlaftis", "Mahomes"):
             issues = _review_issues(f"{name} made the play.")
             self.assertEqual(issues, [], name)
+
+    def test_r4_pass_function_word_before_last_name(self):
+        for sentence in (
+            "With Mahomes under center, the offense is ready.",
+            "But Kelce can still win inside.",
+            "After Delane blanketed the slot.",
+            "Will Mahomes start this week?",
+        ):
+            issues = _review_issues(sentence)
+            self.assertEqual(issues, [], sentence)
+
+    def test_r4_pass_function_word_before_opponent_last_name(self):
+        recap = {"passing": [{"player": "Josh Downs", "team": "IND", "attempts": 7}]}
+        issues = _review_issues("With Downs in the slot, the coverage rotates.", recap=recap)
+        self.assertEqual(issues, [])
 
     def test_r4_pass_coaches_and_staff(self):
         for sentence in (

@@ -993,12 +993,8 @@ def _expansion_regressed(
     extra = [item for item in new_issues if item not in orig_issues]
     if extra:
         return "check_review regression: " + "; ".join(extra[:4])
-    orig_gate = _review_issues(
-        original, last_game, recap, schedule, changed=True
-    )
-    new_gate = _review_issues(
-        candidate, last_game, recap, schedule, changed=True
-    )
+    orig_gate = archive_replay_issues(original, schedule)
+    new_gate = archive_replay_issues(candidate, schedule)
     extra_gate = [item for item in new_gate if item not in orig_gate]
     if extra_gate:
         return "published-edition gate regression: " + "; ".join(extra_gate[:4])

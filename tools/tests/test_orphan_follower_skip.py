@@ -191,7 +191,7 @@ class OrphanFollowerSkip(unittest.TestCase):
     """Frozen A cases for the check_repair_orphans follower lookup."""
 
     def test_a1_todays_real_xsandos5_drop_replace(self):
-        """A1 today's real xsandos[5]: leaked line dropped as last coaching sentence → expected [] (base: fragment 'drop replace'). Via generate salvage call site :1422."""
+        """A1 today's real xsandos[5]: leaked line dropped as last coaching sentence → expected [] (base: fragment 'drop replace'). Via generate salvage call site :1418."""
         head, before = _a1_before()
         issues = facts.check_repair_orphans(head, [LEAK], before=before)
         self.assertEqual(issues, [])
@@ -763,7 +763,7 @@ class OrphanFollowerDiff(unittest.TestCase):
 
 
 class OrphanFollowerSalvageCallers(unittest.TestCase):
-    """A1/A2: _salvage_until_clean through generate.py :1422, :1520, :1600."""
+    """A1/A2: _salvage_until_clean through generate.py :1418, :1516, :1596."""
 
     def _leak_raw(self):
         raw = _fixture_json("orphan_follower_c21ad7d1.json")
@@ -837,9 +837,9 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         return result, linenos, buf.getvalue()
 
     def test_a1_via_generate_salvage_1221(self):
-        """A1 today's real xsandos[5] via generate salvage call site :1422."""
+        """A1 today's real xsandos[5] via generate salvage call site :1418."""
         result, linenos, logs = self._run_build("1221")
-        self.assertIn(1422, linenos, (linenos, logs))
+        self.assertIn(1418, linenos, (linenos, logs))
         card = next(
             item
             for item in result["narrative"]["xsandos"]
@@ -854,9 +854,9 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         self.assertIn(LEAK, result.get("droppedSentences") or [])
 
     def test_a2_via_published_edition_gate_salvage_1319(self):
-        """A2 same fixture through the published-edition gate salvage :1520."""
+        """A2 same fixture through the published-edition gate salvage :1516."""
         result, linenos, logs = self._run_build("1319")
-        self.assertIn(1520, linenos, (linenos, logs))
+        self.assertIn(1516, linenos, (linenos, logs))
         card = next(
             item
             for item in result["narrative"]["xsandos"]
@@ -870,9 +870,9 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         )
 
     def test_a2_via_archive_replay_salvage_1399(self):
-        """A2 same fixture through archive replay salvage :1600."""
+        """A2 same fixture through archive replay salvage :1596."""
         result, linenos, logs = self._run_build("1399")
-        self.assertIn(1600, linenos, (linenos, logs))
+        self.assertIn(1596, linenos, (linenos, logs))
         card = next(
             item
             for item in result["narrative"]["xsandos"]
@@ -886,13 +886,13 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         )
 
     def test_a2_routing_proof_all_three_sites_call_salvage(self):
-        """A2 routing proof: generate.py :1422, :1520, :1600 call _salvage_until_clean with the same function."""
+        """A2 routing proof: generate.py :1418, :1516, :1596 call _salvage_until_clean with the same function."""
         src = inspect.getsource(generate.build)
         self.assertIn("_salvage_until_clean(", src)
         lines = Path(inspect.getsourcefile(generate.build)).read_text(
             encoding="utf-8"
         ).splitlines()
-        for lineno in (1422, 1520, 1600):
+        for lineno in (1418, 1516, 1596):
             self.assertIn(
                 "_salvage_until_clean(",
                 lines[lineno - 1],

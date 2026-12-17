@@ -9439,6 +9439,130 @@ def _first_matches_roster(first: str, row: dict) -> bool:
     return token.lower() in allowed
 
 
+# Closed-class / sentence-start words that are not given names. "With Mahomes"
+# and "But Kelce" are last-name-only mentions, not "With"/"But" as first names.
+_NON_GIVEN_NAME_WORDS = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "and",
+        "but",
+        "or",
+        "nor",
+        "so",
+        "yet",
+        "for",
+        "with",
+        "without",
+        "after",
+        "before",
+        "when",
+        "while",
+        "if",
+        "as",
+        "then",
+        "than",
+        "that",
+        "this",
+        "these",
+        "those",
+        "there",
+        "here",
+        "now",
+        "still",
+        "also",
+        "even",
+        "once",
+        "though",
+        "although",
+        "because",
+        "until",
+        "unless",
+        "since",
+        "during",
+        "from",
+        "into",
+        "over",
+        "under",
+        "about",
+        "like",
+        "just",
+        "only",
+        "not",
+        "no",
+        "all",
+        "both",
+        "each",
+        "every",
+        "our",
+        "their",
+        "his",
+        "her",
+        "its",
+        "my",
+        "your",
+        "we",
+        "they",
+        "he",
+        "she",
+        "it",
+        "to",
+        "of",
+        "in",
+        "on",
+        "at",
+        "by",
+        "up",
+        "out",
+        "off",
+        "will",
+        "would",
+        "can",
+        "could",
+        "should",
+        "shall",
+        "may",
+        "might",
+        "must",
+        "do",
+        "does",
+        "did",
+        "have",
+        "has",
+        "had",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "what",
+        "which",
+        "who",
+        "whom",
+        "whose",
+        "where",
+        "why",
+        "how",
+        "next",
+        "last",
+        "ask",
+        "let",
+        "kc",
+        "chiefs",
+    }
+)
+
+
+def _is_closed_class_first(first: str) -> bool:
+    token = (first or "").strip().rstrip(".")
+    if not token or len(token) == 1:
+        return False
+    return token.lower() in _NON_GIVEN_NAME_WORDS
+
+
 def _is_historical_or_staff(first: str, last: str) -> bool:
     full = f"{(first or '').rstrip('.')} {last}".strip().lower()
     if full in _HISTORICAL_FULL_NAMES:
@@ -9503,6 +9627,8 @@ def _check_roster_identity(
         )
         for match in pattern.finditer(blob):
             first = match.group("first")
+            if _is_closed_class_first(first):
+                continue
             full = f"{first.rstrip('.')} {roster_last}".strip()
             if full.lower() in _HISTORICAL_FULL_NAMES or _is_historical_or_staff(
                 first, roster_last
@@ -9556,6 +9682,8 @@ def _check_roster_identity(
         )
         for match in pattern.finditer(blob):
             first = match.group("first")
+            if _is_closed_class_first(first):
+                continue
             if _first_matches_roster(first, opp_row):
                 continue
             if _is_historical_or_staff(first, roster_last):
