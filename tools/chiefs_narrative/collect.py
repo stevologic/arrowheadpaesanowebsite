@@ -1183,6 +1183,7 @@ _NAME_SUFFIX = re.compile(r"\b(?:Jr\.?|Sr\.?|II|III|IV|V)\s*$", re.IGNORECASE)
 _PBP_INITIAL = re.compile(
     r"(?<![A-Za-z])(?:(?P<prefix>KC)-)?\(?(?P<initial>[A-Z])\."
     r"(?P<last>[A-Za-z][A-Za-z'\-]{1,})\)?"
+    r"(?P<suffix>\s+(?:Jr\.?|Sr\.?|III|II|IV|V))?"
 )
 
 
@@ -1322,19 +1323,28 @@ def expand_pbp_initials(
     kc_index = _initial_last_index(kc_names)
     other_index = _initial_last_index(list(other_names or []))
 
+    def _apply_suffix(full: str, suffix: str) -> str:
+        token = (suffix or "").strip()
+        if not token:
+            return full
+        if _NAME_SUFFIX.search(full or ""):
+            return full
+        return f"{full} {token}"
+
     def repl(match: re.Match) -> str:
         initial = (match.group("initial") or "").lower()
         last = (match.group("last") or "").lower()
         prefix = match.group("prefix") or ""
+        suffix = match.group("suffix") or ""
         key = (initial, last)
         kc_hits = kc_index.get(key) or []
         if prefix == "KC":
             if len(kc_hits) == 1:
-                return kc_hits[0]
+                return _apply_suffix(kc_hits[0], suffix)
             return match.group(0)
         other_hits = other_index.get(key) or []
         if len(kc_hits) == 1 and not other_hits:
-            return kc_hits[0]
+            return _apply_suffix(kc_hits[0], suffix)
         return match.group(0)
 
     return _PBP_INITIAL.sub(repl, source)
@@ -1353,26 +1363,40 @@ def opponent_box_full_names(recap: dict | None) -> list[str]:
         seen.add(full.lower())
         names.append(full)
 
-    for key in ("touches", "passing"):
+    name_keys = (
+        "player",
+        "fullName",
+        "displayName",
+        "name",
+        "target",
+    )
+    for key in (
+        "touches",
+        "passing",
+        "rushing",
+        "receiving",
+        "leaders",
+        "scoringPlays",
+        "scoring",
+        "penalties",
+        "eligible",
+        "injuries",
+        "injury",
+        "news",
+        "wire",
+        "plays",
+        "driveResults",
+    ):
         for row in recap.get(key) or []:
             if not isinstance(row, dict):
                 continue
-            team = str(row.get("team") or "").strip().upper()
-            if team in {"KC", ""}:
+            team = str(row.get("team") or row.get("teamAbbr") or "").strip().upper()
+            if team in {"KC", "KAN"}:
                 continue
-            _add(row.get("player") or "")
-    for row in recap.get("leaders") or []:
-        if isinstance(row, dict) and str(row.get("team") or "").upper() not in {
-            "KC",
-            "",
-        }:
-            _add(row.get("player") or "")
-    for play in recap.get("scoringPlays") or []:
-        if not isinstance(play, dict):
-            continue
-        team = str(play.get("team") or "").strip().upper()
-        if team and team != "KC":
-            _add(play.get("player") or "")
+            if team == "" and key in {"leaders"}:
+                continue
+            for field in name_keys:
+                _add(row.get(field) or "")
     return names
 
 
@@ -1382,7 +1406,6 @@ def expand_recap_pbp(recap: dict | None, roster: list | None) -> dict:
     if not roster:
         return dict(payload)
     others = opponent_box_full_names(payload)
-    out = dict(payload)
 
     def _expand_value(value):
         if isinstance(value, str):
@@ -1393,12 +1416,7 @@ def expand_recap_pbp(recap: dict | None, roster: list | None) -> dict:
             return {k: _expand_value(v) for k, v in value.items()}
         return value
 
-    for key in ("plays", "scoringPlays", "penalties", "eligible", "scoring"):
-        if key in out:
-            out[key] = _expand_value(out[key])
-    if isinstance(out.get("prior"), dict):
-        out["prior"] = expand_recap_pbp(out["prior"], roster)
-    return out
+    return _expand_value(payload)
 
 
 def collect_all(season: int = None) -> dict:

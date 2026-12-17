@@ -127,6 +127,21 @@ ESPN_ROSTER_PAYLOAD = {
     ]
 }
 
+FALLBACK_ROSTER = FROZEN_ROSTER + [
+    {"fullName": "Harrison Butker", "position": "K", "group": "special-teams"},
+    {"fullName": "James Winchester", "position": "LS", "group": "special-teams"},
+    {"fullName": "Kenneth Walker III", "position": "RB", "group": "offense"},
+    {"fullName": "Melvin Smith Jr.", "position": "CB", "group": "defense"},
+    {"fullName": "L'Jarius Sneed", "position": "CB", "group": "defense"},
+]
+
+
+def _full_roster():
+    live = collect.fetch_kc_roster()
+    if len(live) >= 40:
+        return live
+    return list(FALLBACK_ROSTER)
+
 
 def _desk_filled(missing=()):
     filled = {
@@ -480,6 +495,20 @@ class L4ExpansionBoundaries(_BuildHarness):
         self.assertIn("alpha", result["narrative"]["headline"])
         self.assertEqual(llm.call_count, 2)
 
+    def test_l4_reject_missing_desks_not_reduced_keeps_original(self):
+        first = _unique_raw()
+        first.update(_desk_filled(missing=("spotlight",)))
+        first["headline"] = ("deskkeep " * 200).strip()
+        second = json.loads(json.dumps(first))
+        second["headline"] = first["headline"] + " extra extra extra extra extra extra"
+        llm = Mock(side_effect=[(first, "grok"), (second, "grok")])
+        with tempfile.TemporaryDirectory() as tmp:
+            archive, editions = self._seed_archive(Path(tmp))
+            with self._generation_stack(llm=llm, archive=archive, editions=editions):
+                result = generate.build("grok", persist_schedule=False)
+        self.assertEqual(result["narrative"]["headline"], first["headline"])
+        self.assertEqual(llm.call_count, 2)
+
     def test_l4_reject_lost_section_keeps_original(self):
         first = _unique_raw()
         first.update(_desk_filled(missing=("spotlight",)))
@@ -735,6 +764,56 @@ class R2PromptAndPbpExpansion(unittest.TestCase):
         self.assertNotIn("M.Delane", text)
         self.assertNotIn("C.Roland-Wallace", text)
 
+    def test_r2_suffix_not_doubled_on_jr_and_iii(self):
+        roster = [
+            {"fullName": "Melvin Smith Jr.", "position": "CB", "group": "defense"},
+            {"fullName": "Kenneth Walker III", "position": "RB", "group": "offense"},
+        ]
+        self.assertEqual(
+            collect.expand_pbp_initials("KC-M.Smith Jr. in coverage", roster),
+            "Melvin Smith Jr. in coverage",
+        )
+        self.assertEqual(
+            collect.expand_pbp_initials("KC-K.Walker III took the carry", roster),
+            "Kenneth Walker III took the carry",
+        )
+
+    def test_r2_prompt_expands_drive_results_401872931(self):
+        recap = json.loads(
+            (FIXTURES / "espn_401872931_recap.json").read_text(encoding="utf-8")
+        )
+        roster = _full_roster()
+        text = prompts.build_user_prompt(
+            {"news": [], "roster": roster, "lastGameRecap": recap},
+            REVIEW_PHASE,
+            NEXT,
+        )
+        self.assertNotIn("M.Delane", text)
+        self.assertNotIn("C.Roland-Wallace", text)
+        self.assertNotIn("H.Butker", text)
+        self.assertNotIn("J.Winchester", text)
+        self.assertIn("Mansoor Delane", text)
+        self.assertIn("Harrison Butker", text)
+        self.assertIn("James Winchester", text)
+
+    def test_r2_prompt_expands_drive_results_401873296(self):
+        recap = json.loads(
+            (FIXTURES / "espn_401873296_recap.json").read_text(encoding="utf-8")
+        )
+        roster = _full_roster()
+        text = prompts.build_user_prompt(
+            {"news": [], "roster": roster, "lastGameRecap": recap},
+            REVIEW_PHASE,
+            NEXT,
+        )
+        self.assertNotIn("M.Delane", text)
+        self.assertNotIn("C.Roland-Wallace", text)
+        self.assertNotIn("H.Butker", text)
+        self.assertNotIn("J.Winchester", text)
+        self.assertIn("Chris Roland-Wallace", text)
+        self.assertIn("Harrison Butker", text)
+        self.assertIn("James Winchester", text)
+
     def test_r2_collision_same_team_leaves_unexpanded(self):
         roster = [
             {"fullName": "Trey Smith", "position": "G", "group": "offense"},
@@ -821,6 +900,30 @@ class R4NameIdentityGate(unittest.TestCase):
             any("initial" in item and "Roland-Wallace" in item for item in issues),
             issues,
         )
+
+    def test_r4_flag_wrong_first_despite_other_team_in_sentence(self):
+        for sentence in (
+            "Mike Delane covered the Broncos receiver.",
+            "Christian Roland-Wallace shadowed the Patriots slot.",
+            "T. Delane pressed the Raiders receiver.",
+            "Denver could not shake Mike Delane.",
+            "Mike Delane covered the receiver.",
+        ):
+            issues = _review_issues(sentence)
+            self.assertTrue(issues, sentence)
+
+    def test_r4_pass_direct_opponent_attribution(self):
+        roster = FROZEN_ROSTER + [
+            {"fullName": "Cyrus Allen", "position": "WR", "group": "offense"}
+        ]
+        for sentence in (
+            "Broncos cornerback Mike Delane blanketed the slot.",
+            "Bills quarterback Josh Allen threw late.",
+            "Josh Allen (BUF) threw late.",
+            "Patriots' Mike Delane sat in the slot.",
+        ):
+            issues = _review_issues(sentence, roster=roster)
+            self.assertEqual(issues, [], sentence)
 
     def test_r4_flag_unrostered_chiefs_linebacker(self):
         issues = _review_issues("Chiefs linebacker Marcus Vance blew up the run.")
@@ -968,6 +1071,78 @@ class R5ExistingEditionRegression(unittest.TestCase):
                 if "('Delane')" in item or "('Karlaftis')" in item or "('Mahomes')" in item:
                     flagged.append((path.name, item))
         self.assertEqual(flagged, [])
+
+    def test_r5_live_narrative_zero_roster_false_positives(self):
+        root = Path(__file__).resolve().parents[2]
+        live_path = root.joinpath("data", "narrative.json")
+        self.assertTrue(live_path.is_file())
+        payload = json.loads(live_path.read_text(encoding="utf-8"))
+        roster = _full_roster()
+        recap = {"kcRoster": roster}
+        issues = facts.check_review(
+            payload, {}, recap, roster=roster, copy_gates=True
+        )
+        roster_issues = [item for item in issues if "roster identity" in item]
+        self.assertEqual(roster_issues, [])
+
+    def test_r5_cross_newline_and_cross_field_not_joined(self):
+        self.assertEqual(
+            _review_issues("Monday\nMahomes checked the protection."), []
+        )
+        self.assertEqual(_review_issues("Feature\nKelce on early downs."), [])
+        narrative = {
+            "headline": "h",
+            "dek": "d",
+            "theEdge": "e",
+            "playmakers": [{"name": "Mahomes", "role": "Walker"}],
+        }
+        issues = facts.check_review(
+            narrative, {}, {}, roster=FROZEN_ROSTER, copy_gates=False
+        )
+        self.assertFalse(any("roster identity" in item for item in issues), issues)
+
+    def test_r5_imperative_and_non_name_leading_tokens(self):
+        roster = FROZEN_ROSTER + [
+            {"fullName": "Kenneth Walker III", "position": "RB", "group": "offense"}
+        ]
+        for sentence in (
+            "Give Mahomes the ball.",
+            "Sell Walker in this look.",
+            "Feature Kelce on early downs.",
+            "Use Delane in the slot.",
+            "Monday Mahomes threw it.",
+        ):
+            issues = _review_issues(sentence, roster=roster)
+            self.assertEqual(issues, [], sentence)
+
+    def test_r5_apostrophe_prefix_first_name(self):
+        roster = FROZEN_ROSTER + [
+            {"fullName": "L'Jarius Sneed", "position": "CB", "group": "defense"}
+        ]
+        self.assertEqual(
+            _review_issues("Jarius Sneed covered the slot.", roster=roster), []
+        )
+        self.assertEqual(
+            _review_issues("L'Jarius Sneed covered the slot.", roster=roster), []
+        )
+
+    def test_r5_recap_backed_opponent_name_exempt(self):
+        roster = FROZEN_ROSTER + [
+            {"fullName": "Cyrus Allen", "position": "WR", "group": "offense"}
+        ]
+        recap = {"passing": [{"player": "Josh Allen", "team": "BUF", "attempts": 30}]}
+        self.assertEqual(
+            _review_issues("Josh Allen threw late.", roster=roster, recap=recap),
+            [],
+        )
+        self.assertTrue(
+            _review_issues("Josh Allen threw late.", roster=roster, recap={})
+        )
+        self.assertTrue(
+            _review_issues(
+                "Mike Delane covered the receiver.", roster=roster, recap=recap
+            )
+        )
 
 
 class CollectPromptReviewBuildChain(_BuildHarness):

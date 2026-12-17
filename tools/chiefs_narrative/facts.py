@@ -9283,7 +9283,10 @@ ROSTER_NICKNAMES = {
     "thomas": frozenset({"tom"}),
     "anthony": frozenset({"tony"}),
     "richard": frozenset({"rick", "rich"}),
-    "james": frozenset({"jim", "jimmy"}),
+    "james": frozenset({"jim", "jimmy", "jack"}),
+    "cameron": frozenset({"cam"}),
+    "kahlil": frozenset({"khalil"}),
+    "khalil": frozenset({"kahlil"}),
     "alexander": frozenset({"alex"}),
     "nicholas": frozenset({"nick"}),
     "benjamin": frozenset({"ben"}),
@@ -9381,6 +9384,50 @@ _NFL_TEAM_CUE = re.compile(
     r"Bucs|Falcons|Cowboys|Eagles)\b",
     re.IGNORECASE,
 )
+_NFL_OPPONENT_TEAM_SRC = (
+    r"Patriots|Bengals|Broncos|Raiders|Chargers|Dolphins|Bills|Jets|"
+    r"Steelers|Ravens|Browns|Texans|Colts|Jaguars|Titans|"
+    r"New\s+England|Cincinnati|Denver|Las\s+Vegas|Los\s+Angeles|Miami|"
+    r"Buffalo|Pittsburgh|Baltimore|Cleveland|Houston|Indianapolis|"
+    r"Jacksonville|Tennessee|Seattle|Seahawks|49ers|Niners|Rams|"
+    r"Cardinals|Packers|Vikings|Bears|Lions|Cowboys|Giants|Eagles|"
+    r"Commanders|Saints|Falcons|Panthers|Buccaneers|Bucs|"
+    r"ARI|ATL|BAL|BUF|CAR|CHI|CIN|CLE|DAL|DEN|DET|GB|HOU|IND|JAX|"
+    r"JAC|LV|LAC|LAR|MIA|MIN|NE|NO|NYG|NYJ|PHI|PIT|SEA|SF|TB|TEN|"
+    r"WAS|WSH"
+)
+_OPPONENT_ROLE_SRC = (
+    "|".join(
+        re.escape(role) for role in sorted(_PLAYER_ROLE_WORDS, key=len, reverse=True)
+    )
+    + r"|QB|RB|WR|TE|OL|DL|LB|DB|CB|FS|SS|LS|OT|OG|DE|DT|NT|ILB|OLB|"
+    r"EDGE|FB|KR|PR|NB|PK"
+)
+_NAME_GAP = r"[ \t]+"
+_RECAP_FULL_NAME = re.compile(
+    r"\b[A-Z][a-zA-Z']+(?:[ \t]+[A-Z][a-zA-Z'\-]+){1,2}\b"
+)
+_PLAYER_NAME_FIELD_KEYS = frozenset(
+    {
+        "player",
+        "fullName",
+        "displayName",
+        "name",
+        "target",
+        "interceptedBy",
+        "forcedBy",
+        "recoveredBy",
+        "tackler",
+        "receiver",
+        "passer",
+        "rusher",
+        "kicker",
+        "punter",
+        "returner",
+    }
+)
+
+
 def _roster_rows(roster) -> list[dict]:
     if not isinstance(roster, list):
         return []
@@ -9414,6 +9461,14 @@ def _unique_last_index(rows: list[dict]) -> dict[str, dict]:
     return {key: vals[0] for key, vals in buckets.items() if len(vals) == 1}
 
 
+def _strip_apostrophe_prefix(token: str) -> str:
+    """L'Jarius -> Jarius. Leading ``X'`` given-name particles are optional."""
+    text = (token or "").strip()
+    if len(text) >= 3 and text[1] == "'" and text[0].isalpha() and text[2].isalpha():
+        return text[2:]
+    return text
+
+
 def _allowed_first_names(row: dict) -> set[str]:
     first, _last = collect.split_player_full_name(row.get("fullName") or "")
     allowed = {first.lower()} if first else set()
@@ -9425,6 +9480,10 @@ def _allowed_first_names(row: dict) -> set[str]:
             allowed.add(tokens[-1].lower())
             if tokens[0].endswith("."):
                 allowed.add(tokens[0].rstrip(".").lower())
+        stripped = _strip_apostrophe_prefix(first)
+        if stripped != first:
+            allowed.add(stripped.lower())
+            allowed.update(ROSTER_NICKNAMES.get(stripped.lower()) or ())
     return {token for token in allowed if token}
 
 
@@ -9434,9 +9493,14 @@ def _first_matches_roster(first: str, row: dict) -> bool:
         return False
     allowed = _allowed_first_names(row)
     roster_first, _last = collect.split_player_full_name(row.get("fullName") or "")
+    token_l = token.lower()
+    token_stripped = _strip_apostrophe_prefix(token).lower()
     if len(token) == 1:
-        return bool(roster_first) and token.lower() == roster_first[0].lower()
-    return token.lower() in allowed
+        return bool(roster_first) and token_l == roster_first[0].lower()
+    if token_l in allowed or token_stripped in allowed:
+        return True
+    roster_stripped = _strip_apostrophe_prefix(roster_first).lower()
+    return bool(roster_stripped) and token_l == roster_stripped
 
 
 # Closed-class / sentence-start words that are not given names. "With Mahomes"
@@ -9552,6 +9616,244 @@ _NON_GIVEN_NAME_WORDS = frozenset(
         "let",
         "kc",
         "chiefs",
+        # Imperatives / common verbs / nouns / adjectives / titles that
+        # capitalize at a sentence or card start before a roster last name.
+        "give",
+        "sell",
+        "feature",
+        "use",
+        "keep",
+        "boot",
+        "put",
+        "make",
+        "take",
+        "run",
+        "pass",
+        "throw",
+        "cover",
+        "track",
+        "move",
+        "play",
+        "start",
+        "sit",
+        "bench",
+        "cut",
+        "sign",
+        "draft",
+        "trade",
+        "feed",
+        "find",
+        "force",
+        "attack",
+        "target",
+        "protect",
+        "limit",
+        "stop",
+        "hold",
+        "check",
+        "watch",
+        "trust",
+        "test",
+        "tell",
+        "show",
+        "see",
+        "look",
+        "go",
+        "come",
+        "stay",
+        "leave",
+        "win",
+        "lose",
+        "beat",
+        "build",
+        "fix",
+        "add",
+        "drop",
+        "turn",
+        "bring",
+        "send",
+        "pull",
+        "push",
+        "set",
+        "call",
+        "pick",
+        "read",
+        "break",
+        "hit",
+        "rush",
+        "blitz",
+        "pressure",
+        "contain",
+        "shadow",
+        "double",
+        "bracket",
+        "chip",
+        "block",
+        "free",
+        "help",
+        "save",
+        "need",
+        "want",
+        "expect",
+        "remember",
+        "note",
+        "notice",
+        "focus",
+        "shift",
+        "lean",
+        "ride",
+        "count",
+        "back",
+        "match",
+        "mirror",
+        "challenge",
+        "deny",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday",
+        "january",
+        "february",
+        "march",
+        "april",
+        "june",
+        "july",
+        "august",
+        "september",
+        "october",
+        "november",
+        "december",
+        "offense",
+        "defense",
+        "secondary",
+        "nickel",
+        "dime",
+        "slot",
+        "special",
+        "coverage",
+        "front",
+        "unit",
+        "line",
+        "edge",
+        "personnel",
+        "formation",
+        "package",
+        "scheme",
+        "motion",
+        "route",
+        "concept",
+        "drive",
+        "series",
+        "down",
+        "quarter",
+        "half",
+        "game",
+        "week",
+        "season",
+        "camp",
+        "practice",
+        "film",
+        "tape",
+        "card",
+        "snap",
+        "corner",
+        "safety",
+        "linebacker",
+        "quarterback",
+        "receiver",
+        "tight",
+        "tackle",
+        "guard",
+        "center",
+        "kicker",
+        "punter",
+        "returner",
+        "rusher",
+        "blitzer",
+        "coach",
+        "coordinator",
+        "owner",
+        "scout",
+        "team",
+        "club",
+        "kansas",
+        "script",
+        "three",
+        "two",
+        "one",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "moving",
+        "treat",
+        "name",
+        "indoor",
+        "replace",
+        "protecting",
+        "cap",
+        "credit",
+        "selling",
+        "hand",
+        "mesh",
+        "rub",
+        "dl",
+        "ol",
+        "lb",
+        "db",
+        "wr",
+        "te",
+        "qb",
+        "rb",
+        "st",
+        "oc",
+        "dc",
+        "gm",
+        "giving",
+        "reassign",
+        "walk",
+        "clean",
+        "tease",
+        "pairing",
+        "deploy",
+        "beside",
+        "introduce",
+        "manage",
+        "detail",
+        "keeping",
+        "behind",
+        "honor",
+        "managed",
+        "sitting",
+        "booting",
+        "get",
+        "getting",
+        "establish",
+        "unrestricted",
+        "city",
+        "rotate",
+        "birthday",
+        "abandoning",
+        "explain",
+        "mix",
+        "manufacture",
+        "ramp",
+        "install",
+        "redistribute",
+        "rally",
+        "carry",
+        "cross",
+        "define",
+        "whether",
+        "decide",
+        "hunt",
+        "replace",
     }
 )
 
@@ -9560,6 +9862,10 @@ def _is_closed_class_first(first: str) -> bool:
     token = (first or "").strip().rstrip(".")
     if not token or len(token) == 1:
         return False
+    # "Reid's Walker" / "Spagnuolo's Delane": possessive, not a given name.
+    # Apostrophe-prefixed names (L'Jarius) have the quote as the second char.
+    if token.endswith("'s") and not (len(token) >= 3 and token[1] == "'"):
+        return True
     return token.lower() in _NON_GIVEN_NAME_WORDS
 
 
@@ -9579,6 +9885,107 @@ def _sentence_has_opponent_cue(sentence: str) -> bool:
     return bool(_NFL_TEAM_CUE.search(sentence or "")) and not re.search(
         r"\b(?:Kansas City|Chiefs|KC)\b", sentence or "", re.IGNORECASE
     )
+
+
+def _roster_scan_units(text: str, narrative: dict | None) -> list[str]:
+    """Scan one narrative field / line at a time. Never join across newlines."""
+    fields = _edition_fields(narrative) if narrative else []
+    if not fields:
+        fields = [text] if text else []
+    units: list[str] = []
+    for field in fields:
+        for line in str(field).splitlines():
+            stripped = line.strip()
+            if stripped:
+                units.append(stripped)
+    return units
+
+
+def _person_keys(first: str, last: str) -> set[str]:
+    token = (first or "").strip().rstrip(".")
+    last_l = (last or "").strip().lower()
+    if not token or not last_l:
+        return set()
+    keys = {
+        f"{token.lower()} {last_l}",
+        f"{_strip_apostrophe_prefix(token).lower()} {last_l}",
+    }
+    if token:
+        keys.add(f"{token[0].lower()} {last_l}")
+    return {key for key in keys if key}
+
+
+def _is_direct_opponent_attribution(first: str, last: str, unit: str) -> bool:
+    """Exempt only when this exact person is tagged as the other club's.
+
+    Team mention elsewhere in the sentence is not enough (F2).
+    """
+    if not first or not last or not unit:
+        return False
+    name = rf"{re.escape(first)}{_NAME_GAP}{re.escape(last)}"
+    team = rf"(?:{_NFL_OPPONENT_TEAM_SRC})"
+    role = rf"(?:{_OPPONENT_ROLE_SRC})"
+    titled = re.compile(
+        rf"\b{team}(?:\s+{role}){{0,3}}{_NAME_GAP}{name}\b",
+        re.IGNORECASE,
+    )
+    possessive = re.compile(
+        rf"\b{team}'s?{_NAME_GAP}{name}\b",
+        re.IGNORECASE,
+    )
+    paren = re.compile(
+        rf"\b{name}[ \t]*\(\s*{team}\s*\)",
+        re.IGNORECASE,
+    )
+    return bool(
+        titled.search(unit) or possessive.search(unit) or paren.search(unit)
+    )
+
+
+def _opponent_person_keys(recap: dict | None, kc_rows: list[dict]) -> set[str]:
+    """Known non-KC people from recap/box/scoring/PBP/wire/injury context."""
+    kc_full = {
+        (row.get("fullName") or "").strip().lower()
+        for row in kc_rows
+        if row.get("fullName")
+    }
+    keys: set[str] = set()
+
+    def _add_full(raw: str) -> None:
+        full = " ".join((raw or "").split())
+        if not full or full.lower() in kc_full:
+            return
+        first, last = collect.split_player_full_name(full)
+        if not first or not last:
+            return
+        if _is_closed_class_first(first):
+            return
+        keys.update(_person_keys(first, last))
+
+    def _walk(value) -> None:
+        if isinstance(value, str):
+            for match in _RECAP_FULL_NAME.finditer(value):
+                _add_full(match.group(0))
+            return
+        if isinstance(value, list):
+            for item in value:
+                _walk(item)
+            return
+        if not isinstance(value, dict):
+            return
+        team = str(value.get("team") or value.get("teamAbbr") or "").strip().upper()
+        if team not in {"KC", "KAN"}:
+            for field in _PLAYER_NAME_FIELD_KEYS:
+                raw = value.get(field)
+                if isinstance(raw, str) and " " in raw.strip():
+                    _add_full(raw)
+        for nested in value.values():
+            _walk(nested)
+
+    _walk(recap or {})
+    for name in collect.opponent_box_full_names(recap):
+        _add_full(name)
+    return keys
 
 
 def _roster_full_lookup(rows: list[dict]) -> dict[str, dict]:
@@ -9606,6 +10013,9 @@ def _check_roster_identity(
     blob = text or edition_text(narrative)
     if not blob.strip():
         return []
+    units = _roster_scan_units(blob, narrative)
+    if not units:
+        return []
     issues: list[str] = []
     unique_last = _unique_last_index(rows)
     full_lookup = _roster_full_lookup(rows)
@@ -9615,6 +10025,7 @@ def _check_roster_identity(
         if name and " " in name.strip()
     ]
     unique_opp = _unique_last_index(opp_rows)
+    opp_keys = _opponent_person_keys(recap, rows)
 
     last_names_by_len = sorted(unique_last.keys(), key=len, reverse=True)
     for last in last_names_by_len:
@@ -9623,50 +10034,50 @@ def _check_roster_identity(
         if not roster_last:
             continue
         pattern = re.compile(
-            rf"\b(?P<first>[A-Z][a-zA-Z']+|[A-Z]\.)\s*{re.escape(roster_last)}\b"
+            rf"\b(?P<first>[A-Z][a-zA-Z']+|[A-Z]\.){_NAME_GAP}{re.escape(roster_last)}\b"
         )
-        for match in pattern.finditer(blob):
-            first = match.group("first")
-            if _is_closed_class_first(first):
-                continue
-            if _is_historical_or_staff(first, roster_last):
-                continue
-            if (row.get("fullName") or "").strip().lower() == (
-                f"{first.rstrip('.')} {roster_last}"
-            ).strip().lower():
-                continue
-            if _first_matches_roster(first, row):
-                continue
-            sentence = _sentence_at(blob, match.start())
-            if _sentence_has_opponent_cue(sentence):
-                continue
-            opp_row = unique_opp.get(roster_last.lower())
-            if opp_row and _first_matches_roster(first, opp_row):
-                continue
-            kind = "initial" if len(first.rstrip(".")) == 1 else "first name"
-            issues.append(
-                f"roster identity {kind} disagrees with {row.get('fullName')} "
-                f"({match.group(0)!r})"
-            )
+        for unit in units:
+            for match in pattern.finditer(unit):
+                first = match.group("first")
+                if _is_closed_class_first(first):
+                    continue
+                if _is_historical_or_staff(first, roster_last):
+                    continue
+                if (row.get("fullName") or "").strip().lower() == (
+                    f"{first.rstrip('.')} {roster_last}"
+                ).strip().lower():
+                    continue
+                if _first_matches_roster(first, row):
+                    continue
+                if _person_keys(first, roster_last) & opp_keys:
+                    continue
+                if _is_direct_opponent_attribution(first, roster_last, unit):
+                    continue
+                kind = "initial" if len(first.rstrip(".")) == 1 else "first name"
+                issues.append(
+                    f"roster identity {kind} disagrees with {row.get('fullName')} "
+                    f"({match.group(0)!r})"
+                )
 
-    for match in _CHIEFS_ROLE_PLAYER.finditer(blob):
-        name = (match.group("name") or "").strip()
-        if not name:
-            continue
-        if name.lower() in _HISTORICAL_FULL_NAMES:
-            continue
-        if name.lower() in full_lookup:
-            continue
-        first, last = collect.split_player_full_name(name)
-        if last.lower() in unique_last and _first_matches_roster(
-            first, unique_last[last.lower()]
-        ):
-            continue
-        if not first:
-            continue
-        issues.append(
-            f"roster identity unrostered Chiefs player ({match.group(0)!r})"
-        )
+    for unit in units:
+        for match in _CHIEFS_ROLE_PLAYER.finditer(unit):
+            name = (match.group("name") or "").strip()
+            if not name:
+                continue
+            if name.lower() in _HISTORICAL_FULL_NAMES:
+                continue
+            if name.lower() in full_lookup:
+                continue
+            first, last = collect.split_player_full_name(name)
+            if last.lower() in unique_last and _first_matches_roster(
+                first, unique_last[last.lower()]
+            ):
+                continue
+            if not first:
+                continue
+            issues.append(
+                f"roster identity unrostered Chiefs player ({match.group(0)!r})"
+            )
 
     for last, opp_row in unique_opp.items():
         if last in unique_last:
@@ -9675,20 +10086,23 @@ def _check_roster_identity(
         if not roster_last:
             continue
         pattern = re.compile(
-            rf"\b(?P<first>[A-Z][a-zA-Z']+|[A-Z]\.)\s*{re.escape(roster_last)}\b"
+            rf"\b(?P<first>[A-Z][a-zA-Z']+|[A-Z]\.){_NAME_GAP}{re.escape(roster_last)}\b"
         )
-        for match in pattern.finditer(blob):
-            first = match.group("first")
-            if _is_closed_class_first(first):
-                continue
-            if _first_matches_roster(first, opp_row):
-                continue
-            if _is_historical_or_staff(first, roster_last):
-                continue
-            issues.append(
-                f"roster identity opponent first name disagrees with "
-                f"{opp_row.get('fullName')} ({match.group(0)!r})"
-            )
+        for unit in units:
+            for match in pattern.finditer(unit):
+                first = match.group("first")
+                if _is_closed_class_first(first):
+                    continue
+                if _first_matches_roster(first, opp_row):
+                    continue
+                if _is_historical_or_staff(first, roster_last):
+                    continue
+                if _is_direct_opponent_attribution(first, roster_last, unit):
+                    continue
+                issues.append(
+                    f"roster identity opponent first name disagrees with "
+                    f"{opp_row.get('fullName')} ({match.group(0)!r})"
+                )
     return issues
 
 

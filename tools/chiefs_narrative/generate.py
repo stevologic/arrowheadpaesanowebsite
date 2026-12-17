@@ -981,6 +981,10 @@ def _expansion_regressed(
     """Return a reject reason, or None when the expansion is acceptable."""
     if facts.edition_word_count(candidate) <= facts.edition_word_count(original):
         return "word count did not strictly increase"
+    missing_before = facts.missing_desk_sections(original)
+    missing_after = facts.missing_desk_sections(candidate)
+    if missing_before and len(missing_after) >= len(missing_before):
+        return "missing desk sections were not reduced"
     lost = _expansion_lost_present_sections(original, candidate)
     if lost:
         return "lost desk sections: " + ", ".join(lost)
