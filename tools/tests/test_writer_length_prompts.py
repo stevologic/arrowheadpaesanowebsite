@@ -206,6 +206,8 @@ class W6PromptBehavioral(unittest.TestCase):
         self.assertIn("4-5 substantive paragraphs", text)
         self.assertIn("5-6 items, 2-3 sentences each", text)
         self.assertIn("5-6 matchups, 3-4 sentences per note", text)
+        self.assertIn('"body": "3-4 sentences"', text)
+        self.assertNotIn('"body": "5-6 items, 3-4 sentences each"', text)
 
 
 if __name__ == "__main__":

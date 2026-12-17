@@ -1062,13 +1062,15 @@ _QUANTIFIER_MODIFIERS = frozenset(
         "no",
         "zero",
         "all",
-        "both",
         "some",
         "any",
     }
 )
 _SUBJECT_PRONOUNS = frozenset(
-    {"he", "she", "they", "it", "we", "i", "who", "that"}
+    {"he", "she", "they", "it", "we", "i", "who", "that", "both"}
+)
+_WH_OPENERS = frozenset(
+    {"what", "who", "why", "when", "where", "how", "which"}
 )
 _LEFT_COMPLEMENT = frozenset(
     {
@@ -1275,6 +1277,15 @@ def _quantifier_blocks_verb(tokens: list[str], idx: int) -> bool:
     return False
 
 
+def _is_unpunctuated_wh(sentence: str) -> bool:
+    """True for wh-headed leftovers that lack terminal . / ? / !."""
+    text = (sentence or "").strip()
+    if not text or text[-1] in ".?!":
+        return False
+    first = text.split()[0].lower().strip("\"'“”‘’")
+    return first in _WH_OPENERS
+
+
 def _is_adverb_token(token: str) -> bool:
     low = (token or "").lower()
     if not low:
@@ -1304,6 +1315,7 @@ def _adverb_ed_is_attributive(tokens: list[str], idx: int, prev: str) -> bool:
 
 def _left_is_finite(tokens: list[str], idx: int) -> bool:
     """'left' is a verb only with a verbal complement, not 'left tackle'."""
+    # TERMINAL_LEFT: never a finite verb
     if idx >= len(tokens) - 1:
         return False
     nxt = tokens[idx + 1]
@@ -1385,9 +1397,14 @@ def _has_finite_verb(sentence: str) -> bool:
     noun phrase with a terminal participle) is an adjective/NP, not a verb.
     Rule C: present -s homographs also need a following complement and a
     real subject (Title-Case or pronoun), not a lowercase noun.
+    Unpunctuated wh-headings (what/who/why/when/where/how/which with no
+    terminal .?!) are not finite sentences; the historical `_ORPHAN_VERB`
+    fallback still applies so this helper cannot add flags vs base (V7).
     Historical `_ORPHAN_VERB` hits still count so this helper cannot add
     flags relative to the pre-#499 IGNORECASE list (V7).
     """
+    if _is_unpunctuated_wh(sentence):
+        return bool(_ORPHAN_VERB.search(sentence))
     tagged = _finite_tokens(sentence)
     tokens = [tok for tok, _paren in tagged]
     paren = [paren for _tok, paren in tagged]
@@ -1402,7 +1419,8 @@ def _has_finite_verb(sentence: str) -> bool:
             continue
         is_aux = bool(_FINITE_AUX.fullmatch(tok))
         is_neg = bool(_FINITE_NEGATED.fullmatch(tok))
-        if not is_aux and not is_neg and _quantifier_blocks_verb(tokens, idx):
+        # QUANTIFIER_GUARD: all classes including aux/neg
+        if _quantifier_blocks_verb(tokens, idx):
             continue
         if tok == "left":
             if _left_is_finite(tokens, idx):
@@ -9447,7 +9465,12 @@ def _orphan_issue(sentence: str) -> str | None:
     if re.search(r"\bas noted\b", sentence, re.I):
         return f"dangling as-noted after repair ({sentence!r})"
     if _ORPHAN_OPENER.match(sentence):
-        return f"orphan opener after repair ({sentence!r})"
+        opener_tokens = _finite_tokens(sentence)
+        short_negated = len(words) <= 4 and any(
+            _FINITE_NEGATED.fullmatch(tok.lower()) for tok, _paren in opener_tokens
+        )
+        if not short_negated:
+            return f"orphan opener after repair ({sentence!r})"
     if _DANGLING_NAME.match(sentence):
         return f"dangling name after repair ({sentence!r})"
     if len(words) <= 4 and not _has_finite_verb(sentence):

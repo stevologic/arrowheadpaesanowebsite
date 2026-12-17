@@ -601,7 +601,7 @@ def _schema_hint(phase: dict, record: str = "", is_game_day: bool = False) -> st
                 "note": "one line of stakes",
             },
             "spotlight": [
-                {"tag": "short label", "title": "storyline title", "body": "5-6 items, 3-4 sentences each"}
+                {"tag": "short label", "title": "storyline title", "body": "3-4 sentences"}
             ],
             "matchups": [
                 {

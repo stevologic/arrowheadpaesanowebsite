@@ -10,7 +10,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.chiefs_narrative import config, drop_issues, facts
+# D1 loads this module in a stdlib-only tree; do not import drop_issues/facts
+# at module level (those pull requests via facts → collect).
 
 REPO = Path(__file__).resolve().parents[2]
 META_OFF = os.environ.get("KAREN_META_OFF") == "1"
@@ -148,6 +149,8 @@ class D2StaticClosure(unittest.TestCase):
 
 class D3Constants(unittest.TestCase):
     def test_d3_values_unchanged_and_facts_is_config(self):
+        from tools.chiefs_narrative import config, facts
+
         self.assertEqual(config.DROPS_ISSUE_LABEL, "narrative-drops")
         self.assertEqual(
             config.DROPS_ISSUE_TITLE_PREFIX, "Chiefs Narrative dropped lines:"
@@ -158,6 +161,8 @@ class D3Constants(unittest.TestCase):
         self.assertIs(facts.PUBLISH_WORD_FLOOR, config.PUBLISH_WORD_FLOOR)
 
     def test_d3_existing_importers_still_work(self):
+        from tools.chiefs_narrative import config, drop_issues, facts
+
         # Production importers of the three constants (receipt):
         #   config.py — source of truth
         #   facts.py — identity re-export (facts.X is config.X)
@@ -228,10 +233,18 @@ class D4FactsImportMutant(unittest.TestCase):
                     "KAREN_META_OFF": "1",
                 },
             )
+            blob = killed.stdout + killed.stderr
             self.assertNotEqual(
                 killed.returncode,
                 0,
-                f"D1 survived facts import\n{killed.stdout}\n{killed.stderr}",
+                f"D1 survived facts import\n{blob}",
+            )
+            self.assertIn("FAIL:", blob)
+            self.assertIn("AssertionError", blob)
+            self.assertNotIn("\nERROR:", blob)
+            self.assertFalse(
+                blob.startswith("ERROR:"),
+                blob,
             )
 
 

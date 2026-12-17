@@ -22,6 +22,42 @@ REPO = Path(__file__).resolve().parents[2]
 EDITIONS = REPO / "data" / ("narrative" + "_editions")
 META_OFF = os.environ.get("KAREN_META_OFF") == "1"
 
+B1_FRAGMENTS = (
+    "Two can.",
+    "Three will.",
+    "Key may.",
+    "Big can.",
+    "Late will.",
+    "Key must.",
+    "Many could.",
+    "Two should.",
+    "Blitz can.",
+    "Few did.",
+    "Several might.",
+    "Two did not.",
+    "Two can't.",
+    "Three didn't.",
+    "Big isn't.",
+    "No can do.",
+)
+B2_FRAGMENTS = (
+    "What changed after Monday",
+    "Why did the P",
+    "What went wrong",
+    "Who got hurt",
+    "Why did the Chiefs",
+)
+
+
+def _assert_killed_by_assertion(killed: subprocess.CompletedProcess, killer: str) -> None:
+    blob = killed.stdout + killed.stderr
+    if killed.returncode == 0:
+        raise AssertionError(f"{killer} survived\n{blob}")
+    if "FAIL:" not in blob or "AssertionError" not in blob:
+        raise AssertionError(f"{killer} did not fail by AssertionError\n{blob}")
+    if blob.startswith("ERROR:") or "\nERROR:" in blob:
+        raise AssertionError(f"{killer} errored instead of asserting\n{blob}")
+
 # Frozen base callers (facts.py at 0888472e). Not imported from HEAD.
 _BASE_VERB = re.compile(
     r"\b(?:is|was|were|are|won|lost|had|has|scored|made|hit)\b",
@@ -92,7 +128,6 @@ V7_CLEARED_SENTENCES = frozenset(
         "Reid downplayed it.",
         "Nussmeier earned the 53.",
         "Both can be true.",
-        "Why did the P",
         "Walker can run it.",
         "Payton will test both.",
         "Third down traveled.",
@@ -117,7 +152,6 @@ V7_CLEARED_SENTENCES = frozenset(
         "Walker can carry it.",
         "Takeaways covered the yardage",
         "Walker ran for 177.",
-        "What changed after Monday",
         "Snapshot can move.",
         "Worthy exploded.",
         "Norman-Lott can wait",
@@ -456,6 +490,7 @@ class V7ArchiveReplay(unittest.TestCase):
         new_orphan: list[tuple[str, str]] = []
         new_heading: list[tuple[str, str]] = []
         cleared: set[str] = set()
+        leftover_cleared: set[str] = set()
         for path in sorted(EDITIONS.glob("*.json")):
             data = json.loads(path.read_text(encoding="utf-8"))
             for sentence in _edition_sentences(data):
@@ -469,6 +504,8 @@ class V7ArchiveReplay(unittest.TestCase):
                     cleared.add(sentence)
                 if head_head and not base_head:
                     new_heading.append((path.name, sentence))
+                if base_head and not head_head:
+                    leftover_cleared.add(sentence)
         self.assertEqual(new_orphan, [], new_orphan)
         self.assertEqual(new_heading, [], new_heading)
         unexpected = sorted(cleared - V7_CLEARED_SENTENCES)
@@ -478,6 +515,15 @@ class V7ArchiveReplay(unittest.TestCase):
             "newly-cleared leftovers not on the judged-sentence list: "
             + repr(unexpected),
         )
+        missing = sorted(V7_CLEARED_SENTENCES - cleared)
+        self.assertEqual(missing, [], missing)
+        self.assertEqual(len(leftover_cleared), 77, leftover_cleared)
+        self.assertNotIn("What changed after Monday", leftover_cleared)
+        self.assertNotIn("Why did the P", leftover_cleared)
+        self.assertNotIn("What changed after Monday", cleared)
+        self.assertNotIn("Why did the P", cleared)
+        self.assertTrue(_flags_fragment("What changed after Monday"))
+        self.assertTrue(_flags_fragment("Why did the P"))
 
 
 @unittest.skipIf(META_OFF, "meta tests off")
@@ -507,11 +553,7 @@ class V8VerbClassMutants(unittest.TestCase):
                     "KAREN_META_OFF": "1",
                 },
             )
-            self.assertNotEqual(
-                killed.returncode,
-                0,
-                f"{killer} survived\n{killed.stdout}\n{killed.stderr}",
-            )
+            _assert_killed_by_assertion(killed, killer)
 
     def test_v8_remove_irregular_past_kills_threw_fixture(self):
         def mutate(src: str) -> str:
@@ -606,6 +648,223 @@ class V8VerbClassMutants(unittest.TestCase):
             mutate,
             "tools.tests.test_finite_verb_orphan.V3TrueFragments.test_v3_third_down_blitz_flags_both_callers",
         )
+
+
+class B1QuantifierAuxFragments(unittest.TestCase):
+    def test_b1_two_can_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Two can."))
+
+    def test_b1_three_will_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Three will."))
+
+    def test_b1_key_may_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Key may."))
+
+    def test_b1_big_can_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Big can."))
+
+    def test_b1_late_will_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Late will."))
+
+    def test_b1_key_must_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Key must."))
+
+    def test_b1_many_could_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Many could."))
+
+    def test_b1_two_should_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Two should."))
+
+    def test_b1_blitz_can_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Blitz can."))
+
+    def test_b1_few_did_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Few did."))
+
+    def test_b1_several_might_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Several might."))
+
+    def test_b1_two_did_not_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Two did not."))
+
+    def test_b1_two_cant_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Two can't."))
+
+    def test_b1_three_didnt_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Three didn't."))
+
+    def test_b1_big_isnt_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Big isn't."))
+
+    def test_b1_no_can_do_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("No can do."))
+
+    def test_b1_both_can_be_true_clears(self):
+        self.assertTrue(_clears("Both can be true."))
+
+    def test_b1_indianapolis_will_clears(self):
+        self.assertTrue(_clears("Indianapolis will."))
+
+    def test_b1_he_didnt_clears(self):
+        self.assertTrue(_clears("He didn't."))
+
+    def test_b1_they_cant_clears(self):
+        self.assertTrue(_clears("They can't."))
+
+
+@unittest.skipIf(META_OFF, "meta tests off")
+class B1QuantifierAuxMutants(unittest.TestCase):
+    def test_b1_restore_aux_quantifier_bypass_kills_two_can(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            shutil.copytree(
+                REPO / "tools",
+                dest / "tools",
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".mypy_cache"),
+            )
+            target = dest / "tools" / "chiefs_narrative" / "facts.py"
+            original = target.read_text(encoding="utf-8")
+            needle = (
+                "        # QUANTIFIER_GUARD: all classes including aux/neg\n"
+                "        if _quantifier_blocks_verb(tokens, idx):\n"
+                "            continue\n"
+            )
+            replacement = (
+                "        # QUANTIFIER_GUARD: all classes including aux/neg\n"
+                "        if not is_aux and not is_neg and _quantifier_blocks_verb("
+                "tokens, idx):\n"
+                "            continue\n"
+            )
+            self.assertIn(needle, original)
+            target.write_text(original.replace(needle, replacement, 1), encoding="utf-8")
+            killer = (
+                "tools.tests.test_finite_verb_orphan."
+                "B1QuantifierAuxFragments.test_b1_two_can_flags_both_callers"
+            )
+            killed = subprocess.run(
+                [sys.executable, "-m", "unittest", killer, "-q"],
+                cwd=dest,
+                capture_output=True,
+                text=True,
+                env={
+                    **os.environ,
+                    "PYTHONPATH": str(dest),
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                    "KAREN_META_OFF": "1",
+                },
+            )
+            _assert_killed_by_assertion(killed, killer)
+
+
+class B2UnpunctuatedWh(unittest.TestCase):
+    def test_b2_what_changed_after_monday_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("What changed after Monday"))
+
+    def test_b2_why_did_the_p_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Why did the P"))
+
+    def test_b2_what_went_wrong_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("What went wrong"))
+
+    def test_b2_who_got_hurt_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Who got hurt"))
+
+    def test_b2_why_did_the_chiefs_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Why did the Chiefs"))
+
+    def test_b2_what_changed_after_monday_question_clears(self):
+        self.assertTrue(_clears("What changed after Monday?"))
+
+    def test_b2_why_did_the_chiefs_blitz_question_clears(self):
+        self.assertTrue(_clears("Why did the Chiefs blitz?"))
+
+
+@unittest.skipIf(META_OFF, "meta tests off")
+class B2UnpunctuatedWhMutants(unittest.TestCase):
+    def test_b2_remove_unpunctuated_wh_guard_kills_what_changed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            shutil.copytree(
+                REPO / "tools",
+                dest / "tools",
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".mypy_cache"),
+            )
+            target = dest / "tools" / "chiefs_narrative" / "facts.py"
+            original = target.read_text(encoding="utf-8")
+            needle = (
+                "    if _is_unpunctuated_wh(sentence):\n"
+                "        return bool(_ORPHAN_VERB.search(sentence))\n"
+            )
+            self.assertIn(needle, original)
+            target.write_text(original.replace(needle, "", 1), encoding="utf-8")
+            killer = (
+                "tools.tests.test_finite_verb_orphan."
+                "B2UnpunctuatedWh.test_b2_what_changed_after_monday_flags_both_callers"
+            )
+            killed = subprocess.run(
+                [sys.executable, "-m", "unittest", killer, "-q"],
+                cwd=dest,
+                capture_output=True,
+                text=True,
+                env={
+                    **os.environ,
+                    "PYTHONPATH": str(dest),
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                    "KAREN_META_OFF": "1",
+                },
+            )
+            _assert_killed_by_assertion(killed, killer)
+
+
+class N2TerminalLeft(unittest.TestCase):
+    def test_n2_time_left_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Time left."))
+
+    def test_n2_seconds_left_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Seconds left."))
+
+    def test_n2_mahomes_left_flags_both_callers(self):
+        self.assertTrue(_flags_fragment("Mahomes left."))
+
+
+@unittest.skipIf(META_OFF, "meta tests off")
+class N2TerminalLeftMutants(unittest.TestCase):
+    def test_n2_allow_terminal_left_kills_time_left(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            shutil.copytree(
+                REPO / "tools",
+                dest / "tools",
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".mypy_cache"),
+            )
+            target = dest / "tools" / "chiefs_narrative" / "facts.py"
+            original = target.read_text(encoding="utf-8")
+            needle = (
+                "    # TERMINAL_LEFT: never a finite verb\n"
+                "    if idx >= len(tokens) - 1:\n"
+                "        return False\n"
+            )
+            replacement = (
+                "    # TERMINAL_LEFT: never a finite verb\n"
+                "    if idx >= len(tokens) - 1:\n"
+                "        return True\n"
+            )
+            self.assertIn(needle, original)
+            target.write_text(original.replace(needle, replacement, 1), encoding="utf-8")
+            killer = "tools.tests.test_finite_verb_orphan.N2TerminalLeft"
+            killed = subprocess.run(
+                [sys.executable, "-m", "unittest", killer, "-q"],
+                cwd=dest,
+                capture_output=True,
+                text=True,
+                env={
+                    **os.environ,
+                    "PYTHONPATH": str(dest),
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                    "KAREN_META_OFF": "1",
+                },
+            )
+            _assert_killed_by_assertion(killed, killer)
 
 
 if __name__ == "__main__":
