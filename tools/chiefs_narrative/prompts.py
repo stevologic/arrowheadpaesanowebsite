@@ -396,7 +396,10 @@ def _last_game_brief(signals: dict, phase: dict) -> str:
         lines.append(window)
     if live:
         lines = live.split("\n") + [""] + lines
-    recap = (signals or {}).get("lastGameRecap") or {}
+    recap = collect.expand_recap_pbp(
+        (signals or {}).get("lastGameRecap") or {},
+        (signals or {}).get("roster") or [],
+    )
     allowed = _allowed_facts(recap)
     if allowed:
         lines.extend(allowed)
@@ -506,6 +509,30 @@ def _last_game_brief(signals: dict, phase: dict) -> str:
             "credit. Write initials as "
             "'L. Sneed' or 'L'Jarius Sneed', never 'L'Sneed'."
         )
+    return "\n".join(lines)
+
+
+def _roster_block(roster: list | None) -> str:
+    rows = [
+        row
+        for row in (roster or [])
+        if isinstance(row, dict) and (row.get("fullName") or "").strip()
+    ]
+    if not rows:
+        return ""
+    lines = [
+        "KC ROSTER (exact full names — use these on first mention; do not "
+        "invent a different first name or expand initials by guess):"
+    ]
+    for row in rows:
+        pos = (row.get("position") or "").strip()
+        group = (row.get("group") or "").strip()
+        tail = " ".join(p for p in (pos, group) if p)
+        name = row["fullName"].strip()
+        if tail:
+            lines.append(f"  {name} ({tail})")
+        else:
+            lines.append(f"  {name}")
     return "\n".join(lines)
 
 
@@ -825,6 +852,9 @@ def build_user_prompt(
     recent = _prior_titles_block(prior_editions)
     if recent:
         chunks.append(recent)
+    roster_block = _roster_block((signals or {}).get("roster") or [])
+    if roster_block:
+        chunks.append(roster_block)
     chunks.extend(
         [
             _last_game_brief(signals, phase),

@@ -2760,7 +2760,7 @@ class HeadlineUniqueness(unittest.TestCase):
             archive, editions = self._seed_archive(Path(tmp))
             with self._generation_stack(llm=llm, archive=archive, editions=editions):
                 result = generate.build("grok", persist_schedule=False)
-        self.assertEqual(llm.call_count, 2)
+        self.assertEqual(llm.call_count, 3)
         first_user = llm.call_args_list[0].args[2]
         retry_user = llm.call_args_list[1].args[2]
         self.assertIn("DO NOT REUSE these recent titles", first_user)
@@ -2809,11 +2809,11 @@ class HeadlineUniqueness(unittest.TestCase):
             archive, editions = self._seed_archive(Path(tmp))
             with self._generation_stack(llm=llm, archive=archive, editions=editions):
                 result = generate.build("grok", persist_schedule=False)
-        self.assertEqual(llm.call_count, 1)
+        self.assertEqual(llm.call_count, 2)
         self.assertEqual(
             result["narrative"]["headline"], self._unique_raw()["headline"]
         )
-        first_user = llm.call_args.args[2]
+        first_user = llm.call_args_list[0].args[2]
         self.assertIn("DO NOT REUSE these recent titles", first_user)
         self.assertNotIn("yesterday's title was", first_user)
         self.assertNotIn("UNIQUENESS RETRY", first_user)
@@ -2992,7 +2992,7 @@ class HeadlineUniqueness(unittest.TestCase):
                 llm=llm, archive=archive, editions=editions, extra=extra
             ):
                 result = generate.build("grok", persist_schedule=False)
-        self.assertEqual(llm.call_count, 3)
+        self.assertEqual(llm.call_count, 4)
         self.assertIn("DEK-ONLY RETRY", llm.call_args_list[2].args[2])
         self.assertIn(yesterday_dek, llm.call_args_list[2].args[2])
         self.assertEqual(result["narrative"]["dek"], catalog["fresh_dek"])
@@ -3087,7 +3087,7 @@ class HeadlineUniqueness(unittest.TestCase):
                 llm=llm, archive=archive, editions=editions, extra=extra
             ):
                 result = generate.build("grok", persist_schedule=False)
-        self.assertEqual(llm.call_count, 2)
+        self.assertEqual(llm.call_count, 3)
         retry_user = llm.call_args_list[1].args[2]
         self.assertIn("FACT CHECK RETRY", retry_user)
         self.assertIn("UNIQUENESS:", retry_user)
@@ -3133,7 +3133,7 @@ class HeadlineUniqueness(unittest.TestCase):
                 llm=llm, archive=archive, editions=editions, extra=extra
             ):
                 result = generate.build("grok", persist_schedule=False)
-        self.assertEqual(llm.call_count, 3)
+        self.assertEqual(llm.call_count, 4)
         fact_retry = llm.call_args_list[1].args[2]
         uniq_retry = llm.call_args_list[2].args[2]
         self.assertIn("FACT CHECK RETRY", fact_retry)
@@ -6097,7 +6097,7 @@ class FactCheck(unittest.TestCase):
             ):
                 rc = generate.main(["--provider", "grok"])
             self.assertEqual(rc, 0)
-            self.assertEqual(llm.call_count, 3)
+            self.assertEqual(llm.call_count, 4)
             retry_user = llm.call_args_list[1].args[2]
             self.assertIn("FACT CHECK RETRY", retry_user)
             self.assertIn("FACT CHECK RETRY", llm.call_args_list[2].args[2])

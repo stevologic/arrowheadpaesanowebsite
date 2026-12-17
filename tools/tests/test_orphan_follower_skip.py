@@ -57,7 +57,7 @@ _WALK_PROSE_SHA = "de874106f4a0188cd7ed094c340313efea40ee3be17b8230cabb9d409117d
 _EDITION_TEXT_SHA = "0964fc83dd8493912c48872a9c2b35592198f63bb3d7b4f78a1b5d84a5591101"
 _EDITION_FIELDS_SHA = "36102aa4b96b8ebbf43653134a8687e3392812a7750e9e2466c9edd3d31377fe"
 _PROSE_TEXT_SHA = "195c0ebceefb5fcea0c3ce574842f7273a8d36e42e97d9df240b7705dfb29fc4"
-_CHECK_REVIEW_SHA = "66450e5bebc2a149ac0cf565eb4bef024639c122f140cfda5783518491218607"
+_CHECK_REVIEW_SHA = "d74d0fb10f934ec2b35c14d8e4d70cf3c361db126c2723999d43756ddf6c8d84"
 _ORPHAN_ISSUE_SHA = "b1d7c52ba76115c2291284893dd31bb32e80eac8a9841db6fee80a9832c7ee7a"
 _CORRECTION_SHA = "7337bff5729c9d7a99fb923c4aa070f763147d4b8d74acecae79026a0723edd3"
 
@@ -191,7 +191,7 @@ class OrphanFollowerSkip(unittest.TestCase):
     """Frozen A cases for the check_repair_orphans follower lookup."""
 
     def test_a1_todays_real_xsandos5_drop_replace(self):
-        """A1 today's real xsandos[5]: leaked line dropped as last coaching sentence → expected [] (base: fragment 'drop replace'). Via generate salvage call site :1221."""
+        """A1 today's real xsandos[5]: leaked line dropped as last coaching sentence → expected [] (base: fragment 'drop replace'). Via generate salvage call site :1422."""
         head, before = _a1_before()
         issues = facts.check_repair_orphans(head, [LEAK], before=before)
         self.assertEqual(issues, [])
@@ -763,7 +763,7 @@ class OrphanFollowerDiff(unittest.TestCase):
 
 
 class OrphanFollowerSalvageCallers(unittest.TestCase):
-    """A1/A2: _salvage_until_clean through generate.py :1221, :1319, :1399."""
+    """A1/A2: _salvage_until_clean through generate.py :1422, :1520, :1600."""
 
     def _leak_raw(self):
         raw = _fixture_json("orphan_follower_c21ad7d1.json")
@@ -784,6 +784,8 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
                 return []
             leak_issue = [DROP_ISSUE]
             caller = sys._getframe(1).f_code.co_name
+            if caller == "_review_issues":
+                return leak_issue
             if site == "1221":
                 return leak_issue
             if caller in ("sentence_fails_review", "_salvage"):
@@ -835,9 +837,9 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         return result, linenos, buf.getvalue()
 
     def test_a1_via_generate_salvage_1221(self):
-        """A1 today's real xsandos[5] via generate salvage call site :1221."""
+        """A1 today's real xsandos[5] via generate salvage call site :1422."""
         result, linenos, logs = self._run_build("1221")
-        self.assertIn(1221, linenos, (linenos, logs))
+        self.assertIn(1422, linenos, (linenos, logs))
         card = next(
             item
             for item in result["narrative"]["xsandos"]
@@ -852,9 +854,9 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         self.assertIn(LEAK, result.get("droppedSentences") or [])
 
     def test_a2_via_published_edition_gate_salvage_1319(self):
-        """A2 same fixture through the published-edition gate salvage :1319."""
+        """A2 same fixture through the published-edition gate salvage :1520."""
         result, linenos, logs = self._run_build("1319")
-        self.assertIn(1319, linenos, (linenos, logs))
+        self.assertIn(1520, linenos, (linenos, logs))
         card = next(
             item
             for item in result["narrative"]["xsandos"]
@@ -868,9 +870,9 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         )
 
     def test_a2_via_archive_replay_salvage_1399(self):
-        """A2 same fixture through archive replay salvage :1399."""
+        """A2 same fixture through archive replay salvage :1600."""
         result, linenos, logs = self._run_build("1399")
-        self.assertIn(1399, linenos, (linenos, logs))
+        self.assertIn(1600, linenos, (linenos, logs))
         card = next(
             item
             for item in result["narrative"]["xsandos"]
@@ -884,13 +886,13 @@ class OrphanFollowerSalvageCallers(unittest.TestCase):
         )
 
     def test_a2_routing_proof_all_three_sites_call_salvage(self):
-        """A2 routing proof: generate.py :1221, :1319, :1399 call _salvage_until_clean with the same function."""
+        """A2 routing proof: generate.py :1422, :1520, :1600 call _salvage_until_clean with the same function."""
         src = inspect.getsource(generate.build)
         self.assertIn("_salvage_until_clean(", src)
         lines = Path(inspect.getsourcefile(generate.build)).read_text(
             encoding="utf-8"
         ).splitlines()
-        for lineno in (1221, 1319, 1399):
+        for lineno in (1422, 1520, 1600):
             self.assertIn(
                 "_salvage_until_clean(",
                 lines[lineno - 1],

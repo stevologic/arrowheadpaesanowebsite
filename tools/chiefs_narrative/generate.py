@@ -915,6 +915,183 @@ def _salvage_until_clean(
     return repaired, gone_all, leftover, logs_all
 
 
+def _log_section_word_counts(narrative: dict | None, label: str) -> None:
+    counts = facts.section_word_counts(narrative)
+    print(
+        f"  [writer] {label} section word counts: "
+        f"{json.dumps(counts, sort_keys=True)}"
+    )
+    print(
+        f"  [writer] {label} prose words={facts.edition_word_count(narrative)} "
+        f"missing_desk={facts.missing_desk_sections(narrative)}"
+    )
+
+
+def _length_expansion_instruction(narrative: dict) -> str:
+    missing = facts.missing_desk_sections(narrative)
+    words = facts.edition_word_count(narrative)
+    miss_txt = ", ".join(missing) if missing else "(none)"
+    desk = ", ".join(facts.RETRY_DESK_SECTIONS)
+    return (
+        "LENGTH EXPANSION: rewrite the full JSON to 4,200–4,800 prose words "
+        f"(currently {words}; publish floor {facts.PUBLISH_WORD_FLOOR}). "
+        f"Required desk sections: {desk}. Missing or empty now: {miss_txt}. "
+        "Fill every missing required desk section. Do not drop a section "
+        "that is already present. Keep facts consistent with the ESPN box "
+        "and KC ROSTER. On first mention use exact roster full names. "
+        "Return ONLY the JSON object."
+    )
+
+
+def _expansion_lost_present_sections(original: dict, candidate: dict) -> list[str]:
+    before = set(facts.missing_desk_sections(original))
+    after = set(facts.missing_desk_sections(candidate))
+    present = set(facts.REQUIRED_DESK_SECTIONS) - before
+    return sorted(present & after)
+
+
+def _review_issues(
+    narrative: dict,
+    last_game: dict | None,
+    recap: dict | None,
+    schedule,
+    *,
+    copy_gates: bool = False,
+    changed: bool | None = None,
+) -> list[str]:
+    return facts.check_review(
+        narrative,
+        last_game,
+        recap,
+        schedule=schedule,
+        copy_gates=copy_gates,
+        changed=changed,
+        roster=(recap or {}).get("kcRoster"),
+    )
+
+
+def _expansion_regressed(
+    original: dict,
+    candidate: dict,
+    last_game: dict | None,
+    recap: dict | None,
+    schedule,
+    headline_or_lede_touched: bool,
+) -> str | None:
+    """Return a reject reason, or None when the expansion is acceptable."""
+    if facts.edition_word_count(candidate) <= facts.edition_word_count(original):
+        return "word count did not strictly increase"
+    missing_before = facts.missing_desk_sections(original)
+    missing_after = facts.missing_desk_sections(candidate)
+    if missing_before and len(missing_after) >= len(missing_before):
+        return "missing desk sections were not reduced"
+    lost = _expansion_lost_present_sections(original, candidate)
+    if lost:
+        return "lost desk sections: " + ", ".join(lost)
+    orig_issues = _review_issues(
+        original, last_game, recap, schedule, copy_gates=True
+    )
+    new_issues = _review_issues(
+        candidate, last_game, recap, schedule, copy_gates=True
+    )
+    extra = [item for item in new_issues if item not in orig_issues]
+    if extra:
+        return "check_review regression: " + "; ".join(extra[:4])
+    orig_gate = archive_replay_issues(original, schedule)
+    new_gate = archive_replay_issues(candidate, schedule)
+    extra_gate = [item for item in new_gate if item not in orig_gate]
+    if extra_gate:
+        return "published-edition gate regression: " + "; ".join(extra_gate[:4])
+    if not headline_or_lede_touched:
+        orig_lede = ((original.get("lastGameReview") or {}).get("lede") or "")
+        new_lede = ((candidate.get("lastGameReview") or {}).get("lede") or "")
+        if (candidate.get("headline") or "") != (original.get("headline") or "") or (
+            new_lede != orig_lede
+        ):
+            return "headline or lede touched"
+    return None
+
+
+def _try_length_expansion(
+    narrative: dict,
+    *,
+    name: str,
+    generator_label: str,
+    system: str,
+    user: str,
+    signals: dict,
+    ph: dict,
+    upcoming: list,
+    meta: dict,
+    slate_record: str | None,
+    budget: LlmCallBudget,
+    last_game: dict | None,
+    recap: dict | None,
+    schedule,
+    headline_or_lede_touched: bool,
+    recent: list | None = None,
+) -> dict:
+    """One expansion LLM call when under floor or missing desks.
+
+    Counts against LLM_CALL_BUDGET. Budget exhaustion, parse/LLM failure,
+    lower/equal words, lost sections, or gate regression keep the original.
+    """
+    if not facts.needs_length_expansion(narrative):
+        return narrative
+    retry_name = name if generator_label != "offline" else "offline"
+    if retry_name == "offline" or not budget.remaining:
+        print(
+            "  [writer] length expansion skipped; "
+            "LLM budget exhausted or offline writer"
+        )
+        return narrative
+    print(
+        "  [writer] length expansion: "
+        f"words={facts.edition_word_count(narrative)} "
+        f"missing={facts.missing_desk_sections(narrative)}"
+    )
+    retry_user = user + "\n\n" + _length_expansion_instruction(narrative)
+    retry_user += "\n\nCURRENT JSON:\n" + json.dumps(narrative, ensure_ascii=False)
+    try:
+        raw, generator_label = _draft_raw(
+            retry_name, system, retry_user, signals, ph, upcoming, budget
+        )
+        expanded = _assemble_narrative(raw, ph, meta, signals, upcoming)
+    except Exception as exc:  # noqa: BLE001 - parse/LLM failure keeps original
+        print(f"  [writer] length expansion rejected ({exc}); keeping original")
+        return narrative
+    if slate_record:
+        expanded["record"] = slate_record
+    _mint_unique_slug(expanded)
+    if recent:
+        _previous, matched = _first_copy_collision(expanded, recent)
+        if matched:
+            print(
+                "  [writer] length expansion rejected (cloned "
+                + ", ".join(matched)
+                + "); keeping original"
+            )
+            return narrative
+    reason = _expansion_regressed(
+        narrative,
+        expanded,
+        last_game,
+        recap,
+        schedule,
+        headline_or_lede_touched,
+    )
+    if reason:
+        print(f"  [writer] length expansion rejected ({reason}); keeping original")
+        return narrative
+    _log_section_word_counts(expanded, "expansion")
+    print(
+        "  [writer] length expansion accepted: "
+        f"{facts.edition_word_count(narrative)} -> "
+        f"{facts.edition_word_count(expanded)} words"
+    )
+    return expanded
+
+
 def build(provider_name: str | None = None, persist_schedule: bool = True) -> dict:
     print("Arrowhead Paesano — Chiefs Narrative engine")
     print("-" * 52)
@@ -981,6 +1158,16 @@ def build(provider_name: str | None = None, persist_schedule: bool = True) -> di
                         older_recap.setdefault("eventId", older.get("id"))
                         signals["lastGameRecap"]["older"] = older_recap
 
+    recap = signals.get("lastGameRecap") or {}
+    if not isinstance(recap, dict):
+        recap = {}
+        signals["lastGameRecap"] = recap
+    roster = signals.get("roster") or []
+    if roster and not recap.get("kcRoster"):
+        recap = dict(recap)
+        recap["kcRoster"] = roster
+        signals["lastGameRecap"] = recap
+
     # 3. Markets/predictions for the next game.
     next_game = ph.get("nextGame") or (upcoming[0] if upcoming else None)
     signals["markets"] = odds.collect_markets(next_game)
@@ -1021,6 +1208,7 @@ def build(provider_name: str | None = None, persist_schedule: bool = True) -> di
     if slate_record:
         narrative["record"] = slate_record
     _mint_unique_slug(narrative)
+    _log_section_word_counts(narrative, "draft")
     previous, matched = _first_copy_collision(narrative, recent)
     if matched == ["dek"]:
         narrative, generator_label = _dedupe_dek_or_raise(
@@ -1124,7 +1312,12 @@ def build(provider_name: str | None = None, persist_schedule: bool = True) -> di
             print(f"  [writer] corrected: {line}")
 
     violations = facts.check_review(
-        narrative, last, recap, schedule=schedule, copy_gates=True
+        narrative,
+        last,
+        recap,
+        schedule=schedule,
+        copy_gates=True,
+        roster=recap.get("kcRoster") if isinstance(recap, dict) else None,
     )
     _remember(narrative, violations)
     attempt = 0
@@ -1142,7 +1335,9 @@ def build(provider_name: str | None = None, persist_schedule: bool = True) -> di
             + "; ".join(violations)
             + f"; retrying {attempt}/{FACT_CHECK_RETRIES}"
         )
-        retry_user = user + "\n\n" + facts.retry_instruction(violations, recap)
+        retry_user = user + "\n\n" + facts.retry_instruction(
+            violations, recap, roster=recap.get("kcRoster")
+        )
         avoidance = _uniqueness_avoidance_instruction(recent)
         if avoidance:
             retry_user += "\n\n" + avoidance
@@ -1207,8 +1402,14 @@ def build(provider_name: str | None = None, persist_schedule: bool = True) -> di
             for line in known_logs:
                 print(f"  [writer] corrected: {line}")
         violations = facts.check_review(
-            narrative, last, recap, schedule=schedule, copy_gates=True
+            narrative,
+            last,
+            recap,
+            schedule=schedule,
+            copy_gates=True,
+            roster=recap.get("kcRoster"),
         )
+        _log_section_word_counts(narrative, f"retry {attempt}/{FACT_CHECK_RETRIES}")
         _remember(narrative, violations)
     dropped: list[str] = []
 
@@ -1484,6 +1685,26 @@ def build(provider_name: str | None = None, persist_schedule: bool = True) -> di
         for item in hard:
             if item not in leftover_issues:
                 leftover_issues.append(item)
+
+    _log_section_word_counts(narrative, "pre-expansion")
+    narrative = _try_length_expansion(
+        narrative,
+        name=name,
+        generator_label=generator_label,
+        system=system,
+        user=user,
+        signals=signals,
+        ph=ph,
+        upcoming=upcoming,
+        meta=meta,
+        slate_record=slate_record,
+        budget=budget,
+        last_game=last,
+        recap=recap,
+        schedule=schedule,
+        headline_or_lede_touched=headline_or_lede_touched,
+        recent=recent,
+    )
 
     # 6. Render diagrams only after uniqueness and fact-check have passed.
     _render_diagrams(narrative)

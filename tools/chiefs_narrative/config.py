@@ -56,6 +56,7 @@ ESPN_SCHEDULE = (
     ESPN_WEB_BASE + "/teams/{espn_id}/schedule?season={season}&seasontype={stype}"
 )
 ESPN_SUMMARY = ESPN_WEB_BASE + "/summary?event={event}"
+ESPN_ROSTER = ESPN_WEB_BASE + "/teams/{espn_id}/roster"
 
 # News wires we are allowed to read and cite. Every one is a real, public RSS
 # feed. Keep the "publisher" label human-friendly; the writer cites it verbatim.

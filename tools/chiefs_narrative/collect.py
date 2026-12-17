@@ -1179,6 +1179,246 @@ def fetch_game_recap(event_id: str) -> dict:
     return recap
 
 
+_NAME_SUFFIX = re.compile(r"\b(?:Jr\.?|Sr\.?|II|III|IV|V)\s*$", re.IGNORECASE)
+_PBP_INITIAL = re.compile(
+    r"(?<![A-Za-z])(?:(?P<prefix>KC)-)?\(?(?P<initial>[A-Z])\."
+    r"(?P<last>[A-Za-z][A-Za-z'\-]{1,})\)?"
+    r"(?P<suffix>\s+(?:Jr\.?|Sr\.?|III|II|IV|V))?"
+)
+
+
+def split_player_full_name(full_name: str) -> tuple[str, str]:
+    """Given name and last name, keeping hyphens and dropping Jr./III suffixes."""
+    text = _NAME_SUFFIX.sub("", (full_name or "").strip()).strip(" ,")
+    if not text:
+        return "", ""
+    parts = text.split()
+    if len(parts) == 1:
+        return "", parts[0]
+    # "R Mason Thomas": a single-letter given-name particle stays with the
+    # given name so the family name is Thomas, not "Mason Thomas".
+    if len(parts) >= 3 and len(parts[0].rstrip(".")) == 1:
+        return " ".join(parts[:-1]), parts[-1]
+    return parts[0], " ".join(parts[1:])
+
+
+def _roster_row(item: dict, group: str) -> dict | None:
+    if not isinstance(item, dict):
+        return None
+    full = (
+        (item.get("displayName") or item.get("fullName") or "").strip()
+    )
+    if not full:
+        first = (item.get("firstName") or "").strip()
+        last = (item.get("lastName") or "").strip()
+        full = " ".join(p for p in (first, last) if p)
+    if not full:
+        return None
+    pos = item.get("position") if isinstance(item.get("position"), dict) else {}
+    position = (pos.get("abbreviation") or pos.get("name") or "").strip()
+    return {
+        "fullName": full,
+        "position": position,
+        "group": (group or "").strip(),
+    }
+
+
+def parse_espn_roster(payload) -> list[dict]:
+    """Normalize an ESPN team roster payload to [{fullName, position, group}]."""
+    if not isinstance(payload, dict):
+        return []
+    out: list[dict] = []
+    seen: set[str] = set()
+    groups = payload.get("athletes") or payload.get("roster") or []
+    if not isinstance(groups, list):
+        return []
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        label = ""
+        position = group.get("position")
+        if isinstance(position, str):
+            label = position
+        elif isinstance(position, dict):
+            label = (position.get("name") or position.get("abbreviation") or "")
+        items = group.get("items") or group.get("athletes")
+        if items is None and (group.get("displayName") or group.get("fullName")):
+            items = [group]
+            label = label or "player"
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            row = _roster_row(item, label)
+            if not row:
+                continue
+            key = row["fullName"].lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(row)
+    return out
+
+
+def fetch_kc_roster() -> list[dict]:
+    """ESPN team 12 roster. Failures log a warning and return [] — never guess."""
+    url = config.ESPN_ROSTER.format(espn_id=config.TEAM["espn_id"])
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": config.USER_AGENT, "Accept": "application/json"},
+            timeout=config.HTTP_TIMEOUT,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+    except Exception as exc:  # noqa: BLE001 - fail soft on HTTP/timeout/parse
+        print(f"  [collect] warning: could not fetch Chiefs roster {url}: {exc}")
+        return []
+    try:
+        rows = parse_espn_roster(payload)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [collect] warning: could not parse Chiefs roster: {exc}")
+        return []
+    if not rows:
+        print("  [collect] warning: Chiefs roster payload had no players")
+        return []
+    print(f"  [collect] {len(rows)} Chiefs roster names loaded")
+    return rows
+
+
+def _initial_last_index(names: list[str]) -> dict[tuple[str, str], list[str]]:
+    index: dict[tuple[str, str], list[str]] = {}
+    for raw in names or []:
+        full = (raw or "").strip()
+        if not full:
+            continue
+        first, last = split_player_full_name(full)
+        if not first or not last:
+            continue
+        key = (first[0].lower(), last.lower())
+        bucket = index.setdefault(key, [])
+        if full not in bucket:
+            bucket.append(full)
+    return index
+
+
+def expand_pbp_initials(
+    text: str,
+    roster: list | None,
+    other_names: list[str] | None = None,
+) -> str:
+    """Replace unique ``KC-X.Last`` / ``(X.Last)`` tokens with roster full names.
+
+    Collision: same initial+last on the Chiefs, or cross-team without a ``KC-``
+    prefix, is left unexpanded. ``KC-`` expands only when that pair is unique
+    on the Chiefs roster.
+    """
+    source = text or ""
+    if not source or not roster:
+        return source
+    kc_names = [
+        row.get("fullName") or ""
+        for row in roster
+        if isinstance(row, dict) and row.get("fullName")
+    ]
+    kc_index = _initial_last_index(kc_names)
+    other_index = _initial_last_index(list(other_names or []))
+
+    def _apply_suffix(full: str, suffix: str) -> str:
+        token = (suffix or "").strip()
+        if not token:
+            return full
+        if _NAME_SUFFIX.search(full or ""):
+            return full
+        return f"{full} {token}"
+
+    def repl(match: re.Match) -> str:
+        initial = (match.group("initial") or "").lower()
+        last = (match.group("last") or "").lower()
+        prefix = match.group("prefix") or ""
+        suffix = match.group("suffix") or ""
+        key = (initial, last)
+        kc_hits = kc_index.get(key) or []
+        if prefix == "KC":
+            if len(kc_hits) == 1:
+                return _apply_suffix(kc_hits[0], suffix)
+            return match.group(0)
+        other_hits = other_index.get(key) or []
+        if len(kc_hits) == 1 and not other_hits:
+            return _apply_suffix(kc_hits[0], suffix)
+        return match.group(0)
+
+    return _PBP_INITIAL.sub(repl, source)
+
+
+def opponent_box_full_names(recap: dict | None) -> list[str]:
+    """Opponent display names from the box usage / passing / leaders tables."""
+    recap = recap or {}
+    names: list[str] = []
+    seen: set[str] = set()
+
+    def _add(raw: str) -> None:
+        full = (raw or "").strip()
+        if not full or full.lower() in seen:
+            return
+        seen.add(full.lower())
+        names.append(full)
+
+    name_keys = (
+        "player",
+        "fullName",
+        "displayName",
+        "name",
+        "target",
+    )
+    for key in (
+        "touches",
+        "passing",
+        "rushing",
+        "receiving",
+        "leaders",
+        "scoringPlays",
+        "scoring",
+        "penalties",
+        "eligible",
+        "injuries",
+        "injury",
+        "news",
+        "wire",
+        "plays",
+        "driveResults",
+    ):
+        for row in recap.get(key) or []:
+            if not isinstance(row, dict):
+                continue
+            team = str(row.get("team") or row.get("teamAbbr") or "").strip().upper()
+            if team in {"KC", "KAN"}:
+                continue
+            if team == "" and key in {"leaders"}:
+                continue
+            for field in name_keys:
+                _add(row.get(field) or "")
+    return names
+
+
+def expand_recap_pbp(recap: dict | None, roster: list | None) -> dict:
+    """Copy a recap with PBP initial tokens expanded for the writer prompt."""
+    payload = recap if isinstance(recap, dict) else {}
+    if not roster:
+        return dict(payload)
+    others = opponent_box_full_names(payload)
+
+    def _expand_value(value):
+        if isinstance(value, str):
+            return expand_pbp_initials(value, roster, others)
+        if isinstance(value, list):
+            return [_expand_value(item) for item in value]
+        if isinstance(value, dict):
+            return {k: _expand_value(v) for k, v in value.items()}
+        return value
+
+    return _expand_value(payload)
+
+
 def collect_all(season: int = None) -> dict:
     """Gather every live signal into one bundle for the writer + phase logic."""
     print("  [collect] fetching 2026 schedule…")
@@ -1193,10 +1433,13 @@ def collect_all(season: int = None) -> dict:
     print("  [collect] fetching locker-room posts…")
     locker = locker_room.collect_candidates()
     print(f"  [collect] {len(locker)} locker-room posts loaded")
+    print("  [collect] fetching ESPN Chiefs roster…")
+    roster = fetch_kc_roster()
     return {
         "collectedAt": config.iso_now(),
         "schedule": schedule,
         "news": news,
         "pressConferences": press,
         "lockerRoom": locker,
+        "roster": roster,
     }
