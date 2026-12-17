@@ -2,6 +2,11 @@
 
 Each independent constraint is its own isolating fixture. Base behavior is
 the pre-#499 IGNORECASE `_ORPHAN_VERB` callers at develop 0888472e.
+
+V7's static judged-sentence allowlist applies only to the frozen pre-#505
+archive snapshot (develop 492446d9, cutoff 2026-12-15). Zero newly-added
+flags stay global across live narrative.json, narrative_archive.json, and
+every archive/*.json.
 """
 from __future__ import annotations
 
@@ -13,13 +18,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 
 from tools.chiefs_narrative import facts
 
 REPO = Path(__file__).resolve().parents[2]
-# Split so the live-edition path guard does not treat this as a desk read.
-EDITIONS = REPO / "data" / ("narrative" + "_editions")
 META_OFF = os.environ.get("KAREN_META_OFF") == "1"
 
 B1_FRAGMENTS = (
@@ -229,9 +233,20 @@ def _flags_fragment(sentence: str) -> bool:
     return note is not None and leftover is True
 
 
-def _edition_sentences(data: dict) -> list[str]:
-    seen: set[str] = set()
-    out: list[str] = []
+def _edition_sentences(data) -> list[str]:
+    if isinstance(data, list):
+        seen: set[str] = set()
+        out: list[str] = []
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            for sentence in _edition_sentences(item):
+                if sentence not in seen:
+                    seen.add(sentence)
+                    out.append(sentence)
+        return out
+    seen = set()
+    out = []
     for sentence in facts._prose_sentences(data) + facts._split_sentences(
         facts.edition_text(data)
     ):
@@ -240,6 +255,238 @@ def _edition_sentences(data: dict) -> list[str]:
             seen.add(sentence)
             out.append(sentence)
     return out
+
+
+# Frozen pre-#505 archive cutoff on develop 492446d9 (latest edition 2026-12-15-0952).
+V7_FROZEN_CUTOFF_DATE = "2026-12-15"
+V7_FROZEN_FILE_FLOOR = 118
+V7_ON_CUTOFF_EDITION = "2026-12-15-0952.json"
+V7_PLUS_ONE_DAY_EDITION = "2026-12-16-0000.json"
+V7_CI_REPLAY_EDITION = "2026-12-17-0200.json"
+V7_LEFTOVER_CLEARED_COUNT = 77
+V7_LIVE_CLEARED_SENTENCE = "Gray still found 25."
+V7_PLANTED_NEW_FLAG = "Planted v7 new flag bait."
+V7_EDITION_NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-\d{4}\.json$")
+# Mutant needles (F5). Flip one at a time; killers are F3/F1 fixtures.
+_V7_ALLOWLIST_LIVE = False
+_V7_ALLOWLIST_UNFROZEN = False
+_V7_NEW_FLAGS_INCLUDE_LIVE = True
+
+
+class _V7Scan:
+    def __init__(self) -> None:
+        self.new_orphan: list[tuple[str, str]] = []
+        self.new_heading: list[tuple[str, str]] = []
+        self.cleared: set[str] = set()
+        self.leftover_cleared: set[str] = set()
+        self.frozen_names: list[str] = []
+
+
+def _v7_paths(data_root: Path) -> tuple[Path, Path, Path]:
+    live = data_root / ("narrative" + ".json")
+    archive = data_root / ("narrative" + "_archive.json")
+    editions = data_root / ("narrative" + "_editions")
+    return live, archive, editions
+
+
+def _edition_date(name: str) -> str | None:
+    match = V7_EDITION_NAME.fullmatch(name)
+    return match.group(1) if match else None
+
+
+def _is_frozen_archive_name(name: str) -> bool:
+    date = _edition_date(name)
+    if date is None:
+        return False
+    return date <= V7_FROZEN_CUTOFF_DATE
+
+
+def _v7_allowlist_applies(label: str) -> bool:
+    if label == "narrative.json":
+        return _V7_ALLOWLIST_LIVE
+    if label == "narrative_archive.json":
+        return _V7_ALLOWLIST_UNFROZEN
+    prefix = "narrative_editions/"
+    if not label.startswith(prefix):
+        return False
+    name = label[len(prefix) :]
+    if _is_frozen_archive_name(name):
+        return True
+    return _V7_ALLOWLIST_UNFROZEN
+
+
+def _v7_include_new_flags(label: str) -> bool:
+    if label == "narrative.json":
+        return _V7_NEW_FLAGS_INCLUDE_LIVE
+    return True
+
+
+def _iter_v7_docs(data_root: Path):
+    live, archive, editions = _v7_paths(data_root)
+    if live.is_file():
+        yield "narrative.json", json.loads(live.read_text(encoding="utf-8"))
+    if archive.is_file():
+        yield "narrative_archive.json", json.loads(archive.read_text(encoding="utf-8"))
+    if editions.is_dir():
+        for path in sorted(editions.glob("*.json")):
+            yield (
+                f"narrative_editions/{path.name}",
+                json.loads(path.read_text(encoding="utf-8")),
+            )
+
+
+def _v7_scan(
+    data_root: Path,
+    *,
+    orphan_issue=None,
+    heading_leftover=None,
+    base_orphan=None,
+    base_heading=None,
+) -> _V7Scan:
+    orphan_issue = orphan_issue or facts._orphan_issue
+    heading_leftover = heading_leftover or facts._is_heading_leftover
+    base_orphan = base_orphan or _base_orphan_issue
+    base_heading = base_heading or _base_heading_leftover
+    scan = _V7Scan()
+    for label, data in _iter_v7_docs(data_root):
+        if label.startswith("narrative_editions/"):
+            name = label.split("/", 1)[1]
+            if _is_frozen_archive_name(name):
+                scan.frozen_names.append(name)
+        include_new_flags = _v7_include_new_flags(label)
+        apply_allowlist = _v7_allowlist_applies(label)
+        if not include_new_flags and not apply_allowlist:
+            continue
+        for sentence in _edition_sentences(data):
+            base_note = base_orphan(sentence)
+            head_note = orphan_issue(sentence)
+            base_head = base_heading(sentence)
+            head_head = heading_leftover(sentence)
+            if include_new_flags:
+                if head_note and not base_note:
+                    scan.new_orphan.append((label, sentence))
+                if head_head and not base_head:
+                    scan.new_heading.append((label, sentence))
+            if apply_allowlist:
+                if base_note and not head_note:
+                    scan.cleared.add(sentence)
+                if base_head and not head_head:
+                    scan.leftover_cleared.add(sentence)
+    return scan
+
+
+def _v7_scan_base_492446d9(data_root: Path) -> _V7Scan:
+    """#505 / 492446d9 logic: allowlist every archive/*.json; skip live json."""
+    _live, _archive, editions = _v7_paths(data_root)
+    scan = _V7Scan()
+    if not editions.is_dir():
+        return scan
+    for path in sorted(editions.glob("*.json")):
+        scan.frozen_names.append(path.name)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for sentence in _edition_sentences(data):
+            base_note = _base_orphan_issue(sentence)
+            head_note = facts._orphan_issue(sentence)
+            base_head = _base_heading_leftover(sentence)
+            head_head = facts._is_heading_leftover(sentence)
+            if head_note and not base_note:
+                scan.new_orphan.append((path.name, sentence))
+            if base_note and not head_note:
+                scan.cleared.add(sentence)
+            if head_head and not base_head:
+                scan.new_heading.append((path.name, sentence))
+            if base_head and not head_head:
+                scan.leftover_cleared.add(sentence)
+    return scan
+
+
+_V7_CHECK = unittest.TestCase()
+
+
+def _assert_v7_scan(scan: _V7Scan) -> None:
+    _V7_CHECK.assertGreaterEqual(
+        len(scan.frozen_names),
+        V7_FROZEN_FILE_FLOOR,
+        f"frozen archive cutoff matched {len(scan.frozen_names)} files; "
+        f"floor is {V7_FROZEN_FILE_FLOOR}",
+    )
+    _V7_CHECK.assertIn(V7_ON_CUTOFF_EDITION, scan.frozen_names)
+    frozen_dates = [_edition_date(name) for name in scan.frozen_names]
+    _V7_CHECK.assertTrue(all(frozen_dates), scan.frozen_names)
+    _V7_CHECK.assertEqual(max(frozen_dates), V7_FROZEN_CUTOFF_DATE)
+    _V7_CHECK.assertEqual(scan.new_orphan, [], scan.new_orphan)
+    _V7_CHECK.assertEqual(scan.new_heading, [], scan.new_heading)
+    unexpected = sorted(scan.cleared - V7_CLEARED_SENTENCES)
+    _V7_CHECK.assertEqual(
+        unexpected,
+        [],
+        "newly-cleared leftovers not on the judged-sentence list: "
+        + repr(unexpected),
+    )
+    missing = sorted(V7_CLEARED_SENTENCES - scan.cleared)
+    _V7_CHECK.assertEqual(missing, [], missing)
+    _V7_CHECK.assertEqual(
+        len(scan.leftover_cleared),
+        V7_LEFTOVER_CLEARED_COUNT,
+        scan.leftover_cleared,
+    )
+    _V7_CHECK.assertNotIn("What changed after Monday", scan.leftover_cleared)
+    _V7_CHECK.assertNotIn("Why did the P", scan.leftover_cleared)
+    _V7_CHECK.assertNotIn("What changed after Monday", scan.cleared)
+    _V7_CHECK.assertNotIn("Why did the P", scan.cleared)
+    _V7_CHECK.assertTrue(_flags_fragment("What changed after Monday"))
+    _V7_CHECK.assertTrue(_flags_fragment("Why did the P"))
+
+
+def _orphan_issue_planted_new_flag(sentence: str) -> str | None:
+    if sentence.strip() == V7_PLANTED_NEW_FLAG:
+        return f"fragment after repair ({sentence!r})"
+    return facts._orphan_issue(sentence)
+
+
+def _heading_leftover_planted_new_flag(sentence: str) -> bool:
+    if sentence.strip() == V7_PLANTED_NEW_FLAG:
+        return True
+    return facts._is_heading_leftover(sentence)
+
+
+def _v7_scan_planted_new_flag(data_root: Path) -> _V7Scan:
+    return _v7_scan(
+        data_root,
+        orphan_issue=_orphan_issue_planted_new_flag,
+        heading_leftover=_heading_leftover_planted_new_flag,
+    )
+
+
+@contextmanager
+def _temp_data_root():
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        shutil.copytree(REPO / "data", dest / "data")
+        yield dest / "data"
+
+
+def _inject_dek_sentence(path: Path, sentence: str) -> None:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, list):
+        if not payload or not isinstance(payload[0], dict):
+            raise AssertionError(f"cannot inject into {path}")
+        payload[0]["dek"] = f"{sentence} {payload[0].get('dek') or ''}".strip()
+    elif isinstance(payload, dict):
+        payload["dek"] = f"{sentence} {payload.get('dek') or ''}".strip()
+    else:
+        raise AssertionError(f"cannot inject into {path}")
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _copy_edition_with_sentence(
+    data_root: Path, dest_name: str, sentence: str
+) -> Path:
+    src = data_root / ("narrative" + "_editions") / V7_ON_CUTOFF_EDITION
+    dest = data_root / ("narrative" + "_editions") / dest_name
+    dest.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    _inject_dek_sentence(dest, sentence)
+    return dest
 
 
 class V1FalseFlags(unittest.TestCase):
@@ -487,43 +734,206 @@ class V6HeadingLeftover(unittest.TestCase):
 
 class V7ArchiveReplay(unittest.TestCase):
     def test_v7_archive_zero_new_flags_cleared_are_real_sentences(self):
-        new_orphan: list[tuple[str, str]] = []
-        new_heading: list[tuple[str, str]] = []
-        cleared: set[str] = set()
-        leftover_cleared: set[str] = set()
-        for path in sorted(EDITIONS.glob("*.json")):
-            data = json.loads(path.read_text(encoding="utf-8"))
-            for sentence in _edition_sentences(data):
-                base_note = _base_orphan_issue(sentence)
-                head_note = facts._orphan_issue(sentence)
-                base_head = _base_heading_leftover(sentence)
-                head_head = facts._is_heading_leftover(sentence)
-                if head_note and not base_note:
-                    new_orphan.append((path.name, sentence))
-                if base_note and not head_note:
-                    cleared.add(sentence)
-                if head_head and not base_head:
-                    new_heading.append((path.name, sentence))
-                if base_head and not head_head:
-                    leftover_cleared.add(sentence)
-        self.assertEqual(new_orphan, [], new_orphan)
-        self.assertEqual(new_heading, [], new_heading)
-        unexpected = sorted(cleared - V7_CLEARED_SENTENCES)
+        _assert_v7_scan(_v7_scan(REPO / "data"))
+
+
+class V7ArchiveCutoffF1FrozenSnapshot(unittest.TestCase):
+    def test_f1_cutoff_date_matches_latest_pre_505_archive_and_floor(self):
+        scan = _v7_scan(REPO / "data")
+        self.assertGreaterEqual(len(scan.frozen_names), V7_FROZEN_FILE_FLOOR)
+        self.assertEqual(len(scan.frozen_names), 118)
+        self.assertEqual(V7_FROZEN_CUTOFF_DATE, "2026-12-15")
+        self.assertIn(V7_ON_CUTOFF_EDITION, scan.frozen_names)
         self.assertEqual(
-            unexpected,
-            [],
-            "newly-cleared leftovers not on the judged-sentence list: "
-            + repr(unexpected),
+            max(_edition_date(name) for name in scan.frozen_names),
+            V7_FROZEN_CUTOFF_DATE,
         )
-        missing = sorted(V7_CLEARED_SENTENCES - cleared)
-        self.assertEqual(missing, [], missing)
-        self.assertEqual(len(leftover_cleared), 77, leftover_cleared)
-        self.assertNotIn("What changed after Monday", leftover_cleared)
-        self.assertNotIn("Why did the P", leftover_cleared)
-        self.assertNotIn("What changed after Monday", cleared)
-        self.assertNotIn("Why did the P", cleared)
-        self.assertTrue(_flags_fragment("What changed after Monday"))
-        self.assertTrue(_flags_fragment("Why did the P"))
+        self.assertTrue(_is_frozen_archive_name(V7_ON_CUTOFF_EDITION))
+        self.assertFalse(_is_frozen_archive_name(V7_PLUS_ONE_DAY_EDITION))
+        self.assertFalse(_is_frozen_archive_name(V7_CI_REPLAY_EDITION))
+        self.assertTrue(_v7_allowlist_applies(f"narrative_editions/{V7_ON_CUTOFF_EDITION}"))
+        self.assertFalse(
+            _v7_allowlist_applies(f"narrative_editions/{V7_PLUS_ONE_DAY_EDITION}")
+        )
+        self.assertFalse(
+            _v7_allowlist_applies(f"narrative_editions/{V7_CI_REPLAY_EDITION}")
+        )
+        self.assertFalse(_v7_allowlist_applies("narrative.json"))
+        self.assertFalse(_v7_allowlist_applies("narrative_archive.json"))
+
+    def test_f1_on_cutoff_file_is_checked_against_static_allowlist(self):
+        with _temp_data_root() as data_root:
+            live, _archive, editions = _v7_paths(data_root)
+            _inject_dek_sentence(
+                editions / V7_ON_CUTOFF_EDITION, V7_LIVE_CLEARED_SENTENCE
+            )
+            with self.assertRaises(AssertionError) as ctx:
+                _assert_v7_scan(_v7_scan(data_root))
+            self.assertIn(V7_LIVE_CLEARED_SENTENCE, str(ctx.exception))
+            self.assertIn("judged-sentence list", str(ctx.exception))
+
+
+class V7ArchiveCutoffF3LiveBypass(unittest.TestCase):
+    def test_f3_gray_in_live_narrative_json_passes_v7(self):
+        with _temp_data_root() as data_root:
+            live, _archive, _editions = _v7_paths(data_root)
+            _inject_dek_sentence(live, V7_LIVE_CLEARED_SENTENCE)
+            _assert_v7_scan(_v7_scan(data_root))
+
+    def test_f3_gray_in_narrative_archive_and_post_cutoff_editions_passes_v7(self):
+        with _temp_data_root() as data_root:
+            _live, archive, _editions = _v7_paths(data_root)
+            _inject_dek_sentence(archive, V7_LIVE_CLEARED_SENTENCE)
+            _copy_edition_with_sentence(
+                data_root, V7_PLUS_ONE_DAY_EDITION, V7_LIVE_CLEARED_SENTENCE
+            )
+            _copy_edition_with_sentence(
+                data_root, V7_CI_REPLAY_EDITION, V7_LIVE_CLEARED_SENTENCE
+            )
+            scan = _v7_scan(data_root)
+            self.assertNotIn(V7_PLUS_ONE_DAY_EDITION, scan.frozen_names)
+            self.assertNotIn(V7_CI_REPLAY_EDITION, scan.frozen_names)
+            _assert_v7_scan(scan)
+
+
+class V7ArchiveCutoffF3NewFlagsGlobal(unittest.TestCase):
+    def test_f3_planted_new_flag_in_live_narrative_json_fails_v7(self):
+        with _temp_data_root() as data_root:
+            live, _archive, _editions = _v7_paths(data_root)
+            _inject_dek_sentence(live, V7_PLANTED_NEW_FLAG)
+            self.assertIsNone(_base_orphan_issue(V7_PLANTED_NEW_FLAG))
+            self.assertFalse(_base_heading_leftover(V7_PLANTED_NEW_FLAG))
+            self.assertIsNotNone(_orphan_issue_planted_new_flag(V7_PLANTED_NEW_FLAG))
+            self.assertTrue(_heading_leftover_planted_new_flag(V7_PLANTED_NEW_FLAG))
+            with self.assertRaises(AssertionError) as ctx:
+                _assert_v7_scan(_v7_scan_planted_new_flag(data_root))
+            blob = str(ctx.exception)
+            self.assertIn(V7_PLANTED_NEW_FLAG, blob)
+            self.assertNotIn("judged-sentence list", blob)
+
+    def test_f3_planted_new_flag_in_archive_json_and_post_cutoff_fails_v7(self):
+        with _temp_data_root() as data_root:
+            _live, archive, _editions = _v7_paths(data_root)
+            _inject_dek_sentence(archive, V7_PLANTED_NEW_FLAG)
+            _copy_edition_with_sentence(
+                data_root, V7_PLUS_ONE_DAY_EDITION, V7_PLANTED_NEW_FLAG
+            )
+            _copy_edition_with_sentence(
+                data_root, V7_CI_REPLAY_EDITION, V7_PLANTED_NEW_FLAG
+            )
+            with self.assertRaises(AssertionError) as ctx:
+                _assert_v7_scan(_v7_scan_planted_new_flag(data_root))
+            self.assertIn(V7_PLANTED_NEW_FLAG, str(ctx.exception))
+
+    def test_f3_unapproved_clear_in_pre_cutoff_archive_fails_v7(self):
+        with _temp_data_root() as data_root:
+            _live, _archive, editions = _v7_paths(data_root)
+            _inject_dek_sentence(
+                editions / V7_ON_CUTOFF_EDITION, V7_LIVE_CLEARED_SENTENCE
+            )
+            with self.assertRaises(AssertionError) as ctx:
+                _assert_v7_scan(_v7_scan(data_root))
+            self.assertIn(V7_LIVE_CLEARED_SENTENCE, str(ctx.exception))
+            self.assertIn("judged-sentence list", str(ctx.exception))
+
+
+class V7ArchiveCutoffF2ZeroNewFlagsGlobal(unittest.TestCase):
+    def test_f2_planted_new_flag_in_pre_cutoff_archive_fails_v7(self):
+        with _temp_data_root() as data_root:
+            _live, _archive, editions = _v7_paths(data_root)
+            _inject_dek_sentence(
+                editions / V7_ON_CUTOFF_EDITION, V7_PLANTED_NEW_FLAG
+            )
+            with self.assertRaises(AssertionError) as ctx:
+                _assert_v7_scan(_v7_scan_planted_new_flag(data_root))
+            self.assertIn(V7_PLANTED_NEW_FLAG, str(ctx.exception))
+            self.assertNotIn("judged-sentence list", str(ctx.exception))
+
+
+class V7ArchiveCutoffF4CallerReplay(unittest.TestCase):
+    def test_f4_gray_narrative_json_and_2026_12_17_0200_fails_base_passes_head(self):
+        with _temp_data_root() as data_root:
+            live, _archive, _editions = _v7_paths(data_root)
+            _inject_dek_sentence(live, V7_LIVE_CLEARED_SENTENCE)
+            _copy_edition_with_sentence(
+                data_root, V7_CI_REPLAY_EDITION, V7_LIVE_CLEARED_SENTENCE
+            )
+            base = _v7_scan_base_492446d9(data_root)
+            unexpected = sorted(base.cleared - V7_CLEARED_SENTENCES)
+            with self.assertRaises(AssertionError) as ctx:
+                _V7_CHECK.assertEqual(
+                    unexpected,
+                    [],
+                    "newly-cleared leftovers not on the judged-sentence list: "
+                    + repr(unexpected),
+                )
+            self.assertIn(V7_LIVE_CLEARED_SENTENCE, str(ctx.exception))
+            self.assertIn("judged-sentence list", str(ctx.exception))
+            _assert_v7_scan(_v7_scan(data_root))
+
+
+@unittest.skipIf(META_OFF, "meta tests off")
+class V7ArchiveCutoffF5Mutants(unittest.TestCase):
+    def _kill(self, needle: str, replacement: str, killer: str) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            shutil.copytree(
+                REPO / "tools",
+                dest / "tools",
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".mypy_cache"),
+            )
+            shutil.copytree(REPO / "data", dest / "data")
+            target = dest / "tools" / "tests" / "test_finite_verb_orphan.py"
+            original = target.read_text(encoding="utf-8")
+            self.assertIn(needle, original)
+            mutated = original.replace(needle, replacement, 1)
+            self.assertNotEqual(mutated, original, "mutant was a no-op")
+            target.write_text(mutated, encoding="utf-8")
+            killed = subprocess.run(
+                [sys.executable, "-m", "unittest", killer, "-q"],
+                cwd=dest,
+                capture_output=True,
+                text=True,
+                env={
+                    **os.environ,
+                    "PYTHONPATH": str(dest),
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                    "KAREN_META_OFF": "1",
+                },
+            )
+            _assert_killed_by_assertion(killed, killer)
+
+    def test_m1_reinclude_live_narrative_json_in_allowlist_killed_by_f3_positive(self):
+        self._kill(
+            "_V7_ALLOWLIST_LIVE = False",
+            "_V7_ALLOWLIST_LIVE = True",
+            "tools.tests.test_finite_verb_orphan."
+            "V7ArchiveCutoffF3LiveBypass.test_f3_gray_in_live_narrative_json_passes_v7",
+        )
+
+    def test_m2_reinclude_unfrozen_allowlist_killed_by_f3_positive(self):
+        self._kill(
+            "_V7_ALLOWLIST_UNFROZEN = False",
+            "_V7_ALLOWLIST_UNFROZEN = True",
+            "tools.tests.test_finite_verb_orphan.V7ArchiveCutoffF3LiveBypass."
+            "test_f3_gray_in_narrative_archive_and_post_cutoff_editions_passes_v7",
+        )
+
+    def test_m3_drop_live_narrative_json_from_new_flags_killed_by_f3_negative(self):
+        self._kill(
+            "_V7_NEW_FLAGS_INCLUDE_LIVE = True",
+            "_V7_NEW_FLAGS_INCLUDE_LIVE = False",
+            "tools.tests.test_finite_verb_orphan.V7ArchiveCutoffF3NewFlagsGlobal."
+            "test_f3_planted_new_flag_in_live_narrative_json_fails_v7",
+        )
+
+    def test_m4_cutoff_matches_zero_frozen_files_killed_by_f1_floor(self):
+        self._kill(
+            'V7_FROZEN_CUTOFF_DATE = "2026-12-15"',
+            'V7_FROZEN_CUTOFF_DATE = "1900-01-01"',
+            "tools.tests.test_finite_verb_orphan.V7ArchiveCutoffF1FrozenSnapshot."
+            "test_f1_cutoff_date_matches_latest_pre_505_archive_and_floor",
+        )
 
 
 @unittest.skipIf(META_OFF, "meta tests off")
