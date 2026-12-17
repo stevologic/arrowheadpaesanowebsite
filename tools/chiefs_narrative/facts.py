@@ -9407,6 +9407,10 @@ _NAME_GAP = r"[ \t]+"
 _RECAP_FULL_NAME = re.compile(
     r"\b[A-Z][a-zA-Z']+(?:[ \t]+[A-Z][a-zA-Z'\-]+){1,2}\b"
 )
+_RECAP_PBP_INITIAL = re.compile(
+    r"(?<![A-Za-z])(?:(?P<prefix>KC)-)?\(?(?P<initial>[A-Z])\."
+    r"(?P<last>[A-Za-z][A-Za-z'\-]{1,})\)?"
+)
 _PLAYER_NAME_FIELD_KEYS = frozenset(
     {
         "player",
@@ -9485,6 +9489,20 @@ def _allowed_first_names(row: dict) -> set[str]:
             allowed.add(stripped.lower())
             allowed.update(ROSTER_NICKNAMES.get(stripped.lower()) or ())
     return {token for token in allowed if token}
+
+
+def _matches_kc_player(first: str, last: str, rows: list[dict]) -> bool:
+    """True when (first/initial, last) is a Chiefs rostered person."""
+    last_l = (last or "").strip().lower()
+    if not last_l:
+        return False
+    for row in rows:
+        _rf, roster_last = collect.split_player_full_name(row.get("fullName") or "")
+        if roster_last.lower() != last_l:
+            continue
+        if _first_matches_roster(first, row):
+            return True
+    return False
 
 
 def _first_matches_roster(first: str, row: dict) -> bool:
@@ -9854,6 +9872,21 @@ _NON_GIVEN_NAME_WORDS = frozenset(
         "decide",
         "hunt",
         "replace",
+        "later",
+        "earlier",
+        "twice",
+        "again",
+        "instead",
+        "meanwhile",
+        "however",
+        "otherwise",
+        "therefore",
+        "finally",
+        "soon",
+        "first",
+        "second",
+        "third",
+        "fourth",
     }
 )
 
@@ -9949,6 +9982,11 @@ def _opponent_person_keys(recap: dict | None, kc_rows: list[dict]) -> set[str]:
         for row in kc_rows
         if row.get("fullName")
     }
+    kc_initial_last: set[tuple[str, str]] = set()
+    for row in kc_rows:
+        first, last = collect.split_player_full_name(row.get("fullName") or "")
+        if first and last:
+            kc_initial_last.add((first[0].lower(), last.lower()))
     keys: set[str] = set()
 
     def _add_full(raw: str) -> None:
@@ -9962,10 +10000,27 @@ def _opponent_person_keys(recap: dict | None, kc_rows: list[dict]) -> set[str]:
             return
         keys.update(_person_keys(first, last))
 
+    def _add_pbp_initial(prefix: str, initial: str, last: str) -> None:
+        if (prefix or "") == "KC":
+            return
+        init = (initial or "").strip()
+        last_l = (last or "").strip().lower()
+        if not init or not last_l:
+            return
+        if (init[0].lower(), last_l) in kc_initial_last:
+            return
+        keys.add(f"{init[0].lower()} {last_l}")
+
     def _walk(value) -> None:
         if isinstance(value, str):
             for match in _RECAP_FULL_NAME.finditer(value):
                 _add_full(match.group(0))
+            for match in _RECAP_PBP_INITIAL.finditer(value):
+                _add_pbp_initial(
+                    match.group("prefix") or "",
+                    match.group("initial") or "",
+                    match.group("last") or "",
+                )
             return
         if isinstance(value, list):
             for item in value:
@@ -9977,8 +10032,17 @@ def _opponent_person_keys(recap: dict | None, kc_rows: list[dict]) -> set[str]:
         if team not in {"KC", "KAN"}:
             for field in _PLAYER_NAME_FIELD_KEYS:
                 raw = value.get(field)
-                if isinstance(raw, str) and " " in raw.strip():
+                if not isinstance(raw, str):
+                    continue
+                if " " in raw.strip():
                     _add_full(raw)
+                else:
+                    for match in _RECAP_PBP_INITIAL.finditer(raw):
+                        _add_pbp_initial(
+                            match.group("prefix") or "",
+                            match.group("initial") or "",
+                            match.group("last") or "",
+                        )
         for nested in value.values():
             _walk(nested)
 
@@ -10092,6 +10156,8 @@ def _check_roster_identity(
             for match in pattern.finditer(unit):
                 first = match.group("first")
                 if _is_closed_class_first(first):
+                    continue
+                if _matches_kc_player(first, roster_last, rows):
                     continue
                 if _first_matches_roster(first, opp_row):
                     continue

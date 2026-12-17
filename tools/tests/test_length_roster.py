@@ -1144,6 +1144,86 @@ class R5ExistingEditionRegression(unittest.TestCase):
             )
         )
 
+    def test_r5_opponent_loop_adverbs_kc_initial_and_pbp_xlast(self):
+        recap_barner = {
+            "receiving": [
+                {"player": "AJ Barner", "team": "SEA", "receptions": 4},
+                {"player": "Sam Darnold", "team": "SEA", "attempts": 28},
+            ]
+        }
+        self.assertEqual(
+            _review_issues("Later Barner found the seam.", recap=recap_barner),
+            [],
+        )
+        self.assertEqual(
+            _review_issues("Later Darnold checked the protection.", recap=recap_barner),
+            [],
+        )
+
+        smith_roster = FROZEN_ROSTER + [
+            {"fullName": "Melvin Smith Jr.", "position": "CB", "group": "defense"},
+            {"fullName": "Trey Smith", "position": "G", "group": "offense"},
+        ]
+        recap_smith = {
+            "passing": [{"player": "Geno Smith", "team": "NYJ", "attempts": 31}]
+        }
+        self.assertEqual(
+            _review_issues(
+                "M. Smith sat in the slot.", roster=smith_roster, recap=recap_smith
+            ),
+            [],
+        )
+
+        walker_roster = FROZEN_ROSTER + [
+            {"fullName": "Kenneth Walker III", "position": "RB", "group": "offense"},
+            {"fullName": "Cooper McDonald", "position": "LB", "group": "defense"},
+        ]
+        recap_pbp = {
+            "plays": ["(Q.Walker) in coverage", "sack by W.McDonald"],
+            "scoringPlays": [{"text": "Q.Walker interception", "team": "LV"}],
+        }
+        self.assertEqual(
+            _review_issues(
+                "Q. Walker sat in the second level.",
+                roster=walker_roster,
+                recap=recap_pbp,
+            ),
+            [],
+        )
+        self.assertEqual(
+            _review_issues(
+                "Quay Walker sat in the second level.",
+                roster=walker_roster,
+                recap=recap_pbp,
+            ),
+            [],
+        )
+        self.assertEqual(
+            _review_issues(
+                "W. McDonald collapsed the pocket.",
+                roster=walker_roster,
+                recap=recap_pbp,
+            ),
+            [],
+        )
+        self.assertTrue(
+            _review_issues(
+                "Quay Walker sat in the second level.",
+                roster=walker_roster,
+                recap={},
+            )
+        )
+        recap_downs = {"passing": [{"player": "Josh Downs", "team": "IND", "attempts": 0}]}
+        self.assertTrue(
+            any(
+                "opponent" in item and "Downs" in item
+                for item in _review_issues(
+                    "John Downs beat the slot corner on third down.",
+                    recap=recap_downs,
+                )
+            )
+        )
+
 
 class CollectPromptReviewBuildChain(_BuildHarness):
     def test_collect_prompt_review_build_use_same_roster(self):
