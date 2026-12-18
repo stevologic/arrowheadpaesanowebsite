@@ -213,6 +213,28 @@ class FrozenOption2Orphans(unittest.TestCase):
         issues, _ = _orphans(before, [DROP])
         self.assertEqual(issues, [], issues)
 
+    def test_personnel_move_orphan_opener_still_flags(self):
+        """A following move that is a pronoun opener is not a card label."""
+        before = {
+            "personnel": [
+                {
+                    "move": "Line still unsettled",
+                    "detail": f"Kansas City won the early downs. {DROP}",
+                    "players": [],
+                },
+                {
+                    "move": "It was the turning point of the game.",
+                    "detail": OK,
+                    "players": [],
+                },
+            ]
+        }
+        issues, _ = _orphans(before, [DROP])
+        self.assertTrue(
+            any("orphan opener" in item for item in issues),
+            issues,
+        )
+
     def test_f_a4a_a12_personnel_move_fragment_still_flags(self):
         before = {"personnel": [{"move": f"{ANTE} {FRAG}.", "detail": OK}]}
         issues, _ = _orphans(before, [ANTE])

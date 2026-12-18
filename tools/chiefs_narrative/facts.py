@@ -10558,12 +10558,16 @@ def _orphan_personnel_move_label(
     """True for a one-sentence verbless ``personnel[].move`` card label.
 
     Those labels are not the next prose follower. A multi-sentence ``move``
-    field is walked so an in-field fragment (A12) still flags.
+    field is walked so an in-field fragment (A12) still flags. Opener and
+    dangling-name leftovers still count as followers.
     """
     if top_key != "personnel" or parent_key != "personnel" or key != "move":
         return False
     sents = [sent for sent in _split_sentences(value) if sent.strip()]
-    return len(sents) == 1 and _orphan_issue(sents[0]) is not None
+    if len(sents) != 1:
+        return False
+    note = _orphan_issue(sents[0])
+    return bool(note) and note.startswith("fragment after repair")
 
 
 def _walk_orphan_followers(
