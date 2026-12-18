@@ -606,6 +606,56 @@ class FrozenOption2Venues(unittest.TestCase):
             with self.subTest(subject=subject):
                 self.assertEqual(_unknown(_was(subject)), expected, subject)
 
+    def test_m9_m17_venue_plus_non_alias_city_still_flags(self):
+        """M9/M17: venue token + non-alias city must hit whole-head, not contain/prefix."""
+        cases = (
+            "Paycor Carolina",
+            "SoFi Carolina",
+            "Arrowhead Cleveland",
+            "Mile High Cleveland",
+        )
+        for subject in cases:
+            with self.subTest(subject=subject):
+                self.assertEqual(_unknown(_was(subject)), subject, subject)
+
+    def test_f_b7ef_empty_schedule_hits_venue_exemption(self):
+        """F-B7e/f without a SEA alias so the venue check actually runs."""
+        last = _cin_last()
+        recap = _cin_recap()
+        heads = (
+            "Seattle at Paycor",
+            "Seattle in SoFi Stadium",
+            "Paycor Seattle",
+        )
+        for schedule in (None, []):
+            for head in heads:
+                with self.subTest(schedule=schedule, head=head):
+                    self.assertEqual(
+                        facts._unknown_was_opponent(
+                            _was(head), last, recap, schedule
+                        ),
+                        head,
+                    )
+
+    def test_m13_generic_short_venue_on_synthetic_schedule(self):
+        """M13: schedule venues whose stripped short is generic stay unexempted."""
+        last = _cin_last()
+        recap = _cin_recap()
+        slate = (
+            {"venue": "Stadium Field"},
+            {"venue": "Park Stadium"},
+            {"venue": "Arena Stadium"},
+            {"venue": "Ford Field"},
+        )
+        for head in ("Stadium", "Park", "Arena", "Ford"):
+            with self.subTest(head=head):
+                self.assertEqual(
+                    facts._unknown_was_opponent(
+                        _was(head), last, recap, slate
+                    ),
+                    head,
+                )
+
     def test_f_b8_last_game_and_kc_resolve_empty(self):
         for head in ("Cincinnati", "Bengals", "Kansas City"):
             with self.subTest(head=head):
