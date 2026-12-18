@@ -1,18 +1,21 @@
 {
   "droppedSentences": [
-    "Cincinnati finished with 330 total yards to Kansas City's 319, 130 rushing yards on 31 attempts, 200 net passing yards, 27 first downs, nine drives, and 34:32 of possession.",
-    "Those are not the same number, and neither of them is a 40-attempt invention.",
-    "It is not a caption on either Cincinnati interception.",
-    "Briningstool was on the field in the Downs interception return area, which is a reminder that the tight end has to be a route runner and a protector.",
-    "A 1-yard Cincinnati touchdown at Q2 10:06 made it 3-10.",
-    "A 46-yard Cincinnati field goal at Q2 1:53 made it 3-13.",
-    "A 32-yard Kansas City field goal at Q2 0:03 made it 6-13.",
-    "A 48-yard Cincinnati field goal at Q4 10:43 made it 20-23."
+    "The Rams box for Kansas City was 315 net passing yards, 84 rushing yards, 23 first downs, 9-of-16 on third down, and 32:04 of possession in a 17-10 win.",
+    "That is a different game from Paycor's 234 and 85.",
+    "The SoFi win carried 315 net passing yards and 84 rushing yards in 32:04 for Kansas City.",
+    "Paycor was 234 net passing yards and 85 rushing yards in 25:28.",
+    "Hunter Nourzad and Mike Caliendo each had a separate eligible report at Paycor, on different snaps, so jumbo is available without pretending those two snaps were the same look.",
+    "The extra point made it 3-10.",
+    "Brown's 1-yard rush up the middle at Q3 2:22 was a touchdown that made it 13-20 after Kansas City had tied the game."
   ],
-  "correctedSentences": [],
-  "leftoverIssues": [],
+  "correctedSentences": [
+    "unverifiable opponent Paycor; holding"
+  ],
+  "leftoverIssues": [
+    "Chiefs Narrative fact-check left fragments after repair: fragment after repair ('Kahlil Benson')"
+  ],
   "holdOnlySentinels": [],
   "headlineOrLedeTouched": false,
   "wordShortfall": 0,
-  "holdAutomerge": false
+  "holdAutomerge": true
 }
