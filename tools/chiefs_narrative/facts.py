@@ -14,7 +14,14 @@ import re
 import subprocess
 from datetime import datetime, timezone
 
-from . import collect, config, diagrams, known_errors, phase as phase_mod
+from . import (
+    collect,
+    config,
+    diagrams,
+    event_match,
+    known_errors,
+    phase as phase_mod,
+)
 
 # Completions and similar "X-of-Y" / "X/Y" lines must not be read as scores.
 _OF_LINE = re.compile(r"\d+\s*[-–]?\s*of\s*[-–]?\s*\d+", re.IGNORECASE)
@@ -10545,6 +10552,24 @@ _ORPHAN_SKIP_PAIRS = frozenset(
 )
 
 
+def _orphan_personnel_move_label(
+    top_key: str, parent_key: str, key: str, value: str
+) -> bool:
+    """True for a one-sentence verbless ``personnel[].move`` card label.
+
+    Those labels are not the next prose follower. A multi-sentence ``move``
+    field is walked so an in-field fragment (A12) still flags. Opener and
+    dangling-name leftovers still count as followers.
+    """
+    if top_key != "personnel" or parent_key != "personnel" or key != "move":
+        return False
+    sents = [sent for sent in _split_sentences(value) if sent.strip()]
+    if len(sents) != 1:
+        return False
+    note = _orphan_issue(sents[0])
+    return bool(note) and note.startswith("fragment after repair")
+
+
 def _walk_orphan_followers(
     value,
     parts: list[str],
@@ -10577,6 +10602,8 @@ def _walk_orphan_followers(
                     continue
                 if (parent_key, key) in _ORPHAN_SKIP_PAIRS:
                     continue
+                if _orphan_personnel_move_label(top_key, parent_key, key, item):
+                    continue
                 parts.append(item)
                 continue
             _walk_orphan_followers(
@@ -10589,6 +10616,12 @@ def _walk_orphan_followers(
         return
     if isinstance(value, list):
         for item in value:
+            if (
+                isinstance(item, str)
+                and top_key == "personnel"
+                and parent_key == "players"
+            ):
+                continue
             _walk_orphan_followers(
                 item,
                 parts,
@@ -11936,6 +11969,83 @@ def _box_subject_head(named: str) -> str:
     return _BOX_SUBJECT_ROLE.split(text, maxsplit=1)[0].strip()
 
 
+_VENUE_TYPE_TAIL = re.compile(
+    r"\s+(stadium|field|park|dome|superdome)$",
+    re.I,
+)
+_GENERIC_VENUE_SHORT = frozenset(
+    {
+        "stadium",
+        "field",
+        "park",
+        "dome",
+        "superdome",
+        "center",
+        "arena",
+        "bank",
+        "state",
+        "ford",
+        "stadium's",
+    }
+)
+_BOX_OR_GAME_TAIL = re.compile(r"\s+(box|game)$", re.I)
+
+
+def _norm_venue_token(text: str) -> str:
+    """Lowercase, collapse space, straighten apostrophes, strip the/'s."""
+    token = " ".join(str(text or "").lower().split())
+    token = token.replace("\u2019", "'").replace("\u2018", "'")
+    if token.startswith("the "):
+        token = token[4:]
+    if token.endswith("'s"):
+        token = token[:-2].rstrip()
+    return token.strip()
+
+
+def _slate_venue_names(schedule, aliases: dict[str, str]) -> set[str]:
+    """Whole-head venue names: schedule venues, VENUE_KEYS, distinctive shorts."""
+    names: set[str] = set()
+    for key in event_match.VENUE_KEYS:
+        token = _norm_venue_token(key)
+        if token:
+            names.add(token)
+    for game in schedule or []:
+        if not isinstance(game, dict):
+            continue
+        token = _norm_venue_token(game.get("venue") or "")
+        if token:
+            names.add(token)
+    shorts: set[str] = set()
+    for name in names:
+        short = _VENUE_TYPE_TAIL.sub("", name).strip()
+        if not short or short == name:
+            continue
+        if short in _GENERIC_VENUE_SHORT:
+            continue
+        if _alias_team(short, aliases):
+            continue
+        shorts.add(short)
+    names.update(shorts)
+    return names
+
+
+def _unknown_head_is_venue(
+    head: str,
+    aliases: dict[str, str],
+    schedule=None,
+) -> bool:
+    """True when the unresolved box subject is a whole-head venue reference."""
+    venues = _slate_venue_names(schedule, aliases)
+    token = _norm_venue_token(head)
+    if token and token in venues:
+        return True
+    tail = _BOX_OR_GAME_TAIL.search(token)
+    if not tail:
+        return False
+    remainder = _norm_venue_token(token[: tail.start()])
+    return bool(remainder) and remainder in venues
+
+
 def _unknown_was_opponent(
     sentence: str,
     last_game: dict | None,
@@ -11986,6 +12096,8 @@ def _unknown_was_opponent(
     if team:
         return named
     if _named_is_recap_player(head, recap):
+        return ""
+    if _unknown_head_is_venue(head, aliases, schedule):
         return ""
     return named
 
