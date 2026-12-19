@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T09:52:57+00:00",
-  "updatedAt": "2026-12-15T17:45:00+00:00",
+  "generatedAt": "2026-12-19T18:07:00+00:00",
+  "updatedAt": "2026-12-19T18:07:00+00:00",
   "generator": "grok:grok-4.7",
   "heroMediaId": "none",
   "phase": {
@@ -280,7 +280,7 @@
           "role": "inline run blocker"
         }
       ],
-      "diagram": "images/narrative/2026-12-15-0952/xo-inside_zone.svg",
+      "diagram": "images/narrative/2026-12-19-1807/xo-inside_zone.svg",
       "side": "offense"
     },
     {
@@ -304,7 +304,7 @@
           "role": "alternate screen or sit"
         }
       ],
-      "diagram": "images/narrative/2026-12-15-0952/xo-spacing_screen.svg",
+      "diagram": "images/narrative/2026-12-19-1807/xo-spacing_screen.svg",
       "side": "offense"
     },
     {
@@ -328,7 +328,7 @@
           "role": "opposite crosser"
         }
       ],
-      "diagram": "images/narrative/2026-12-15-0952/xo-mesh.svg",
+      "diagram": "images/narrative/2026-12-19-1807/xo-mesh.svg",
       "side": "offense"
     },
     {
@@ -352,7 +352,7 @@
           "role": "flat or intermediate read"
         }
       ],
-      "diagram": "images/narrative/2026-12-15-0952/xo-play_action_boot.svg",
+      "diagram": "images/narrative/2026-12-19-1807/xo-play_action_boot.svg",
       "side": "offense"
     },
     {
@@ -376,7 +376,7 @@
           "role": "hook rally"
         }
       ],
-      "diagram": "images/narrative/2026-12-15-0952/xo-cover_two.svg",
+      "diagram": "images/narrative/2026-12-19-1807/xo-cover_two.svg",
       "side": "defense"
     },
     {
@@ -400,7 +400,7 @@
           "role": "second-level rusher or hook drop"
         }
       ],
-      "diagram": "images/narrative/2026-12-15-0952/xo-zone_blitz.svg",
+      "diagram": "images/narrative/2026-12-19-1807/xo-zone_blitz.svg",
       "side": "defense"
     }
   ],
@@ -506,5 +506,5 @@
       "note": "New left tackle start did not settle protection"
     }
   ],
-  "slug": "2026-12-15-0952"
+  "slug": "2026-12-19-1807"
 }
