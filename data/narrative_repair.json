@@ -1,16 +1,45 @@
 {
-  "droppedSentences": [],
-  "correctedSentences": [
-    "The supporting tape is the 20-30 loss at Cincinnati. Kansas City had 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, 319 total yards, 8-of-13 on third down, 10 drives, and 25:28 of possession. Cincinnati had 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, 330 total yards, 5-of-10 on third down, nine drives, one turnover, and 34:32 of possession. Joe Burrow was 20-of-31 with two sacks and a 85.0 rating. Chase Brown's 21 touches and Ja'Marr Chase's seven catches were the engine. \u2192 The supporting tape is the 20-30 loss at Cincinnati. Kansas City had 19 first downs, 85 rushing yards on 24 attempts, 234 net passing yards, 319 total yards, 8-of-13 on third down, 10 drives, and 25:28 of possession. Cincinnati had 27 first downs, 130 rushing yards on 31 attempts, 200 net passing yards, 330 total yards, 5-of-10 on third down, nine drives, one turnover, and 34:32 of possession. Joe Burrow was 20-of-31 with two sacks and an 85.0 rating. Chase Brown's 21 touches and Ja'Marr Chase's seven catches were the engine.",
-    "J. Battle \u2192 Jordan Battle (lastGameReview.analysis[0].body; ESPN CIN PBP event 401873119)",
-    "Karlaftis \u2192 George Karlaftis (lastGameReview / xsandos; ESPN KC roster DE)",
-    "B. Cook \u2192 Bryan Cook (lastGameReview.analysis[2].body; ESPN CIN PBP event 401873119)",
-    "D. Lawrence \u2192 Dexter Lawrence II (lastGameReview.analysis[2].body; ESPN CIN PBP event 401873119)",
-    "J. Ezeudu \u2192 Joshua Ezeudu (lastGameReview.analysis[3].body; ESPN KC roster G)"
+  "droppedSentences": [
+    "Arrowhead Pride’s final-score writeup is the clean version of the night: a seven-point fourth-quarter lead slipped, Walker had 113 rushing yards and two touchdowns on 25 carries, and the passing game never found a rhythm, with Mahomes at 109 passing yards.",
+    "Twelve quarterback hits and Jones’ 2.5 sacks against a DeVito line that still included four sacks taken.",
+    "Kansas City’s best current identity is Walker between the tackles and off the ends he already won on Monday — left end, right end, and up the middle are all on the play-by-play — with Kelce as the intermediate answer.",
+    "Fit Stevenson-type runs with Bolton inside and the end setting the edge.",
+    "DeVito’s line included four sacks.",
+    "That is production.",
+    "Losing Anudike-Uzomah narrows the rush menu.",
+    "A 45-yard New England field goal at Q2 13:28 made it 7-10.",
+    "New England’s 35-yard field goal at Q2 0:02 made it 14-13 at the half.",
+    "Tucker’s extra point made it 14-10.",
+    "That sequence is inside zone, a reported extra eligible, and one explosive to Kelce.",
+    "Two Kansas City field goals in the third quarter, 27 yards at Q3 6:09 and 48 yards at Q3 3:06, built a 20-13 lead.",
+    "Two Kansas City field goals in the third quarter built the lead.",
+    "It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.",
+    "It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.",
+    "None of those kickoffs are this desk’s game.",
+    "This desk’s game is the 13-1 visitor on Sunday afternoon."
   ],
-  "leftoverIssues": [],
-  "holdOnlySentinels": [],
+  "correctedSentences": [
+    "ambiguous snippet 'Two Kansas City field goals'; holding",
+    "ambiguous snippet 'Two Kansas City field goals'; holding"
+  ],
+  "leftoverIssues": [
+    "KC field-goal count 2 disagrees with ESPN 0 ('Two Kansas City field goals')",
+    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.'); orphan opener after repair ('It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.')",
+    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.'); orphan opener after repair ('It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.')",
+    "replay not run"
+  ],
+  "holdOnlySentinels": [
+    {
+      "code": "SALVAGE_NOISY",
+      "text": "salvage dropped enough to hold automerge",
+      "holdOnly": true
+    }
+  ],
   "headlineOrLedeTouched": false,
-  "wordShortfall": 865,
-  "holdAutomerge": true
+  "wordShortfall": 0,
+  "holdAutomerge": true,
+  "manualSalvage": {
+    "headlineOrLedeTouched": false,
+    "note": "Drop-only salvage of held review 2026-12-22-0956. Headline, dek, and ledes unchanged. Removed gate-flagged field-goal count sentences, orphan openers, and desk phrasing."
+  }
 }
