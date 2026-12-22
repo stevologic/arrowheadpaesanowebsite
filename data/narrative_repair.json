@@ -1,16 +1,22 @@
 {
   "droppedSentences": [
-    "Arrowhead Pride\u2019s final-score writeup is the clean version of the night: a seven-point fourth-quarter lead slipped, Walker had 113 rushing yards and two touchdowns on 25 carries, and the passing game never found a rhythm, with Mahomes at 109 passing yards.",
-    "Twelve quarterback hits and Jones\u2019 2.5 sacks against a DeVito line that still included four sacks taken.",
-    "Kansas City\u2019s best current identity is Walker between the tackles and off the ends he already won on Monday \u2014 left end, right end, and up the middle are all on the play-by-play \u2014 with Kelce as the intermediate answer.",
+    "Arrowhead Pride’s final-score writeup is the clean version of the night: a seven-point fourth-quarter lead slipped, Walker had 113 rushing yards and two touchdowns on 25 carries, and the passing game never found a rhythm, with Mahomes at 109 passing yards.",
+    "Twelve quarterback hits and Jones’ 2.5 sacks against a DeVito line that still included four sacks taken.",
+    "Kansas City’s best current identity is Walker between the tackles and off the ends he already won on Monday — left end, right end, and up the middle are all on the play-by-play — with Kelce as the intermediate answer.",
     "Fit Stevenson-type runs with Bolton inside and the end setting the edge.",
-    "DeVito\u2019s line included four sacks.",
+    "DeVito’s line included four sacks.",
     "That is production.",
     "Losing Anudike-Uzomah narrows the rush menu.",
     "A 45-yard New England field goal at Q2 13:28 made it 7-10.",
-    "New England\u2019s 35-yard field goal at Q2 0:02 made it 14-13 at the half.",
-    "Tucker\u2019s extra point made it 14-10.",
-    "That sequence is inside zone, a reported extra eligible, and one explosive to Kelce."
+    "New England’s 35-yard field goal at Q2 0:02 made it 14-13 at the half.",
+    "Tucker’s extra point made it 14-10.",
+    "That sequence is inside zone, a reported extra eligible, and one explosive to Kelce.",
+    "Two Kansas City field goals in the third quarter, 27 yards at Q3 6:09 and 48 yards at Q3 3:06, built a 20-13 lead.",
+    "Two Kansas City field goals in the third quarter built the lead.",
+    "It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.",
+    "It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.",
+    "None of those kickoffs are this desk’s game.",
+    "This desk’s game is the 13-1 visitor on Sunday afternoon."
   ],
   "correctedSentences": [
     "ambiguous snippet 'Two Kansas City field goals'; holding",
@@ -31,5 +37,9 @@
   ],
   "headlineOrLedeTouched": false,
   "wordShortfall": 0,
-  "holdAutomerge": true
+  "holdAutomerge": true,
+  "manualSalvage": {
+    "headlineOrLedeTouched": false,
+    "note": "Drop-only salvage of held review 2026-12-22-0956. Headline, dek, and ledes unchanged. Removed gate-flagged field-goal count sentences, orphan openers, and desk phrasing."
+  }
 }

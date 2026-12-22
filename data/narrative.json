@@ -17,7 +17,7 @@
     "lastGame": "Walker’s 113, Mahomes at 13-of-27, and a 0:08 finish",
     "currentState": "9-5, a Wild Card chase, and a line that has to hold up",
     "gamePlan": "What Sunday’s 3:25 PM CT assignment against the 13-1 49ers actually is",
-    "pressConferences": "Podium notes stay off this desk until the club posts them"
+    "pressConferences": "Podium notes stay off this page until the club posts them"
   },
   "dek": "At 9-5, Kansas City hosts San Francisco on Sun Dec 27, 3:25 PM CT on CBS as a DraftKings three-point underdog on a 47.5 total, ESPN FPI at 39.3 percent to 60.4, after Arrowhead closed 20-23 with 161 rushing yards and 104 net passing yards.",
   "videoHook": "Kenneth Walker III ran for 113 and two scores, Patrick Mahomes went 13-of-27 for 109, and New England still walked out of Arrowhead with a 23-20 win — Sunday the 13-1 49ers lay three.",
@@ -43,7 +43,7 @@
   "storyline": {
     "lede": "Kansas City is 9-5, two games back of Denver in the AFC West and still alive in the Wild Card race, and the tape that just closed at Arrowhead does not look like a team that can treat Sunday as a coronation. New England left with a 23-20 win on Mon Dec 21, 7:15 PM CT. Kenneth Walker III carried the offense. Patrick Mahomes did not. Steve Spagnuolo’s front hit Tommy DeVito often enough to matter and still watched the game end on a 9-yard touchdown with eight seconds left.",
     "body": [
-      "The score sequence is the story, not a vibe. New England scored first on a 49-yard touchdown at Q1 9:49, and Kansas City answered at Q1 4:08 when Walker scored from two yards on the right end after Drue Tranquill’s recovery of an aborted snap had flipped the field. Walker’s 10-yard score up the middle at Q2 8:51, with Justin Tucker’s extra point, put Kansas City up 14-10. Two Kansas City field goals in the third quarter, 27 yards at Q3 6:09 and 48 yards at Q3 3:06, built a 20-13 lead. That lead is what got away.",
+      "The score sequence is the story, not a vibe. New England scored first on a 49-yard touchdown at Q1 9:49, and Kansas City answered at Q1 4:08 when Walker scored from two yards on the right end after Drue Tranquill’s recovery of an aborted snap had flipped the field. Walker’s 10-yard score up the middle at Q2 8:51, with Justin Tucker’s extra point, put Kansas City up 14-10. That lead is what got away.",
       "ESPN’s wire is just as plain. Tommy DeVito rallied New England, the Chiefs have lost three of their past four, and an 8-6 Patriots team left Arrowhead in control of its own playoff hopes with three games left. That is the opponent getting real credit. DeVito was 23-of-36 with a 103.4 rating. New England had 21 first downs, 9-of-17 on third down, 219 net passing yards, 117 rushing yards, 336 total yards, and 31:15 of possession. Kansas City had the ball 28:45, posted 19 first downs, and converted 3 of 11 third downs.",
       "The run game is the part that traveled. Walker’s 25 carries produced 113 yards and both Kansas City touchdowns. He added one catch. Emmett Johnson had four rushes and no catches. Mahomes scrambled three times. The team line is 34 rushes for 161 yards, so the backfield was not a one-man box even if Walker was the hammer. Arrowhead Pride noted that Walker reached 1,000 rushing yards on the two-yard touchdown that tied the game. That is a season fact sitting next to a night the passing game could not finish. Travis Kelce caught five passes for 62 yards, including a 19-yarder and an 18-yarder, both to the deep left. Rashee Rice, Noah Gray, Josh Downs, Cyrus Allen, and Xavier Worthy were sparsely targeted in the touch chart. Thirteen completions will not stress a defense that can sit on Kelce.",
       "What has to be fixed is not mysterious, and Arrowhead Pride has already named the recurring wound. Short-yardage failures have become a season story: the one-yard line in Denver, the three-yard line in Cincinnati, and another short-yardage failure on Monday after a second-and-15. The night also cost bodies. Creed Humphrey was injured on Emmett Johnson’s third-quarter carry and returned before the next Kansas City series fully reset. Felix Anudike-Uzomah stayed down in the fourth quarter with a dislocated elbow. Jaylon Moore and Diego Pounds were inactive, so the tackle carousel was already thin before Kingsley Suamataia’s holding flag wiped a Walker carry late. L'Jarius Sneed, activated off injured reserve for this matchup, was on the field for an illegal-contact flag that wiped a play and for a sack that the replay crew reversed into an incompletion.",
@@ -61,7 +61,7 @@
         "body": "Start with the field position swing that should have been the night’s hinge and was not. At Q1 5:54 Tommy DeVito aborted a snap at the New England 34. The ball was recovered by Drue Tranquill at the New England 35, and Tranquill returned it to the 11. Walker then ran up the middle for six to the 5 and scored from two yards on the right end. That is a drive created by an aborted snap and a linebacker, not by a 12-play march. Kansas City still had to finish from the 11, and Walker did. The rest of the game asked the offense to finish from farther away, and 3-of-11 on third down says the finishers were missing."
       },
       {
-        "body": "The second touchdown was the cleanest Kansas City series on the tape. Walker ran left end for nine, Hunter Nourzad reported eligible and Walker gained three up the middle, Walker ran left end for nine more, then three up the middle from shotgun. Mahomes found Kelce on a shotgun throw deep left for 19 yards to the New England 23, with a Spillane tag on the tackle. Walker then gained 10 up the middle to the 10 and scored from 10 up the middle out of shotgun. It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions."
+        "body": "The second touchdown was the cleanest Kansas City series on the tape. Walker ran left end for nine, Hunter Nourzad reported eligible and Walker gained three up the middle, Walker ran left end for nine more, then three up the middle from shotgun. Mahomes found Kelce on a shotgun throw deep left for 19 yards to the New England 23, with a Spillane tag on the tackle. Walker then gained 10 up the middle to the 10 and scored from 10 up the middle out of shotgun."
       },
       {
         "body": "The interception that was not an interception matters for how you grade Mahomes. At Q2 5:47, shotgun, he threw short right intended for Cyrus Allen. R. Spillane intercepted it, and the return reached the Kansas City 11, but Christian Gonzalez was flagged for illegal contact and the play was no-play. Kansas City’s turnover count stayed at zero because of that flag, not because the throw was clean. Later, Romeo Doubs was flagged for offensive pass interference on a wiped New England touchdown, and Gonzalez was flagged for unnecessary roughness on the final sequence, also no-play. Flags cut both ways. The honest read is that Kansas City was bailed out of a pick and still could not generate a third touchdown."
@@ -224,7 +224,7 @@
     {
       "tag": "Finish",
       "title": "20-13 became 20-23",
-      "body": "Two Kansas City field goals in the third quarter built the lead. New England’s 56-yard field goal at Q4 2:09 and 9-yard touchdown at Q4 0:08 took it. A turnover on downs at Q4 1:34, on an incomplete to Kelce, sat between those scores. Tucker’s 68-yard miss ended the night. The close is a series of failed answers, not one cursed snap."
+      "body": "New England’s 56-yard field goal at Q4 2:09 and 9-yard touchdown at Q4 0:08 took it. A turnover on downs at Q4 1:34, on an incomplete to Kelce, sat between those scores. Tucker’s 68-yard miss ended the night. The close is a series of failed answers, not one cursed snap."
     },
     {
       "tag": "Market",
@@ -239,7 +239,7 @@
     {
       "tag": "Standings",
       "title": "Wild Card math, not West math",
-      "body": "Arrowhead Pride’s post-Week 15 picture has Kansas City two back of Denver in the West and in the Wild Card fight. Three games remain after Sunday: at the Chargers on Sat Jan 2, 11:00 PM CT, and home against the Raiders on Sat Jan 9, 11:00 PM CT. None of those kickoffs are this desk’s game. This desk’s game is the 13-1 visitor on Sunday afternoon."
+      "body": "Arrowhead Pride’s post-Week 15 picture has Kansas City two back of Denver in the West and in the Wild Card fight. Three games remain after Sunday: at the Chargers on Sat Jan 2, 11:00 PM CT, and home against the Raiders on Sat Jan 9, 11:00 PM CT."
     }
   ],
   "matchups": [
@@ -262,7 +262,7 @@
       "chiefs": "Chris Jones, George Karlaftis, Ashton Gillotte, R Mason Thomas, with Anudike-Uzomah’s elbow limiting the rotation",
       "opponent": "San Francisco protection built to handle four-man heat and boots",
       "edge": "PUSH",
-      "note": "Kansas City recorded 12 quarterback hits and Jones had 2.5 sacks. It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive. A zone blitz from Tranquill or Bolton is the schematic replacement. If that call is late or obvious, San Francisco’s boot game runs away from Jones. Push, with the tiebreaker being whether the second-level rusher arrives before the ball is out."
+      "note": "Kansas City recorded 12 quarterback hits and Jones had 2.5 sacks. A zone blitz from Tranquill or Bolton is the schematic replacement. If that call is late or obvious, San Francisco’s boot game runs away from Jones. Push, with the tiebreaker being whether the second-level rusher arrives before the ball is out."
     },
     {
       "unit": "Linebackers vs. the 49ers run and checkdown",
@@ -525,7 +525,7 @@
     },
     {
       "move": "Edge snaps after the elbow",
-      "detail": "Anudike-Uzomah’s dislocation moves rushes to Karlaftis, Gillotte, and Thomas, with Jones still the interior star at 2.5 sacks. Emmanuel Ogbah is on the practice squad if the club needs a veteran body, but that is a transaction the desk has not seen announced. The plan has to be written with the dressed ends first.",
+      "detail": "Anudike-Uzomah’s dislocation moves rushes to Karlaftis, Gillotte, and Thomas, with Jones still the interior star at 2.5 sacks. Emmanuel Ogbah is on the practice squad if the club needs a veteran body. The plan has to be written with the dressed ends first.",
       "players": [
         "George Karlaftis",
         "Ashton Gillotte",
