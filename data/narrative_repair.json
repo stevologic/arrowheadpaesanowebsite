@@ -1,45 +1,17 @@
 {
   "droppedSentences": [
-    "Arrowhead Pride’s final-score writeup is the clean version of the night: a seven-point fourth-quarter lead slipped, Walker had 113 rushing yards and two touchdowns on 25 carries, and the passing game never found a rhythm, with Mahomes at 109 passing yards.",
-    "Twelve quarterback hits and Jones’ 2.5 sacks against a DeVito line that still included four sacks taken.",
-    "Kansas City’s best current identity is Walker between the tackles and off the ends he already won on Monday — left end, right end, and up the middle are all on the play-by-play — with Kelce as the intermediate answer.",
-    "Fit Stevenson-type runs with Bolton inside and the end setting the edge.",
-    "DeVito’s line included four sacks.",
-    "That is production.",
-    "Losing Anudike-Uzomah narrows the rush menu.",
-    "A 45-yard New England field goal at Q2 13:28 made it 7-10.",
-    "New England’s 35-yard field goal at Q2 0:02 made it 14-13 at the half.",
-    "Tucker’s extra point made it 14-10.",
-    "That sequence is inside zone, a reported extra eligible, and one explosive to Kelce.",
-    "Two Kansas City field goals in the third quarter, 27 yards at Q3 6:09 and 48 yards at Q3 3:06, built a 20-13 lead.",
-    "Two Kansas City field goals in the third quarter built the lead.",
-    "It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.",
-    "It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.",
-    "None of those kickoffs are this desk’s game.",
-    "This desk’s game is the 13-1 visitor on Sunday afternoon."
+    "A 56-yard field goal made it 20-16."
   ],
-  "correctedSentences": [
-    "ambiguous snippet 'Two Kansas City field goals'; holding",
-    "ambiguous snippet 'Two Kansas City field goals'; holding"
-  ],
+  "correctedSentences": [],
   "leftoverIssues": [
-    "KC field-goal count 2 disagrees with ESPN 0 ('Two Kansas City field goals')",
-    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.'); orphan opener after repair ('It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.')",
-    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.'); orphan opener after repair ('It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.')",
-    "replay not run"
+    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair (\"This week's problem is the passing complement and the finish, not a missing run identity.\"); orphan opener after repair (\"This week's problem is the passing complement and the finish, not a missing run identity.\"); orphan opener after repair ('This is a call to use, not a receipt for a takeaway.')",
+    "first downs 21 disagrees with ESPN 19 for KC (\"New England still held the ball for 31:15 to Kansas City's 28:45, posted 21 first downs to 19, and closed on a 9-yard touchdown with eight seconds left after a 56-yard field goal had cut a seven-point lead to four\")",
+    "opponent DeVito's line box is unverifiable (\"DeVito's line was 23-of-36, four sacks, a 103.4 rating, and 219 net passing yards for New England against 117 rushing yards.\")",
+    "pass attempts 24 disagrees with ESPN 27 for Patrick Mahomes ('24 attempts')",
+    "sacks 4 disagrees with ESPN 2 ('four sacks')"
   ],
-  "holdOnlySentinels": [
-    {
-      "code": "SALVAGE_NOISY",
-      "text": "salvage dropped enough to hold automerge",
-      "holdOnly": true
-    }
-  ],
-  "headlineOrLedeTouched": false,
+  "holdOnlySentinels": [],
+  "headlineOrLedeTouched": true,
   "wordShortfall": 0,
-  "holdAutomerge": true,
-  "manualSalvage": {
-    "headlineOrLedeTouched": false,
-    "note": "Drop-only salvage of held review 2026-12-22-0956. Headline, dek, and ledes unchanged. Removed gate-flagged field-goal count sentences, orphan openers, and desk phrasing."
-  }
+  "holdAutomerge": true
 }
