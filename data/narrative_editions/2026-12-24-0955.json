@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T09:55:55+00:00",
+  "updatedAt": "2026-12-24T09:55:59+00:00",
+  "generator": "grok:grok-4.7",
+  "heroMediaId": "none",
+  "phase": {
+    "type": "regular",
+    "label": "Week 16",
+    "week": 16,
+    "mode": "preview"
+  },
+  "edition": "2026 Week 16 · Preview",
+  "record": "9-5",
+  "headline": "San Francisco lays three, and 109 passing yards is the file that has to move",
+  "sectionTitles": {
+    "lastGame": "Monday's 20-23, with the run carrying and the dropbacks stalling",
+    "currentState": "9-5, a center question, and a tackle board still moving",
+    "gamePlan": "How to stress San Francisco on Sunday at 3:25 PM CT",
+    "pressConferences": "Podium notes attached separately for the 49ers week"
+  },
+  "dek": "Kansas City finished 20–23 against New England Patriots.",
+  "videoHook": "San Francisco is laying three at Arrowhead on Sun Dec 27, 3:25 PM CT, and the passing ledger from Monday is the problem Andy Reid has to answer before the 49ers even line up.",
+  "editorNotes": [
+    "Do not describe the Benson illegal block as wiping Worthy's end run; penalty was enforced at KC 41 and the penalty list does not mark that snap wiped.",
+    "Mahomes sack count is 2; DeVito sack count is 4; Jones sack line is 2.5. Do not publish a four-sack Mahomes line.",
+    "No snap-count claims. Humphrey left and returned in the Patriots game; Wednesday report is a missed practice, not a declared Sunday absence.",
+    "Last-game TOP is KC 28:45 and NE 31:15. Prior Cincinnati TOP is KC 25:28 and CIN 34:32. Do not blend 234 net passing or 85 rushing into the Patriots review.",
+    "Aborted fumble recovered by Drue Tranquill. Q4 Sneed fumble ruling was reversed to an incompletion. Late Spillane strip was No Play after Gonzalez unnecessary roughness."
+  ],
+  "pressConferences": [
+    {
+      "url": "https://www.youtube.com/watch?v=-r_sAFDvNq8",
+      "videoId": "-r_sAFDvNq8",
+      "speaker": "Andy Reid, Patrick Mahomes, Nick Bolton, and George Karlaftis",
+      "channel": "Kansas City Chiefs",
+      "title": "Andy Reid, Patrick Mahomes, George Karlaftis, and Nick Bolton Speak to Media | DECEMBER 23, 2026",
+      "date": "2026-12-23",
+      "dateLabel": "Wed Dec 23, 2026"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pQzDTK6ywYs",
+      "videoId": "pQzDTK6ywYs",
+      "speaker": "Andy Reid, Patrick Mahomes, and Chris Jones",
+      "channel": "Kansas City Chiefs",
+      "title": "Andy Reid, Patrick Mahomes, Chris Jones Postgame Press Conferences - Patriots vs. Chiefs NFL Week 15",
+      "date": "2026-12-22",
+      "dateLabel": "Tue Dec 22, 2026"
+    }
+  ],
+  "storyline": {
+    "lede": "San Francisco arrives at GEHA Field at Arrowhead Stadium on Sun Dec 27, 3:25 PM CT on CBS as the side the market trusts. DraftKings has the visitors minus three on a 47.5 total, and ESPN FPI has Kansas City at 39.3 percent to San Francisco's 60.4. That is the assignment for a 9-5 club that just lost a home game it led for long stretches of the second half, 20-23, with the run game functional and the dropback game stuck.",
+    "body": [
+      "The next Sunday is the story, and the last Monday is the evidence. New England scored a 49-yard touchdown with 9:49 left in the first quarter, Kansas City answered, and the clubs traded the lead until a 9-yard New England touchdown with eight seconds left made it 20-23. Kansas City's team line was 19 first downs, 34 rushes for 161 yards, 104 net passing yards, 265 total yards, 3-of-11 on third down, 11 drives, zero turnovers, and 28:45 of possession. New England had 21 first downs, 33 rushes for 117, 219 net passing yards, 336 total yards, 9-of-17 on third down, 10 drives, one turnover, and 31:15 of possession. Arrowhead Pride's film on the passing game is blunt: Patrick Mahomes was 13 of 27 for 109 yards and no touchdowns. That is the number San Francisco can game-plan against if Eric Bieniemy does not change the picture.",
+      "Kenneth Walker III is the counterweight. He finished with 25 carries for 113 yards and two touchdowns, a 2-yard right-end score at Q1 4:08 and a 10-yard score up the middle at Q2 8:51. Justin Tucker added field goals of 27 and 48 yards in the third quarter and missed a 68-yard attempt as time expired, with James Winchester snapping and Matt Araiza holding. The run gave Kansas City a 20-13 lead after the second Tucker kick. It did not give the offense a third-down answer. Three conversions in eleven tries, against a New England side that converted nine of seventeen, is how a lead with 2:09 left in the fourth becomes a three-point hole. Andy Reid, speaking after the loss, pointed to a game of inches in defense of the offense, per Arrowhead Pride. Inches showed up as holding, illegal contact, and a failed fourth-down throw to Travis Kelce.",
+      "The 49ers week also arrives with the offensive line still unsettled. Arrowhead Pride reported that uncertainty at tackle remains a Week 16 theme: Kahlil Benson, who started the first 12 games at left tackle, was benched in Week 14, and Kansas City had rolled out Jaylon Moore at left tackle in that Cincinnati pairing. Creed Humphrey, the center who was injured on an Emmett Johnson carry in the third quarter and returned later in that quarter, missed Wednesday's practice, according to Arrowhead Pride, Chiefs.com, and Arrowhead Addict. A zone run that just produced 161 yards depends on his calls. A boot and a screen menu depend on the edges staying attached after Mahomes was sacked twice and hit three times.",
+      "The wider board has not moved in Kansas City's favor inside the division. Arrowhead Addict's Week 16 AFC West rankings note that the standings are unchanged from a week ago, with Denver still on top after a come-from-behind win in Las Vegas and the Chargers still in the basement. Kansas City is 9-5 with San Francisco, then a Saturday at the Chargers, then a Saturday home date with the Raiders. The 49ers are the favorite on the ticket in front of the club. Treating them as a get-right opponent would ignore both the market and the 104 net passing yards.",
+      "What has to travel from Monday into Sunday is selective. Keep Walker's volume, Kelce's 5 catches for 62 yards, Chris Jones's 2.5 sacks, and the 12 quarterback hits Steve Spagnuolo's unit recorded. Fix the 13-of-27, the 3-of-11, the late-clock penalties on Kingsley Suamataia and L'Jarius Sneed, and the two fourth-down stops. San Francisco does not need Kansas City to be careless to win a three-point game on 47.5. It needs the same passing ledger to show up again."
+    ]
+  },
+  "lastGameReview": {
+    "opponent": "New England Patriots",
+    "label": "Week 15 · Mon, Dec 21 · 7:15 PM CT",
+    "result": "L",
+    "score": "KC 20–23",
+    "lede": "Kansas City lost to New England 20-23 at Arrowhead on Mon Dec 21, 7:15 PM CT. New England's 49-yard touchdown at Q1 9:49 made it 0-7. Walker tied it with a 2-yard touchdown at Q1 4:08. Tucker field goals of 27 and 48 yards built a 20-13 lead.",
+    "analysis": [
+      {
+        "body": "The rush tape is the clean part of the night. Kansas City ran 34 times for 161 yards. Walker took 25 of those carries for 113 yards and both Kansas City touchdowns. The play-by-play shows him working up the middle, off left end, and off right end, including the 2-yard right-end score and the 10-yard score up the middle. Emmett Johnson added four rushes. Patrick Mahomes scrambled three times, including a 14-yard right-end scramble in the fourth quarter that was upheld as short of the line to gain. Cyrus Allen had a 6-yard right-end carry. Xavier Worthy's left-end carry gained 14 yards to the New England 47 before Kahlil Benson's illegal block above the waist was enforced 10 yards at the Kansas City 41, with a Rashee Rice holding penalty declined. That is an enforced foul on a listed snap, not a separate scoring event."
+      },
+      {
+        "body": "The pass ledger is the part that has to be coached before San Francisco. Mahomes was 13-of-27 for 109 yards, two sacks, and a 59.0 rating, with no passing touchdown. Net passing was 104. Travis Kelce caught five passes for 62 yards, including a 19-yard deep-left completion to the New England 23 and an 18-yard deep-left completion to the Kansas City 46. Noah Gray had two catches, Rashee Rice two, and Josh Downs, Cyrus Allen, Xavier Worthy, and Kenneth Walker III one catch each. Arrowhead Pride wrote that the passing game had no juice. Third down finished 3-of-11. Two of Kansas City's eleven drives ended on downs: an incomplete to Cyrus Allen in the first quarter, and an incomplete to Kelce with 1:34 left in the fourth. A 68-yard Tucker attempt at the gun was no good."
+      },
+      {
+        "body": "New England's offense did not overwhelm the run fit and still controlled the late math. Tommy DeVito was 23-of-36 for a 103.4 rating and was sacked four times. New England netted 219 passing yards and 117 rushing yards on 33 attempts, with 31:15 of possession and 9-of-17 on third down. Rhamondre Stevenson had 23 rushes and four catches. Hunter Henry and Mack Hollins each had five catches. Kansas City recorded 12 quarterback hits to New England's three on Mahomes. Chris Jones was credited with 2.5 sacks, including a 13-yard sack that helped turn a third-quarter New England series into a turnover on downs. The explosives still counted: the 49-yard touchdown at Q1 9:49 and the 9-yard touchdown at Q4 0:08."
+      },
+      {
+        "body": "The turnover column is 0 for Kansas City and 1 for New England, and the play-by-play explains why it is not a highlight reel of takeaways. Drue Tranquill recovered an aborted Tommy DeVito fumble at the New England 35 and returned it to the New England 11, which set up Walker's 2-yard touchdown. A Robert Spillane interception was nullified by Christian Gonzalez illegal contact. A fourth-quarter fumble ruling on a L'Jarius Sneed sack was reversed to an incomplete pass to Mack Hollins. Credit the recovery ESPN lists. Do not turn a reversed ruling into a takeaway."
+      },
+      {
+        "body": "Penalties decided the fourth quarter as much as the 9-yard score. Kingsley Suamataia's holding wiped a Walker left-end carry with 1:55 left. L'Jarius Sneed's illegal contact wiped a play with 27 seconds left. Earlier, Hollins holding, Doubs offensive pass interference, and a Vera-Tucker false start wiped New England plays, including a would-be touchdown on the Doubs foul. Kansas City still had the ball late, still had Tucker, and still finished 20-23. Arrowhead Pride's look at the fourth quarter and Arrowhead Addict's look at the final minutes both land on the same tape: a lead, then self-inflicted downs. Trey Smith, after the game, framed the short-yardage frustration as just needing a yard. That quote belongs next to 3-of-11 and two turnovers on downs."
+      }
+    ],
+    "takeaways": [
+      {
+        "title": "Walker was the offense that scored",
+        "body": "Kenneth Walker III's 25 carries, 113 yards, and two touchdowns are the durable Monday facts. The team rushed for 161 on 34 attempts. Both Kansas City touchdowns were his runs, at Q1 4:08 and Q2 8:51, and Justin Tucker handled the kicks around them. San Francisco will see that carry total on the cut-up. The staff should too. A 9-5 team that can hand the ball to Walker 25 times does not have an identity problem in the run game. It has a problem when the run is the only functioning phase."
+      },
+      {
+        "title": "13-of-27 is the number to change",
+        "body": "Patrick Mahomes finished 13-of-27 for 109 yards, two sacks, three hits, and a 59.0 rating. Net passing was 104. Kelce produced 62 of those yards on five catches. The rest of the target chart was thin: Rice two, Gray two, and single catches for Downs, Allen, Worthy, and Walker. Third down was 3-of-11. That is not a hidden efficiency game. It is a dropback plan that has to be rebuilt before a three-point underdog spot on Sunday."
+      },
+      {
+        "title": "The rush affected DeVito without closing the game",
+        "body": "Kansas City hit the quarterback 12 times. DeVito was sacked four times and posted a 103.4 rating anyway on 23-of-36. Jones's 2.5 sacks included the minus-13 that preceded a New England turnover on downs. Pressure was real. It was not the same thing as a stop on the final series. Spagnuolo can take the hit total into Sunday and still need a call that rallies to the catch, because New England converted 9 of 17 third downs and scored the last 10 points."
+      },
+      {
+        "title": "The special-teams ledger was Tucker, not a mystery",
+        "body": "Justin Tucker made the extra points on both Walker touchdowns and made field goals of 27 and 48 yards. He missed from 68 as the game ended. New England made kicks of 45, 35, and 56. The 56-yarder at Q4 2:09 turned 20-13 into 20-16 and left a one-score game for the final series. Kansas City's two field goals in the third quarter were the points that created the lead. The missed 68 is a long attempt, not the reason the fourth-down throw to Kelce failed."
+      },
+      {
+        "title": "Zero giveaways did not equal a clean finish",
+        "body": "Kansas City's turnover count is zero. New England's is one, the aborted fumble Tranquill recovered. Wiped plays still shaped the night: Gonzalez illegal contact on the Spillane interception, Suamataia holding, Sneed illegal contact, and Gonzalez unnecessary roughness on the late fumble sequence. A clean giveaway line can sit next to a 20-23 loss when the down-and-distance fouls and the 3-of-11 live in the same quarter as the go-ahead score."
+      }
+    ],
+    "whatWorked": [
+      "Kenneth Walker III at 25 carries for 113 yards and two touchdowns, inside a 161-yard team rush.",
+      "Travis Kelce at 5 receptions for 62 yards, the clear passing outlet on a 109-yard day.",
+      "Chris Jones at 2.5 sacks and a unit that recorded 12 quarterback hits, plus Drue Tranquill's recovery of the aborted fumble.",
+      "Justin Tucker's makes from 27 and 48, and a 20-13 lead after the second of those kicks.",
+      "Zero Kansas City turnovers on the official box."
+    ],
+    "whatDidnt": [
+      "Patrick Mahomes at 13-of-27 for 109 yards, two sacks, a 59.0 rating, and no passing touchdown, with 104 net passing yards.",
+      "Third down at 3-of-11, plus fourth-down failures on incompletions to Cyrus Allen and Travis Kelce.",
+      "Late fouls on Kingsley Suamataia and L'Jarius Sneed, and a 9-yard New England touchdown at Q4 0:08.",
+      "New England at 9-of-17 on third down, 219 net passing yards, and 31:15 of possession.",
+      "A 68-yard Justin Tucker attempt that was no good as the clock hit zero."
+    ]
+  },
+  "currentState": {
+    "lede": "Kansas City is 9-5 and a home underdog to San Francisco on Sun Dec 27, 3:25 PM CT. The season is not over, and the offense Reid defended as a game of inches just posted 104 net passing yards in a game it led 20-13. The work is specific: keep the run, change the dropback, and get a center answer before the 49ers front walks into Arrowhead.",
+    "record": "9-5",
+    "workOn": [
+      {
+        "title": "Early-down run that still creates third-and-short",
+        "body": "Walker at 25 for 113 is the install that already exists. The failure was finishing series. Trey Smith's postgame point about needing a yard matches two turnovers on downs and a 3-of-11. Bieniemy does not need a new back. He needs the inside zone and the quarterback scramble to land on third-and-two instead of third-and-eight, where 13-of-27 lived. San Francisco laying three means Kansas City may spend stretches chasing, and a run that only works with a lead will not be enough."
+      },
+      {
+        "title": "A dropback menu with answers besides Kelce's deep left",
+        "body": "Kelce's 19-yard and 18-yard catches were real. They were also a large share of 109 yards. Rice, Gray, Downs, Allen, and Worthy have to be schemed into defined catches, not hoped into a broken play. Mesh and a screen are available answers because the Monday chart shows the ball finding Kelce and almost nobody else in volume. Mahomes took two sacks and three hits. Moving the launch point is a protection answer, not a slogan."
+      },
+      {
+        "title": "Tackle and center communication before the 49ers' front",
+        "body": "Arrowhead Pride's Week 16 line piece says the tackle pairings are still being tweaked after Benson's benching and a Moore look at left tackle. Humphrey missed Wednesday. Hunter Nourzad is the other center on the roster and reported as eligible on two Monday snaps, which is not the same job as replacing Humphrey's identification for a full game. The staff has to decide the pairing in public practice reports, then rehearse Walker's zone footwork to whoever is snapping."
+      },
+      {
+        "title": "Finish the last two minutes without a wiped snap",
+        "body": "Suamataia's holding and Sneed's illegal contact were fourth-quarter fouls with the game inside one score. Spagnuolo and Reid can live with a reversed sack-fumble. They cannot live with a defensive penalty that hands New England another play in that window, then watch a 9-yard touchdown. Sunday's 47.5 total says the game can be decided by one series. The penalty tape from Q4 is the series to re-install."
+      }
+    ],
+    "thinkAbout": [
+      {
+        "title": "How much of Monday was Mahomes, and how much was the plan",
+        "body": "Arrowhead Pride's mailbag asks whether Mahomes gets a pass for the stretch. The box is 13-of-27, 109 yards, two sacks, 59.0. The coach's public line is a game of inches. Both can be true without becoming an excuse. Fans should weigh the Kelce production and the zero turnovers against the third-down rate. The staff should weigh whether the next script gives him defined throws or another 27 attempts with 13 completions."
+      },
+      {
+        "title": "Whether 161 rushing yards changes the personnel argument",
+        "body": "Walker at 26 touches, Johnson at four rushes, Allen at two touches, and Worthy with a carry and a catch is a concentrated plan. Arrowhead Addict flagged Week 15 personnel decisions, including Josh Downs's limited opportunities. Downs's verified touch total is one catch. That is not a snap chart. It is enough to ask whether a 104-yard passing day needs another viable outside answer on Sunday, or whether the staff doubles down on Walker and Kelce against a favorite."
+      },
+      {
+        "title": "How seriously to take the three-point number",
+        "body": "ESPN FPI at 39.3 to 60.4 and DraftKings at San Francisco minus three on 47.5 are aligned. Kansas City is not a secret favorite. The 9-5 record and a home date can tempt a narrative that the market is overreacting to one Monday. The market is also looking at 104 net passing yards and a third loss in four if you count the shape Reid's own comments described. Bet the game on the tape, not on the brand."
+      },
+      {
+        "title": "What the division noise is allowed to change",
+        "body": "Arrowhead Addict says the AFC West order did not change after Week 15, with Denver still first and the Chargers still last. That is context for January's trip to Los Angeles and the Raiders date. It is not a reason to play San Francisco as a scrimmage. A loss on Sunday makes the 9-5 thinner. A win does not pass Denver by itself. The think is sequencing: win the 49ers assignment, then worry about the Chargers on Sat Jan 2, 7:00 PM CT."
+      }
+    ]
+  },
+  "gamePlan": {
+    "opponent": "San Francisco 49ers",
+    "lede": "San Francisco is the Week 16 opponent, a DraftKings three-point favorite on a 47.5 total, with ESPN FPI at 60.4 percent to Kansas City's 39.3. Kickoff is Sun Dec 27, 3:25 PM CT on CBS at Arrowhead. The plan has to assume a good opponent that can play from in front, and it has to fix a Kansas City dropback game that just went 13-of-27 before it tries to steal a low-total game with field goals.",
+    "howTheyMatch": "Kansas City's verified edge from Monday is the run: 161 yards, Walker at 113 and two scores, and a zero-turnover box. San Francisco's market edge is the whole game, a three-point lay and a 60.4 percent FPI win probability, which usually means the visitor is trusted to handle a one-score script and to punish a stalled passing game. Kansas City's line is the uncertainty Arrowhead Pride keeps writing about, with Humphrey's Wednesday absence on top of a tackle rotation that already benched Kahlil Benson after 12 starts and has used Jaylon Moore at left tackle. Mahomes was sacked twice and hit three times by New England. A 49ers front that the market is backing does not need to be drawn as a cartoon to be a problem. Spagnuolo's unit just produced 12 quarterback hits and 2.5 sacks from Chris Jones while allowing 219 net passing yards and 9-of-17 on third down. That is a rush that can bother a pocket and a back end that can still lose the down. On 47.5, explosives and third down matter more than a track meet. Kansas City should try to make the game look like Walker's carries and Tucker's range, not like another 104-yard pass day. San Francisco should try to make Kansas City throw from behind and live on the same third-and-long menu that failed against New England.",
+    "keys": [
+      {
+        "title": "Hand Walker the early down, then throw on schedule",
+        "body": "Script inside zone and the quarterback keep on first and second down so third down is not automatically 3rd-and-8. Walker already showed he can score from the 2 and from the 10. The constraint is Humphrey's availability and the tackle pairing. If the center misses time, the same zone steps have to be called more slowly, with Trey Smith and the guards owning the combination rather than asking Mahomes to invent on third down."
+      },
+      {
+        "title": "Give Kelce the rub, and give Rice a defined catch",
+        "body": "Kelce at five for 62 is the trust throw. Mesh and a sit route let him work the middle without asking for another 19-yard shot on every series. Rashee Rice's two catches have to become a plan, not a cameo, because 109 yards cannot keep arriving through one tight end. Josh Downs and Xavier Worthy stay in the script as spacing answers. Their Monday touches were one catch each for Downs and Worthy, plus Worthy's end run. Use them where the route is easy."
+      },
+      {
+        "title": "Move Mahomes before the third hit",
+        "body": "Two sacks and three hits is not a battered line story and it is not nothing. Play-action boot and a screen are calls for Sunday, not labels for throws the Monday play-by-play did not mark as play-action. The point is to change the launch point against a front the odds respect. Worthy and Walker can carry the perimeter action. Noah Gray is the second tight end if the boot needs a flat option behind Kelce."
+      },
+      {
+        "title": "Two-deep on early downs, heat on the 49ers' long yardage",
+        "body": "New England's 49-yard touchdown and 219 net passing yards are the warning, even though the quarterback changes on Sunday. Spagnuolo's Cover-2 shell is the call to take the deep shot away and rally. The zone blitz is the call when San Francisco faces a long third down, with a lineman dropping and the second level rushing. It is a plan, not a claim about Monday's aborted fumble. Jones, Karlaftis, Bolton, and Tranquill are the names. L'Jarius Sneed's illegal contact in the final minute is the reminder that the shell only works if the contact is legal."
+      },
+      {
+        "title": "Play the 47.5 like a field-goal game until it isn't",
+        "body": "Tucker made from 27 and 48 and missed from 68. That range is useful in a three-point game and useless if the offense needs a 68-yard prayer again. Reid's inches quote is a fourth-down policy as much as a vibe. Against a favorite, take the points when the down-and-distance matches Tucker's made range, and save the fourth-down throw for a spot cleaner than the incomplete to Kelce at Q4 1:34."
+      }
+    ],
+    "script": [
+      "Open with under-center inside zone to Kenneth Walker III. The Monday cut-up already has him at 5, 4, 6, and 11 yards up the middle in separate series. Do not wait until the second quarter to establish the same picture for San Francisco's front. If Creed Humphrey is active, let him own the combination calls. If he is limited, keep the same back and shorten the menu rather than flipping to an empty-formation passing script that just produced 13 completions.",
+      "On the second drive, boot Mahomes off that zone action toward the field, with Travis Kelce on the crossing settle and Xavier Worthy clearing. This is a Sunday call. It is not a description of the Monday deep-left throws, which the play-by-play lists as shotgun passes, not play-action. The coaching point is protection: two sacks and three hits say the pocket launch was available and still costly.",
+      "Third-and-medium should be mesh, not a hero shot. Kelce and Rashee Rice cross, Noah Gray sits, Walker is the checkdown. Kansas City was 3-of-11 on third down. A rub that gets four or five yards is a win if it keeps Tucker in a makeable spot. Downs can replace Rice on the shallow cross if the staff wants a smaller splitter.",
+      "If San Francisco brings heat, throw the screen to Walker or a spacing screen to Worthy. Walker had one catch on Monday. That is an unused outlet on 26 touches, not a reason to avoid him in space. The line, whoever starts at tackle between Jaylon Moore, Kingsley Suamataia, Fred Johnson, and the rest of the group, has to release. A screen that asks Kahlil Benson to block downfield has to be cleaner than the illegal block above the waist that was enforced at the Kansas City 41.",
+      "Defensively, start in Cover 2 against San Francisco's first two scripted shots. Nick Bolton and Drue Tranquill rally to the checkdown the way they rallied to Stevenson. Kristian Fulton, L'Jarius Sneed, Nohl Williams, and Chris Roland-Wallace keep the top on. The 49-yard New England score is the explosive to remember, not a formation to copy onto a 49ers call sheet that this desk does not have play-by-play for.",
+      "On third-and-long, call the zone blitz. Show Jones and Karlaftis, drop a tackle, and rush a linebacker. Kansas City had 12 hits and Jones had 2.5 sacks against DeVito, who still completed 23 of 36. The lesson is to pair the rush with a zone behind it so a hot throw does not become a 49-yard problem. Do not tell the room the blitz created Tranquill's recovery. That fumble was aborted."
+    ]
+  },
+  "nextGame": {
+    "label": "Week 16 · Sun, Dec 27 · 3:25 PM CT",
+    "opponent": "San Francisco 49ers",
+    "at": "Arrowhead Stadium",
+    "tv": "CBS",
+    "note": "9-5 hosts a DraftKings three-point favorite on a 47.5 total, ESPN FPI 39.3 percent to 60.4, at Sun Dec 27, 3:25 PM CT."
+  },
+  "markets": {
+    "game": {
+      "opponent": "San Francisco 49ers",
+      "label": "Sun, Dec 27 · 3:25 PM CT",
+      "homeAway": "home",
+      "kcWin": 39.3,
+      "spreadDetail": "SF -3",
+      "overUnder": 47.5,
+      "source": "ESPN FPI win probability; ESPN / DraftKings spread",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873153"
+    },
+    "model": {
+      "kcWin": 39.3,
+      "oppWin": 60.4,
+      "label": "ESPN FPI game projection",
+      "source": "ESPN FPI",
+      "url": "https://www.espn.com/nfl/fpi"
+    },
+    "vegas": {
+      "provider": "Draft Kings",
+      "spreadDetail": "SF -3",
+      "overUnder": 47.5,
+      "homeMoneyline": 149.0,
+      "awayMoneyline": -177.0,
+      "source": "ESPN / Draft Kings",
+      "url": "https://www.espn.com/nfl/lines"
+    }
+  },
+  "spotlight": [
+    {
+      "tag": "Market",
+      "title": "A three-point lay on 47.5, with FPI on the visitor",
+      "body": "DraftKings has San Francisco minus three and the total at 47.5. ESPN FPI has Kansas City at 39.3 percent and San Francisco at 60.4. That is a honest underdog read, not a toss-up the site should talk itself out of. A 20-23 home loss with 104 net passing yards is the kind of tape a favorite wants to see. Kansas City's path is to make the number look short by running Walker and finishing third down, not by arguing with the percent."
+    },
+    {
+      "tag": "Run game",
+      "title": "113 yards and two touchdowns on 25 carries",
+      "body": "Kenneth Walker III is the matchup San Francisco has to tackle. The team total was 161 on 34 attempts, so the backfield was not a committee in volume. Emmett Johnson's four rushes and Mahomes's three scrambles were complementary. If the 49ers sell out to stop the inside zone, the boot and the screen are the counters. If they do not, Walker can keep the clock and the scoreboard in a 47.5 game."
+    },
+    {
+      "tag": "Center",
+      "title": "Humphrey missed Wednesday after leaving and returning Monday",
+      "body": "The play-by-play says Creed Humphrey was injured on Emmett Johnson's third-quarter carry and had returned by the Walker carry at Q3 4:33. Arrowhead Pride, Chiefs.com, and Arrowhead Addict all put his Wednesday absence at the front of the 49ers injury week. Availability for Sunday is not declared in those items. The plan still has to be written twice: one with him snapping, one with Hunter Nourzad or a rearranged interior if the report worsens."
+    },
+    {
+      "tag": "Pass game",
+      "title": "109 yards, and Kelce had 62 of them",
+      "body": "Arrowhead Pride called the Patriots passing game broken, and the splits support the tone without extra adjectives. Mahomes at 13-of-27, Kelce at 5 for 62, everyone else in ones and twos. San Francisco can bracket Kelce and dare the rest. Bieniemy's answer is mesh, a screen, and a boot, with Rice and Worthy given routes that do not require a perfect pocket for 27 attempts."
+    },
+    {
+      "tag": "Division",
+      "title": "West order unchanged, Denver still the club in front",
+      "body": "Arrowhead Addict's Week 16 power rankings say the AFC West standings did not change, Denver remaining on top after a come-from-behind win in Las Vegas and the Chargers remaining in the basement. Kansas City's 9-5 is a live season and a chasing season at the same time. San Francisco is not a division game. It is the game that decides whether 9-5 still feels like a chase on Monday morning."
+    },
+    {
+      "tag": "Finish",
+      "title": "Reid's inches, Smith's yard, and a 9-yard answer",
+      "body": "Andy Reid's game-of-inches defense of the offense and Trey Smith's just-get-a-yard frustration are the same complaint from two chairs. New England's 9-yard touchdown at Q4 0:08 is what the inches cost. Sunday does not need a speech. It needs the fourth-down throw, the holding call, and the illegal contact to land differently when the total says one score will decide it."
+    }
+  ],
+  "matchups": [
+    {
+      "unit": "Kenneth Walker III vs. the 49ers' run fit",
+      "chiefs": "Kenneth Walker III, Emmett Johnson, Patrick Mahomes",
+      "opponent": "San Francisco front seven",
+      "edge": "KC",
+      "note": "Walker at 25 carries for 113 yards and two touchdowns is the best verified Kansas City edge on the sheet. The team rushed 34 times for 161. It is a claim that Kansas City's last tape gives the back the ball with a real chance to tilt a 47.5 game. Johnson's four carries are the change-up. Mahomes's 14-yard right-end scramble is the keep San Francisco has to account for if the zone action is sold honestly."
+    },
+    {
+      "unit": "Patrick Mahomes and the dropback vs. a favored front",
+      "chiefs": "Patrick Mahomes, Travis Kelce, Rashee Rice",
+      "opponent": "San Francisco pass rush and coverage",
+      "edge": "OPP",
+      "note": "Mahomes was 13-of-27 for 109 yards with two sacks, three hits, and a 59.0 rating. Net passing was 104. Kelce saved the chart with 62 yards. A market that has San Francisco at 60.4 percent is allowed to like its front against that ledger, especially with Kansas City's tackle picture still described as uncertain and Humphrey's practice status unresolved. The edge flips only if the script changes the launch point. It does not flip because of reputation."
+    },
+    {
+      "unit": "Chris Jones and the rush vs. San Francisco's protection",
+      "chiefs": "Chris Jones, George Karlaftis, Felix Anudike-Uzomah",
+      "opponent": "San Francisco offensive line",
+      "edge": "PUSH",
+      "note": "Jones's 2.5 sacks and 12 Kansas City quarterback hits are a real rush week against Tommy DeVito, who was sacked four times and still went 23-of-36 with a 103.4 rating. That split is why the edge is a push until Sunday's protection shows itself. Karlaftis was on several Stevenson and Kiner stops in the play-by-play. Anudike-Uzomah was injured on a fourth-quarter Stevenson run, and no Week 16 status for him is in the provided injury items, so the plan should not assume his snap share. The zone blitz is the way to turn a push into heat without asking four rushers to win every long down."
+    },
+    {
+      "unit": "Spagnuolo's third down vs. a 49ers offense the market trusts",
+      "chiefs": "Nick Bolton, Drue Tranquill, L'Jarius Sneed, Nohl Williams",
+      "opponent": "San Francisco offense",
+      "edge": "OPP",
+      "note": "New England was 9-of-17 on third down and held the ball for 31:15. Kansas City was 3-of-11 and held it for 28:45. Those clocks stay with those teams. San Francisco does not inherit DeVito's stat line, and Kansas City does not inherit a stop rate it did not post. FPI siding with the visitor is the clean way to mark this edge. Cover 2 and rally tackling are the correction. Sneed's illegal contact at Q4 0:27 is the foul that cannot travel."
+    },
+    {
+      "unit": "Justin Tucker vs. a one-score script",
+      "chiefs": "Justin Tucker, James Winchester, Matt Araiza",
+      "opponent": "San Francisco special teams",
+      "edge": "PUSH",
+      "note": "Tucker made from 27 and 48 and missed from 68, with Winchester snapping and Araiza holding. In a DraftKings three-point game on 47.5, those made distances are an edge and the missed 68 is a reminder not to need one. No San Francisco kicking line is in the provided facts, so the matchup stays a push rather than a fabricated kicker battle. Reid's fourth-down choices should respect the made range."
+    },
+    {
+      "unit": "Kansas City tackles vs. the protection story",
+      "chiefs": "Jaylon Moore, Kahlil Benson, Kingsley Suamataia, Trey Smith",
+      "opponent": "San Francisco edge rush",
+      "edge": "OPP",
+      "note": "Arrowhead Pride says tackle pairings remain a Week 16 theme after Benson was benched following 12 starts and Moore was used at left tackle in the Cincinnati game. Suamataia's holding wiped a fourth-quarter carry against New England. Smith talked about needing a yard. None of that is a named 49ers pass rusher, and this desk will not invent one. The edge still leans to the opponent because the market and the line news point the same direction, and because Mahomes was already sacked twice by a defense Kansas City was favored to beat."
+    }
+  ],
+  "xsandos": [
+    {
+      "title": "Inside zone on the first early down",
+      "situation": "1st-and-10 at Arrowhead against San Francisco, before the 49ers can pin Kansas City in a dropback script.",
+      "concept": "inside_zone",
+      "why": "Kenneth Walker III just carried 25 times for 113 yards and scored from the 2 on a right-end run and from the 10 up the middle. The team gained 161 rushing yards. San Francisco is laying three, so the way to keep Sunday from becoming another 13-of-27 is to hand him the ball while the down is still early. Creed Humphrey's Wednesday miss means the zone call has to be simple enough for Trey Smith and the guards if the center's availability is limited.",
+      "coaching": "Andy Reid and Eric Bieniemy should open under center, zone steps, one cut, and let Walker press the same up-the-middle track the Monday tape already shows. Do not add a gap name the play-by-play did not use. If Hunter Nourzad is in the game, remember he reported eligible on two specific snaps against New England, which is a different job than snapping every zone. Emmett Johnson is the spell on the same action, not a formation change.",
+      "labels": {
+        "x": "stalk and replace",
+        "z": "stalk and replace",
+        "te": "zone combo to the second level"
+      },
+      "playmakers": [
+        {
+          "name": "Kenneth Walker III",
+          "role": "inside zone back, one cut"
+        },
+        {
+          "name": "Trey Smith",
+          "role": "guard combination on the zone step"
+        },
+        {
+          "name": "Creed Humphrey",
+          "role": "center identification if active"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-24-0955/xo-inside_zone.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Boot off the zone picture",
+      "situation": "2nd-and-6 or shorter after a Walker carry, pocket movement against a front the odds respect.",
+      "concept": "play_action_boot",
+      "why": "Mahomes was sacked twice and hit three times on a day the ball barely moved in the air. San Francisco laying three will hunt a static pocket if Kansas City lines up in shotgun and throws 27 times again. Kelce's 62 yards say the intermediate settle is already a trust throw once Mahomes is on the perimeter.",
+      "coaching": "Bieniemy sells the inside zone, boots Mahomes to the field, and gives him Kelce on the settle with Xavier Worthy clearing outside. Noah Gray is the flat option. Jaylon Moore or whoever starts at the play-side tackle has to hinge, because the protection story is the reason the boot exists.",
+      "labels": {
+        "x": "clear",
+        "z": "corner",
+        "te": "settle"
+      },
+      "playmakers": [
+        {
+          "name": "Patrick Mahomes",
+          "role": "boot thrower on the perimeter"
+        },
+        {
+          "name": "Travis Kelce",
+          "role": "intermediate settle"
+        },
+        {
+          "name": "Xavier Worthy",
+          "role": "clear route"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-24-0955/xo-play_action_boot.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Mesh on third-and-medium",
+      "situation": "3rd-and-4 to 3rd-and-7, the down Kansas City converted three times in eleven against New England.",
+      "concept": "mesh",
+      "why": "The passing chart was Kelce and a short list. Rashee Rice had two catches, Noah Gray two, Josh Downs one. A rub gives Mahomes a throw that does not need the 19-yard window Kelce won once. Against a 60.4 percent opponent, third-and-medium is where underdogs stay in a 47.5 game or fall behind and throw into a bracket.",
+      "coaching": "Rice and Kelce cross, Gray sits, Walker checks down. If Downs is the splitter, the route is the same. Reid should treat a five-yard rub as a successful call when Tucker is inside his made range of 27 and 48. The fourth-down incomplete to Kelce at Q4 1:34 is the caution against saving every throw for a tighter window.",
+      "labels": {
+        "x": "shallow cross",
+        "z": "sit",
+        "te": "shallow cross"
+      },
+      "playmakers": [
+        {
+          "name": "Travis Kelce",
+          "role": "mesh crosser"
+        },
+        {
+          "name": "Rashee Rice",
+          "role": "mesh crosser"
+        },
+        {
+          "name": "Noah Gray",
+          "role": "sit route"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-24-0955/xo-mesh.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Screen when the edge declares",
+      "situation": "2nd-and-long or an obvious heat down after San Francisco shows an extra rusher.",
+      "concept": "spacing_screen",
+      "why": "Two sacks and three hits are enough to justify an easy throw without calling the line a crisis. Walker had one catch on 26 touches, so the screen is an unused tool on a back who already has the defense fitting the run. Worthy's left-end carry and single catch show he can be the perimeter player. The Benson foul enforced at the Kansas City 41 is the coaching scar: a screen or end run with a bad block above the waist gives the down back.",
+      "coaching": "Let the line release to Walker in the alley or to Worthy on the spacing screen. Mike Caliendo reported eligible on one third-quarter snap against New England. Use that extra body only on the snap where he is reported, not as a permanent jumbo claim. Mahomes throws on time. The goal is to punish a rush, not to drop back 27 times and hope Kelce is open deep left again.",
+      "labels": {
+        "x": "stalk screen",
+        "z": "clear",
+        "te": "block and release"
+      },
+      "playmakers": [
+        {
+          "name": "Kenneth Walker III",
+          "role": "screen back"
+        },
+        {
+          "name": "Xavier Worthy",
+          "role": "perimeter spacing"
+        },
+        {
+          "name": "Mike Caliendo",
+          "role": "eligible blocker only on a reported snap"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-24-0955/xo-spacing_screen.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Cover 2 on San Francisco's first script",
+      "situation": "1st-and-10 and 2nd-and-medium, two deep, before Kansas City chases a sack.",
+      "concept": "cover_two",
+      "why": "New England scored a 49-yard touchdown at Q1 9:49 and finished with 219 net passing yards while converting 9 of 17 third downs. That is the explosive and the efficiency Spagnuolo has to take off the table for a different opponent on Sunday. Cover 2 is the shell that keeps the deep shot in front of two safeties and asks the linebackers to rally. It fits a 47.5 total better than a single-high gamble against a team FPI likes.",
+      "coaching": "Alohi Gilman and Chamarri Conner, or Jaden Hicks if the staff restores him to the rotation the Addict has questioned, split the deep halves. Bolton and Tranquill fit the checkdown the way they fit Stevenson up the middle. Sneed, Fulton, Williams, and Roland-Wallace play the cloud with legal contact. The Q4 illegal contact on Sneed is the film clip in the meeting, because a two-deep call dies if the corner hands the offense a first down.",
+      "labels": {
+        "x": "cloud corner",
+        "z": "cloud corner",
+        "te": "hook to flat"
+      },
+      "playmakers": [
+        {
+          "name": "Nick Bolton",
+          "role": "underneath rally"
+        },
+        {
+          "name": "Drue Tranquill",
+          "role": "hook player and run fitter"
+        },
+        {
+          "name": "L'Jarius Sneed",
+          "role": "cloud corner, legal contact"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-24-0955/xo-cover_two.svg",
+      "side": "defense"
+    },
+    {
+      "title": "Zone blitz on third-and-long",
+      "situation": "3rd-and-7 or longer, when San Francisco has to hold the ball and Kansas City can show heat without abandoning the zone.",
+      "concept": "zone_blitz",
+      "why": "This is a call to use on Sunday, not a description of how the aborted fumble happened. DeVito was sacked four times and hit on a day Kansas City recorded 12 quarterback hits, and he still completed 23 of 36. The lesson for the 49ers is to rush a second-level player and drop a lineman so the hot throw has a zone player, not a vacated area. Jones at 2.5 sacks is the gravity. Karlaftis is the other edge. Bolton or Tranquill is the green-dog or the simulated rusher depending on the protection.",
+      "coaching": "Spagnuolo shows four and rushes three, or shows three and brings Bolton. The dropped lineman is the hook. Do not tell the defense this blitz created a takeaway on Monday. Tranquill's recovery was an aborted snap. The reversed Sneed fumble was an incompletion. The win condition is a throw short of the sticks and a tackle by the cloud, so Tucker or the offense gets the ball with the game still inside one score.",
+      "labels": {
+        "x": "deep half",
+        "z": "deep half",
+        "te": "hook drop from the line"
+      },
+      "playmakers": [
+        {
+          "name": "Chris Jones",
+          "role": "interior gravity"
+        },
+        {
+          "name": "George Karlaftis",
+          "role": "edge on the simulated pressure"
+        },
+        {
+          "name": "Nick Bolton",
+          "role": "second-level rusher or dropper"
+        }
+      ],
+      "diagram": "images/narrative/2026-12-24-0955/xo-zone_blitz.svg",
+      "side": "defense"
+    }
+  ],
+  "coaching": [
+    {
+      "topic": "Reid's inches versus Bieniemy's menu",
+      "detail": "Andy Reid told the room, via Arrowhead Pride, that the offense was a game of inches after the fifth loss and a third loss in four. Eric Bieniemy still has to hand the staff a menu that does not require inches on 3rd-and-8. Walker, Kelce, and a boot are inches the coaches can draw. A 13-of-27 chart is what happens when the draw is late."
+    },
+    {
+      "topic": "Spagnuolo's hits and the third-down leak",
+      "detail": "Steve Spagnuolo's unit put 12 hits on DeVito and got 2.5 sacks from Chris Jones. The coaching matchup on Sunday is not whether the rush can win a rep. It is whether Cover 2 and the zone blitz are called in the right order so a completion does not become a 49-yard problem or a 9-yard winner."
+    },
+    {
+      "topic": "Tackle meetings before a three-point favorite",
+      "detail": "The line story from Arrowhead Pride is ongoing tweaks, Benson off the early-season left tackle job, Moore in the Week 14 pairing. Kingsley Suamataia's holding in the final two minutes is a technique clip, not a depth-chart rumor. Trey Smith's public frustration about a yard should be in the same meeting as the zone footwork. San Francisco does not need a coaching leak to attack an unsettled edge."
+    },
+    {
+      "topic": "Fourth-down policy with Tucker in range",
+      "detail": "Reid's aggressiveness is part of the identity, and the Monday tape includes two turnovers on downs plus a 68-yard miss. Tucker made from 27 and 48. Against a team laying three, the policy should be written before kickoff: points inside the made range, fourth-down throws only when the field position matches a real chance, not a hope that Kelce wins a tight window with 1:34 left."
+    }
+  ],
+  "injuries": [
+    {
+      "player": "Creed Humphrey",
+      "status": "Missed Wednesday practice",
+      "note": "Left the Patriots game on an Emmett Johnson carry in the third quarter and returned later in the quarter. Week 16 Wednesday report lists him out of practice ahead of the 49ers, with Sunday availability not declared in the provided items.",
+      "source": "Arrowhead Pride"
+    },
+    {
+      "player": "Creed Humphrey",
+      "status": "Availability in focus",
+      "note": "Arrowhead Addict framed the star center as a Week 16 availability question after new injury updates before hosting San Francisco.",
+      "source": "Arrowhead Addict"
+    },
+    {
+      "player": "Felix Anudike-Uzomah",
+      "status": "Injured during the Patriots game",
+      "note": "Play-by-play notes he was injured on a fourth-quarter Rhamondre Stevenson run.",
+      "source": "Chiefs.com"
+    }
+  ],
+  "personnel": [
+    {
+      "move": "Tackle rotation still open into the 49ers week",
+      "detail": "Arrowhead Pride reports that offensive-line uncertainty remains a Chiefs theme in Week 16, with tackle pairings still being tweaked. Kahlil Benson started the first 12 games at left tackle and was benched for the Cincinnati game, when Jaylon Moore played left tackle in the pairing the site described. Kingsley Suamataia, Fred Johnson, Joshua Ezeudu, and Mike Caliendo are the other offensive linemen on the active roster who can be part of a reshuffle. The Monday foul on Benson was an illegal block above the waist enforced at the Kansas City 41.",
+      "players": [
+        "Kahlil Benson",
+        "Jaylon Moore",
+        "Kingsley Suamataia",
+        "Trey Smith",
+        "Mike Caliendo"
+      ]
+    },
+    {
+      "move": "John FitzPatrick back on the practice squad",
+      "detail": "Arrowhead Pride reported Wednesday transactions that included signing tight end John FitzPatrick to the practice squad. He had been on the practice squad, was promoted on December 2, and was later waived before this return. It is a depth move, not a declaration that he will dress against San Francisco. Noah Gray and Travis Kelce remain the tight ends who actually caught balls on Monday, two and five respectively.",
+      "players": [
+        "John FitzPatrick",
+        "Noah Gray",
+        "Travis Kelce"
+      ]
+    },
+    {
+      "move": "Backfield concentration around Walker",
+      "detail": "The touch list, not a snap chart, shows Kenneth Walker III at 26 touches, Emmett Johnson at four rushes, and Jaydn Ott without a listed touch on the provided Monday log. Brashard Smith is on injured reserve. Nate Carter is on the practice squad. The personnel decision for Sunday is whether that concentration holds against a three-point favorite or whether Johnson's four carries become a fuller series role if Humphrey's status shortens the zone menu.",
+      "players": [
+        "Kenneth Walker III",
+        "Emmett Johnson",
+        "Jaydn Ott",
+        "Brashard Smith"
+      ]
+    }
+  ],
+  "strategies": [
+    "Treat San Francisco as the favorite the ticket says it is. Minus three and 60.4 percent is not a narrative to talk past. The strategy is to shrink the game with Walker carries and Tucker kicks until the dropback chart looks different from 13-of-27.",
+    "Steal early downs with inside zone so third down is not the identity. Monday's 3-of-11 is the stat San Francisco can sit in. A 47.5 total rewards a team that stays out of third-and-long more than a team that hunts explosives it did not hit last time.",
+    "Move the pocket with a boot and a screen before the sack count becomes the story. Two sacks and three hits are the verified pressure numbers. Use them as the reason for easy offense, not as a speech about punishment.",
+    "Play Cover 2 early and the zone blitz on long downs. Twelve quarterback hits did not stop New England from converting 9 of 17. Pair the rush with a zone drop so Sunday's opponent does not get a free hot route.",
+    "Write two line sheets. One assumes Creed Humphrey snaps. One assumes the interior is rearranged around Trey Smith, Hunter Nourzad, and the tackle pairing Arrowhead Pride says is still in flux. Do not wait for Saturday's report to discover the zone footwork.",
+    "Bank points inside Tucker's made distances. The 27 and the 48 were the third-quarter points that created 20-13. The 68-yard miss is what a stalled drive looks like when the strategy runs out of downs. Against a three-point lay, those kicks are strategy, not consolation."
+  ],
+  "debates": [
+    "Does Mahomes get a pass for 13-of-27 and a 59.0 rating? Arrowhead Pride's mailbag is already asking. The fair debate is plan versus player. Kelce was open enough for 62 yards. The rest of the chart was thin. A pass that ignores the rating is fandom. A burial that ignores zero turnovers and a 20-13 lead is just as incomplete.",
+    "Is the run game now the identity, or was Monday a one-week carry total? Walker at 25 for 113 and two scores, team rush 161, says the identity is available. The prior Cincinnati rushing total of 85 is a different game and should stay there. The debate is whether Bieniemy trusts 25 carries against a favorite or abandons them if San Francisco scores first the way New England did at Q1 9:49.",
+    "How loud should the dynasty talk be at 9-5? Arrowhead Pride's power rankings framed Monday as a dynasty ending. That is a column, not a standings fact. The standings fact from Arrowhead Addict is an unchanged AFC West with Denver still first. Fans can argue the era. The coaches have a 49ers game at 3:25 PM CT.",
+    "Were the personnel choices the problem, or the execution? The Addict wrote about troubling Week 15 decisions and Downs's limited opportunities. The verified touch is one catch for Downs. That can start a debate about targets. It cannot support a snap-count claim this desk does not have. Execution still includes 3-of-11 and two fourth-down incompletions.",
+    "Should Reid be more conservative with a lead on Sunday? He defended inches after a loss in which Kansas City led 20-13 and 20-16. Throwing on fourth down from a bad distance is the other choice. The debate is useful only if it names the down, not if it becomes a personality argument.",
+    "Is the line a this-week problem or an offseason problem? Arrowhead Addict has a separate piece on a 2027 protection overhaul for Mahomes. That future is real enough to cite and irrelevant to the pairing that has to block on Sun Dec 27. This week's debate is Moore, Benson, Suamataia, and Humphrey's practice report. Next year's debate can wait until the Raiders game is on the books."
+  ],
+  "sources": [
+    {
+      "title": "AFC West power rankings, Week 16: Broncos keep doing what Chiefs can't",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/afc-west-power-rankings-week-16-broncos-keep-doing-what-chiefs-can-t-01madscc1e2r?utm_source=RSS",
+      "note": "West standings unchanged, Denver still first, Chargers still last."
+    },
+    {
+      "title": "Uncertainty on the offensive line remains a Chiefs theme in Week 16",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/220287/uncertainty-offensive-line-remains-chiefs-theme-week-16",
+      "note": "Tackle tweaks, Benson benched after 12 starts, Moore at left tackle in the Week 14 pairing."
+    },
+    {
+      "title": "Chiefs both add and lose a practice squad player on Wednesday",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/220295/chiefs-both-add-and-lose-a-practice-squad-player-on-wednesday",
+      "note": "John FitzPatrick signed to the practice squad."
+    },
+    {
+      "title": "Chiefs-49ers Week 16 Wednesday injury report: Creed Humphrey misses practice",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-injuries/220288/chiefs-49ers-week-16-wednesday-injury-report-creed-humphrey-misses-practice",
+      "note": "Humphrey missed Wednesday practice before the Sunday 49ers game."
+    },
+    {
+      "title": "Week 16 Injury Report | 49ers vs Chiefs",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/week-16-injury-report-49ers-vs-chiefs-2026",
+      "note": "Official injury report landing page for the 49ers week."
+    },
+    {
+      "title": "Chiefs' Week 16 injury updates put Creed Humphrey's availability in focus",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chiefs-week-16-injury-updates-put-creed-humphrey-availability-in-focus?utm_source=RSS",
+      "note": "Center availability framed as the Week 16 question."
+    },
+    {
+      "title": "Andy Reid points to game of inches in defense of Chiefs offense",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/220268/andy-reid-game-inches-defense-chiefs-offense",
+      "note": "Reid after the fifth loss, third in four, on the offensive stretch."
+    },
+    {
+      "title": "How the Chiefs shot themsleves in the foot in the fourth quarter again",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-analysis/220178/how-chiefs-shot-themsleves-foot-fourth-quarter-again",
+      "note": "Fourth-quarter collapse from a second-half lead to 23-20."
+    },
+    {
+      "title": "What broke the Chiefs’ passing game against the Patriots",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-analysis/220183/what-broke-chiefs-passing-game-against-patriots",
+      "note": "Mahomes 13 of 27 for 109 and no touchdowns."
+    },
+    {
+      "title": "Trey Smith's 'just get a yard' frustration sums up the Chiefs' offensive woes",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/trey-smith-just-get-yard-frustration-sums-up-kc-chiefs-offensive-woes?utm_source=RSS",
+      "note": "Smith on short-yardage and fourth-quarter trouble after the Patriots loss."
+    },
+    {
+      "title": "Chiefs Fall to Patriots, 23-20, on Monday Night Football",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/chiefs-fall-to-patriots-23-20-on-monday-night-football",
+      "note": "Official recap of the 23-20 Monday loss."
+    },
+    {
+      "title": "Week 16 AP NFL Power Rankings: Every dynasty falls, including the Chiefs",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-power-rankings/218798/week-16-ap-nfl-power-rankings-every-dynasty-falls-including-chiefs",
+      "note": "Column framing of the Monday loss inside a dynasty argument."
+    },
+    {
+      "title": "AP Mailbag: Does Patrick Mahomes get a pass for rough stretch?",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-analysis/220174/ap-mailbag-patrick-maomes-pass-rough-stretch",
+      "note": "Fan debate on Mahomes after the drop to 9-5."
+    },
+    {
+      "title": "Chiefs' Week 15 snap counts reveal some troubling personnel decisions",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chiefs-week-15-snap-counts-reveal-some-troubling-personnel-decisions?utm_source=RSS",
+      "note": "Personnel debate including Downs's opportunities; touch totals used here instead of unverified snap figures."
+    },
+    {
+      "title": "Chiefs face a brutal offseason challenge to protect Patrick Mahomes (again)",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/chiefs-face-brutal-offseason-challenge-to-protect-patrick-mahomes-again?utm_source=RSS",
+      "note": "Offseason line context, separated from the Sunday pairing."
+    }
+  ],
+  "slug": "2026-12-24-0955",
+  "theEdge": "Kansas City finished 20–23 against New England Patriots."
+}

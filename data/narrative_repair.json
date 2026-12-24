@@ -1,32 +1,21 @@
 {
   "droppedSentences": [
-    "Arrowhead Pride’s final-score writeup is the clean version of the night: a seven-point fourth-quarter lead slipped, Walker had 113 rushing yards and two touchdowns on 25 carries, and the passing game never found a rhythm, with Mahomes at 109 passing yards.",
-    "Twelve quarterback hits and Jones’ 2.5 sacks against a DeVito line that still included four sacks taken.",
-    "Kansas City’s best current identity is Walker between the tackles and off the ends he already won on Monday — left end, right end, and up the middle are all on the play-by-play — with Kelce as the intermediate answer.",
-    "Fit Stevenson-type runs with Bolton inside and the end setting the edge.",
-    "DeVito’s line included four sacks.",
-    "That is production.",
-    "Losing Anudike-Uzomah narrows the rush menu.",
-    "A 45-yard New England field goal at Q2 13:28 made it 7-10.",
-    "New England’s 35-yard field goal at Q2 0:02 made it 14-13 at the half.",
-    "Tucker’s extra point made it 14-10.",
-    "That sequence is inside zone, a reported extra eligible, and one explosive to Kelce.",
-    "Two Kansas City field goals in the third quarter, 27 yards at Q3 6:09 and 48 yards at Q3 3:06, built a 20-13 lead.",
-    "Two Kansas City field goals in the third quarter built the lead.",
-    "It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.",
-    "It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.",
-    "None of those kickoffs are this desk’s game.",
-    "This desk’s game is the 13-1 visitor on Sunday afternoon."
+    "At 9-5, Kansas City meets San Francisco at Arrowhead on Sun Dec 27, 3:25 PM CT on CBS as a DraftKings three-point underdog on a 47.5 total, ESPN FPI at 39.3 percent to 60.4, after a Monday loss in which Kenneth Walker III ran for 113 and Patrick Mahomes finished 13-of-27 for 109.",
+    "DraftKings has the 49ers minus three on a 47.5 total and ESPN FPI lists Kansas City at 39.3 percent against 60.4 for San Francisco, while the Monday box still on the desk is 161 rushing yards, 104 net passing yards, Patrick Mahomes at 13-of-27 for 109 with two sacks and a 59.0 rating, and Kenneth Walker III at 25 carries for 113 and two touchdowns.",
+    "George Karlaftis, Nick Bolton, Drue Tranquill, Alohi Gilman, and the secondary rallied to a lot of Stevenson runs between the tackles.",
+    "A late Mahomes fumble forced by Spillane and recovered by Kingsley Suamataia, then lateraled, was wiped as no play by Gonzalez unnecessary roughness, enforced at the Kansas City 35.",
+    "Do not call this play-action in the Monday recap.",
+    "Call it on Sunday.",
+    "New England still went 9-of-17 and scored 10 points in the fourth quarter to erase a 20-13 lead.",
+    "Taking Tucker's range is conservative.",
+    "New England led 10-7 on a 45-yard field goal, Walker put Kansas City ahead 14-10 with a 10-yard touchdown at Q2 8:51, and a 35-yard field goal at Q2 0:02 made it 14-13 at the half.",
+    "A 56-yard New England field goal at Q4 2:09 made it 20-16, and a 9-yard touchdown at Q4 0:08 finished it 20-23."
   ],
   "correctedSentences": [
-    "ambiguous snippet 'Two Kansas City field goals'; holding",
-    "ambiguous snippet 'Two Kansas City field goals'; holding"
+    "ambiguous snippet 'and two touchdowns'; holding"
   ],
   "leftoverIssues": [
-    "KC field-goal count 2 disagrees with ESPN 0 ('Two Kansas City field goals')",
-    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.'); orphan opener after repair ('It is also production against a quarterback who still finished 23-of-36 with a 103.4 rating and a winning drive.')",
-    "Chiefs Narrative fact-check left fragments after repair: orphan opener after repair ('It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.'); orphan opener after repair ('It is also the template Bieniemy did not get to repeat once the passing chart collapsed to 13 completions.')",
-    "replay not run"
+    "passing touchdowns 2 disagrees with ESPN 0 ('and two touchdowns')"
   ],
   "holdOnlySentinels": [
     {
@@ -35,11 +24,7 @@
       "holdOnly": true
     }
   ],
-  "headlineOrLedeTouched": false,
+  "headlineOrLedeTouched": true,
   "wordShortfall": 0,
-  "holdAutomerge": true,
-  "manualSalvage": {
-    "headlineOrLedeTouched": false,
-    "note": "Drop-only salvage of held review 2026-12-22-0956. Headline, dek, and ledes unchanged. Removed gate-flagged field-goal count sentences, orphan openers, and desk phrasing."
-  }
+  "holdAutomerge": true
 }
