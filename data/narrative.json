@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:56:43+00:00",
-  "updatedAt": "2026-12-22T09:56:46+00:00",
+  "generatedAt": "2026-12-24T17:32:00+00:00",
+  "updatedAt": "2026-12-24T17:32:00+00:00",
   "generator": "grok:grok-4.7",
   "heroMediaId": "none",
   "phase": {
@@ -312,7 +312,7 @@
           "role": "play-side guard climb"
         }
       ],
-      "diagram": "images/narrative/2026-12-22-0956/xo-inside_zone.svg",
+      "diagram": "images/narrative/2026-12-24-1732/xo-inside_zone.svg",
       "side": "offense"
     },
     {
@@ -340,7 +340,7 @@
           "role": "checkdown back"
         }
       ],
-      "diagram": "images/narrative/2026-12-22-0956/xo-mesh.svg",
+      "diagram": "images/narrative/2026-12-24-1732/xo-mesh.svg",
       "side": "offense"
     },
     {
@@ -368,7 +368,7 @@
           "role": "stalk blocker"
         }
       ],
-      "diagram": "images/narrative/2026-12-22-0956/xo-spacing_screen.svg",
+      "diagram": "images/narrative/2026-12-24-1732/xo-spacing_screen.svg",
       "side": "offense"
     },
     {
@@ -396,7 +396,7 @@
           "role": "perimeter option"
         }
       ],
-      "diagram": "images/narrative/2026-12-22-0956/xo-play_action_boot.svg",
+      "diagram": "images/narrative/2026-12-24-1732/xo-play_action_boot.svg",
       "side": "offense"
     },
     {
@@ -424,7 +424,7 @@
           "role": "inside run fit"
         }
       ],
-      "diagram": "images/narrative/2026-12-22-0956/xo-cover_two.svg",
+      "diagram": "images/narrative/2026-12-24-1732/xo-cover_two.svg",
       "side": "defense"
     },
     {
@@ -452,7 +452,7 @@
           "role": "edge rush in Anudike-Uzomah’s spot"
         }
       ],
-      "diagram": "images/narrative/2026-12-22-0956/xo-zone_blitz.svg",
+      "diagram": "images/narrative/2026-12-24-1732/xo-zone_blitz.svg",
       "side": "defense"
     }
   ],
@@ -659,5 +659,5 @@
       "note": "Week 16 odds context, 49ers favored at Kansas City."
     }
   ],
-  "slug": "2026-12-22-0956"
+  "slug": "2026-12-24-1732"
 }
