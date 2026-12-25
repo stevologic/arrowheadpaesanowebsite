@@ -265,10 +265,10 @@
     "homeAway": "away",
     "venue": "Paycor Stadium",
     "tv": "Fox",
-    "completed": false,
+    "completed": true,
     "inProgress": false,
-    "kcScore": null,
-    "oppScore": null,
+    "kcScore": 20,
+    "oppScore": 30,
     "kickoff": "Sun, Dec 13 · 12:00 PM CT"
   },
   {
@@ -282,10 +282,10 @@
     "homeAway": "home",
     "venue": "Arrowhead Stadium",
     "tv": "ESPN",
-    "completed": false,
+    "completed": true,
     "inProgress": false,
-    "kcScore": null,
-    "oppScore": null,
+    "kcScore": 20,
+    "oppScore": 23,
     "kickoff": "Mon, Dec 21 · 7:15 PM CT"
   },
   {
@@ -309,18 +309,18 @@
     "id": "401873158",
     "week": 17,
     "seasonType": "reg",
-    "date": "2027-01-03T05:00:00Z",
+    "date": "2027-01-03T01:00:00Z",
     "opponent": "Los Angeles Chargers",
     "opponentAbbr": "LAC",
     "opponentShort": "Chargers",
     "homeAway": "away",
     "venue": "SoFi Stadium",
-    "tv": "",
+    "tv": "Peacock",
     "completed": false,
     "inProgress": false,
     "kcScore": null,
     "oppScore": null,
-    "kickoff": "Sat, Jan 2 · 11:00 PM CT"
+    "kickoff": "Sat, Jan 2 · 7:00 PM CT"
   },
   {
     "id": "401873178",
