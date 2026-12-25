@@ -309,18 +309,18 @@
     "id": "401873158",
     "week": 17,
     "seasonType": "reg",
-    "date": "2027-01-03T05:00:00Z",
+    "date": "2027-01-03T01:00:00Z",
     "opponent": "Los Angeles Chargers",
     "opponentAbbr": "LAC",
     "opponentShort": "Chargers",
     "homeAway": "away",
     "venue": "SoFi Stadium",
-    "tv": "",
+    "tv": "Peacock",
     "completed": false,
     "inProgress": false,
     "kcScore": null,
     "oppScore": null,
-    "kickoff": "Sat, Jan 2 · 11:00 PM CT"
+    "kickoff": "Sat, Jan 2 · 7:00 PM CT"
   },
   {
     "id": "401873178",
