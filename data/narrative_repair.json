@@ -1,18 +1,28 @@
 {
   "droppedSentences": [
-    "Kahlil Benson's illegal block above the waist wiped a Xavier Worthy end run.",
-    "The next New England snap was the aborted fumble, recovered by Drue Tranquill at the NE 35 and returned to the NE 11.",
-    "On the Kansas City side, Benson's illegal block wiped a Worthy gain, Suamataia holding wiped a Walker carry, and Sneed illegal contact wiped a play at Q4 0:27.",
-    "On the first third-and-medium, throw mesh or a spacing screen to Kelce or Rice rather than another 19-yard hope shot.",
-    "New England threw for 219 net yards and still absorbed four sacks.",
-    "Kelce can still be the lead target without being the only target.",
-    "New England's 45-yard field goal at Q2 13:28 made it 7-10.",
-    "New England's 56-yard field goal at Q4 2:09 made it 20-16."
+    "Thirteen completions on 27 attempts, 109 passing yards, 104 net, two sacks, and three quarterback hits is a thin chart next to DeVito's 23-of-36 and 219 net yards.",
+    "Bank Tucker in makeable range.",
+    "Those are not the same look, and they are not a season-long jumbo identity.",
+    "If Humphrey's Thursday absence lingers, Reid should tell the room which snap is which, so Benson's enforced illegal block and Suamataia's wiped holding do not become a communication problem in a new package.",
+    "Andy Reid's group is 9-5 and has lost two in a row, the latest a Monday night finish at Arrowhead in which Kansas City posted 161 rushing yards, 104 net passing yards, 19 first downs, 3-of-11 on third down, 28:45 of possession, 11 drives, and zero giveaways, and still trailed 20-23 at the end.",
+    "He had 25 rushes for 113 yards and both Kansas City touchdowns, a 2-yarder at Q1 4:08 that made it 7-7 and a 10-yarder at Q2 8:51 that made it 14-10.",
+    "On Monday night at Arrowhead, Kansas City lost 20-23 to New England.",
+    "George Karlaftis, Nick Bolton, Drue Tranquill, Alohi Gilman, and the secondary rallied to Stevenson and Corey Kiner all afternoon and into the evening of that Monday night window.",
+    "New England's 56-yard field goal made it 20-16, and the 9-yard touchdown at Q4 0:08 made it 20-23.",
+    "Kansas City is 9-5, two games off the pace it carried into Monday night, and staring at a home underdog ticket.",
+    "Bolton, Tranquill, Cochrane, and McDonald were on the tackle sheet against Stevenson and Kiner all Monday night.",
+    "Spagnuolo cannot find a weakness, the turnaround from Monday night is short, and the defense was the last group on the field in a 20-23 loss."
   ],
   "correctedSentences": [],
   "leftoverIssues": [],
-  "holdOnlySentinels": [],
-  "headlineOrLedeTouched": false,
+  "holdOnlySentinels": [
+    {
+      "code": "SALVAGE_NOISY",
+      "text": "salvage dropped enough to hold automerge",
+      "holdOnly": true
+    }
+  ],
+  "headlineOrLedeTouched": true,
   "wordShortfall": 0,
-  "holdAutomerge": false
+  "holdAutomerge": true
 }
