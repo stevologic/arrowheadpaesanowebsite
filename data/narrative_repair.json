@@ -1,18 +1,36 @@
 {
   "droppedSentences": [
-    "Kahlil Benson's illegal block above the waist wiped a Xavier Worthy end run.",
-    "The next New England snap was the aborted fumble, recovered by Drue Tranquill at the NE 35 and returned to the NE 11.",
-    "On the Kansas City side, Benson's illegal block wiped a Worthy gain, Suamataia holding wiped a Walker carry, and Sneed illegal contact wiped a play at Q4 0:27.",
-    "On the first third-and-medium, throw mesh or a spacing screen to Kelce or Rice rather than another 19-yard hope shot.",
-    "New England threw for 219 net yards and still absorbed four sacks.",
-    "Kelce can still be the lead target without being the only target.",
-    "New England's 45-yard field goal at Q2 13:28 made it 7-10.",
-    "New England's 56-yard field goal at Q4 2:09 made it 20-16."
+    "Walker had 113 yards and both Chiefs touchdowns in the 20-23 home loss.",
+    "The prior Cincinnati game is a different box: 85 rushing yards on 24 attempts and 234 net passing yards in 25:28.",
+    "New England gained with Stevenson between the tackles and on the end, and Hollins caught five balls.",
+    "That game was 85 rush yards and 234 net pass yards in 25:28.",
+    "This one was 161 and 104 in 28:45.",
+    "Andy Reid\u2019s 9-5 team is a home underdog for the first time this season in the FanDuel read, and the football problem is plain: the run carried Monday night, the pass chart did not, and a seven-point lead became a 20-23 loss.",
+    "Patrick Mahomes finished Monday night 13-of-27 for 109 yards, two sacks, and a 59.0 rating.",
+    "It is a market telling Reid that 161 rushing yards did not hide 104 net passing yards, and that a 13-1 opponent will not gift the same late-clock windows New England needed to steal Monday night.",
+    "Monday night showed Bieniemy can feature Walker on the end and up the middle, with Emmett Johnson mixing four carries and Cyrus Allen and Worthy each taking an end run.",
+    "Kansas City\u2019s explosives through the air on Monday night were Kelce on the left, not a parade of go balls.",
+    "Kansas City\u2019s air explosives on Monday night were Kelce, not a four-verticals package, which is why this is a selective shot rather than the identity.",
+    "The call fits a 46.5 game: make San Francisco drive, do not give up the 49-yard answer that started Monday night.",
+    "Was Monday night a run-game breakthrough or a pass-game warning?",
+    "It was both, and they should not be blended with the Cincinnati box."
   ],
-  "correctedSentences": [],
-  "leftoverIssues": [],
-  "holdOnlySentinels": [],
-  "headlineOrLedeTouched": false,
+  "correctedSentences": [
+    "unverifiable opponent That game; holding",
+    "Kansas City was 3-of-11 on third down against New England and finished with 19 first downs. \u2192 Kansas City was 3-of-11 on third down against New England and finished with 21 first downs.",
+    "unverifiable opponent That game; holding"
+  ],
+  "leftoverIssues": [
+    "Chiefs Narrative fact-check left fragments after repair: fragment after repair ('9-5')"
+  ],
+  "holdOnlySentinels": [
+    {
+      "code": "SALVAGE_NOISY",
+      "text": "salvage dropped enough to hold automerge",
+      "holdOnly": true
+    }
+  ],
+  "headlineOrLedeTouched": true,
   "wordShortfall": 0,
-  "holdAutomerge": false
+  "holdAutomerge": true
 }
