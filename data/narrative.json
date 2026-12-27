@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T09:53:36+00:00",
-  "updatedAt": "2026-12-25T09:53:38+00:00",
+  "generatedAt": "2026-12-27T14:35:00+00:00",
+  "updatedAt": "2026-12-27T14:35:02+00:00",
   "generator": "grok:grok-4.7",
   "heroMediaId": "none",
   "phase": {
@@ -331,7 +331,7 @@
           "role": "play-side guard"
         }
       ],
-      "diagram": "images/narrative/2026-12-25-0953/xo-inside_zone.svg",
+      "diagram": "images/narrative/2026-12-27-1435/xo-inside_zone.svg",
       "side": "offense"
     },
     {
@@ -359,7 +359,7 @@
           "role": "rhythm thrower"
         }
       ],
-      "diagram": "images/narrative/2026-12-25-0953/xo-mesh.svg",
+      "diagram": "images/narrative/2026-12-27-1435/xo-mesh.svg",
       "side": "offense"
     },
     {
@@ -387,7 +387,7 @@
           "role": "opposite spacer"
         }
       ],
-      "diagram": "images/narrative/2026-12-25-0953/xo-spacing_screen.svg",
+      "diagram": "images/narrative/2026-12-27-1435/xo-spacing_screen.svg",
       "side": "offense"
     },
     {
@@ -415,7 +415,7 @@
           "role": "crosser"
         }
       ],
-      "diagram": "images/narrative/2026-12-25-0953/xo-play_action_boot.svg",
+      "diagram": "images/narrative/2026-12-27-1435/xo-play_action_boot.svg",
       "side": "offense"
     },
     {
@@ -443,7 +443,7 @@
           "role": "hook rally"
         }
       ],
-      "diagram": "images/narrative/2026-12-25-0953/xo-cover_two.svg",
+      "diagram": "images/narrative/2026-12-27-1435/xo-cover_two.svg",
       "side": "defense"
     },
     {
@@ -471,7 +471,7 @@
           "role": "edge rusher"
         }
       ],
-      "diagram": "images/narrative/2026-12-25-0953/xo-zone_blitz.svg",
+      "diagram": "images/narrative/2026-12-27-1435/xo-zone_blitz.svg",
       "side": "defense"
     }
   ],
@@ -616,5 +616,5 @@
       "note": "Division context with Denver still ahead in that ranking note."
     }
   ],
-  "slug": "2026-12-25-0953"
+  "slug": "2026-12-27-1435"
 }
