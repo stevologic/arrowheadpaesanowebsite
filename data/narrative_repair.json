@@ -39,7 +39,7 @@
       "holdOnly": true
     }
   ],
-  "headlineOrLedeTouched": false,
+  "headlineOrLedeTouched": true,
   "wordShortfall": 0,
   "holdAutomerge": true
 }
