@@ -299,10 +299,10 @@
     "homeAway": "home",
     "venue": "Arrowhead Stadium",
     "tv": "CBS",
-    "completed": false,
+    "completed": true,
     "inProgress": false,
-    "kcScore": null,
-    "oppScore": null,
+    "kcScore": 20,
+    "oppScore": 9,
     "kickoff": "Sun, Dec 27 · 3:25 PM CT"
   },
   {

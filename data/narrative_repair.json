@@ -1,18 +1,45 @@
 {
   "droppedSentences": [
-    "Kahlil Benson's illegal block above the waist wiped a Xavier Worthy end run.",
-    "The next New England snap was the aborted fumble, recovered by Drue Tranquill at the NE 35 and returned to the NE 11.",
-    "On the Kansas City side, Benson's illegal block wiped a Worthy gain, Suamataia holding wiped a Walker carry, and Sneed illegal contact wiped a play at Q4 0:27.",
-    "On the first third-and-medium, throw mesh or a spacing screen to Kelce or Rice rather than another 19-yard hope shot.",
-    "New England threw for 219 net yards and still absorbed four sacks.",
-    "Kelce can still be the lead target without being the only target.",
-    "New England's 45-yard field goal at Q2 13:28 made it 7-10.",
-    "New England's 56-yard field goal at Q4 2:09 made it 20-16."
+    "That prior home result was a 20-23 loss with Kansas City at 19 first downs, 3-of-11 on third down, 265 total yards, 104 net passing yards, 161 rushing yards on 34 attempts, zero turnovers, 11 drives, and 28:45 of possession.",
+    "It is not a retroactive label on Williams' interception or Tranquill's interception.",
+    "If Jones commands the slide, Gillotte and Karlaftis get the one-on-one edges that produced a two-sack leader line for Gillotte and three sacks on Purdy as a quarterback total.",
+    "Kelce caught six for 60 and was also the target on the fourth-down incomplete and on Warner's interception.",
+    "Against a 3-12 team that may chase the 7.5 and over-rush, this is the cheap first down that keeps 35 attempts from becoming the identity again.",
+    "Second-and-4 or after a defensive penalty, Chargers in a single-high shell, Downs already proven on a 30-yard deep left.",
+    "Bank the hidden yards.",
+    "No kick-coverage flags, no holding on the first vertical, and no jawing that becomes a fine.",
+    "San Francisco's 41-yard field goal at Q4 10:41 made it 13-9.",
+    "San Francisco's 53-yard field goal at Q2 8:12 made it 3-6.",
+    "Kansas City's 33-yard field goal at Q2 3:44 made it 6-6.",
+    "The 4-yard touchdown at Q3 9:15, which made it 13-6, was set up by the kind of chunk Bieniemy has been hunting.",
+    "San Francisco cashed it into field position: Robinson for 23 deep right against Chamarri Conner, George Kittle for 22 deep right against Alohi Gilman, and eventually the 41-yard field goal at Q4 10:41 that made it 13-9.",
+    "Keenan Allen still caught seven.",
+    "Reid does not need a press-release lineup from this desk.",
+    "The desk does not assign the made kicks."
   ],
-  "correctedSentences": [],
-  "leftoverIssues": [],
-  "holdOnlySentinels": [],
-  "headlineOrLedeTouched": false,
+  "correctedSentences": [
+    "ambiguous snippet 'three San Francisco field goals'; holding",
+    "unverifiable opponent That prior home result; holding",
+    "unverifiable opponent That prior home result; holding",
+    "unverifiable opponent That prior home result; holding",
+    "unverifiable opponent That prior home result; holding",
+    "unverifiable opponent That prior home result; holding",
+    "ambiguous snippet 'three San Francisco field goals'; holding"
+  ],
+  "leftoverIssues": [
+    "KC field-goal count 2 disagrees with ESPN 0 ('two Kansas City field goals')",
+    "SF field-goal count 3 disagrees with ESPN 1 ('three San Francisco field goals')",
+    "KC touchdown count 2 disagrees with ESPN 1 ('Two Kansas City touchdowns')",
+    "replay not run"
+  ],
+  "holdOnlySentinels": [
+    {
+      "code": "SALVAGE_NOISY",
+      "text": "salvage dropped enough to hold automerge",
+      "holdOnly": true
+    }
+  ],
+  "headlineOrLedeTouched": true,
   "wordShortfall": 0,
-  "holdAutomerge": false
+  "holdAutomerge": true
 }
