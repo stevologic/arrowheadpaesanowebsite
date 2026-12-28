@@ -14,5 +14,5 @@
   "holdOnlySentinels": [],
   "headlineOrLedeTouched": false,
   "wordShortfall": 0,
-  "holdAutomerge": false
+  "holdAutomerge": true
 }
