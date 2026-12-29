@@ -8233,6 +8233,8 @@ def _skip_pressure_claim(sentence: str, match, recap: dict | None = None) -> boo
     tokens = _owner_tokens(owner)
     if tokens.intersection(_TEAM_SIDES) or tokens.intersection(_QB_ALIASES):
         return False
+    if _recap_opponent_named_in(owner, recap):
+        return False
     sides = _passer_sides(recap)
     if _lookup_player(sides, owner) is not None:
         return False
@@ -8476,6 +8478,43 @@ def _kc_allowed_sacks_subject(sentence: str) -> bool:
     )
 
 
+def _recap_opponent_named_in(text: str, recap: dict | None) -> bool:
+    """True when text names the recap opponent (city, nickname, possessive)."""
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    if not opp or not (text or "").strip():
+        return False
+    aliases = _team_aliases(None, recap)
+    for key, team in aliases.items():
+        if team != opp or not key or key in _WEAK_ALIAS_TOKENS:
+            continue
+        if re.search(_alias_pattern(key), text, re.I):
+            return True
+    return False
+
+
+def _recorded_subject_names_opponent(sentence: str, recap: dict | None) -> bool:
+    """True when the recorded-sacks subject is the recap opponent."""
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    if not opp or not (sentence or "").strip():
+        return False
+    parts: list[str] = []
+    aliases = _team_aliases(None, recap)
+    for key, team in aliases.items():
+        if team != opp or not key or key in _WEAK_ALIAS_TOKENS:
+            continue
+        parts.append(_alias_pattern(key))
+    if not parts:
+        return False
+    opp_pat = "|".join(parts)
+    return bool(
+        re.search(
+            rf"(?:{opp_pat})(?:['’]s)?(?:\s+(?:defense|defence|front))?\s+recorded\b",
+            sentence,
+            re.I,
+        )
+    )
+
+
 def _defense_recorded_sack_skip(
     sentence: str,
     claimed: int | None,
@@ -8492,6 +8531,7 @@ def _defense_recorded_sack_skip(
         or re.search(r"\b(?:mahomes|patrick)\b", sentence or "", re.I)
         or _kc_allowed_sacks_subject(sentence)
         or _allowed_sack_subject_side(sentence, recap) == "kc_qb"
+        or _recorded_subject_names_opponent(sentence, recap)
     ):
         return False
     if re.search(

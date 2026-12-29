@@ -194,6 +194,61 @@ class FrozenStatCheckerTeamSideActor(unittest.TestCase):
         self.assertEqual(_of("td", issues), [], issues)
         self.assertEqual(_of("fg", issues), [], issues)
 
+    def test_count_scope_published_week16_clock_stays_clean(self):
+        self.test_a1_q4_play_clock_does_not_window_bind()
+
+    def test_count_scope_q4_clock_timestamp_true(self):
+        sentence = "Kansas City scored two touchdowns at Q4 4:07."
+        issues = _of("td", self._sf(sentence))
+        self.assertEqual(issues, [], issues)
+
+    def test_count_scope_q4_clock_timestamp_one_off(self):
+        sentence = "Kansas City scored one touchdown at Q4 4:07."
+        issues = _of("td", self._sf(sentence))
+        self.assertTrue(
+            any("KC touchdown count 1 disagrees with ESPN 2" in item for item in issues),
+            issues,
+        )
+
+    def test_count_scope_split_sentence_true(self):
+        sentence = "Q4 4:07. Kansas City scored two touchdowns."
+        issues = _of("td", self._sf(sentence))
+        self.assertEqual(issues, [], issues)
+
+    def test_count_scope_split_sentence_one_off(self):
+        sentence = "Q4 4:07. Kansas City scored one touchdown."
+        issues = _of("td", self._sf(sentence))
+        self.assertTrue(
+            any("KC touchdown count 1 disagrees with ESPN 2" in item for item in issues),
+            issues,
+        )
+
+    def test_count_scope_in_q4_true(self):
+        sentence = "Kansas City scored one touchdown in Q4."
+        issues = _of("td", self._sf(sentence))
+        self.assertEqual(issues, [], issues)
+
+    def test_count_scope_in_q4_one_off(self):
+        sentence = "Kansas City scored two touchdowns in Q4."
+        issues = _of("td", self._sf(sentence))
+        self.assertTrue(
+            any("KC touchdown count 2 disagrees with ESPN 1" in item for item in issues),
+            issues,
+        )
+
+    def test_count_scope_bare_q4_true(self):
+        sentence = "Kansas City scored one touchdown Q4."
+        issues = _of("td", self._sf(sentence))
+        self.assertEqual(issues, [], issues)
+
+    def test_count_scope_bare_q4_one_off(self):
+        sentence = "Kansas City scored two touchdowns Q4."
+        issues = _of("td", self._sf(sentence))
+        self.assertTrue(
+            any("KC touchdown count 2 disagrees with ESPN 1" in item for item in issues),
+            issues,
+        )
+
     def test_a2_tranquills_interception_what_worked(self):
         issues = self._sf(A2)
         self.assertEqual(_of("int", issues), [], issues)
@@ -221,6 +276,9 @@ class FrozenStatCheckerTeamSideActor(unittest.TestCase):
     def test_a8_san_francisco_allowed_three_sacks(self):
         issues = self._sf(A8)
         self.assertEqual(_of("sacks", issues), [], issues)
+        match = list(facts._SACK_COUNT.finditer(A8))
+        self.assertTrue(match, A8)
+        self.assertEqual(facts._pressure_side(A8, match[0], self.sf), "opp_qb")
 
     def test_a9_existing_true_rows_stay_clean(self):
         for sentence in A9_SENTENCES:
@@ -500,8 +558,45 @@ class FrozenStatCheckerTeamSideActor(unittest.TestCase):
             issues,
         )
 
-    def test_c15_sf_recorded_three_keeps_existing_escape(self):
+    def test_c15_sf_recorded_three_flags(self):
         sentence = "San Francisco recorded three sacks."
+        issues = _of("sacks", self._sf(sentence))
+        self.assertTrue(
+            any("sacks 3 disagrees with ESPN 1" in item for item in issues),
+            issues,
+        )
+
+    def test_c15_sf_recorded_one_sack_is_true(self):
+        sentence = "San Francisco recorded one sack."
+        issues = _of("sacks", self._sf(sentence))
+        self.assertEqual(issues, [], issues)
+
+    def test_c15_sf_recorded_two_sacks_flags(self):
+        sentence = "San Francisco recorded two sacks."
+        issues = _of("sacks", self._sf(sentence))
+        self.assertTrue(
+            any("sacks 2 disagrees with ESPN 1" in item for item in issues),
+            issues,
+        )
+
+    def test_c15_the_49ers_recorded_three_sacks_flags(self):
+        sentence = "The 49ers recorded three sacks."
+        issues = _of("sacks", self._sf(sentence))
+        self.assertTrue(
+            any("sacks 3 disagrees with ESPN 1" in item for item in issues),
+            issues,
+        )
+
+    def test_c15_sf_possessive_defense_recorded_three_flags(self):
+        sentence = "San Francisco's defense recorded three sacks."
+        issues = _of("sacks", self._sf(sentence))
+        self.assertTrue(
+            any("sacks 3 disagrees with ESPN 1" in item for item in issues),
+            issues,
+        )
+
+    def test_c15_kansas_city_recorded_three_sacks_is_true(self):
+        sentence = "Kansas City recorded three sacks."
         issues = _of("sacks", self._sf(sentence))
         self.assertEqual(issues, [], issues)
 
@@ -949,15 +1044,17 @@ class FrozenStatCheckerTeamSideActor(unittest.TestCase):
         other = facts._official_sacks(
             self.sf, "opp_qb" if side == "kc_qb" else "kc_qb"
         )
-        self.assertTrue(
+        self.assertFalse(
             facts._defense_recorded_sack_skip(
                 sentence, 3, side, other, self.sf
-            )
-            or side != "kc_qb"
-            or other != 3,
+            ),
             f"side={side} other={other}",
         )
-        self.assertEqual(_of("sacks", self._sf(sentence)), [])
+        issues = _of("sacks", self._sf(sentence))
+        self.assertTrue(
+            any("sacks 3 disagrees with ESPN 1" in item for item in issues),
+            issues,
+        )
 
     def test_e15_last_name_token_unchanged_sneed_fumble(self):
         self.assertEqual(facts._last_name_token("Tranquill's"), "tranquills")
