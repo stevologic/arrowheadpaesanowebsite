@@ -1793,6 +1793,7 @@ _RECAP_FIXTURES = (
     (("denver", "broncos"), "espn_401873033_recap.json"),
     (("denver", "broncos"), "espn_401872931_recap.json"),
     (("new york jets", "jets"), "espn_401873045_recap.json"),
+    (("san francisco", "49ers", "niners"), "espn_401873153_recap.json"),
 )
 # Same chain archive_replay uses: last-game fixture + prior-game fixture.
 _PRIOR_RECAP_FIXTURE = {
@@ -1802,6 +1803,7 @@ _PRIOR_RECAP_FIXTURE = {
     "espn_401872976_recap.json": "espn_401872952_recap.json",
     "espn_401872952_recap.json": "espn_401872945_recap.json",
     "espn_401872931_recap.json": "espn_401873305_recap.json",
+    "espn_401873153_recap.json": "espn_401873139_recap.json",
 }
 # Full names, not just abbr. A Seattle Preview that cites "Chargers" and
 # "a 22-6 win" (ESPN 401873006) cannot bind from LAC/la on the frozen slate.
@@ -1815,6 +1817,8 @@ _FIXTURE_OPPONENT = {
     "espn_401872945_recap.json": ("Indianapolis Colts", "IND"),
     "espn_401872976_recap.json": ("Las Vegas Raiders", "LV"),
     "espn_401872931_recap.json": ("Denver Broncos", "DEN"),
+    "espn_401873153_recap.json": ("San Francisco 49ers", "SF"),
+    "espn_401873139_recap.json": ("New England Patriots", "NE"),
 }
 
 
@@ -1999,9 +2003,9 @@ def recap_is_usable(recap: dict | None) -> bool:
 def replay_fixture_missing(narrative: dict | None) -> bool:
     """True when a Review names an opponent we have no ESPN replay fixture for.
 
-    Miami, Las Vegas, Seattle, Denver, and Jets recaps are wired into
-    ``_RECAP_FIXTURES``. A Chargers review must hold automerge instead of
-    passing silently.
+    Miami, Las Vegas, Seattle, Denver, Jets, and 49ers recaps are wired
+    into ``_RECAP_FIXTURES``. A Chargers review must hold automerge
+    instead of passing silently.
     """
     payload = narrative or {}
     review = payload.get("lastGameReview") or {}

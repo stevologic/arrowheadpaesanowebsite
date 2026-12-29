@@ -16792,16 +16792,22 @@ class Oct17CheckerGates(unittest.TestCase):
         issues = facts.check_review(
             self._review(possessive), self.LAST, recap
         )
-        self.assertTrue(
-            any("Nwankpa's" in item and "interceptor" in item for item in issues),
+        self.assertFalse(
+            any("turnover credit" in item for item in issues),
             issues,
         )
-        fixed, logs = facts.apply_fact_corrections(
-            self._review(possessive), issues, recap, self.LAST
+        bolton = "Bolton's interception at Q4 0:10 sealed it."
+        issues = facts.check_review(self._review(bolton), self.LAST, recap)
+        self.assertTrue(
+            any("turnover credit" in item and "Bolton" in item for item in issues),
+            issues,
+        )
+        fixed, _logs = facts.apply_fact_corrections(
+            self._review(bolton), issues, recap, self.LAST
         )
         blob = facts.edition_text(fixed)
         self.assertIn("Nwankpa interception", blob)
-        self.assertNotIn("Nwankpa's interception", blob)
+        self.assertNotIn("Bolton's interception", blob)
         self.assertEqual(facts.check_review(fixed, self.LAST, recap), [])
 
     TEAM_OWNED_52_MUST_FAIL = (

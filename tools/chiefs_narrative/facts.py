@@ -912,9 +912,11 @@ _FUMBLE_FORCED = re.compile(
     r"|(?i:fumble)[^.!?]{0,48}\b(?i:forced|recovered|caused)\s+by\s+"
     r"([A-Z][A-Za-z''-]+)",
 )
+# Possessive / curly / spaced-typo tails are captured so _reject can
+# normalize them locally. Do not fold those forms in _last_name_token.
 _INT_CREDIT = re.compile(
-    r"\b([A-Z][A-Za-z''-]+)\s+(?i:intercept(?:ed|ion)|INT)\b"
-    r"|\b(?i:intercept(?:ed|ion)|INT)\s+by\s+([A-Z][A-Za-z''-]+)",
+    r"\b([A-Z][A-Za-z-]+(?:['’]\s*s?)?)\s+(?i:intercept(?:ed|ion)|INT)\b"
+    r"|\b(?i:intercept(?:ed|ion)|INT)\s+by\s+([A-Z][A-Za-z''’-]+)",
 )
 _VENUE_CREDIT_TOKENS = frozenset(
     {
@@ -1540,7 +1542,7 @@ _COUNT_SCOPE = re.compile(
     r"turned\s+a\s+\d{1,2}\s*[–-]\s*\d{1,2}\s+halftime|"
     r"flipped\s+a\s+game\s+that\s+was\s+\d{1,2}\s*[–-]\s*\d{1,2}|"
     r"(?:in\s+the\s+)?(?:first|second|third|(?<!non-)(?<!un-)fourth|opening|final)\s+quarter|"
-    r"q\s*[1-4]|"
+    r"q\s*[1-4](?!\s+\d{1,2}:\d{2})|"
     r"in\s+the\s+game|all\s+game|on\s+the\s+day|overall|\btotal\b"
     r")\b",
     re.IGNORECASE,
@@ -1867,6 +1869,11 @@ def _add_opponent_aliases(
     if team == "MIA":
         aliases["fins"] = team
         hold.add("fins")
+    if team == "SF":
+        _put_alias(aliases, "49ers", team, protected=hold, mode=mode)
+        _put_alias(aliases, "niners", team, protected=hold, mode=mode)
+        _put_alias(aliases, "san francisco", team, protected=hold, mode=mode)
+        _put_alias(aliases, "francisco", team, protected=hold, mode=mode)
 
 
 def _team_aliases(
@@ -5502,6 +5509,31 @@ def _last_name_token(raw: str) -> str:
     return parts[-1].lower()
 
 
+def _reject_credit_token(raw: str) -> str:
+    """Last-name token for turnover credit, with possessive folding local to _reject.
+
+    Straight, curly, and spaced ``' s`` apostrophes strip as possessive.
+    ``Williams'`` keeps the name's trailing s. Do not change ``_last_name_token``.
+    """
+    token = (raw or "").strip()
+    if not token:
+        return ""
+    token = (
+        token.replace("\u2019", "'")
+        .replace("\u2018", "'")
+        .replace("`", "'")
+    )
+    token = re.sub(r"'\s+s\b", "'s", token, flags=re.I)
+    token = re.sub(r"'s$", "", token, flags=re.I)
+    if token.endswith("'"):
+        token = token[:-1]
+    token = token.replace(".", " ")
+    parts = [p for p in re.split(r"[^A-Za-z]+", token) if p]
+    if not parts:
+        return ""
+    return parts[-1].lower()
+
+
 def _is_kelce_three_yard_late(play: dict) -> bool:
     """ESPN 401873022 Q4 3:19 Kelce catch is 4th-and-10, not third-and-short."""
     if str(play.get("clock") or "") != "3:19":
@@ -5681,6 +5713,7 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         "kc": "KC",
         "chiefs": "KC",
         "kansas": "KC",
+        "city": "KC",
         "mia": "MIA",
         "miami": "MIA",
         "dolphins": "MIA",
@@ -5688,7 +5721,17 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
     opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
     if opp:
         team_names[opp.lower()] = opp
+    for alias, team in _team_aliases(None, recap).items():
+        if not team:
+            continue
+        team_names[alias] = team
+        for part in alias.split():
+            if part in _WEAK_ALIAS_TOKENS and part != "city":
+                continue
+            if len(part) >= 3 or part.upper() in _NFL_ABBR:
+                team_names.setdefault(part, team)
     int_teams = set()
+    targets: set[str] = set()
     for play in ints:
         offense = (play.get("team") or "").upper()
         if offense == "KC":
@@ -5698,6 +5741,16 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         who = _last_name_token(play.get("interceptedBy") or "")
         if who:
             official_int.add(who)
+        target = _last_name_token(play.get("target") or "")
+        if target:
+            targets.add(target)
+        intended = re.search(
+            r"intended for\s+([A-Z]\.?[A-Za-z''-]+)",
+            play.get("text") or "",
+            re.I,
+        )
+        if intended:
+            targets.add(_last_name_token(intended.group(1)))
     fumblers = set()
     for play in fumbles:
         head = re.split(r"FUMBLES", play.get("text") or "", maxsplit=1, flags=re.I)[0]
@@ -5716,12 +5769,29 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         if names:
             passers.add(_last_name_token(names[0]))
 
-    def _reject(name: str, role: str, snippet: str) -> None:
-        last = _last_name_token(name)
+    def _possessive_neighbors(match) -> list[str]:
+        if match is None:
+            return []
+        prefix = text[max(0, match.start() - 64) : match.start()]
+        return [
+            hit.group(1)
+            for hit in re.finditer(
+                r"\b([A-Z][A-Za-z-]+)(?:['’]\s*s?)\s+",
+                prefix,
+            )
+        ]
+
+    def _reject(
+        name: str, role: str, snippet: str, match=None, *, follow_neighbors=True
+    ) -> None:
+        last = (
+            _reject_credit_token(name) if role == "int" else _last_name_token(name)
+        )
         if (
             not last
             or last in fumblers
             or last in passers
+            or (role == "int" and last in targets)
             or last in _NOT_PLAYER_TOKENS
         ):
             return
@@ -5740,6 +5810,21 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         if last in allowed:
             return
         if role == "int" and last in team_names:
+            if follow_neighbors:
+                for raw in _possessive_neighbors(match):
+                    neighbor = _reject_credit_token(raw)
+                    if (
+                        neighbor
+                        and neighbor not in team_names
+                        and neighbor not in _NOT_PLAYER_TOKENS
+                    ):
+                        _reject(
+                            raw,
+                            role,
+                            snippet,
+                            match=None,
+                            follow_neighbors=False,
+                        )
             if team_names[last] in int_teams:
                 return
             issues.append(
@@ -5765,7 +5850,7 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         sentence = _sentence_at(text, match.start())
         if re.search(r"\bwiped\b|\bnullified\b|\bno play\b", sentence, re.I):
             continue
-        _reject(name, "int", match.group(0))
+        _reject(name, "int", match.group(0), match)
     return issues
 
 
@@ -7697,6 +7782,32 @@ def _check_touch_counts(text: str, recap: dict | None) -> list[str]:
     return issues
 
 
+def _attempt_claim_owned_by_team(
+    text: str, match: re.Match, team: str, aliases: dict[str, str]
+) -> bool:
+    """True when this club is the throwing subject, not a nearby mention."""
+    if not team or not text:
+        return False
+    start, _ = _stat_clause_span(text, match.start())
+    prefix = (text[start : match.start()] or "").rstrip()
+    poss = re.search(
+        r"((?:the\s+)?[A-Za-z][A-Za-z .’-]+?)['’]s\s*$",
+        prefix,
+        re.I,
+    )
+    if poss and _alias_team(poss.group(1), aliases) == team:
+        return True
+    throw = re.search(
+        r"((?:the\s+)?[A-Za-z][A-Za-z’-]*(?:\s+[A-Za-z][A-Za-z’-]*){0,2})"
+        r"\s+(?:threw|attempted)\s*$",
+        prefix,
+        re.I,
+    )
+    if throw and _alias_team(throw.group(1), aliases) == team:
+        return True
+    return False
+
+
 def _attempt_passer_row(
     passing: list,
     kc: dict,
@@ -7705,19 +7816,17 @@ def _attempt_passer_row(
     team: str,
     claimed: int,
     match: re.Match,
+    text: str = "",
+    aliases: dict[str, str] | None = None,
 ):
-    """Team-owned attempt counts bind to that club's passer first.
+    """A passer named in this clause wins over a non-subject team mention.
 
-    A player owns the number only when that player is named and no team
-    is. Unnamed adjectival 'N-attempt' falls back to the unique matching
-    passer so Cousins' 52 is not read as Mahomes' 30. A number nobody
-    threw still falls through to KC so a false 40-attempt fails.
+    Opponent rows bind only when that club is the throwing subject
+    (possessive N-attempt or Team threw/attempted). Unnamed adjectival
+    'N-attempt' still falls back to the unique matching passer so
+    Cousins' 52 is not read as Mahomes' 30. A number nobody threw still
+    falls through to KC so a false 40-attempt fails.
     """
-    if team:
-        for row in passing:
-            if (row.get("team") or "").upper() == team:
-                return row
-        return kc
     if owner:
         bound = _lookup_player(by_last, owner) if owner else None
         if bound is None:
@@ -7725,6 +7834,16 @@ def _attempt_passer_row(
         if bound is None:
             return None
         return bound
+    aliases = aliases or {}
+    if team and team != "KC" and not _attempt_claim_owned_by_team(
+        text, match, team, aliases
+    ):
+        team = ""
+    if team:
+        for row in passing:
+            if (row.get("team") or "").upper() == team:
+                return row
+        return kc
     token = match.group(0) or ""
     if re.search(r"\d+[-\s]attempts?\b", token, re.I):
         matches = []
@@ -7816,7 +7935,15 @@ def _check_attempt_counts(
         )
         team = _bound_box_team(text, match.start(), aliases)
         row = _attempt_passer_row(
-            passing, kc, by_last, owner, team, claimed, match
+            passing,
+            kc,
+            by_last,
+            owner,
+            team,
+            claimed,
+            match,
+            text=text,
+            aliases=aliases,
         )
         if row is None:
             continue
@@ -8106,6 +8233,8 @@ def _skip_pressure_claim(sentence: str, match, recap: dict | None = None) -> boo
     tokens = _owner_tokens(owner)
     if tokens.intersection(_TEAM_SIDES) or tokens.intersection(_QB_ALIASES):
         return False
+    if _recap_opponent_named_in(owner, recap):
+        return False
     sides = _passer_sides(recap)
     if _lookup_player(sides, owner) is not None:
         return False
@@ -8179,12 +8308,75 @@ def _local_pressure_clause(sentence: str, match) -> str:
     return (head + token + tail).strip()
 
 
-def _allowed_sack_subject_side(clause: str) -> str:
+def _opponent_club_regex(recap: dict | None) -> str:
+    """Recap oppAbbr / aliases / opposing passer names, not a hardcoded LV list."""
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    if not opp:
+        return ""
+    parts: list[str] = []
+    aliases = _team_aliases(None, recap)
+    for key, team in aliases.items():
+        if team != opp or not key or key in _WEAK_ALIAS_TOKENS:
+            continue
+        parts.append(_alias_pattern(key))
+    for row in (recap or {}).get("passing") or []:
+        if not isinstance(row, dict):
+            continue
+        if (row.get("team") or "").strip().upper() == "KC":
+            continue
+        last = _player_last(row.get("player") or "")
+        first = _player_first(row.get("player") or "")
+        if last and len(last) >= 4:
+            parts.append(rf"\b{re.escape(last)}\b")
+        if first and len(first) >= 4:
+            parts.append(rf"\b{re.escape(first)}\b")
+    seen: set[str] = set()
+    unique: list[str] = []
+    for part in parts:
+        if part in seen:
+            continue
+        seen.add(part)
+        unique.append(part)
+    return "|".join(unique)
+
+
+def _pressure_pass_line_side(clause: str, recap: dict | None) -> str:
+    """Bind a unique N-of-M / N/M passer line in this clause to that QB's side."""
+    passing = [
+        row
+        for row in (recap or {}).get("passing") or []
+        if isinstance(row, dict)
+    ]
+    if not clause or not passing:
+        return ""
+    for hit in _PASS_LINE.finditer(clause):
+        try:
+            comp = int(hit.group(1))
+            att = int(hit.group(2))
+        except (TypeError, ValueError):
+            continue
+        matched = []
+        for row in passing:
+            try:
+                if int(row.get("completions")) == comp and int(
+                    row.get("attempts")
+                ) == att:
+                    matched.append(row)
+            except (TypeError, ValueError):
+                continue
+        if len(matched) != 1:
+            continue
+        team = (matched[0].get("team") or "").strip().upper()
+        return "kc_qb" if team == "KC" else "opp_qb"
+    return ""
+
+
+def _allowed_sack_subject_side(clause: str, recap: dict | None = None) -> str:
     """Bind 'sacks allowed' / protection / line to the named subject.
 
-    KC / Mahomes / the KC line / KC protection → kc_qb. Cousins or the
-    LV side → opp_qb. Ambiguous allowed-sacks hold on Mahomes so a false
-    zero cannot publish.
+    KC / Mahomes / the KC line / KC protection → kc_qb. The recap opponent
+    or their passer → opp_qb. Ambiguous allowed-sacks hold on Mahomes so a
+    false zero cannot publish.
     """
     low = (clause or "").lower()
     if not re.search(
@@ -8193,12 +8385,22 @@ def _allowed_sack_subject_side(clause: str) -> str:
         low,
     ):
         return ""
-    kc = bool(
-        re.search(r"\b(?:kansas city|the chiefs|\bkc\b|mahomes|patrick)\b", low)
-    )
-    opp = bool(
-        re.search(r"\b(?:las vegas|raiders|\blv\b|cousins|kirk)\b", low)
-    )
+    kc_pat = r"kansas city|the chiefs|\bkc\b|mahomes|patrick"
+    opp_pat = _opponent_club_regex(recap)
+    if opp_pat:
+        subj = re.search(
+            rf"\b(?:({kc_pat})|({opp_pat}))\s+allowed\b",
+            low,
+        )
+        if subj and subj.group(2):
+            return "opp_qb"
+        if subj and subj.group(1):
+            return "kc_qb"
+    else:
+        if re.search(rf"\b(?:{kc_pat})\s+allowed\b", low):
+            return "kc_qb"
+    kc = bool(re.search(rf"\b(?:{kc_pat})\b", low))
+    opp = bool(opp_pat and re.search(opp_pat, low))
     if kc and not opp:
         return "kc_qb"
     if opp and not kc:
@@ -8219,7 +8421,7 @@ def _pressure_side(sentence: str, match, recap: dict | None = None) -> str:
         if token in _TEAM_SIDES:
             return _TEAM_SIDES[token]
     clause = _local_pressure_clause(sentence, match)
-    allowed = _allowed_sack_subject_side(clause)
+    allowed = _allowed_sack_subject_side(clause, recap)
     if allowed:
         return allowed
     low = clause.lower()
@@ -8232,6 +8434,9 @@ def _pressure_side(sentence: str, match, recap: dict | None = None) -> str:
         return "opp_qb"
     if "kc_qb" in named and "opp_qb" not in named:
         return "kc_qb"
+    line_side = _pressure_pass_line_side(clause, recap)
+    if line_side:
+        return line_side
     for token, side in _passer_sides(recap).items():
         if side != "opp_qb" or len(token) < 4:
             continue
@@ -8273,6 +8478,43 @@ def _kc_allowed_sacks_subject(sentence: str) -> bool:
     )
 
 
+def _recap_opponent_named_in(text: str, recap: dict | None) -> bool:
+    """True when text names the recap opponent (city, nickname, possessive)."""
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    if not opp or not (text or "").strip():
+        return False
+    aliases = _team_aliases(None, recap)
+    for key, team in aliases.items():
+        if team != opp or not key or key in _WEAK_ALIAS_TOKENS:
+            continue
+        if re.search(_alias_pattern(key), text, re.I):
+            return True
+    return False
+
+
+def _recorded_subject_names_opponent(sentence: str, recap: dict | None) -> bool:
+    """True when the recorded-sacks subject is the recap opponent."""
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    if not opp or not (sentence or "").strip():
+        return False
+    parts: list[str] = []
+    aliases = _team_aliases(None, recap)
+    for key, team in aliases.items():
+        if team != opp or not key or key in _WEAK_ALIAS_TOKENS:
+            continue
+        parts.append(_alias_pattern(key))
+    if not parts:
+        return False
+    opp_pat = "|".join(parts)
+    return bool(
+        re.search(
+            rf"(?:{opp_pat})(?:['’]s)?(?:\s+(?:defense|defence|front))?\s+recorded\b",
+            sentence,
+            re.I,
+        )
+    )
+
+
 def _defense_recorded_sack_skip(
     sentence: str,
     claimed: int | None,
@@ -8288,7 +8530,8 @@ def _defense_recorded_sack_skip(
         or side != "kc_qb"
         or re.search(r"\b(?:mahomes|patrick)\b", sentence or "", re.I)
         or _kc_allowed_sacks_subject(sentence)
-        or _allowed_sack_subject_side(sentence) == "kc_qb"
+        or _allowed_sack_subject_side(sentence, recap) == "kc_qb"
+        or _recorded_subject_names_opponent(sentence, recap)
     ):
         return False
     if re.search(
