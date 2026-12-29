@@ -23,6 +23,7 @@ _EVENT_BY_OPP = {
     "las vegas raiders": "401872976",
     "new york jets": "401873045",
     "los angeles rams": "401873096",
+    "san francisco 49ers": "401873153",
 }
 # Regular-season rematches that share an opponent with an earlier fixture.
 _EXTRA_EVENTS_BY_OPP = {
@@ -39,6 +40,7 @@ _PRIOR = {
     "401872945": "401872931",
     "401872931": "401873305",
     "401873305": "401873296",
+    "401873153": "401873139",
 }
 # Only the Chargers prior needs a full name. Abbr-only LAC/la does not
 # match "Chargers" in a 22-6 sentence, and labeling every prior city
@@ -48,6 +50,8 @@ _FIXTURE_OPPONENT = {
     "401873033": ("Denver Broncos", "DEN"),
     "401873045": ("New York Jets", "NYJ"),
     "401873082": ("Buffalo Bills", "BUF"),
+    "401873139": ("New England Patriots", "NE"),
+    "401873153": ("San Francisco 49ers", "SF"),
 }
 _SCORE = re.compile(r"(\d+)\s*[–-]\s*(\d+)")
 
