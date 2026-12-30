@@ -1290,6 +1290,108 @@ class FrozenScorerCredit(unittest.TestCase):
         self.assertIn(clean, text)
         self.assertNotIn(bad, text)
 
+    def test_r2d1_reduced_passive_after_person_flags(self):
+        participles = (
+            "attached",
+            "listed",
+            "named",
+            "identified",
+            "credited",
+            "assigned",
+            "given",
+            "specified",
+            "provided",
+        )
+        sentences = [
+            f"The made field goals went into the book with no kicker {verb}."
+            for verb in participles
+        ]
+        sentences.extend(
+            [
+                "Kansas City scored with no kicker listed on the made field goals.",
+                "The scoring summary went out with no kicker named on the made kicks.",
+                "The book has no kicker attached to the made field goals.",
+                "No kicker attached to the made field goals is named.",
+            ]
+        )
+        for sentence in sentences:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, sentence)
+            self.assertTrue(any(sentence in item for item in issues), issues)
+
+    def test_r2d1_active_on_field_record_give_stay_clean(self):
+        sentences = [
+            "No kicker recorded a field goal in the fourth quarter.",
+            "No kicker has recorded a field goal.",
+            "No kicker gave up on a field goal attempt.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_r2d2_who_scored_passive_credit_flags(self):
+        who_shapes = (
+            "Who kicked the made 43-yard field goal is not {verb}.",
+            "Who kicked the made field goals is not {verb}.",
+            "Who scored the 4-yard touchdown is not {verb}.",
+        )
+        verbs = ("recorded", "known", "shown", "given", "confirmed")
+        for verb in verbs:
+            for shape in who_shapes:
+                sentence = shape.format(verb=verb)
+                issues = self._flag(sentence, self.sf, LAST_SF)
+                self.assertTrue(issues, sentence)
+                self.assertTrue(any(sentence in item for item in issues), issues)
+
+    def test_r2d1_d2_copula_reduced_who_grid(self):
+        """Each narrowed participle × copula / reduced / who × person / identity."""
+        participles = (
+            "attached",
+            "listed",
+            "named",
+            "identified",
+            "credited",
+            "assigned",
+            "given",
+            "specified",
+            "provided",
+            "recorded",
+            "shown",
+            "known",
+            "confirmed",
+        )
+        must_flag: list[str] = []
+        for verb in participles:
+            must_flag.append(
+                f"No kicker is {verb} on the made field goals."
+            )
+            must_flag.append(
+                f"The made field goals went into the book with no kicker {verb}."
+            )
+            must_flag.append(
+                f"Who kicked the made 43-yard field goal is not {verb}."
+            )
+            must_flag.append(
+                f"The kicker on the made 43-yard field goal is not {verb}."
+            )
+            must_flag.append(
+                f"The name of the kicker on the made 43-yard field goal is not {verb}."
+            )
+        for sentence in must_flag:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, f"FLAG expected: {sentence}")
+        self.assertEqual(
+            self._flag(
+                "No touchdown was recorded in the second half.",
+                self.sf,
+                LAST_SF,
+            ),
+            [],
+        )
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):

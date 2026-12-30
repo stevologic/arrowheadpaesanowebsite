@@ -5038,6 +5038,27 @@ _DISCLOSE_VERBS = frozenset(
 )
 _ATTACH_VERBS = frozenset({"attach", "attaches", "attached", "attaching"})
 _INCLUDE_VERBS = frozenset({"include", "includes", "included", "including"})
+_CREDIT_PARTICIPLES = frozenset(
+    {
+        "named",
+        "listed",
+        "identified",
+        "credited",
+        "assigned",
+        "given",
+        "specified",
+        "provided",
+        "attached",
+        "recorded",
+        "shown",
+        "known",
+        "confirmed",
+        "told",
+        "disclosed",
+        "included",
+        "attributed",
+    }
+)
 _ABSENCE_STATIVE = frozenset({"missing", "absent", "omitted", "blank", "mystery"})
 _COPULA = frozenset(
     {
@@ -5369,20 +5390,44 @@ def _usc_after_person_mods(tokens: list[str], person_i: int) -> int:
     return i
 
 
+def _usc_reduced_passive_shape(tokens: list[str], verb_i: int) -> bool:
+    """Credit participle with no NP object: end, preposition, or copula next."""
+    if verb_i >= len(tokens) or tokens[verb_i] not in _CREDIT_PARTICIPLES:
+        return False
+    nxt = verb_i + 1
+    return nxt >= len(tokens) or tokens[nxt] in _PREP | _COPULA
+
+
+def _usc_who_scored_clause(tokens: list[str]) -> bool:
+    for i, tok in enumerate(tokens):
+        if tok == "who" and any(v in _SCORING_VERBS for v in tokens[i + 1 : i + 4]):
+            return True
+    return False
+
+
 def _usc_person_is_action_subject(tokens: list[str], person_i: int) -> bool:
     j = _usc_after_person_mods(tokens, person_i)
     if j >= len(tokens):
         return False
     if tokens[j] in _COPULA | _IDENTITY_NOUNS | _PREP:
         return False
+    if _usc_reduced_passive_shape(tokens, j):
+        return False
     return True
 
 
 def _usc_is_passive_verb(tokens: list[str], verb_i: int) -> bool:
+    if _usc_reduced_passive_shape(tokens, verb_i):
+        return True
     j = verb_i - 1
-    while j >= 0 and tokens[j] in _NEG_TOKENS | {"been", "being"}:
+    while j >= 0 and tokens[j] in _NEG_TOKENS:
         j -= 1
-    return j >= 0 and tokens[j] in _COPULA
+    if j < 0:
+        return False
+    if tokens[j] in {"been", "being"}:
+        return True
+    have = {"has", "have", "had"}
+    return tokens[j] in _COPULA and tokens[j] not in have
 
 
 def _usc_person_is_agent_of(tokens: list[str], verb_i: int) -> bool:
@@ -5395,6 +5440,9 @@ def _usc_person_is_agent_of(tokens: list[str], verb_i: int) -> bool:
         "did",
         "been",
         "being",
+        "has",
+        "have",
+        "had",
     }:
         j -= 1
     if j >= 0 and tokens[j] in _COPULA:
@@ -5406,6 +5454,8 @@ def _usc_object_after_verb(tokens: list[str], verb_i: int) -> list[str]:
     j = verb_i + 1
     while j < len(tokens) and tokens[j] in _DETS | {"no", "any", "not"}:
         j += 1
+    if j < len(tokens) and tokens[j] in _PREP:
+        return []
     return tokens[j:]
 
 
@@ -5421,6 +5471,10 @@ def _usc_object_is_identity(obj: list[str]) -> bool:
 
 def _usc_credit_hit_is_identity(tokens: list[str], verb_i: int) -> bool:
     """True when this credit-verb occurrence is about scorer identity."""
+    if _usc_is_passive_verb(tokens, verb_i) and _usc_who_scored_clause(
+        tokens[:verb_i]
+    ):
+        return True
     verb = tokens[verb_i]
     obj = _usc_object_after_verb(tokens, verb_i)
     if verb in _RECORD_VERBS:
@@ -5627,6 +5681,8 @@ def _form_absence(tokens: list[str]) -> bool:
             continue
         after = _usc_after_person_mods(tokens, j)
         if after < len(tokens) and tokens[after] in _IDENTITY_NOUNS:
+            return True
+        if after < len(tokens) and _usc_reduced_passive_shape(tokens, after):
             return True
         if _usc_person_is_action_subject(tokens, j):
             continue
