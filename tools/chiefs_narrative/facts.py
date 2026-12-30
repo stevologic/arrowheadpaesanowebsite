@@ -4855,31 +4855,251 @@ def _unknown_scorer_check_enabled(
     return True
 
 
-_ANONYMITY_WORD = re.compile(
-    r"\b(?:unknown|unnamed|unassigned|uncredited|unattributed|"
-    r"unidentified|anonymous|mystery|blank)\b",
-    re.IGNORECASE,
+_ANON_WORDS = frozenset(
+    {
+        "unknown",
+        "unnamed",
+        "unassigned",
+        "uncredited",
+        "unattributed",
+        "unidentified",
+        "anonymous",
+        "mystery",
+        "blank",
+    }
 )
-_CREDIT_CONCEPT = re.compile(
-    r"\b(?:names?|naming|credited?|credits|identif(?:y|ied|ies|ication)|"
-    r"attribut(?:e|ed|es|ion)|assign(?:ed|s|ment)?|list(?:ed|s|ing)?|"
-    r"specif(?:y|ied|ies|ication)|record(?:ed|s|ing)?|known?)\b",
-    re.IGNORECASE,
+_ROLE_HEADS = frozenset(
+    {
+        "kicker",
+        "kickers",
+        "scorer",
+        "scorers",
+        "name",
+        "names",
+        "identity",
+        "identities",
+        "credit",
+        "credits",
+    }
 )
-_SCORER_OR_SCORE = re.compile(
-    r"\b(?:kickers?|scorers?|field[- ]goals?|touchdowns?|t[.]?d[.]?s?|"
-    r"made kicks?|those makes|those rows|those kicks|"
-    r"scoring (?:table|wire|rows?)|kick(?:ed)?)\b"
-    r"|\bunknown credit\b",
-    re.IGNORECASE,
+_SCORE_HEADS = frozenset(
+    {
+        "kick",
+        "kicks",
+        "make",
+        "makes",
+        "touchdown",
+        "touchdowns",
+        "td",
+        "tds",
+        "score",
+        "scores",
+        "goal",
+        "goals",
+    }
 )
+_SOURCE_HEADS = frozenset(
+    {
+        "table",
+        "wire",
+        "summary",
+        "feed",
+        "sheet",
+        "row",
+        "rows",
+        "data",
+        "source",
+        "sources",
+    }
+)
+_CREDIT_VERBS = frozenset(
+    {
+        "name",
+        "names",
+        "named",
+        "naming",
+        "credit",
+        "credits",
+        "credited",
+        "crediting",
+        "identify",
+        "identifies",
+        "identified",
+        "identifying",
+        "attribute",
+        "attributes",
+        "attributed",
+        "attributing",
+        "assign",
+        "assigns",
+        "assigned",
+        "assigning",
+        "list",
+        "lists",
+        "listed",
+        "listing",
+        "specify",
+        "specifies",
+        "specified",
+        "specifying",
+        "record",
+        "records",
+        "recorded",
+        "recording",
+        "know",
+        "knows",
+        "known",
+        "knowing",
+        "confirm",
+        "confirms",
+        "confirmed",
+        "confirming",
+        "tell",
+        "tells",
+        "told",
+        "telling",
+        "disclose",
+        "discloses",
+        "disclosed",
+        "disclosing",
+    }
+)
+_STATIVE_CREDIT_VERBS = frozenset(
+    {
+        "give",
+        "gives",
+        "given",
+        "giving",
+        "provide",
+        "provides",
+        "provided",
+        "providing",
+        "attach",
+        "attaches",
+        "attached",
+        "attaching",
+        "include",
+        "includes",
+        "included",
+        "including",
+        "show",
+        "shows",
+        "shown",
+        "showing",
+    }
+)
+_ALL_CREDIT_VERBS = _CREDIT_VERBS | _STATIVE_CREDIT_VERBS
+_ABSENCE_STATIVE = frozenset({"missing", "absent", "omitted", "blank", "mystery"})
+_COPULA = frozenset(
+    {
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "remains",
+        "remain",
+        "stays",
+        "stay",
+        "left",
+        "has",
+        "have",
+        "had",
+    }
+)
+_NEG_TOKENS = frozenset(
+    {
+        "not",
+        "never",
+        "no",
+        "without",
+        "don't",
+        "doesn't",
+        "didn't",
+        "isn't",
+        "aren't",
+        "wasn't",
+        "weren't",
+        "can't",
+        "cannot",
+        "couldn't",
+        "won't",
+        "wouldn't",
+        "dont",
+        "doesnt",
+        "didnt",
+        "isnt",
+        "arent",
+        "wasnt",
+        "werent",
+        "cant",
+        "couldnt",
+    }
+)
+_SCORING_VERBS = frozenset(
+    {"kicked", "kick", "scored", "score", "made", "make", "makes"}
+)
+_KNOW_DISCLOSE = frozenset(
+    {
+        "clear",
+        "told",
+        "tell",
+        "know",
+        "knows",
+        "known",
+        "knowing",
+        "said",
+        "say",
+        "disclosed",
+        "shown",
+        "show",
+        "identified",
+        "identify",
+        "unclear",
+    }
+)
+_PREP = frozenset(
+    {
+        "of",
+        "on",
+        "in",
+        "at",
+        "for",
+        "to",
+        "from",
+        "with",
+        "by",
+        "as",
+        "after",
+        "before",
+        "about",
+        "into",
+        "onto",
+        "over",
+        "under",
+        "through",
+        "against",
+        "vs",
+        "versus",
+    }
+)
+_DETS = frozenset(
+    {"the", "a", "an", "this", "that", "these", "those", "its", "his", "her", "their"}
+)
+_NP_STOP = _PREP | _COPULA | _NEG_TOKENS | frozenset(
+    {"who", "that", "which", "and", "but", "or", "so"}
+)
+_CREDIT_MODIFIERS = frozenset({"named", "listed", "credited", "identified"})
 _STRONG_LAST_GAME_SCORE = re.compile(
     r"\b(?:made|scored|kicked)\b"
     r"|\b\d{1,2}(?:-yard|\s+yards?)\b"
     r"|\bQ[1-5]\s+\d{1,2}:\d{2}\b"
     r"|\bscoring (?:table|wire|rows?)\b"
     r"|\bthose (?:makes|rows|kicks)\b"
-    r"|\bmade kicks\b",
+    r"|\bmade kicks\b"
+    r"|\bbox score\b",
     re.IGNORECASE,
 )
 _WEAK_LAST_GAME_SCORE = re.compile(
@@ -4889,80 +5109,7 @@ _WEAK_LAST_GAME_SCORE = re.compile(
 _FUTURE_KICKER_CONTEXT = re.compile(
     r"\b(?:upcoming|next week|next game|will kick|going to kick)\b"
     r"|\bthis (?:edition|preview)\b"
-    r"|\bfor next week\b"
-    r"|\bSunday['’]s (?:kicker|kickers)\b",
-    re.IGNORECASE,
-)
-_UNNAMED_NON_SCORER = re.compile(
-    r"\bunnamed\s+(?:source|sources|player|players|defender|defenders)\b",
-    re.IGNORECASE,
-)
-_UNKNOWN_NON_IDENTITY = re.compile(
-    r"\b(?:health|status|availability|weather|wind|packet|injury)\b.{0,28}"
-    r"\bunknown\b"
-    r"|\bunknown\b.{0,28}"
-    r"\b(?:health|status|availability|weather|wind|packet|injury)\b"
-    r"|\b(?:kicker|scorer)['’]s\s+\w+\s+is unknown\b"
-    r"|\bwhether\b.{0,100}\bis unknown\b"
-    r"|\bunknown in this packet\b",
-    re.IGNORECASE,
-)
-_WITHOUT_NON_IDENTITY = re.compile(
-    r"\bwithout a\s+(?:miss|turnover|sack|hit|stat)\b"
-    r"|\bwithout invented\b",
-    re.IGNORECASE,
-)
-_CREDITED_WITH_STAT = re.compile(
-    r"\bnot credited with a\s+(?:miss|sack|hit|turnover)\b",
-    re.IGNORECASE,
-)
-_ANONYMITY_HEAD = re.compile(
-    r"\b(?P<anon>unknown|unnamed|unassigned|uncredited|unattributed|"
-    r"unidentified|anonymous)\s+(?P<head>[A-Za-z][A-Za-z'-]*)",
-    re.IGNORECASE,
-)
-_PRED_ANONYMITY = re.compile(
-    r"(?P<subj>.{0,90}?)\s+"
-    r"(?:is|are|was|were|remains?|stay|stays|left|have|has)\s+"
-    r"(?:a\s+|still\s+|left\s+)?"
-    r"(?P<anon>unknown|unnamed|unassigned|uncredited|unattributed|"
-    r"unidentified|anonymous|mystery|blank)\b",
-    re.IGNORECASE,
-)
-_NEGATED_CREDIT = re.compile(
-    r"\b(?:do(?:es)?\s+not|doesn['’]t|do\s+not|not|never|no|nobody|"
-    r"no one|none|without)\b"
-    r".{0,48}?"
-    r"\b(?:names?|naming|credited?|identif(?:y|ied|ies)|attribut(?:e|ed)|"
-    r"assign(?:ed)?|list(?:ed)?|specif(?:y|ied)|record(?:ed)?|known?|"
-    r"confirmed by name)\b"
-    r"|"
-    r"\b(?:not|never)\s+(?:been\s+)?"
-    r"(?:named|credited|identified|attributed|assigned|listed|specified|"
-    r"recorded|known|confirmed)\b"
-    r"|"
-    r"\b(?:nobody|no one)\s+(?:is\s+|was\s+)?"
-    r"(?:credited|named|identified|assigned)\b"
-    r"|"
-    r"\bno\s+(?:name|credit)\s+is\s+given\b"
-    r"|"
-    r"\bnot credited to anyone\b"
-    r"|"
-    r"\bunclear who\b"
-    r"|"
-    r"\bwithout(?:\s+a)?\s+named\b"
-    r"|"
-    r"\bwithout naming\b"
-    r"|"
-    r"\blisted without\b"
-    r"|"
-    r"\bleaves unnamed\b"
-    r"|"
-    r"\bwithout a (?:named )?(?:kicker|scorer)\b"
-    r"|"
-    r"\bleft blank\b"
-    r"|"
-    r"\bfail(?:s|ed)? to\s+(?:name|identif|credit|list|specif|assign|record)",
+    r"|\bfor next week\b",
     re.IGNORECASE,
 )
 _AGAINST_TEAM = re.compile(
@@ -4976,7 +5123,7 @@ _CLAIM_YARDS = re.compile(
     re.IGNORECASE,
 )
 _CLAIM_CLOCK = re.compile(r"\bQ([1-5])\s+(\d{1,2}:\d{2})\b", re.IGNORECASE)
-_CLAIM_CLAUSE = re.compile(r",\s+(?:and|but)\s+|;\s+")
+_CLAIM_CLAUSE = re.compile(r",\s+(?:and|but)\s+|;\s+|—\s+")
 _KICKER_OR_FG = re.compile(
     r"\b(?:kicker|kickers|field[- ]goals?|made kicks?|those makes|kicks)\b",
     re.IGNORECASE,
@@ -4988,46 +5135,6 @@ _TOUCHDOWN_CLAIM = re.compile(
 _GENERIC_SCORER_CLAIM = re.compile(
     r"\b(?:scorers?|scoring (?:table|wire|rows?)|those rows)\b",
     re.IGNORECASE,
-)
-_SCORER_HEADS = frozenset(
-    {
-        "kicker",
-        "kickers",
-        "scorer",
-        "scorers",
-        "kick",
-        "kicks",
-        "field",
-        "touchdown",
-        "touchdowns",
-        "td",
-        "tds",
-        "credit",
-        "make",
-        "makes",
-    }
-)
-_NON_SCORER_HEADS = frozenset(
-    {
-        "source",
-        "sources",
-        "player",
-        "players",
-        "defender",
-        "defenders",
-        "health",
-        "status",
-        "availability",
-        "weather",
-        "wind",
-        "packet",
-        "injury",
-        "miss",
-        "turnover",
-        "sack",
-        "hit",
-        "game",
-    }
 )
 
 
@@ -5076,116 +5183,344 @@ def _refers_to_last_game_score(sentence: str) -> bool:
     return False
 
 
-def _subject_is_scorer_identity(subject: str) -> bool:
-    blob = (subject or "").lower()
-    if _UNKNOWN_NON_IDENTITY.search(blob):
-        return False
-    if re.search(r"\bwhether\b", blob):
-        return False
-    if any(token in _NON_SCORER_HEADS for token in re.findall(r"[a-z']+", blob)):
-        if not _SCORER_OR_SCORE.search(blob) and "credit" not in blob:
-            return False
-        if re.search(
-            r"\b(?:health|status|availability|weather|wind|packet|source)\b",
-            blob,
-        ):
-            return False
-    return bool(_SCORER_OR_SCORE.search(blob) or re.search(r"\bcredit\b", blob))
+def _usc_norm(tok: str) -> str:
+    t = (tok or "").lower().replace("’", "'").replace("`", "'")
+    if t.endswith("'s"):
+        t = t[:-2]
+    elif t.endswith("s'"):
+        t = t[:-1]
+    return t.rstrip("'")
 
 
-def _anonymity_binds_scorer(sentence: str) -> bool:
-    """Anonymity word attached to the scorer role or the made score."""
-    for match in _ANONYMITY_HEAD.finditer(sentence):
-        head = (match.group("head") or "").lower()
-        if head in _NON_SCORER_HEADS:
+def _usc_tokens(text: str) -> list[str]:
+    out = []
+    for raw in re.findall(r"[A-Za-z0-9']+", text or ""):
+        tok = _usc_norm(raw)
+        if tok:
+            out.append(tok)
+    return out
+
+
+def _usc_player_who_scored(tokens: list[str]) -> bool:
+    for i, tok in enumerate(tokens):
+        if tok not in {"player", "players"}:
             continue
-        if head in _SCORER_HEADS or _SCORER_OR_SCORE.search(head):
+        rest = tokens[i + 1 : i + 4]
+        if rest and rest[0] == "who" and any(v in _SCORING_VERBS for v in rest[1:]):
             return True
-    for match in _PRED_ANONYMITY.finditer(sentence):
-        if _subject_is_scorer_identity(match.group("subj") or ""):
+    return False
+
+
+def _usc_head_kind(np: list[str]) -> str | None:
+    toks = [t for t in np if t and t not in _DETS]
+    if not toks:
+        return None
+    if _usc_player_who_scored(toks):
+        return "role"
+    if len(toks) >= 2 and toks[-2] == "field" and toks[-1] in {"goal", "goals"}:
+        return "score"
+    if len(toks) >= 2 and toks[-2] == "box" and toks[-1] == "score":
+        return "source"
+    if toks[-1] in _ROLE_HEADS:
+        return "role"
+    if toks[-1] in _SCORE_HEADS:
+        return "score"
+    if toks[-1] in _SOURCE_HEADS:
+        return "source"
+    return None
+
+
+def _usc_has_role(tokens: list[str]) -> bool:
+    return any(t in _ROLE_HEADS for t in tokens) or _usc_player_who_scored(tokens)
+
+
+def _usc_has_score(tokens: list[str]) -> bool:
+    for i, tok in enumerate(tokens):
+        if tok in _SCORE_HEADS:
             return True
-    if _UNKNOWN_NON_IDENTITY.search(sentence) or _UNNAMED_NON_SCORER.search(sentence):
-        remainder = _UNKNOWN_NON_IDENTITY.sub(" ", sentence)
-        remainder = _UNNAMED_NON_SCORER.sub(" ", remainder)
-        if remainder == sentence:
-            return False
-        return _anonymity_binds_scorer(remainder)
-    if re.search(
-        r"\b(?:kickers?|scorers?|field[- ]goals?|touchdowns?|those makes|"
-        r"those rows|made kicks?)\b.{0,48}\b"
-        r"(?:unknown|unnamed|unassigned|uncredited|unattributed|"
-        r"unidentified|anonymous|mystery|blank)\b",
-        sentence,
-        re.IGNORECASE,
-    ):
+        if tok == "field" and i + 1 < len(tokens) and tokens[i + 1] in {"goal", "goals"}:
+            return True
+    return False
+
+
+def _usc_has_source(tokens: list[str]) -> bool:
+    for i, tok in enumerate(tokens):
+        if tok in _SOURCE_HEADS:
+            return True
+        if tok == "box" and i + 1 < len(tokens) and tokens[i + 1] == "score":
+            return True
+        if tok == "scoring" and i + 1 < len(tokens) and tokens[i + 1] in (
+            _SOURCE_HEADS | {"score"}
+        ):
+            return True
+    return False
+
+
+def _usc_np_after(tokens: list[str], start: int, limit: int = 4) -> list[str]:
+    np: list[str] = []
+    for tok in tokens[start : start + limit + 2]:
+        if tok in _NP_STOP:
+            break
+        if np and tok in _DETS:
+            break
+        np.append(tok)
+        if len(np) >= limit:
+            break
+    return np
+
+
+def _usc_skip_mods(tokens: list[str]) -> list[str]:
+    out: list[str] = []
+    started = False
+    for tok in tokens:
+        if not started and tok in _DETS | _CREDIT_MODIFIERS:
+            continue
+        started = True
+        out.append(tok)
+    return out
+
+
+def _usc_starts_with_role(tokens: list[str]) -> bool:
+    rest = _usc_skip_mods(tokens)
+    if not rest:
+        return False
+    if rest[0] in _ROLE_HEADS or rest[0] in {"player", "players"}:
         return True
-    if re.search(
-        r"\b(?:unknown|unnamed|unassigned|uncredited|unattributed|"
-        r"unidentified|anonymous)\b.{0,40}\b"
-        r"(?:kickers?|scorers?|field[- ]goals?|touchdowns?|makes|kicks|"
-        r"credit)\b",
-        sentence,
-        re.IGNORECASE,
+    return _usc_head_kind(rest[:4]) == "role"
+
+
+def _usc_credit_object_is_stat(tokens: list[str]) -> bool:
+    stats = {"miss", "misses", "sack", "sacks", "hit", "hits", "turnover", "turnovers"}
+    for i, tok in enumerate(tokens):
+        if tok not in _ALL_CREDIT_VERBS:
+            continue
+        window = tokens[i + 1 : i + 6]
+        if any(w in stats for w in window) and not any(
+            w in _ROLE_HEADS for w in window
+        ):
+            if "with" in window or "for" in window:
+                return True
+    return False
+
+
+def _usc_has_negated_credit(
+    tokens: list[str], verbs: frozenset[str] | None = None
+) -> bool:
+    verbs = _CREDIT_VERBS if verbs is None else verbs
+    fail = {"fail", "fails", "failed", "failing"}
+    for i, tok in enumerate(tokens):
+        if tok not in _NEG_TOKENS and tok not in fail and tok not in {"nobody"}:
+            continue
+        window = tokens[i : i + 7]
+        if any(v in verbs for v in window):
+            return True
+        if any(v in {"naming", "identifying", "crediting", "listing"} for v in window):
+            return True
+    return False
+
+
+def _usc_skip_right_modifiers(tokens: list[str], index: int) -> int:
+    i = index
+    while i >= 0:
+        tok = tokens[i]
+        if tok in _DETS or tok.isdigit() or tok in {"yard", "yards", "yd", "yds"}:
+            i -= 1
+            continue
+        if tok in _PREP:
+            i -= 1
+            continue
+        if i >= 2 and tokens[i - 1] in _DETS and tokens[i - 2] in _PREP:
+            i -= 3
+            continue
+        if i >= 1 and tokens[i - 1] in _PREP:
+            i -= 2
+            continue
+        break
+    return i
+
+
+def _usc_subject_head_kind(tokens: list[str], cop_i: int) -> str | None:
+    i = _usc_skip_right_modifiers(tokens, cop_i - 1)
+    np: list[str] = []
+    while i >= 0:
+        tok = tokens[i]
+        if tok in _PREP or tok in {"and", "but", "or", "who", "that", "which", "so"}:
+            break
+        if tok in _COPULA:
+            break
+        np.append(tok)
+        i -= 1
+        if len(np) >= 6:
+            break
+    np.reverse()
+    return _usc_head_kind(np)
+
+
+def _usc_complement_is_gap(tokens: list[str]) -> bool:
+    skip = _DETS | {"still", "left", "been", "being", "a", "an"}
+    words = [t for t in tokens[:8] if t not in skip]
+    if not words:
+        return False
+    if any(t in _ANON_WORDS or t in _ABSENCE_STATIVE for t in words[:4]):
+        return True
+    if _usc_has_negated_credit(words[:7], _ALL_CREDIT_VERBS):
+        return True
+    return False
+
+
+def _form_attributive(tokens: list[str]) -> bool:
+    for i, tok in enumerate(tokens):
+        if tok not in _ANON_WORDS:
+            continue
+        np = _usc_np_after(tokens, i + 1, limit=4)
+        for end in range(1, len(np) + 1):
+            kind = _usc_head_kind(np[:end])
+            if kind in {"role", "score"}:
+                return True
+            if kind == "source":
+                break
+    return False
+
+
+def _form_predicative(tokens: list[str]) -> bool:
+    if tokens and tokens[0] in {"whether", "if"}:
+        return False
+    for i, tok in enumerate(tokens):
+        if tok not in _COPULA:
+            continue
+        if _usc_subject_head_kind(tokens, i) not in {"role", "score"}:
+            continue
+        if _usc_complement_is_gap(tokens[i + 1 :]):
+            return True
+    return False
+
+
+def _form_absence(tokens: list[str]) -> bool:
+    naming = {"naming", "identifying", "crediting", "listing"}
+    for i, tok in enumerate(tokens):
+        if tok == "without" and i + 1 < len(tokens) and tokens[i + 1] in naming:
+            if _usc_starts_with_role(tokens[i + 2 : i + 8]):
+                return True
+        if tok in {"missing", "lacks", "lack", "lacking"}:
+            if _usc_starts_with_role(tokens[i + 1 : i + 8]):
+                return True
+        if tok == "no":
+            if _usc_starts_with_role(tokens[i + 1 : i + 8]):
+                return True
+        if tok == "without":
+            if _usc_starts_with_role(tokens[i + 1 : i + 8]):
+                return True
+    return False
+
+
+def _form_source_negation(tokens: list[str]) -> bool:
+    if not _usc_has_source(tokens):
+        return False
+    if not (_usc_has_role(tokens) or _usc_has_score(tokens)):
+        return False
+    if _usc_has_negated_credit(tokens, _ALL_CREDIT_VERBS):
+        return True
+    leave = {"leave", "leaves", "left"}
+    if any(t in _ANON_WORDS for t in tokens) and any(
+        t in _ALL_CREDIT_VERBS | leave for t in tokens
     ):
         return True
     return False
 
 
-def _negated_credit_binds_scorer(sentence: str) -> bool:
-    """Negated name/credit/identify (etc.) about who scored, not a stat."""
-    if _CREDITED_WITH_STAT.search(sentence):
-        return False
-    if _WITHOUT_NON_IDENTITY.search(sentence) and not _NEGATED_CREDIT.search(
-        re.sub(_WITHOUT_NON_IDENTITY, " ", sentence)
-    ):
-        return False
-    if not _NEGATED_CREDIT.search(sentence):
-        return False
-    if not _SCORER_OR_SCORE.search(sentence) and not re.search(
-        r"\b(?:anyone|name|credit)\b", sentence, re.IGNORECASE
-    ):
-        return False
-    if re.search(
-        r"\bwithout a\s+(?!named|kicker|scorer|name)",
-        sentence,
-        re.IGNORECASE,
-    ) and not re.search(
-        r"\bwithout(?:\s+a)?\s+named\b|\bwithout naming\b|"
-        r"\bwithout a (?:named )?(?:kicker|scorer)\b",
-        sentence,
-        re.IGNORECASE,
-    ):
-        if not re.search(
-            r"\b(?:not|never|no|nobody|no one|does not|doesn't)\b.{0,40}"
-            r"\b(?:name|credit|identif|attribut|assign|list|specif|record|known?)\b",
-            sentence,
-            re.IGNORECASE,
+def _form_who(tokens: list[str]) -> bool:
+    fail = {"fail", "fails", "failed", "failing"}
+    for i, tok in enumerate(tokens):
+        if tok != "who":
+            continue
+        after = tokens[i + 1 : i + 4]
+        if not any(v in _SCORING_VERBS for v in after):
+            continue
+        before = tokens[max(0, i - 8) : i]
+        if any(x in _NEG_TOKENS for x in before) and any(
+            x in _KNOW_DISCLOSE for x in before
         ):
-            return False
+            return True
+        if any(x in {"unclear", "unknown"} for x in before):
+            return True
+        if any(x in fail for x in before):
+            return True
+    return False
+
+
+def _form_nobody(tokens: list[str]) -> bool:
+    credit_past = {
+        "credited",
+        "named",
+        "listed",
+        "identified",
+        "assigned",
+        "given",
+    }
+    for i, tok in enumerate(tokens):
+        hit = tok == "nobody" or (
+            tok == "no" and i + 1 < len(tokens) and tokens[i + 1] == "one"
+        )
+        if not hit:
+            continue
+        window = tokens[i : i + 8]
+        if any(v in credit_past for v in window) and (
+            _usc_has_score(tokens) or _usc_has_role(tokens)
+        ):
+            return True
+    return False
+
+
+def _form_leave_anon(tokens: list[str]) -> bool:
+    for i, tok in enumerate(tokens):
+        if tok not in {"leave", "leaves", "left"}:
+            continue
+        after = tokens[i + 1 : i + 4]
+        if any(a in _ANON_WORDS for a in after) and (
+            _usc_has_role(tokens) or _usc_has_score(tokens)
+        ):
+            return True
+    return False
+
+
+def _form_credit_negation(tokens: list[str]) -> bool:
+    has_role = _usc_has_role(tokens)
+    has_score = _usc_has_score(tokens)
+    if not has_role and not has_score:
+        return False
+    verbs = _ALL_CREDIT_VERBS if has_role else _CREDIT_VERBS
+    if not _usc_has_negated_credit(tokens, verbs):
+        return False
+    if _usc_credit_object_is_stat(tokens):
+        return False
     return True
+
+
+def _scorer_identity_claim(clause: str) -> bool:
+    """True when the unknown/missing thing is the scorer's identity."""
+    tokens = _usc_tokens(clause)
+    if not tokens:
+        return False
+    return (
+        _form_attributive(tokens)
+        or _form_predicative(tokens)
+        or _form_absence(tokens)
+        or _form_source_negation(tokens)
+        or _form_who(tokens)
+        or _form_nobody(tokens)
+        or _form_leave_anon(tokens)
+        or _form_credit_negation(tokens)
+    )
 
 
 def _identity_gap_about_scorer(sentence: str) -> bool:
     """No-credit / anonymity claim bound to who scored a made score."""
     text = sentence or ""
-    if not _SCORER_OR_SCORE.search(text) and not re.search(
-        r"\b(?:nobody|no one|no name|no credit|unclear who)\b",
-        text,
-        re.IGNORECASE,
-    ):
+    if not text.strip():
         return False
-    if _anonymity_binds_scorer(text) or _negated_credit_binds_scorer(text):
-        if _UNKNOWN_NON_IDENTITY.search(text) and not _anonymity_binds_scorer(
-            _UNKNOWN_NON_IDENTITY.sub(" ", text)
-        ) and not _negated_credit_binds_scorer(
-            _UNKNOWN_NON_IDENTITY.sub(" ", text)
-        ):
-            return False
-        if _UNNAMED_NON_SCORER.search(text) and not _anonymity_binds_scorer(
-            _UNNAMED_NON_SCORER.sub(" ", text)
-        ) and not _negated_credit_binds_scorer(text):
-            return False
-        return True
+    for clause in _unknown_scorer_clauses(text):
+        if _scorer_identity_claim(clause):
+            return True
     return False
 
 

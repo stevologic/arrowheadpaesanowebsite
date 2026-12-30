@@ -987,6 +987,192 @@ class FrozenScorerCredit(unittest.TestCase):
             [],
         )
 
+    def test_structural_must_flag_on_f_sf(self):
+        sentences = [
+            "The made field goal at Q2 11:13 has no named kicker.",
+            "No kicker is attached to the made 33-yard field goal.",
+            "Kansas City's made kicks are missing a kicker credit.",
+            "The identity of the kicker on those makes is still missing.",
+            "The scoring table has no kicker for the made 43-yard field goal.",
+            "Readers are not told who made the 33-yard field goal.",
+            "It is not clear who kicked the made field goals.",
+            "The kicker of the made 33-yard field goal is not given.",
+        ]
+        for sentence in sentences:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, sentence)
+            self.assertTrue(any(sentence in item for item in issues), issues)
+
+    def test_structural_must_stay_clean(self):
+        sentences = [
+            "The kicker missed a 33-yard attempt, and the reason is unknown.",
+            "Tucker made both field goals, and his range beyond 50 is unknown.",
+            "The kicker made the 43-yard field goal, but the snap was unknown.",
+            "The made 43-yard field goal came after an unknown penalty.",
+            "Kansas City did not score a touchdown in the first half.",
+            "The Chiefs have no touchdowns in the red zone.",
+            "Tucker did not miss a field goal.",
+            "No field goal was missed in the second quarter.",
+            "The defense did not allow a touchdown.",
+            "Kansas City went the second half without a field goal.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_structural_form_grid(self):
+        """Cross structural forms with verbs/orders; benign football with no/not/without/unknown."""
+        anons = (
+            "unknown",
+            "unnamed",
+            "uncredited",
+            "unassigned",
+            "unidentified",
+            "unattributed",
+        )
+        roles = ("kicker", "kickers", "scorer", "name", "identity", "credit")
+        scores = ("field goals", "kicks", "makes", "touchdowns")
+        credit_past = (
+            "named",
+            "credited",
+            "identified",
+            "given",
+            "listed",
+            "attached",
+            "provided",
+            "shown",
+            "included",
+        )
+        negs = ("not", "never", "isn't", "aren't", "wasn't", "didn't", "can't")
+        scoring_who = ("kicked", "made", "scored")
+        must_flag: list[str] = []
+        for anon in anons:
+            for role in ("kicker", "scorer", "credit"):
+                must_flag.append(
+                    f"The {anon} {role} on the made 43-yard field goal "
+                    "should not be invented."
+                )
+            must_flag.append(
+                f"The {anon} field goals at Q2 11:13 should not be assigned."
+            )
+            must_flag.append(
+                f"The kicker of the made 33-yard field goal is {anon}."
+            )
+            must_flag.append(
+                f"The made 43-yard field goal is {anon}."
+            )
+        for role in roles:
+            must_flag.append(
+                f"The made field goal at Q2 11:13 has no named {role}."
+            )
+            must_flag.append(
+                f"No {role} is attached to the made 33-yard field goal."
+            )
+            must_flag.append(
+                f"Kansas City's made kicks are missing a {role}."
+            )
+            must_flag.append(
+                f"The scoring table has no {role} for the made 43-yard field goal."
+            )
+        for neg in negs:
+            for verb in credit_past:
+                must_flag.append(
+                    f"The kicker of the made 33-yard field goal is {neg} {verb}."
+                )
+                must_flag.append(
+                    f"The scoring table {neg} {verb} the kicker on the made kicks."
+                )
+                must_flag.append(
+                    f"The kicker on the made field goals {neg} {verb}."
+                )
+        for verb in scoring_who:
+            must_flag.append(
+                f"It is not clear who {verb} the made field goals."
+            )
+            must_flag.append(
+                f"Readers are not told who {verb} the 33-yard field goal."
+            )
+            must_flag.append(
+                f"The box score fails to identify who {verb} the made kicks."
+            )
+        for verb in ("credited", "named", "listed"):
+            must_flag.append(
+                f"Nobody is {verb} with the made field goals."
+            )
+            must_flag.append(
+                f"No one is {verb} with the made 43-yard field goal."
+            )
+        must_flag.extend(
+            [
+                "The identity of the kicker on those makes is still missing.",
+                "The scoring wire lists that scorer as unknown.",
+                "Made field goals whose scorers the table leaves unnamed.",
+            ]
+        )
+        for sentence in must_flag:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, f"FLAG expected: {sentence}")
+
+        must_clean: list[str] = []
+        for unknown_head in (
+            "reason",
+            "snap",
+            "range",
+            "penalty",
+            "weather",
+            "health",
+            "wind",
+            "packet",
+            "injury",
+        ):
+            must_clean.append(
+                f"The kicker made the 43-yard field goal, but the {unknown_head} is unknown."
+            )
+            must_clean.append(
+                f"The made 43-yard field goal came after an unknown {unknown_head}."
+            )
+        for score in scores:
+            must_clean.append(
+                f"Kansas City did not score a {score.rstrip('s')} in the first half."
+            )
+            must_clean.append(
+                f"The Chiefs have no {score} in the red zone."
+            )
+            must_clean.append(
+                f"Kansas City went the second half without a {score.rstrip('s')}."
+            )
+            must_clean.append(
+                f"No {score.rstrip('s')} was missed in the second quarter."
+            )
+        must_clean.extend(
+            [
+                "The kicker missed a 33-yard attempt, and the reason is unknown.",
+                "Tucker made both field goals, and his range beyond 50 is unknown.",
+                "Tucker did not miss a field goal.",
+                "The defense did not allow a touchdown.",
+                "The kicker finished the game without a miss.",
+                "Kansas City won without a turnover and added two field goals.",
+                "The kicker's health is unknown after he made two field goals.",
+                "An unnamed source said the kicker practiced fully.",
+                "Whether the kicker can handle the wind is unknown.",
+                "Tucker is not credited with a miss in that quarter.",
+                "Two unnamed Chiefs players are on the injury report.",
+                "Kickoff weather is unknown.",
+                "Unnamed emerging defenders get respect without invented stat lines.",
+                "The unnamed injury report did not mention the kicker's miss.",
+                "Covering requires either a defensive repeat of the three-takeaway, three-field-goal clamp or an extra touchdown the San Francisco game did not provide.",
+            ]
+        )
+        for sentence in must_clean:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                f"CLEAN expected: {sentence}",
+            )
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):
