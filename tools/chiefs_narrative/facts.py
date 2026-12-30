@@ -5111,46 +5111,210 @@ _NEG_TOKENS = frozenset(
 _SCORING_VERBS = frozenset(
     {"kicked", "kick", "scored", "score", "made", "make", "makes"}
 )
-_ON_FIELD_FINITE = frozenset(
+_MODALS = frozenset(
     {
-        "scored",
-        "score",
-        "scores",
-        "missed",
-        "miss",
-        "misses",
+        "can",
+        "could",
+        "will",
+        "would",
+        "may",
+        "might",
+        "must",
+        "should",
+        "shall",
+        "do",
+        "does",
+        "did",
+    }
+)
+_QUANTIFIERS = frozenset(
+    {
+        "either",
+        "both",
+        "all",
+        "any",
+        "each",
+        "every",
+        "some",
+        "many",
+        "few",
+        "several",
+        "no",
+        "other",
+        "another",
+        "such",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "half",
+        "own",
+    }
+)
+_ADVERBS = frozenset(
+    {
+        "never",
+        "not",
+        "still",
+        "also",
+        "just",
+        "even",
+        "only",
+        "then",
+        "already",
+        "always",
+        "actually",
+        "simply",
+        "really",
+        "later",
+        "quickly",
+        "immediately",
+        "eventually",
+        "recently",
+        "suddenly",
+        "finally",
+        "nearly",
+        "almost",
+        "ever",
+        "yet",
+        "so",
+        "too",
+        "soon",
+        "once",
+        "again",
+    }
+)
+_PARTICLES = frozenset(
+    {
+        "up",
+        "out",
+        "off",
+        "down",
+        "away",
+        "back",
+        "in",
+        "on",
+        "through",
+        "over",
+        "around",
+    }
+)
+_IRREGULAR_PAST = frozenset(
+    {
+        "hit",
+        "found",
         "caught",
-        "catch",
-        "catches",
-        "attempted",
-        "attempt",
-        "attempts",
-        "kicked",
-        "failed",
-        "fail",
-        "fails",
-        "played",
-        "play",
-        "plays",
-        "recorded",
-        "record",
-        "records",
-        "showed",
-        "converted",
-        "convert",
-        "converts",
-        "threw",
-        "throw",
-        "throws",
+        "made",
+        "came",
+        "went",
+        "took",
+        "got",
         "ran",
-        "run",
-        "runs",
-        "rushed",
-        "rush",
-        "rushes",
-        "dropped",
-        "drop",
-        "drops",
+        "won",
+        "lost",
+        "led",
+        "held",
+        "set",
+        "put",
+        "cut",
+        "let",
+        "beat",
+        "beaten",
+        "threw",
+        "thrown",
+        "chose",
+        "drove",
+        "rode",
+        "wrote",
+        "broke",
+        "stole",
+        "wore",
+        "tore",
+        "bit",
+        "hid",
+        "shot",
+        "stuck",
+        "struck",
+        "swung",
+        "hung",
+        "dug",
+        "fed",
+        "met",
+        "sat",
+        "stood",
+        "sold",
+        "told",
+        "felt",
+        "kept",
+        "left",
+        "slept",
+        "swept",
+        "bought",
+        "brought",
+        "fought",
+        "thought",
+        "taught",
+        "sought",
+        "became",
+        "began",
+        "bent",
+        "bound",
+        "bled",
+        "blew",
+        "built",
+        "dealt",
+        "drew",
+        "drank",
+        "ate",
+        "fell",
+        "flew",
+        "forgot",
+        "froze",
+        "gave",
+        "grew",
+        "heard",
+        "knew",
+        "laid",
+        "lent",
+        "lit",
+        "meant",
+        "paid",
+        "said",
+        "saw",
+        "seen",
+        "sent",
+        "shook",
+        "shone",
+        "shut",
+        "sang",
+        "sank",
+        "slid",
+        "spoke",
+        "spent",
+        "swam",
+        "swore",
+        "understood",
+        "woke",
+        "did",
+        "had",
+        "was",
+        "were",
+        "been",
+        "got",
+        "given",
+        "done",
+        "gone",
+        "taken",
+        "come",
+        "become",
+        "shown",
+        "known",
     }
 )
 _KNOW_DISCLOSE = frozenset(
@@ -5440,29 +5604,128 @@ def _usc_reduced_passive_shape(tokens: list[str], verb_i: int) -> bool:
     return nxt >= len(tokens) or tokens[nxt] in _PREP | _COPULA
 
 
-def _usc_is_on_field_finite(tokens: list[str], i: int) -> bool:
-    """True for a finite on-field verb, not attributive 'made field goals'."""
-    if i >= len(tokens):
-        return False
-    tok = tokens[i]
-    if tok in {"made", "make", "makes"}:
-        nxt = tokens[i + 1] if i + 1 < len(tokens) else None
-        if nxt in _SCORE_HEADS | {"field"}:
-            return False
+def _usc_past_tense_shape(tok: str) -> bool:
+    if tok in _IRREGULAR_PAST:
         return True
-    return tok in _ON_FIELD_FINITE
+    return len(tok) > 3 and tok.endswith("ed")
+
+
+def _usc_takes_object_or_particle(tokens: list[str], i: int) -> bool:
+    if i + 1 >= len(tokens):
+        return False
+    nxt = tokens[i + 1]
+    if nxt in _DETS or nxt in _QUANTIFIERS or nxt.isdigit():
+        return True
+    return nxt in _PARTICLES
+
+
+def _usc_np_object_follows(tokens: list[str], i: int) -> bool:
+    """True when tokens[i] is followed by a determiner, quantifier, or number."""
+    if i + 1 >= len(tokens):
+        return False
+    nxt = tokens[i + 1]
+    return nxt in _DETS or nxt in _QUANTIFIERS or nxt.isdigit()
+
+
+def _usc_consume_np(tokens: list[str], i: int) -> int:
+    """Consume a noun phrase. A word after a prep or determiner is a noun."""
+    last_was_func = True
+    saw_content = False
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok in _DETS or tok in _QUANTIFIERS or tok.isdigit():
+            last_was_func = True
+            i += 1
+            continue
+        if tok == "of":
+            last_was_func = True
+            i += 1
+            continue
+        if last_was_func:
+            saw_content = True
+            last_was_func = False
+            i += 1
+            continue
+        if tok in _PREP or tok in _COPULA or tok in _MODALS:
+            break
+        if tok in _ADVERBS:
+            break
+        if saw_content and _usc_np_object_follows(tokens, i):
+            break
+        if (
+            saw_content
+            and _usc_past_tense_shape(tok)
+            and _usc_takes_object_or_particle(tokens, i)
+        ):
+            break
+        i += 1
+    return i
+
+
+def _usc_consume_prep_complement(tokens: list[str], i: int, prep: str) -> int:
+    i = _usc_consume_np(tokens, i)
+    if prep in {"after", "before"} and i < len(tokens):
+        tok = tokens[i]
+        if tok not in _PREP | _COPULA | _MODALS:
+            if _usc_past_tense_shape(tok) or _usc_takes_object_or_particle(tokens, i):
+                i += 1
+                i = _usc_consume_np(tokens, i)
+    return i
 
 
 def _usc_after_reduced_modifier(tokens: list[str], part_i: int) -> int:
     """Index after a reduced-passive participle and its PP complement."""
     i = part_i + 1
-    if i < len(tokens) and tokens[i] in _PREP:
+    while i < len(tokens) and tokens[i] in _PREP:
+        prep = tokens[i]
         i += 1
-    while i < len(tokens):
-        if tokens[i] in _COPULA or _usc_is_on_field_finite(tokens, i):
-            break
-        i += 1
+        i = _usc_consume_prep_complement(tokens, i, prep)
     return i
+
+
+def _usc_no_person_subject_position(tokens: list[str], person_i: int) -> bool:
+    """True when 'no <person>' opens the clause, follows a conjunction, or a fronted adverbial."""
+    k = person_i - 1
+    while k >= 0 and tokens[k] in _DETS | _CREDIT_MODIFIERS:
+        k -= 1
+    if k < 0 or tokens[k] != "no":
+        return False
+    if k == 0:
+        return True
+    prev = tokens[k - 1]
+    if prev in {"and", "but", "or", "so", "yet"}:
+        return True
+    if prev in _PREP:
+        return False
+    if prev in _COPULA | _ALL_CREDIT_VERBS | _MODALS:
+        return False
+    return True
+
+
+def _usc_following_is_noncredit_predicate(tokens: list[str], i: int) -> bool:
+    """True when a main predicate follows, and it is not a credit/anon/stative predicate."""
+    while i < len(tokens) and tokens[i] in _ADVERBS:
+        i += 1
+    if i >= len(tokens):
+        return False
+    tok = tokens[i]
+    if tok in _COPULA or tok in _MODALS:
+        j = i + 1
+        while j < len(tokens) and tokens[j] in _ADVERBS | _NEG_TOKENS | {
+            "been",
+            "being",
+        }:
+            j += 1
+        if j < len(tokens) and (
+            tokens[j] in _CREDIT_PARTICIPLES
+            or tokens[j] in _ANON_WORDS
+            or tokens[j] in _ABSENCE_STATIVE
+        ):
+            return False
+        return True
+    if _usc_takes_object_or_particle(tokens, i):
+        return True
+    return False
 
 
 def _usc_who_scored_clause(tokens: list[str]) -> bool:
@@ -5479,8 +5742,10 @@ def _usc_person_is_action_subject(tokens: list[str], person_i: int) -> bool:
     if tokens[j] in _COPULA | _IDENTITY_NOUNS | _PREP:
         return False
     if _usc_reduced_passive_shape(tokens, j):
+        if not _usc_no_person_subject_position(tokens, person_i):
+            return False
         k = _usc_after_reduced_modifier(tokens, j)
-        return _usc_is_on_field_finite(tokens, k)
+        return _usc_following_is_noncredit_predicate(tokens, k)
     return True
 
 
@@ -5625,8 +5890,13 @@ def _usc_has_identity_negated_credit(
     return False
 
 
+_CREDIT_STAT_OBJECTS = frozenset(
+    {"miss", "misses", "sack", "sacks", "hit", "hits", "turnover", "turnovers"}
+)
+
+
 def _usc_credit_object_is_stat(tokens: list[str]) -> bool:
-    stats = {"miss", "misses", "sack", "sacks", "hit", "hits", "turnover", "turnovers"}
+    stats = _CREDIT_STAT_OBJECTS
     for i, tok in enumerate(tokens):
         if tok not in _ALL_CREDIT_VERBS:
             continue
@@ -5637,6 +5907,19 @@ def _usc_credit_object_is_stat(tokens: list[str]) -> bool:
             if "with" in window or "for" in window:
                 return True
     return False
+
+
+def _usc_credited_with_stat_object(tokens: list[str], part_i: int) -> bool:
+    """True when this 'credited with/for' takes miss/sack/hit/turnover as its object."""
+    if part_i >= len(tokens) or tokens[part_i] not in _CREDIT_ACT_VERBS:
+        return False
+    i = part_i + 1
+    if i >= len(tokens) or tokens[i] not in {"with", "for"}:
+        return False
+    i += 1
+    while i < len(tokens) and tokens[i] in _DETS | _QUANTIFIERS:
+        i += 1
+    return i < len(tokens) and tokens[i] in _CREDIT_STAT_OBJECTS
 
 
 def _usc_has_negated_credit(
@@ -5760,9 +6043,7 @@ def _form_absence(tokens: list[str]) -> bool:
         if after < len(tokens) and _usc_reduced_passive_shape(tokens, after):
             if _usc_person_is_action_subject(tokens, j):
                 continue
-            if _usc_credit_object_is_stat(tokens):
-                continue
-            if not _usc_credit_hit_is_identity(tokens, after):
+            if _usc_credited_with_stat_object(tokens, after):
                 continue
             return True
         if _usc_person_is_action_subject(tokens, j):

@@ -1449,6 +1449,123 @@ class FrozenScorerCredit(unittest.TestCase):
             issues = self._flag(sentence, self.sf, LAST_SF)
             self.assertTrue(issues, f"FLAG expected: {sentence}")
 
+    def test_reduced_passive_complement_nouns_flag(self):
+        sentences = [
+            "The made field goals went into the book with no kicker named for the play.",
+            "The made field goals were logged with no kicker credited on that play.",
+            "The made field goals went into the book with no kicker listed for that attempt.",
+            "The made field goals went into the book with no kicker attached to the score.",
+            "The touchdown went into the book with no player credited on the scoring play.",
+            "The touchdown went into the book with no player listed for the run.",
+            "The touchdown went into the book with no player attached to the catch.",
+            "The made field goals went into the book with no kicker listed on the record.",
+            "The made field goals went into the book with no kicker named on those makes.",
+            "The made field goals went into the book with no kicker named in the scoring plays.",
+            "The made field goals went into the book with no kicker listed for either of the kicks made.",
+            "The made field goals went into the book with no kicker listed after Tucker missed one.",
+            "The made field goals went into the book with no kicker named for the field goal Tucker made.",
+            "The made field goals went into the book with no kicker listed after an early miss.",
+            "The made field goals went into the book with no kicker credited with the score.",
+            "The book has no kicker attached to the scoring play on the made field goal.",
+            "No kicker listed for the scoring play on the touchdown.",
+            "No kicker attached to the scoring play on the touchdown is named.",
+            "No kicker attached to the made field goals has been identified.",
+        ]
+        for sentence in sentences:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, sentence)
+            self.assertTrue(any(sentence in item for item in issues), issues)
+
+    def test_reduced_passive_subject_varied_predicates_stay_clean(self):
+        sentences = [
+            "No player listed on the injury report has scored a touchdown.",
+            "No player listed on the injury report had a touchdown.",
+            "No player listed on the injury report found the end zone for a touchdown.",
+            "No player listed on the injury report reached the end zone for a touchdown.",
+            "No player listed on the injury report returned a kickoff for a touchdown.",
+            "No player listed on the injury report entered the game before the touchdown.",
+            "No kicker listed on the roster hit a field goal.",
+            "No kicker listed on the roster connected on a field goal.",
+            "No kicker listed on the roster booted a field goal.",
+            "No kicker listed on the roster was used on a field goal.",
+            "No kicker shown on the broadcast was beaten to the spot on a field goal.",
+            "According to the box score, no kicker listed on the roster hit a field goal.",
+            "In the second half no kicker listed on the roster missed a field goal.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_reduced_passive_noun_complement_grid(self):
+        """Governed and subject-fragment forms with noun complements must flag."""
+        participles = (
+            "named",
+            "listed",
+            "credited",
+            "attached",
+            "identified",
+            "shown",
+            "known",
+            "recorded",
+        )
+        nouns = (
+            "play",
+            "score",
+            "run",
+            "catch",
+            "attempt",
+            "record",
+            "makes",
+            "throw",
+            "rush",
+        )
+        must_flag: list[str] = []
+        for part in participles:
+            for noun in nouns:
+                must_flag.append(
+                    "The made field goals went into the book with no kicker "
+                    f"{part} for the {noun}."
+                )
+                must_flag.append(
+                    f"No kicker {part} for the {noun} on the made field goals."
+                )
+        for sentence in must_flag:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, f"FLAG expected: {sentence}")
+
+    def test_reduced_passive_subject_predicate_grid(self):
+        """Subject-position reduced passive plus a non-credit predicate stays clean."""
+        persons = ("kicker", "player")
+        participles = ("listed", "named", "shown", "known", "attached")
+        predicates = (
+            "has scored a touchdown",
+            "had a touchdown",
+            "found the end zone for a touchdown",
+            "reached the end zone for a touchdown",
+            "returned a kickoff for a touchdown",
+            "entered the game before the touchdown",
+            "hit a field goal",
+            "connected on a field goal",
+            "booted a field goal",
+            "was used on a field goal",
+        )
+        must_clean: list[str] = []
+        for person in persons:
+            for part in participles:
+                for pred in predicates:
+                    must_clean.append(
+                        f"No {person} {part} on the roster {pred}."
+                    )
+        for sentence in must_clean:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                f"CLEAN expected: {sentence}",
+            )
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):
