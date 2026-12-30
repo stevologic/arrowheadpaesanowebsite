@@ -1,0 +1,632 @@
+{
+  "_provenance": {
+    "eventId": "401873119",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873119",
+    "also": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873119",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "fullSummarySha256": "82595e73005cc6f58003c73dd75d594c87c7ca46d11d5dcbafb5cbc526dd2a54",
+    "note": "Trimmed ESPN summary: scoringPlays + boxscore.teams + header competitors. Built for recap_from_summary. Not espn_401873119_recap.json so archive replay will not load it."
+  },
+  "header": {
+    "competitions": [
+      {
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "abbreviation": "CIN"
+            }
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "abbreviation": "KC"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "boxscore": {
+    "teams": [
+      {
+        "homeAway": "away",
+        "team": {
+          "abbreviation": "KC"
+        },
+        "statistics": [
+          {
+            "name": "firstDowns",
+            "displayValue": "19",
+            "value": 19.0,
+            "label": "1st Downs"
+          },
+          {
+            "name": "firstDownsPassing",
+            "displayValue": "11",
+            "value": 11.0,
+            "label": "Passing 1st downs"
+          },
+          {
+            "name": "firstDownsRushing",
+            "displayValue": "6",
+            "value": 6.0,
+            "label": "Rushing 1st downs"
+          },
+          {
+            "name": "firstDownsPenalty",
+            "displayValue": "2",
+            "value": 2.0,
+            "label": "1st downs from penalties"
+          },
+          {
+            "name": "thirdDownEff",
+            "displayValue": "8-13",
+            "value": 0.6153846154,
+            "label": "3rd down efficiency"
+          },
+          {
+            "name": "fourthDownEff",
+            "displayValue": "1-1",
+            "value": 1,
+            "label": "4th down efficiency"
+          },
+          {
+            "name": "totalOffensivePlays",
+            "displayValue": "60",
+            "value": 60.0,
+            "label": "Total Plays"
+          },
+          {
+            "name": "totalYards",
+            "displayValue": "319",
+            "value": "-",
+            "label": "Total Yards"
+          },
+          {
+            "name": "yardsPerPlay",
+            "displayValue": "5.3",
+            "value": 5.3166666667,
+            "label": "Yards per Play"
+          },
+          {
+            "name": "totalDrives",
+            "displayValue": "10",
+            "value": 10.0,
+            "label": "Total Drives"
+          },
+          {
+            "name": "netPassingYards",
+            "displayValue": "234",
+            "value": 234.0,
+            "label": "Passing"
+          },
+          {
+            "name": "completionAttempts",
+            "displayValue": "19/34",
+            "value": "-",
+            "label": "Comp/Att"
+          },
+          {
+            "name": "yardsPerPass",
+            "displayValue": "6.5",
+            "value": 6.5,
+            "label": "Yards per pass"
+          },
+          {
+            "name": "interceptions",
+            "displayValue": "2",
+            "value": 2.0,
+            "label": "Interceptions thrown"
+          },
+          {
+            "name": "sacksYardsLost",
+            "displayValue": "2-9",
+            "value": "-",
+            "label": "Sacks-Yards Lost"
+          },
+          {
+            "name": "rushingYards",
+            "displayValue": "85",
+            "value": 85.0,
+            "label": "Rushing"
+          },
+          {
+            "name": "rushingAttempts",
+            "displayValue": "24",
+            "value": 24.0,
+            "label": "Rushing Attempts"
+          },
+          {
+            "name": "yardsPerRushAttempt",
+            "displayValue": "3.5",
+            "value": 3.542,
+            "label": "Yards per rush"
+          },
+          {
+            "name": "redZoneAttempts",
+            "displayValue": "0-2",
+            "value": 0.0,
+            "label": "Red Zone (Made-Att)"
+          },
+          {
+            "name": "totalPenaltiesYards",
+            "displayValue": "14-129",
+            "value": "-",
+            "label": "Penalties"
+          },
+          {
+            "name": "turnovers",
+            "displayValue": "3",
+            "value": "-",
+            "label": "Turnovers"
+          },
+          {
+            "name": "fumblesLost",
+            "displayValue": "1",
+            "value": 1.0,
+            "label": "Fumbles lost"
+          },
+          {
+            "name": "interceptions",
+            "displayValue": "2",
+            "value": 2.0,
+            "label": "Interceptions thrown"
+          },
+          {
+            "name": "defensiveTouchdowns",
+            "displayValue": "0",
+            "value": 0.0,
+            "label": "Defensive / Special Teams TDs"
+          },
+          {
+            "name": "possessionTime",
+            "displayValue": "25:28",
+            "value": 1528,
+            "label": "Possession"
+          }
+        ]
+      },
+      {
+        "homeAway": "home",
+        "team": {
+          "abbreviation": "CIN"
+        },
+        "statistics": [
+          {
+            "name": "firstDowns",
+            "displayValue": "27",
+            "value": 27.0,
+            "label": "1st Downs"
+          },
+          {
+            "name": "firstDownsPassing",
+            "displayValue": "11",
+            "value": 11.0,
+            "label": "Passing 1st downs"
+          },
+          {
+            "name": "firstDownsRushing",
+            "displayValue": "8",
+            "value": 8.0,
+            "label": "Rushing 1st downs"
+          },
+          {
+            "name": "firstDownsPenalty",
+            "displayValue": "8",
+            "value": 8.0,
+            "label": "1st downs from penalties"
+          },
+          {
+            "name": "thirdDownEff",
+            "displayValue": "5-10",
+            "value": 0.5,
+            "label": "3rd down efficiency"
+          },
+          {
+            "name": "fourthDownEff",
+            "displayValue": "0-1",
+            "value": 0,
+            "label": "4th down efficiency"
+          },
+          {
+            "name": "totalOffensivePlays",
+            "displayValue": "64",
+            "value": 64.0,
+            "label": "Total Plays"
+          },
+          {
+            "name": "totalYards",
+            "displayValue": "330",
+            "value": "-",
+            "label": "Total Yards"
+          },
+          {
+            "name": "yardsPerPlay",
+            "displayValue": "5.2",
+            "value": 5.15625,
+            "label": "Yards per Play"
+          },
+          {
+            "name": "totalDrives",
+            "displayValue": "9",
+            "value": 9.0,
+            "label": "Total Drives"
+          },
+          {
+            "name": "netPassingYards",
+            "displayValue": "200",
+            "value": 200.0,
+            "label": "Passing"
+          },
+          {
+            "name": "completionAttempts",
+            "displayValue": "20/31",
+            "value": "-",
+            "label": "Comp/Att"
+          },
+          {
+            "name": "yardsPerPass",
+            "displayValue": "6.1",
+            "value": 6.0606060606060606,
+            "label": "Yards per pass"
+          },
+          {
+            "name": "interceptions",
+            "displayValue": "0",
+            "value": 0.0,
+            "label": "Interceptions thrown"
+          },
+          {
+            "name": "sacksYardsLost",
+            "displayValue": "2-17",
+            "value": "-",
+            "label": "Sacks-Yards Lost"
+          },
+          {
+            "name": "rushingYards",
+            "displayValue": "130",
+            "value": 130.0,
+            "label": "Rushing"
+          },
+          {
+            "name": "rushingAttempts",
+            "displayValue": "31",
+            "value": 31.0,
+            "label": "Rushing Attempts"
+          },
+          {
+            "name": "yardsPerRushAttempt",
+            "displayValue": "4.2",
+            "value": 4.194,
+            "label": "Yards per rush"
+          },
+          {
+            "name": "redZoneAttempts",
+            "displayValue": "2-3",
+            "value": 0.6666666666666666,
+            "label": "Red Zone (Made-Att)"
+          },
+          {
+            "name": "totalPenaltiesYards",
+            "displayValue": "8-75",
+            "value": "-",
+            "label": "Penalties"
+          },
+          {
+            "name": "turnovers",
+            "displayValue": "1",
+            "value": "-",
+            "label": "Turnovers"
+          },
+          {
+            "name": "fumblesLost",
+            "displayValue": "1",
+            "value": 1.0,
+            "label": "Fumbles lost"
+          },
+          {
+            "name": "interceptions",
+            "displayValue": "0",
+            "value": 0.0,
+            "label": "Interceptions thrown"
+          },
+          {
+            "name": "defensiveTouchdowns",
+            "displayValue": "1",
+            "value": 1.0,
+            "label": "Defensive / Special Teams TDs"
+          },
+          {
+            "name": "possessionTime",
+            "displayValue": "34:32",
+            "value": 2072,
+            "label": "Possession"
+          }
+        ]
+      }
+    ]
+  },
+  "scoringPlays": [
+    {
+      "id": "401873119261",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Evan McPherson 56 Yd Field Goal",
+      "awayScore": 0,
+      "homeScore": 3,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 621.0,
+        "displayValue": "10:21"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    },
+    {
+      "id": "401873119501",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Justin Tucker 41 Yd Field Goal",
+      "awayScore": 3,
+      "homeScore": 3,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 379.0,
+        "displayValue": "6:19"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    {
+      "id": "4018731191268",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Joe Burrow 1 Yd Rush (Evan McPherson Kick)",
+      "awayScore": 3,
+      "homeScore": 10,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 606.0,
+        "displayValue": "10:06"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    },
+    {
+      "id": "4018731191912",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Evan McPherson 46 Yd Field Goal",
+      "awayScore": 3,
+      "homeScore": 13,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 113.0,
+        "displayValue": "1:53"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    },
+    {
+      "id": "4018731192202",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Justin Tucker 32 Yd Field Goal",
+      "awayScore": 6,
+      "homeScore": 13,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 3.0,
+        "displayValue": "0:03"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    {
+      "id": "4018731192465",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Travis Kelce 21 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+      "awayScore": 13,
+      "homeScore": 13,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 633.0,
+        "displayValue": "10:33"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    {
+      "id": "4018731192905",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Chase Brown 1 Yd Rush (Evan McPherson Kick)",
+      "awayScore": 13,
+      "homeScore": 20,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 142.0,
+        "displayValue": "2:22"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    },
+    {
+      "id": "4018731193100",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Cyrus Allen 38 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+      "awayScore": 20,
+      "homeScore": 20,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 14.0,
+        "displayValue": "0:14"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    {
+      "id": "4018731193441",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Evan McPherson 48 Yd Field Goal",
+      "awayScore": 20,
+      "homeScore": 23,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 643.0,
+        "displayValue": "10:43"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    },
+    {
+      "id": "4018731194378",
+      "type": {
+        "id": "80",
+        "text": "Sack Opp Fumble Recovery",
+        "abbreviation": "SFOP"
+      },
+      "text": "Dexter Lawrence II Fumble Recovery in End Zone (Evan McPherson Kick)",
+      "awayScore": 20,
+      "homeScore": 30,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 2.0,
+        "displayValue": "0:02"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    }
+  ]
+}

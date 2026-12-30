@@ -215,6 +215,9 @@ _ECHO_INSTRUCTION = re.compile(
 # whatever its stamp. Unit tests omit generatedAt and are always scanned.
 # Compare parsed datetimes, not strings, so Z and offsets are the same instant.
 _FACT_CHECKER_NOTE_BEFORE = datetime(2026, 10, 29, 17, 54, 31, tzinfo=timezone.utc)
+# Unknown-scorer credit: skip unchanged archive editions stamped at or
+# before the current develop edition. Compare datetimes, not strings.
+_UNKNOWN_SCORER_BEFORE = datetime(2026, 12, 30, 9, 52, 24, tzinfo=timezone.utc)
 _EDITION_DIFF_PATHS = (
     "data/narrative.json",
     "data/narrative_editions",
@@ -4836,6 +4839,175 @@ def leaked_note_issues(
     return _check_fact_checker_notes(
         edition_text(narrative), narrative, changed=changed
     )
+
+
+def _unknown_scorer_check_enabled(
+    narrative: dict | None, *, changed: bool | None = None
+) -> bool:
+    """True unless this is an untouched archive stamped at or before cutoff."""
+    if changed is True:
+        return True
+    stamp = _parse_generated_at((narrative or {}).get("generatedAt"))
+    if stamp is None:
+        return True
+    if stamp <= _UNKNOWN_SCORER_BEFORE:
+        return False
+    return True
+
+
+_NO_CREDIT_SCORER = re.compile(
+    r"\b(?:unknown|unnamed|unassigned|uncredited)\b"
+    r"|\b(?:does not name|doesn't name|do not name)\b"
+    r"|\bwithout a(?: named)?\b"
+    r"|\bwithout naming\b"
+    r"|\bleaves unnamed\b"
+    r"|\blisted without\b"
+    r"|\bnot confirmed by name\b",
+    re.IGNORECASE,
+)
+_SCORER_ROLE = re.compile(
+    r"\b(?:kicker|kickers|scorer|scorers)\b"
+    r"|\b(?:field goals?|made kicks?|those makes|those rows)\b"
+    r"|\bscoring (?:table|wire)\b"
+    r"|\bunknown credit\b"
+    r"|\bof unknown credit\b",
+    re.IGNORECASE,
+)
+_FUTURE_KICKER_CLAIM = re.compile(
+    r"\bthis edition does not name a\b.{0,40}\bkicker\b"
+    r"|\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
+    r"jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|"
+    r"dec(?:ember)?)\s+\d{1,2}\b.{0,24}\bkicker\b",
+    re.IGNORECASE,
+)
+_CLAIM_YARDS = re.compile(
+    r"\b(\d{1,2})(?:-yard|\s+yards?)\b"
+    r"|\b(\d{1,2})-(?=\s+and\s+\d{1,2}-yard\b)"
+    r"|\b(\d{1,2})(?=\s+and\s+\d{1,2}\s+yards?\b)",
+    re.IGNORECASE,
+)
+_CLAIM_CLOCK = re.compile(r"\bQ([1-5])\s+(\d{1,2}:\d{2})\b", re.IGNORECASE)
+_CLAIM_CLAUSE = re.compile(r",\s+(?:and|but)\s+|;\s+")
+_KICKER_OR_FG = re.compile(
+    r"\b(?:kicker|kickers|field goals?|made kicks?|those makes|kicks)\b",
+    re.IGNORECASE,
+)
+
+
+def _claim_yardages(text: str) -> set[int]:
+    out: set[int] = set()
+    for hit in _CLAIM_YARDS.findall(text or ""):
+        parts = hit if isinstance(hit, tuple) else (hit,)
+        for part in parts:
+            if part:
+                out.add(int(part))
+    return out
+
+
+def _unknown_scorer_clauses(sentence: str) -> list[str]:
+    clauses = [p.strip() for p in _CLAIM_CLAUSE.split(sentence) if p.strip()]
+    return clauses or [sentence]
+
+
+def _play_matches_hints(play: dict, yards: set[int], clocks: set[tuple]) -> bool:
+    py = _play_yards(play)
+    pq = play.get("quarter")
+    pc = str(play.get("clock") or "").strip()
+    try:
+        pq_i = int(pq)
+    except (TypeError, ValueError):
+        pq_i = None
+    clock_hit = bool(clocks) and (pq_i, pc) in clocks
+    yard_hit = bool(yards) and py in yards
+    if yards and clocks:
+        return yard_hit or clock_hit
+    if yards:
+        return yard_hit
+    if clocks:
+        return clock_hit
+    return True
+
+
+def _unknown_scorer_candidates(sentence: str, plays: list[dict]) -> list[dict]:
+    clauses = [
+        clause
+        for clause in _unknown_scorer_clauses(sentence)
+        if _NO_CREDIT_SCORER.search(clause)
+    ]
+    scope = " ".join(clauses) if clauses else sentence
+    yards = _claim_yardages(scope)
+    clocks = {(int(q), c) for q, c in _CLAIM_CLOCK.findall(scope)}
+    want_fg = bool(_KICKER_OR_FG.search(scope))
+    if not yards and not clocks and not want_fg:
+        yards = _claim_yardages(sentence)
+        clocks = {(int(q), c) for q, c in _CLAIM_CLOCK.findall(sentence)}
+        want_fg = bool(_KICKER_OR_FG.search(sentence))
+    out = []
+    for play in plays:
+        if not isinstance(play, dict):
+            continue
+        kind = _play_kind(play)
+        if yards or clocks:
+            if not _play_matches_hints(play, yards, clocks):
+                continue
+            if want_fg and kind != "fg":
+                continue
+        elif want_fg:
+            if kind != "fg":
+                continue
+        else:
+            continue
+        out.append(play)
+    return out
+
+
+def _check_unknown_scorer(
+    narrative: dict | None,
+    recap: dict | None,
+    *,
+    changed: bool | None = None,
+) -> list[str]:
+    """Flag a no-credit claim about a last-game score ESPN already named."""
+    if not _unknown_scorer_check_enabled(narrative, changed=changed):
+        return []
+    resolved = collect.resolve_recap_scorers(recap or {})
+    plays = [
+        play
+        for play in (resolved.get("scoringPlays") or [])
+        if isinstance(play, dict)
+    ]
+    if not plays:
+        return []
+    issues: list[str] = []
+    seen: set[str] = set()
+    for field in _edition_fields(narrative):
+        for sentence in _split_sentences(field):
+            text = (sentence or "").strip()
+            if not text:
+                continue
+            key = " ".join(text.lower().split())
+            if key in seen:
+                continue
+            if not _NO_CREDIT_SCORER.search(text):
+                continue
+            if not _SCORER_ROLE.search(text):
+                continue
+            if _FUTURE_KICKER_CLAIM.search(text):
+                continue
+            candidates = _unknown_scorer_candidates(text, plays)
+            credited = [
+                play
+                for play in candidates
+                if (play.get("player") or "").strip()
+            ]
+            if not credited:
+                continue
+            seen.add(key)
+            issues.append(
+                "unknown-scorer claim contradicts ESPN credit "
+                f"({text!r})"
+            )
+    return issues
 
 
 def _strip_leaked_note_text(text: str) -> tuple[str, list[str]]:
@@ -10493,6 +10665,9 @@ def check_review(
                 issues.extend(_check_eligible_on_score(text, recap))
                 issues.extend(_check_int_clocks(text, recap))
                 issues.extend(_check_pass_touchdowns(text, recap))
+                issues.extend(
+                    _check_unknown_scorer(narrative, recap, changed=changed)
+                )
                 for field in _edition_fields(narrative):
                     issues.extend(_check_down_and_distance(field, recap))
                 issues.extend(_check_box_leaders(text, recap))

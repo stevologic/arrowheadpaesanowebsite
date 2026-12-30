@@ -1,0 +1,2638 @@
+{
+  "provenance": {
+    "RAW-SF": {
+      "event": "401873153",
+      "source": "attached summary-last.json",
+      "sha256": "930ad69dba77764fc8b4097d313351783e9e1883680140c84e6701a40cae6f2e",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873153"
+    },
+    "RAW-NE": {
+      "event": "401873139",
+      "source": "attached summary-ne.json",
+      "sha256": "53557349f6af3eb7bbe1ffa3164dcf4a425bae49cde2a92deed28e826f8d20a2",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+    },
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "fetchUrlTemplate": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event}"
+  },
+  "A1": {
+    "eventId": "401873153",
+    "plays": [
+      {
+        "id": "401873153341",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Eddy Pineiro 21 Yd Field Goal",
+        "awayScore": 3,
+        "homeScore": 0,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 493.0,
+          "displayValue": "8:13"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "25",
+          "abbreviation": "SF",
+          "displayName": "San Francisco 49ers"
+        }
+      },
+      {
+        "id": "4018731531133",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Justin Tucker 43 Yd Field Goal",
+        "awayScore": 3,
+        "homeScore": 3,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 673.0,
+          "displayValue": "11:13"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018731531317",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Eddy Pineiro 53 Yd Field Goal",
+        "awayScore": 6,
+        "homeScore": 3,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 492.0,
+          "displayValue": "8:12"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "25",
+          "abbreviation": "SF",
+          "displayName": "San Francisco 49ers"
+        }
+      },
+      {
+        "id": "4018731531565",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Justin Tucker 33 Yd Field Goal",
+        "awayScore": 6,
+        "homeScore": 6,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 224.0,
+          "displayValue": "3:44"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018731532185",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Rashee Rice 4 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+        "awayScore": 6,
+        "homeScore": 13,
+        "period": {
+          "number": 3
+        },
+        "clock": {
+          "value": 555.0,
+          "displayValue": "9:15"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018731533181",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Eddy Pineiro 41 Yd Field Goal",
+        "awayScore": 9,
+        "homeScore": 13,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 641.0,
+          "displayValue": "10:41"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "25",
+          "abbreviation": "SF",
+          "displayName": "San Francisco 49ers"
+        }
+      },
+      {
+        "id": "4018731533494",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Kenneth Walker III 3 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+        "awayScore": 9,
+        "homeScore": 20,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 247.0,
+          "displayValue": "4:07"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      }
+    ],
+    "source": "RAW-SF attached summary-last.json",
+    "sha256": "930ad69dba77764fc8b4097d313351783e9e1883680140c84e6701a40cae6f2e"
+  },
+  "A2": {
+    "eventId": "401873139",
+    "plays": [
+      {
+        "id": "401873139329",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Eli Raridon 49 Yd pass from Tommy DeVito (Andy Borregales Kick)",
+        "awayScore": 7,
+        "homeScore": 0,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 589.0,
+          "displayValue": "9:49"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "17",
+          "abbreviation": "NE",
+          "displayName": "New England Patriots"
+        }
+      },
+      {
+        "id": "401873139719",
+        "type": {
+          "id": "68",
+          "text": "Rushing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Kenneth Walker III 2 Yd Rush (Justin Tucker Kick)",
+        "awayScore": 7,
+        "homeScore": 7,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 248.0,
+          "displayValue": "4:08"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018731391060",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Andy Borregales 45 Yd Field Goal",
+        "awayScore": 10,
+        "homeScore": 7,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 808.0,
+          "displayValue": "13:28"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "17",
+          "abbreviation": "NE",
+          "displayName": "New England Patriots"
+        }
+      },
+      {
+        "id": "4018731391335",
+        "type": {
+          "id": "68",
+          "text": "Rushing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Kenneth Walker III 10 Yd Rush (Justin Tucker Kick)",
+        "awayScore": 10,
+        "homeScore": 14,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 531.0,
+          "displayValue": "8:51"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018731392201",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Andy Borregales 35 Yd Field Goal ",
+        "awayScore": 13,
+        "homeScore": 14,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 2.0,
+          "displayValue": "0:02"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "17",
+          "abbreviation": "NE",
+          "displayName": "New England Patriots"
+        }
+      },
+      {
+        "id": "4018731392728",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Justin Tucker 27 Yd Field Goal",
+        "awayScore": 13,
+        "homeScore": 17,
+        "period": {
+          "number": 3
+        },
+        "clock": {
+          "value": 369.0,
+          "displayValue": "6:09"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018731392972",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Justin Tucker 48 Yd Field Goal",
+        "awayScore": 13,
+        "homeScore": 20,
+        "period": {
+          "number": 3
+        },
+        "clock": {
+          "value": 186.0,
+          "displayValue": "3:06"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018731393835",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Andy Borregales 56 Yd Field Goal ",
+        "awayScore": 16,
+        "homeScore": 20,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 129.0,
+          "displayValue": "2:09"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "17",
+          "abbreviation": "NE",
+          "displayName": "New England Patriots"
+        }
+      },
+      {
+        "id": "4018731394374",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Hunter Henry 9 Yd pass from Tommy DeVito (Andy Borregales Kick)",
+        "awayScore": 23,
+        "homeScore": 20,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 8.0,
+          "displayValue": "0:08"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "17",
+          "abbreviation": "NE",
+          "displayName": "New England Patriots"
+        }
+      }
+    ],
+    "source": "RAW-NE attached summary-ne.json",
+    "sha256": "53557349f6af3eb7bbe1ffa3164dcf4a425bae49cde2a92deed28e826f8d20a2"
+  },
+  "A3": {
+    "eventId": "401873153",
+    "play": {
+      "id": "4018731532185",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Rashee Rice 4 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+      "awayScore": 6,
+      "homeScore": 13,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 555.0,
+        "displayValue": "9:15"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    "source": "attached-RAW-SF",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873153",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "51688b533b8355d681f39c2fee6c38fec2a70836ba7d0ca0ca5a3d99b92ad9b6"
+  },
+  "A4": {
+    "eventId": "401872931",
+    "play": {
+      "id": "4018729312252",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Kenneth Walker III 60 Yd Rush (Harrison Butker Kick)",
+      "awayScore": 7,
+      "homeScore": 21,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 763.0,
+        "displayValue": "12:43"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872931",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "673738b39dd9d0a0892ea9b6ba355c6cebf5b6a2e93f018f7462f063bd6d19d3"
+  },
+  "A5": {
+    "eventId": "401873153",
+    "play": {
+      "id": "4018731531133",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Justin Tucker 43 Yd Field Goal",
+      "awayScore": 3,
+      "homeScore": 3,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 673.0,
+        "displayValue": "11:13"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    "source": "attached-RAW-SF",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873153",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "51688b533b8355d681f39c2fee6c38fec2a70836ba7d0ca0ca5a3d99b92ad9b6"
+  },
+  "A6": {
+    "eventId": "401873139",
+    "play": {
+      "id": "4018731392201",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Andy Borregales 35 Yd Field Goal ",
+      "awayScore": 13,
+      "homeScore": 14,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 2.0,
+        "displayValue": "0:02"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "17",
+        "abbreviation": "NE",
+        "displayName": "New England Patriots"
+      }
+    },
+    "source": "attached-RAW-NE",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "d45bcd0db22da3e6d4994808e4a44ce66e2bc2f2a12cb89984464d78af7b3996"
+  },
+  "A7": {
+    "eventId": "401873153",
+    "play": {
+      "id": "4018731533494",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Kenneth Walker III 3 Yd pass from Patrick Mahomes (Justin Tucker Kick)",
+      "awayScore": 9,
+      "homeScore": 20,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 247.0,
+        "displayValue": "4:07"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    "source": "attached-RAW-SF",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873153",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "51688b533b8355d681f39c2fee6c38fec2a70836ba7d0ca0ca5a3d99b92ad9b6"
+  },
+  "A8": {
+    "eventId": "401873028",
+    "play": {
+      "id": "401873028475",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Brian Thomas Jr. 12 Yd pass from Trevor Lawrence (Cam Little Kick)",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 330.0,
+        "displayValue": "5:30"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "30",
+        "abbreviation": "JAX",
+        "displayName": "Jacksonville Jaguars"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873028",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "2517689ea8a84e72e53fd231154009a198012dca9df1bfc1faa7bd69d4861e1c"
+  },
+  "A9": {
+    "eventId": "401872952",
+    "play": {
+      "id": "401872952691",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Ollie Gordon II 3 Yd Rush (Riley Patterson Kick)",
+      "awayScore": 7,
+      "homeScore": 7,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 207.0,
+        "displayValue": "3:27"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "15",
+        "abbreviation": "MIA",
+        "displayName": "Miami Dolphins"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872952",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "dfdadd4862d0c5d8c239a1e78e44139dd1f24a6e5b0887e4711547e51b8023c7"
+  },
+  "A10": {
+    "eventId": "401873131",
+    "play": {
+      "id": "4018731312273",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Anthony Richardson Sr. 2 Yd Rush (Spencer Shrader Kick)",
+      "awayScore": 7,
+      "homeScore": 20,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 63.0,
+        "displayValue": "1:03"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "11",
+        "abbreviation": "IND",
+        "displayName": "Indianapolis Colts"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873131",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "d8f26a4e9a56293260979d3e9a405a7c4711f72acd8ba2bc389fc4a1ea7f9f10"
+  },
+  "A11": {
+    "eventId": "401873022",
+    "play": {
+      "id": "4018730221637",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Jaxon Smith-Njigba 28 Yd pass from Sam Darnold (Jason Myers Kick)",
+      "awayScore": 0,
+      "homeScore": 10,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 104.0,
+        "displayValue": "1:44"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "26",
+        "abbreviation": "SEA",
+        "displayName": "Seattle Seahawks"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873022",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "db38fdad82ecb5795c54c662de735a2ce19673aa7c11aea469c17730593b74ec"
+  },
+  "A12": {
+    "eventId": "401872951",
+    "play": {
+      "id": "4018729513417",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "Ka'imi Fairbairn 24 Yd Field Goal ",
+      "awayScore": 10,
+      "homeScore": 16,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 453.0,
+        "displayValue": "7:33"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "34",
+        "abbreviation": "HOU",
+        "displayName": "Houston Texans"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872951",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "159f1bc8cc38fad1c71ed188e7a8aaa8bee53d912fc82476a911aadf338865ea"
+  },
+  "A13": {
+    "eventId": "401872956",
+    "play": {
+      "id": "4018729563412",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Wan'Dale Robinson 4 Yd pass from Cam Ward (Joey Slye Kick)",
+      "awayScore": 7,
+      "homeScore": 12,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 335.0,
+        "displayValue": "5:35"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "10",
+        "abbreviation": "TEN",
+        "displayName": "Tennessee Titans"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872956",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "b8d698c790bcf6ff9b79968060d48e2382737441fd40c8e55fc0902c5b1e2a8f"
+  },
+  "A14": {
+    "eventId": "401872932",
+    "play": {
+      "id": "4018729322706",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Amon-Ra St. Brown 2 Yd pass from Jared Goff (Jake Bates Kick)",
+      "awayScore": 17,
+      "homeScore": 27,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 569.0,
+        "displayValue": "9:29"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "8",
+        "abbreviation": "DET",
+        "displayName": "Detroit Lions"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872932",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "7b31af9685c5829e790184261d62cb6d7fab249b1814d0da3df28279eceb47a6"
+  },
+  "A15": {
+    "eventId": "401873060",
+    "play": {
+      "id": "4018730602792",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "J. Michael Sturdivant 32 Yd pass from Jordan Love (Trey Smack Kick)",
+      "awayScore": 20,
+      "homeScore": 7,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 337.0,
+        "displayValue": "5:37"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "9",
+        "abbreviation": "GB",
+        "displayName": "Green Bay Packers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873060",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "15e16dbd95dfb1449a9201dd93ea680c753ebf4302dc0ca4fedf29a83338c143"
+  },
+  "A16": {
+    "eventId": "401873296",
+    "play": {
+      "id": "4018732963330",
+      "type": {
+        "id": "59",
+        "text": "Field Goal Good",
+        "abbreviation": "FG"
+      },
+      "text": "B.T. Potter 46 Yd Field Goal",
+      "awayScore": 15,
+      "homeScore": 10,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 845.0,
+        "displayValue": "14:05"
+      },
+      "scoringType": {
+        "name": "field-goal",
+        "displayName": "Field Goal",
+        "abbreviation": "FG"
+      },
+      "team": {
+        "id": "27",
+        "abbreviation": "TB",
+        "displayName": "Tampa Bay Buccaneers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873296",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "684ad10b9366720afdc3f1b97bf7deef89126ef5fac3adf951c7e6a34807b428"
+  },
+  "A17": {
+    "eventId": "401873138",
+    "play": {
+      "id": "4018731383087",
+      "type": {
+        "id": "36",
+        "text": "Interception Return Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "D.J. Reed 32 Yd Interception Return (Jake Bates Kick)",
+      "awayScore": 24,
+      "homeScore": 17,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 848.0,
+        "displayValue": "14:08"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "8",
+        "abbreviation": "DET",
+        "displayName": "Detroit Lions"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873138",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "71b663417cdf9f4bd222536c2f168a7d93cac490672b3d8139d1b61963198de9"
+  },
+  "A18": {
+    "eventId": "401873015",
+    "play": {
+      "id": "401873015751",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Ollie Gordon II 1 Yd Run (Zane Gonzalez Kick)",
+      "awayScore": 14,
+      "homeScore": 7,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 62.0,
+        "displayValue": "1:02"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "15",
+        "abbreviation": "MIA",
+        "displayName": "Miami Dolphins"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873015",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "4eaf6a70f529e8262e02ad27219a596762de7019e2468fee0a0828f2609e4526"
+  },
+  "A19": {
+    "eventId": "401873028",
+    "play": {
+      "id": "4018730282125",
+      "type": {
+        "id": "36",
+        "text": "Interception Return Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Rayuan Lane III 92 Yd Interception Return (Cam Little Kick)",
+      "awayScore": 0,
+      "homeScore": 28,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 10.0,
+        "displayValue": "0:10"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "30",
+        "abbreviation": "JAX",
+        "displayName": "Jacksonville Jaguars"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873028",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "2517689ea8a84e72e53fd231154009a198012dca9df1bfc1faa7bd69d4861e1c"
+  },
+  "A20": {
+    "eventId": "401873047",
+    "play": {
+      "id": "4018730471924",
+      "type": {
+        "id": "9",
+        "text": "Fumble Recovery (Own)"
+      },
+      "text": "Jaden Dugger 35 Yd Interception Return (Eddy Pineiro Kick)",
+      "awayScore": 10,
+      "homeScore": 28,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 883.0,
+        "displayValue": "14:43"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "25",
+        "abbreviation": "SF",
+        "displayName": "San Francisco 49ers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873047",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "3a61fdcd153803d50bc03f3b3a59f1c0c090144eb0da111f4206a56027a4083d"
+  },
+  "A21": {
+    "eventId": "401873149",
+    "play": {
+      "id": "4018731494055",
+      "type": {
+        "id": "39",
+        "text": "Fumble Return Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Denzel Ward 53 Yd Fumble Return (Andre Szmyt Kick)",
+      "awayScore": 20,
+      "homeScore": 20,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 97.0,
+        "displayValue": "1:37"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "5",
+        "abbreviation": "CLE",
+        "displayName": "Cleveland Browns"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "af7bac47ccac13d735e756b22965a394aebdfb893158e4c940ad80feee897b83"
+  },
+  "A22": {
+    "eventId": "401873092",
+    "play": {
+      "id": "4018730923228",
+      "type": {
+        "id": "53",
+        "text": "Kickoff",
+        "abbreviation": "K"
+      },
+      "text": "Jordan Magee 24 Yd Fumble Return (Drew Stevens Kick)",
+      "awayScore": 24,
+      "homeScore": 7,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 435.0,
+        "displayValue": "7:15"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "28",
+        "abbreviation": "WSH",
+        "displayName": "Washington Commanders"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873092",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "f3b38e0fdb1740f92658082370ea87357b71a91a5d5d6837ae537b738b5ab87f"
+  },
+  "A23": {
+    "eventId": "401873119",
+    "play": {
+      "id": "4018731194378",
+      "type": {
+        "id": "80",
+        "text": "Sack Opp Fumble Recovery",
+        "abbreviation": "SFOP"
+      },
+      "text": "Dexter Lawrence II Fumble Recovery in End Zone (Evan McPherson Kick)",
+      "awayScore": 20,
+      "homeScore": 30,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 2.0,
+        "displayValue": "0:02"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873119",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "82595e73005cc6f58003c73dd75d594c87c7ca46d11d5dcbafb5cbc526dd2a54"
+  },
+  "A24": {
+    "eventId": "401873083",
+    "play": {
+      "id": "401873083512",
+      "type": {
+        "id": "80",
+        "text": "Sack Opp Fumble Recovery",
+        "abbreviation": "SFOP"
+      },
+      "text": "T.J. Watt Fumble Recovery in End Zone (Chris Boswell Kick)",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 363.0,
+        "displayValue": "6:03"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "23",
+        "abbreviation": "PIT",
+        "displayName": "Pittsburgh Steelers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873083",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "0236d3f1c0fa19d086a85f03aa713388df9f94a7d50b3426497e22435bd85747"
+  },
+  "A25": {
+    "eventId": "401873024",
+    "play": {
+      "id": "401873024839",
+      "type": {
+        "id": "39",
+        "text": "Fumble Return Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "James Mitchell 0 Yd Fumble Recovery (Brandon Aubrey Kick)",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 153.0,
+        "displayValue": "2:33"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "6",
+        "abbreviation": "DAL",
+        "displayName": "Dallas Cowboys"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873024",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "19b4b881c442efd3a1de52dff36487cca9183591fd1459f204c78f11dc77fc06"
+  },
+  "A26": {
+    "eventId": "401873084",
+    "play": {
+      "id": "40187308440",
+      "type": {
+        "id": "32",
+        "text": "Kickoff Return Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Myles Price 99 Yd Kickoff Return (Will Reichard Kick)",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 888.0,
+        "displayValue": "14:48"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "16",
+        "abbreviation": "MIN",
+        "displayName": "Minnesota Vikings"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873084",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "18237715207a587c35b5a366b9a2f2347791690b2f311d6e24a6070601570ea3"
+  },
+  "A27": {
+    "eventId": "401873088",
+    "play": {
+      "id": "4018730883554",
+      "type": {
+        "id": "34",
+        "text": "Punt Return Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Xavier Gipson 67 Yd Punt Return (Dominic Zvada Kick)",
+      "awayScore": 34,
+      "homeScore": 30,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 408.0,
+        "displayValue": "6:48"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "19",
+        "abbreviation": "NYG",
+        "displayName": "New York Giants"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873088",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "e14932148fbcefd50a5d1fed5459605a3f67a5c9925534b186c32583f603e4c8"
+  },
+  "A28": {
+    "eventId": "401873003",
+    "play": {
+      "id": "4018730033284",
+      "type": {
+        "id": "37",
+        "text": "Blocked Punt Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Oluwafemi Oladejo 14 Yd return of blocked punt (J.Slye kick)",
+      "awayScore": 20,
+      "homeScore": 13,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 617.0,
+        "displayValue": "10:17"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "10",
+        "abbreviation": "TEN",
+        "displayName": "Tennessee Titans"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873003",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "89271c5060575d8c94c7deebb5117d61840a6d7fded28505a3b8aac63cb80da1"
+  },
+  "A29": {
+    "eventId": "401873124",
+    "play": {
+      "id": "4018731244436",
+      "type": {
+        "id": "38",
+        "text": "Blocked Field Goal Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Donte Jackson 54 Yd Return of Blocked Field Goal (Two-Point Pass Conversion Failed)",
+      "awayScore": 31,
+      "homeScore": 21,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 78.0,
+        "displayValue": "1:18"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "24",
+        "abbreviation": "LAC",
+        "displayName": "Los Angeles Chargers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "dad34362dd51c81e8248e4eac9813b4da78f06d5fd785b3a9742fd305094ec11"
+  },
+  "A30": {
+    "eventId": "401873083",
+    "play": {
+      "id": "4018730831114",
+      "type": {
+        "id": "20",
+        "text": "Safety",
+        "abbreviation": "SF"
+      },
+      "text": "Alex Singleton Safety",
+      "awayScore": 2,
+      "homeScore": 14,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 670.0,
+        "displayValue": "11:10"
+      },
+      "scoringType": {
+        "name": "safety",
+        "displayName": "Safety",
+        "abbreviation": "SF"
+      },
+      "team": {
+        "id": "7",
+        "abbreviation": "DEN",
+        "displayName": "Denver Broncos"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873083",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "0236d3f1c0fa19d086a85f03aa713388df9f94a7d50b3426497e22435bd85747"
+  },
+  "A31": {
+    "eventId": "401873031",
+    "play": {
+      "id": "4018730313455",
+      "type": {
+        "id": "20",
+        "text": "Safety",
+        "abbreviation": "SF"
+      },
+      "text": "Demetrius Knight Jr. Safety",
+      "awayScore": 21,
+      "homeScore": 23,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 46.0,
+        "displayValue": "0:46"
+      },
+      "scoringType": {
+        "name": "safety",
+        "displayName": "Safety",
+        "abbreviation": "SF"
+      },
+      "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873031",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "1f75be485cd7d0ed462254702be74869ca4fd22ad8bc8d60c2390a11642aae84"
+  },
+  "A32": {
+    "eventId": "401873066",
+    "play": {
+      "id": "4018730662392",
+      "type": {
+        "id": "20",
+        "text": "Safety",
+        "abbreviation": "SF"
+      },
+      "text": "Daniel Jones Sacked by Will Anderson Jr. For 7 Yd Loss for Safety",
+      "awayScore": 3,
+      "homeScore": 19,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 622.0,
+        "displayValue": "10:22"
+      },
+      "scoringType": {
+        "name": "safety",
+        "displayName": "Safety",
+        "abbreviation": "SF"
+      },
+      "team": {
+        "id": "34",
+        "abbreviation": "HOU",
+        "displayName": "Houston Texans"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873066",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "e085ca5f60f83587ee02630fbf6704de15eaf02d5b269e598d05530ae0623f67"
+  },
+  "A33": {
+    "eventId": "401873098",
+    "play": {
+      "id": "401873098599",
+      "type": {
+        "id": "20",
+        "text": "Safety",
+        "abbreviation": "SF"
+      },
+      "text": "Jared Goff Sacked by Za'Darius Smith in the endzone for Safety",
+      "awayScore": 7,
+      "homeScore": 2,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 424.0,
+        "displayValue": "7:04"
+      },
+      "scoringType": {
+        "name": "safety",
+        "displayName": "Safety",
+        "abbreviation": "SF"
+      },
+      "team": {
+        "id": "1",
+        "abbreviation": "ATL",
+        "displayName": "Atlanta Falcons"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873098",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "c640698e2dbe1197d234ba8ea999d034eeaed46372c1e411d29aa1387b2c4525"
+  },
+  "A34": {
+    "eventId": "401873081",
+    "play": {
+      "id": "4018730812014",
+      "type": {
+        "id": "20",
+        "text": "Safety",
+        "abbreviation": "SF"
+      },
+      "text": "Team Safety",
+      "awayScore": 10,
+      "homeScore": 12,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 73.0,
+        "displayValue": "1:13"
+      },
+      "scoringType": {
+        "name": "safety",
+        "displayName": "Safety",
+        "abbreviation": "SF"
+      },
+      "team": {
+        "id": "8",
+        "abbreviation": "DET",
+        "displayName": "Detroit Lions"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873081",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "9299d14fc9d9bf6bd877deb870bf17c8095f7a64f5ad0baf393a4af6bb164f51"
+  },
+  "A35": {
+    "eventId": "401872941",
+    "play": {
+      "id": "4018729414219",
+      "type": {
+        "id": "3",
+        "text": "Pass Incompletion"
+      },
+      "text": "Team Safety",
+      "awayScore": 26,
+      "homeScore": 14,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 101.0,
+        "displayValue": "1:41"
+      },
+      "scoringType": {
+        "name": "safety",
+        "displayName": "Safety",
+        "abbreviation": "SF"
+      },
+      "team": {
+        "id": "13",
+        "abbreviation": "LV",
+        "displayName": "Las Vegas Raiders"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872941",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "30a5ed12773c2736f09360f1e3ac29d5fca1e5d58fd10ffe2ffc199b391cd217"
+  },
+  "A36": {
+    "eventId": "401872958",
+    "play": {
+      "id": "401872958503",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Brock Purdy complete pass to Mike Evans for 2 yards, lateral to Deebo Samuel for 80 yards (Eddy Pineiro Kick)",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 506.0,
+        "displayValue": "8:26"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "25",
+        "abbreviation": "SF",
+        "displayName": "San Francisco 49ers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872958",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "fe320d1ae6b1736ed00fe5ce4e37f14e8440c678e457880b1dfc9ad09fb096c1"
+  },
+  "A37": {
+    "eventId": "401872991",
+    "play": {
+      "id": "4018729911237",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "(No Huddle) J.Gibbs up the middle for 1 yard, TOUCHDOWN. J.Bates extra point is GOOD, Center-H.Hatten, Holder-J.Fox.",
+      "awayScore": 7,
+      "homeScore": 7,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 742.0,
+        "displayValue": "12:22"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "8",
+        "abbreviation": "DET",
+        "displayName": "Detroit Lions"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872991",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "474e570ae1534194d326b5c85930c4a3e1fb11e5988a6295f50b39b457b5bf22"
+  },
+  "A38": {
+    "eventId": "401872976",
+    "play": {
+      "id": "4018729764092",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Brock Bowers 20 Yd pass from Kirk Cousins (Kirk Cousins Pass to Cody White for Two-Point Conversion)",
+      "awayScore": 30,
+      "homeScore": 27,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 106.0,
+        "displayValue": "1:46"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "13",
+        "abbreviation": "LV",
+        "displayName": "Las Vegas Raiders"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872976",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "a6a5ab1753c36bad4689de0ec1ea36b1501f5a042c0c4e7bc9bea208feb16eda"
+  },
+  "A39": {
+    "eventId": "401873081",
+    "play": {
+      "id": "4018730813906",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Rome Odunze 41 Yd pass from Caleb Williams (Caleb Williams Run for Two-Point Conversion)",
+      "awayScore": 32,
+      "homeScore": 35,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 440.0,
+        "displayValue": "7:20"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "3",
+        "abbreviation": "CHI",
+        "displayName": "Chicago Bears"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873081",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "9299d14fc9d9bf6bd877deb870bf17c8095f7a64f5ad0baf393a4af6bb164f51"
+  },
+  "A40": {
+    "eventId": "401872976",
+    "play": {
+      "id": "4018729763807",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Kenneth Walker III 2 Yd Rush (Two-Point Pass Conversion Failed)",
+      "awayScore": 23,
+      "homeScore": 19,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 201.0,
+        "displayValue": "3:21"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872976",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "a6a5ab1753c36bad4689de0ec1ea36b1501f5a042c0c4e7bc9bea208feb16eda"
+  },
+  "A41": {
+    "eventId": "401873296",
+    "play": {
+      "id": "4018732962971",
+      "type": {
+        "id": "68",
+        "text": "Rushing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Emmett Johnson 1 Yd Rush (Harrison Butker PAT Failed)",
+      "awayScore": 15,
+      "homeScore": 7,
+      "period": {
+        "number": 3
+      },
+      "clock": {
+        "value": 146.0,
+        "displayValue": "2:26"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873296",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "684ad10b9366720afdc3f1b97bf7deef89126ef5fac3adf951c7e6a34807b428"
+  },
+  "A42": {
+    "eventId": "401873110",
+    "play": {
+      "id": "4018731101832",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Drake London 16 Yd pass from Andy Dalton (Jake Moody PAT blocked)",
+      "awayScore": 6,
+      "homeScore": 17,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 19.0,
+        "displayValue": "0:19"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "1",
+        "abbreviation": "ATL",
+        "displayName": "Atlanta Falcons"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873110",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "bbd814712c416bd78d5150c99789be8bec1b07197b78044495ec01581c892004"
+  },
+  "A43": {
+    "eventId": "401873116",
+    "play": {
+      "id": "4018731163863",
+      "type": {
+        "id": "67",
+        "text": "Passing Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Ted Hurst III 5 Yd pass from Baker Mayfield PAT Attempt Blocked. Recovered by C. Awuzie. Lateral to E.Burke for Defensive Two Point conversion.",
+      "awayScore": 27,
+      "homeScore": 32,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 271.0,
+        "displayValue": "4:31"
+      },
+      "scoringType": {
+        "name": "touchdown",
+        "displayName": "Touchdown",
+        "abbreviation": "TD"
+      },
+      "team": {
+        "id": "27",
+        "abbreviation": "TB",
+        "displayName": "Tampa Bay Buccaneers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873116",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "4d95b7fd3a78761134dbd73560992292f06fe7f87057e945cad7c17643a8e2b4"
+  },
+  "A44": {
+    "eventId": "401873018",
+    "play": {
+      "id": "4018730183755",
+      "type": {
+        "id": "57",
+        "text": "Defensive 2pt Conversion",
+        "abbreviation": "D2P"
+      },
+      "text": "Zyon McCollum Defensive PAT Conversion",
+      "awayScore": 19,
+      "homeScore": 6,
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 549.0,
+        "displayValue": "9:09"
+      },
+      "scoringType": {
+        "name": "defensive-two-point-conversion",
+        "displayName": "Defensive Two Point Conversion",
+        "abbreviation": "D2P"
+      },
+      "team": {
+        "id": "27",
+        "abbreviation": "TB",
+        "displayName": "Tampa Bay Buccaneers"
+      }
+    },
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873018",
+    "fetchedAt": "2026-12-30T15:35:19Z",
+    "summarySha256": "67e1a7e12060ff95df2030b2077191f94a52d7f400d8ac83c703963b837b8531"
+  },
+  "IND": {
+    "eventId": "401872945",
+    "plays": [
+      {
+        "id": "401872945340",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Tyler Warren 1 Yd pass from Daniel Jones (Spencer Shrader Kick)",
+        "awayScore": 7,
+        "homeScore": 0,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 505.0,
+          "displayValue": "8:25"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "displayName": "Indianapolis Colts"
+        }
+      },
+      {
+        "id": "401872945531",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Harrison Butker 46 Yd Field Goal",
+        "awayScore": 7,
+        "homeScore": 3,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 369.0,
+          "displayValue": "6:09"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "401872945663",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Travis Kelce 13 Yd pass from Patrick Mahomes (Harrison Butker Kick)",
+        "awayScore": 7,
+        "homeScore": 10,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 274.0,
+          "displayValue": "4:34"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729451004",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Spencer Shrader 42 Yd Field Goal",
+        "awayScore": 10,
+        "homeScore": 10,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 888.0,
+          "displayValue": "14:48"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "displayName": "Indianapolis Colts"
+        }
+      },
+      {
+        "id": "4018729451397",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Spencer Shrader 49 Yd Field Goal",
+        "awayScore": 13,
+        "homeScore": 10,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 584.0,
+          "displayValue": "9:44"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "displayName": "Indianapolis Colts"
+        }
+      },
+      {
+        "id": "4018729451782",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Xavier Worthy 1 Yd pass from Patrick Mahomes (Harrison Butker Kick)",
+        "awayScore": 13,
+        "homeScore": 17,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 145.0,
+          "displayValue": "2:25"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729452035",
+        "type": {
+          "id": "68",
+          "text": "Rushing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Jonathan Taylor 24 Yd Rush (Spencer Shrader Kick)",
+        "awayScore": 20,
+        "homeScore": 17,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 59.0,
+          "displayValue": "0:59"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "displayName": "Indianapolis Colts"
+        }
+      },
+      {
+        "id": "4018729452584",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Jalen Royals 1 Yd pass from Patrick Mahomes (Harrison Butker Kick)",
+        "awayScore": 20,
+        "homeScore": 24,
+        "period": {
+          "number": 3
+        },
+        "clock": {
+          "value": 481.0,
+          "displayValue": "8:01"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729453179",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Harrison Butker 28 Yd Field Goal",
+        "awayScore": 20,
+        "homeScore": 27,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 855.0,
+          "displayValue": "14:15"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729453579",
+        "type": {
+          "id": "68",
+          "text": "Rushing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Jonathan Taylor 5 Yd Rush (Spencer Shrader Kick)",
+        "awayScore": 27,
+        "homeScore": 27,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 337.0,
+          "displayValue": "5:37"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "displayName": "Indianapolis Colts"
+        }
+      },
+      {
+        "id": "4018729454455",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Harrison Butker 31 Yd Field Goal",
+        "awayScore": 27,
+        "homeScore": 30,
+        "period": {
+          "number": 5
+        },
+        "clock": {
+          "value": 309.0,
+          "displayValue": "5:09"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729454698",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Spencer Shrader 38 Yd Field Goal",
+        "awayScore": 30,
+        "homeScore": 30,
+        "period": {
+          "number": 5
+        },
+        "clock": {
+          "value": 191.0,
+          "displayValue": "3:11"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "displayName": "Indianapolis Colts"
+        }
+      },
+      {
+        "id": "4018729454908",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Harrison Butker 40 Yd Field Goal ",
+        "awayScore": 30,
+        "homeScore": 33,
+        "period": {
+          "number": 5
+        },
+        "clock": {
+          "value": 0.0,
+          "displayValue": "0:00"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      }
+    ],
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872945",
+    "fetchedAt": "2026-12-30T15:40:00Z",
+    "label": "real ESPN scoringPlays for E9 truncated-recap fill"
+  },
+  "LV": {
+    "eventId": "401872976",
+    "plays": [
+      {
+        "id": "401872976373",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Ian Thomas 27 Yd pass from Kirk Cousins (Matt Gay Kick)",
+        "awayScore": 0,
+        "homeScore": 7,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 490.0,
+          "displayValue": "8:10"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "13",
+          "abbreviation": "LV",
+          "displayName": "Las Vegas Raiders"
+        }
+      },
+      {
+        "id": "401872976693",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Tyquan Thornton 2 Yd pass from Patrick Mahomes (Harrison Butker Kick)",
+        "awayScore": 7,
+        "homeScore": 7,
+        "period": {
+          "number": 1
+        },
+        "clock": {
+          "value": 143.0,
+          "displayValue": "2:23"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729761520",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Matt Gay 32 Yd Field Goal",
+        "awayScore": 7,
+        "homeScore": 10,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 199.0,
+          "displayValue": "3:19"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "13",
+          "abbreviation": "LV",
+          "displayName": "Las Vegas Raiders"
+        }
+      },
+      {
+        "id": "4018729761805",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Harrison Butker 28 Yd Field Goal",
+        "awayScore": 10,
+        "homeScore": 10,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 82.0,
+          "displayValue": "1:22"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729762070",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Matt Gay 48 Yd Field Goal",
+        "awayScore": 10,
+        "homeScore": 13,
+        "period": {
+          "number": 2
+        },
+        "clock": {
+          "value": 0.0,
+          "displayValue": "0:00"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "13",
+          "abbreviation": "LV",
+          "displayName": "Las Vegas Raiders"
+        }
+      },
+      {
+        "id": "4018729763121",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Tyquan Thornton 8 Yd pass from Patrick Mahomes (Harrison Butker Kick)",
+        "awayScore": 17,
+        "homeScore": 13,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 890.0,
+          "displayValue": "14:50"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729763343",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Matt Gay 44 Yd Field Goal",
+        "awayScore": 17,
+        "homeScore": 16,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 672.0,
+          "displayValue": "11:12"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "13",
+          "abbreviation": "LV",
+          "displayName": "Las Vegas Raiders"
+        }
+      },
+      {
+        "id": "4018729763687",
+        "type": {
+          "id": "59",
+          "text": "Field Goal Good",
+          "abbreviation": "FG"
+        },
+        "text": "Matt Gay 48 Yd Field Goal",
+        "awayScore": 17,
+        "homeScore": 19,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 293.0,
+          "displayValue": "4:53"
+        },
+        "scoringType": {
+          "name": "field-goal",
+          "displayName": "Field Goal",
+          "abbreviation": "FG"
+        },
+        "team": {
+          "id": "13",
+          "abbreviation": "LV",
+          "displayName": "Las Vegas Raiders"
+        }
+      },
+      {
+        "id": "4018729763807",
+        "type": {
+          "id": "68",
+          "text": "Rushing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Kenneth Walker III 2 Yd Rush (Two-Point Pass Conversion Failed)",
+        "awayScore": 23,
+        "homeScore": 19,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 201.0,
+          "displayValue": "3:21"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729763879",
+        "type": {
+          "id": "68",
+          "text": "Rushing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Kenneth Walker III 22 Yd Rush (Harrison Butker Kick)",
+        "awayScore": 30,
+        "homeScore": 19,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 182.0,
+          "displayValue": "3:02"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "12",
+          "abbreviation": "KC",
+          "displayName": "Kansas City Chiefs"
+        }
+      },
+      {
+        "id": "4018729764092",
+        "type": {
+          "id": "67",
+          "text": "Passing Touchdown",
+          "abbreviation": "TD"
+        },
+        "text": "Brock Bowers 20 Yd pass from Kirk Cousins (Kirk Cousins Pass to Cody White for Two-Point Conversion)",
+        "awayScore": 30,
+        "homeScore": 27,
+        "period": {
+          "number": 4
+        },
+        "clock": {
+          "value": 106.0,
+          "displayValue": "1:46"
+        },
+        "scoringType": {
+          "name": "touchdown",
+          "displayName": "Touchdown",
+          "abbreviation": "TD"
+        },
+        "team": {
+          "id": "13",
+          "abbreviation": "LV",
+          "displayName": "Las Vegas Raiders"
+        }
+      }
+    ],
+    "source": "espn-web-api",
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872976",
+    "fetchedAt": "2026-12-30T15:40:00Z",
+    "label": "real ESPN scoringPlays for E9 truncated-recap fill"
+  }
+}

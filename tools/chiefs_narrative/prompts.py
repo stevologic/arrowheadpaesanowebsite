@@ -143,7 +143,7 @@ def _format_scoring_table(plays: list) -> list[str]:
 
 def _allowed_facts(recap: dict | None) -> list[str]:
     """Exact box and scoring order the writer must copy, not invent."""
-    recap = recap or {}
+    recap = collect.resolve_recap_scorers(recap or {})
     kc = recap.get("kc") or {}
     opp = recap.get("opp") or {}
     abbr = recap.get("oppAbbr") or "OPP"
@@ -396,9 +396,11 @@ def _last_game_brief(signals: dict, phase: dict) -> str:
         lines.append(window)
     if live:
         lines = live.split("\n") + [""] + lines
-    recap = collect.expand_recap_pbp(
-        (signals or {}).get("lastGameRecap") or {},
-        (signals or {}).get("roster") or [],
+    recap = collect.resolve_recap_scorers(
+        collect.expand_recap_pbp(
+            (signals or {}).get("lastGameRecap") or {},
+            (signals or {}).get("roster") or [],
+        )
     )
     allowed = _allowed_facts(recap)
     if allowed:

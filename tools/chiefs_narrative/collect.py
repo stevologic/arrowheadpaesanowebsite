@@ -7,6 +7,7 @@ going, because the pipeline must never hard-fail the daily automation.
 """
 from __future__ import annotations
 
+import copy
 import html
 import json
 import re
@@ -515,6 +516,103 @@ def _play_type(play: dict) -> str:
     return ""
 
 
+_PAREN_BLOCK = re.compile(r"\([^()]*\)")
+_LATER_CONVERSION = re.compile(
+    r"\b(?:PAT Attempt Blocked|extra point is|Defensive Two Point)\b",
+    re.IGNORECASE,
+)
+_LATERAL_TO = re.compile(
+    r"\blateral to\s+(?P<name>.+?)(?:\s+for\b|$)",
+    re.IGNORECASE,
+)
+_SACKED_BY_SAFETY = re.compile(
+    r"\bSacked by\s+(?P<name>.+?)\s+(?:for|in)\b.*\bSafety\b",
+    re.IGNORECASE,
+)
+_NAMED_SAFETY = re.compile(
+    r"^(?P<name>.+?)\s+Safety\s*$",
+    re.IGNORECASE,
+)
+# Longer recovery/return phrases first so "Fumble Recovery in End Zone"
+# wins over "Fumble Recovery", and "Run" does not steal "Return".
+_SCORING_PHRASE = re.compile(
+    r"^(?P<name>.+?)\s+"
+    r"(?:(?P<yards>\d+)\s+Yd\s+)?"
+    r"(?:"
+    r"Field Goal|"
+    r"pass\b|"
+    r"Rush\b|"
+    r"Run\b|"
+    r"Interception Return|"
+    r"Fumble Return|"
+    r"Fumble Recovery in End Zone|"
+    r"Fumble Recovery|"
+    r"Kickoff Return|"
+    r"Punt Return|"
+    r"return of blocked punt|"
+    r"Return of Blocked Field Goal|"
+    r"Defensive PAT Conversion"
+    r")",
+    re.IGNORECASE,
+)
+_SCORING_LINE_PREFIX = re.compile(
+    r"^Q(?P<quarter>\d+)\s+(?P<clock>\d+:\d+)\s+[—–-]\s+"
+    r"(?P<team>[A-Z]{2,3})\s+(?P<text>.*)$"
+)
+
+
+def _strip_parentheticals(text: str) -> str:
+    """Drop kicker / conversion parentheses; ignore type labels elsewhere."""
+    out = text or ""
+    prev = None
+    while prev != out:
+        prev = out
+        out = _PAREN_BLOCK.sub(" ", out)
+    return " ".join(out.split())
+
+
+def _primary_scoring_text(text: str) -> str:
+    """Text before a later PAT / defensive conversion (A43)."""
+    cleaned = _strip_parentheticals(text)
+    return _LATER_CONVERSION.split(cleaned, maxsplit=1)[0].strip()
+
+
+def _clean_scorer_name(name: str) -> str:
+    token = " ".join((name or "").split()).strip(" ,;")
+    if not token or any(ch.isdigit() for ch in token):
+        return ""
+    if token.lower() == "team":
+        return ""
+    return token
+
+
+def parse_scorer_from_text(text: str) -> str:
+    """Name the scorer from ESPN play text. Empty when the form is unknown.
+
+    Shared by the live collector, stored-recap resolution, and prompts.
+    Parenthetical kickers are ignored. A later defensive-conversion
+    lateral does not override the touchdown scorer.
+    """
+    if not (text or "").strip():
+        return ""
+    primary = _primary_scoring_text(text)
+    if not primary:
+        return ""
+    lateral = _LATERAL_TO.search(primary)
+    if lateral:
+        return _clean_scorer_name(lateral.group("name"))
+    sacked = _SACKED_BY_SAFETY.search(primary)
+    if sacked:
+        return _clean_scorer_name(sacked.group("name"))
+    safety = _NAMED_SAFETY.match(primary)
+    if safety:
+        return _clean_scorer_name(safety.group("name"))
+    scored = _SCORING_PHRASE.match(primary)
+    if scored:
+        return _clean_scorer_name(scored.group("name"))
+    return ""
+
+
 def _play_player(play: dict) -> str:
     athletes = play.get("athletesInvolved") or []
     names = [
@@ -522,13 +620,73 @@ def _play_player(play: dict) -> str:
         for a in athletes
         if isinstance(a, dict) and (a.get("displayName") or "").strip()
     ]
-    if not names:
-        return ""
-    typ = _play_type(play).lower()
-    # Passing TDs list passer then receiver; the scorer is the receiver.
-    if "pass" in typ and len(names) >= 2:
-        return names[1]
-    return names[0]
+    if names:
+        typ = _play_type(play).lower()
+        # Passing TDs list passer then receiver; the scorer is the receiver.
+        if "pass" in typ and len(names) >= 2:
+            return names[1]
+        return names[0]
+    return parse_scorer_from_text(play.get("text") or "")
+
+
+def parse_scoring_line(line: str) -> dict | None:
+    """Split a stored ``Q2 11:13 — KC <text>`` scoring row."""
+    match = _SCORING_LINE_PREFIX.match((line or "").strip())
+    if not match:
+        return None
+    text = match.group("text") or ""
+    return {
+        "quarter": match.group("quarter"),
+        "clock": match.group("clock"),
+        "team": match.group("team"),
+        "text": text,
+        "player": parse_scorer_from_text(text),
+    }
+
+
+def _scoring_play_key(quarter, clock, team) -> tuple[str, str, str]:
+    return (
+        str(quarter or "").strip(),
+        str(clock or "").strip(),
+        str(team or "").strip().upper(),
+    )
+
+
+def resolve_recap_scorers(recap: dict | None) -> dict:
+    """Copy a recap, filling empty ``scoringPlays[].player`` from ``scoring``.
+
+    Non-empty stored names win. Rows are matched on quarter, clock, and
+    team — never by index. Unmatched or conflicting lines stay empty.
+    Does not mutate the input recap.
+    """
+    out = copy.deepcopy(recap) if isinstance(recap, dict) else {}
+    plays = out.get("scoringPlays") or []
+    parsed_lines = [
+        parse_scoring_line(line)
+        for line in (out.get("scoring") or [])
+        if isinstance(line, str)
+    ]
+    by_key: dict[tuple[str, str, str], list[str]] = {}
+    for row in parsed_lines:
+        if not row:
+            continue
+        key = _scoring_play_key(row["quarter"], row["clock"], row["team"])
+        by_key.setdefault(key, []).append(row.get("player") or "")
+    for play in plays:
+        if not isinstance(play, dict):
+            continue
+        if (play.get("player") or "").strip():
+            continue
+        key = _scoring_play_key(
+            play.get("quarter"), play.get("clock"), play.get("team")
+        )
+        names = by_key.get(key) or []
+        unique = set(names)
+        if len(names) >= 1 and len(unique) == 1 and names[0]:
+            play["player"] = names[0]
+        else:
+            play["player"] = play.get("player") or ""
+    return out
 
 
 def _play_yards(play: dict):
@@ -1089,20 +1247,13 @@ def _scoring_lines(plays: list, limit: int = 16) -> list[str]:
     return out
 
 
-def fetch_game_recap(event_id: str) -> dict:
-    """Box-score snapshot + scoring plays for one ESPN event.
-
-    Used to ground last-game analysis. Missing or partial payloads become {}.
-    Never invents a score that ESPN did not send.
-    """
-    if not event_id:
-        return {}
-    data = _get_json(config.ESPN_SUMMARY.format(event=event_id))
+def recap_from_summary(data: dict | None, event_id: str = "") -> dict:
+    """Build a last-game recap from an ESPN summary payload (no network)."""
     if not isinstance(data, dict):
         return {}
 
     recap = {
-        "eventId": str(event_id),
+        "eventId": str(event_id or ""),
         "kc": {},
         "opp": {},
         "scoring": [],
@@ -1171,12 +1322,26 @@ def fetch_game_recap(event_id: str) -> dict:
         and not recap["opp"]
         and not recap["scoring"]
         and not recap["scoringPlays"]
-        and         not recap["driveResults"]
+        and not recap["driveResults"]
         and not recap["plays"]
         and not recap["leaders"]
     ):
         return {}
     return recap
+
+
+def fetch_game_recap(event_id: str) -> dict:
+    """Box-score snapshot + scoring plays for one ESPN event.
+
+    Used to ground last-game analysis. Missing or partial payloads become {}.
+    Never invents a score that ESPN did not send.
+    """
+    if not event_id:
+        return {}
+    data = _get_json(config.ESPN_SUMMARY.format(event=event_id))
+    if not isinstance(data, dict):
+        return {}
+    return recap_from_summary(data, event_id)
 
 
 _NAME_SUFFIX = re.compile(r"\b(?:Jr\.?|Sr\.?|II|III|IV|V)\s*$", re.IGNORECASE)
