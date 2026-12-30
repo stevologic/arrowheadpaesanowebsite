@@ -5659,11 +5659,7 @@ def _usc_consume_np(tokens: list[str], i: int) -> int:
             break
         if saw_content and _usc_np_object_follows(tokens, i):
             break
-        if (
-            saw_content
-            and _usc_past_tense_shape(tok)
-            and _usc_takes_object_or_particle(tokens, i)
-        ):
+        if saw_content and _usc_past_tense_shape(tok):
             if i > 0 and tokens[i - 1] in _SCORE_HEADS:
                 i += 1
                 last_was_func = False
@@ -5673,9 +5669,11 @@ def _usc_consume_np(tokens: list[str], i: int) -> int:
     return i
 
 
-def _usc_consume_prep_complement(tokens: list[str], i: int, prep: str) -> int:
+def _usc_consume_prep_complement(
+    tokens: list[str], i: int, prep: str, *, clausal: bool = False
+) -> int:
     i = _usc_consume_np(tokens, i)
-    if prep in {"after", "before"} and i < len(tokens):
+    if clausal and prep in {"after", "before"} and i < len(tokens):
         tok = tokens[i]
         if tok not in _PREP | _COPULA | _MODALS | _CONJUNCTIONS:
             if _usc_past_tense_shape(tok) or _usc_takes_object_or_particle(tokens, i):
@@ -5684,13 +5682,15 @@ def _usc_consume_prep_complement(tokens: list[str], i: int, prep: str) -> int:
     return i
 
 
-def _usc_consume_pp_chain(tokens: list[str], i: int) -> int:
+def _usc_consume_pp_chain(
+    tokens: list[str], i: int, *, clausal: bool = False
+) -> int:
     """Consume prepositional complements, including and/or/nor-linked NPs."""
     while i < len(tokens):
         if tokens[i] in _PREP:
             prep = tokens[i]
             i += 1
-            i = _usc_consume_prep_complement(tokens, i, prep)
+            i = _usc_consume_prep_complement(tokens, i, prep, clausal=clausal)
             continue
         if tokens[i] not in _CONJUNCTIONS:
             break
@@ -5719,7 +5719,7 @@ def _usc_consume_pp_chain(tokens: list[str], i: int) -> int:
 
 def _usc_after_reduced_modifier(tokens: list[str], part_i: int) -> int:
     """Index after a reduced-passive participle and its PP complement."""
-    return _usc_consume_pp_chain(tokens, part_i + 1)
+    return _usc_consume_pp_chain(tokens, part_i + 1, clausal=True)
 
 
 def _usc_no_person_subject_position(tokens: list[str], person_i: int) -> bool:
@@ -5805,14 +5805,20 @@ def _usc_person_is_action_subject(tokens: list[str], person_i: int) -> bool:
     j = _usc_after_person_mods(tokens, person_i)
     if j >= len(tokens):
         return False
-    if tokens[j] in _IDENTITY_NOUNS | _PREP | _CONJUNCTIONS:
+    if tokens[j] in _IDENTITY_NOUNS | _PREP:
         return False
+    if tokens[j] in _AUX_CHAIN:
+        return _usc_following_is_noncredit_predicate(tokens, j)
     if _usc_reduced_passive_shape(tokens, j):
         if not _usc_no_person_subject_position(tokens, person_i):
             return False
         k = _usc_after_reduced_modifier(tokens, j)
         return _usc_following_is_noncredit_predicate(tokens, k)
-    return _usc_following_is_noncredit_predicate(tokens, j)
+    nxt = person_i + 1
+    if nxt < len(tokens) and tokens[nxt] in _PREP:
+        if _usc_later_aux_credit(tokens, j):
+            return False
+    return True
 
 
 def _usc_is_passive_verb(tokens: list[str], verb_i: int) -> bool:

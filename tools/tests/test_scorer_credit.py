@@ -1647,6 +1647,56 @@ class FrozenScorerCredit(unittest.TestCase):
                 f"CLEAN expected: {sentence}",
             )
 
+    def test_b1_bare_and_adverbial_action_verbs_stay_clean(self):
+        sentences = [
+            "The box score shows no player scored more than one touchdown.",
+            "The box score shows no kicker missed field goals.",
+            "The box score shows no kicker missed twice on field goals.",
+            "The box score shows no kicker converted from 50 yards on a field goal.",
+            "The box score shows no kicker missed from inside 40 yards on a field goal.",
+            "According to the box score, no player scored twice.",
+            "According to the box score, no kicker missed from inside 40 on a field goal.",
+            "After the touchdown, no player celebrated.",
+            "After the made field goal, no kicker celebrated with teammates.",
+            "The scoring table shows no kicker hesitated before the final field goal.",
+            "The box score shows no kicker after halftime missed a field goal.",
+            "The scoring table shows no kicker from either team struggled.",
+            "The box score shows no player on offense scored more than one touchdown.",
+            "The box score shows no kicker nor punter injured on the field goal.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_b1_shows_and_according_verb_shape_grid(self):
+        """Verb shapes without a determiner object stay clean after source frames."""
+        prefixes = (
+            "The box score shows no kicker",
+            "The box score shows no player",
+            "According to the box score, no kicker",
+            "According to the box score, no player",
+        )
+        shapes = (
+            "scored twice.",
+            "scored more than one touchdown.",
+            "missed field goals.",
+            "missed twice on field goals.",
+            "converted from 50 yards on a field goal.",
+            "missed from inside 40 yards on a field goal.",
+            "hesitated before the final field goal.",
+        )
+        for prefix in prefixes:
+            for shape in shapes:
+                sentence = f"{prefix} {shape}"
+                self.assertEqual(
+                    self._flag(sentence, self.sf, LAST_SF),
+                    [],
+                    f"CLEAN expected: {sentence}",
+                )
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):
