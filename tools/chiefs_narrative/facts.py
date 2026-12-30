@@ -4989,6 +4989,55 @@ _STATIVE_CREDIT_VERBS = frozenset(
     }
 )
 _ALL_CREDIT_VERBS = _CREDIT_VERBS | _STATIVE_CREDIT_VERBS
+_IDENTITY_NOUNS = frozenset(
+    {"name", "names", "identity", "identities", "credit", "credits"}
+)
+_PERSON_NOUNS = frozenset(
+    {"kicker", "kickers", "scorer", "scorers", "player", "players"}
+)
+_LISTING_VERBS = frozenset(
+    {
+        "list",
+        "lists",
+        "listed",
+        "listing",
+        "name",
+        "names",
+        "named",
+        "naming",
+        "credit",
+        "credits",
+        "credited",
+        "crediting",
+        "identify",
+        "identifies",
+        "identified",
+        "identifying",
+    }
+)
+_RECORD_VERBS = frozenset({"record", "records", "recorded", "recording"})
+_GIVE_VERBS = frozenset({"give", "gives", "given", "giving"})
+_PROVIDE_VERBS = frozenset({"provide", "provides", "provided", "providing"})
+_SHOW_VERBS = frozenset({"show", "shows", "shown", "showing"})
+_KNOW_VERBS = frozenset({"know", "knows", "known", "knowing"})
+_CONFIRM_VERBS = frozenset({"confirm", "confirms", "confirmed", "confirming"})
+_NAME_VERBS = frozenset({"name", "names", "named", "naming"})
+_LIST_VERBS = frozenset({"list", "lists", "listed", "listing"})
+_IDENTIFY_VERBS = frozenset(
+    {"identify", "identifies", "identified", "identifying"}
+)
+_CREDIT_ACT_VERBS = frozenset({"credit", "credits", "credited", "crediting"})
+_ATTRIBUTE_VERBS = frozenset(
+    {"attribute", "attributes", "attributed", "attributing"}
+)
+_ASSIGN_VERBS = frozenset({"assign", "assigns", "assigned", "assigning"})
+_SPECIFY_VERBS = frozenset({"specify", "specifies", "specified", "specifying"})
+_TELL_VERBS = frozenset({"tell", "tells", "told", "telling"})
+_DISCLOSE_VERBS = frozenset(
+    {"disclose", "discloses", "disclosed", "disclosing"}
+)
+_ATTACH_VERBS = frozenset({"attach", "attaches", "attached", "attaching"})
+_INCLUDE_VERBS = frozenset({"include", "includes", "included", "including"})
 _ABSENCE_STATIVE = frozenset({"missing", "absent", "omitted", "blank", "mystery"})
 _COPULA = frozenset(
     {
@@ -5092,6 +5141,30 @@ _NP_STOP = _PREP | _COPULA | _NEG_TOKENS | frozenset(
     {"who", "that", "which", "and", "but", "or", "so"}
 )
 _CREDIT_MODIFIERS = frozenset({"named", "listed", "credited", "identified"})
+_PERSON_MOD_SKIP = _DETS | _PREP | _SCORE_HEADS | _SOURCE_HEADS | frozenset(
+    {
+        "either",
+        "both",
+        "team",
+        "teams",
+        "made",
+        "yard",
+        "yards",
+        "yd",
+        "yds",
+        "those",
+        "these",
+        "his",
+        "her",
+        "their",
+        "kansas",
+        "city",
+        "chiefs",
+        "scoring",
+        "box",
+        "field",
+    }
+)
 _STRONG_LAST_GAME_SCORE = re.compile(
     r"\b(?:made|scored|kicked)\b"
     r"|\b\d{1,2}(?:-yard|\s+yards?)\b"
@@ -5289,6 +5362,140 @@ def _usc_starts_with_role(tokens: list[str]) -> bool:
     return _usc_head_kind(rest[:4]) == "role"
 
 
+def _usc_after_person_mods(tokens: list[str], person_i: int) -> int:
+    i = person_i + 1
+    while i < len(tokens) and (tokens[i] in _PERSON_MOD_SKIP or tokens[i].isdigit()):
+        i += 1
+    return i
+
+
+def _usc_person_is_action_subject(tokens: list[str], person_i: int) -> bool:
+    j = _usc_after_person_mods(tokens, person_i)
+    if j >= len(tokens):
+        return False
+    if tokens[j] in _COPULA | _IDENTITY_NOUNS | _PREP:
+        return False
+    return True
+
+
+def _usc_is_passive_verb(tokens: list[str], verb_i: int) -> bool:
+    j = verb_i - 1
+    while j >= 0 and tokens[j] in _NEG_TOKENS | {"been", "being"}:
+        j -= 1
+    return j >= 0 and tokens[j] in _COPULA
+
+
+def _usc_person_is_agent_of(tokens: list[str], verb_i: int) -> bool:
+    if _usc_is_passive_verb(tokens, verb_i):
+        return False
+    j = verb_i - 1
+    while j >= 0 and tokens[j] in _NEG_TOKENS | _DETS | {
+        "does",
+        "do",
+        "did",
+        "been",
+        "being",
+    }:
+        j -= 1
+    if j >= 0 and tokens[j] in _COPULA:
+        return False
+    return j >= 0 and tokens[j] in _PERSON_NOUNS
+
+
+def _usc_object_after_verb(tokens: list[str], verb_i: int) -> list[str]:
+    j = verb_i + 1
+    while j < len(tokens) and tokens[j] in _DETS | {"no", "any", "not"}:
+        j += 1
+    return tokens[j:]
+
+
+def _usc_object_is_identity(obj: list[str]) -> bool:
+    if not obj:
+        return True
+    if obj[0] in _IDENTITY_NOUNS | _PERSON_NOUNS:
+        return True
+    if obj[0] == "who":
+        return True
+    return False
+
+
+def _usc_credit_hit_is_identity(tokens: list[str], verb_i: int) -> bool:
+    """True when this credit-verb occurrence is about scorer identity."""
+    verb = tokens[verb_i]
+    obj = _usc_object_after_verb(tokens, verb_i)
+    if verb in _RECORD_VERBS:
+        if _usc_person_is_agent_of(tokens, verb_i):
+            return False
+        if _usc_has_source(tokens):
+            return True
+        if _usc_is_passive_verb(tokens, verb_i):
+            left = tokens[:verb_i]
+            return any(t in _PERSON_NOUNS | _IDENTITY_NOUNS for t in left)
+        return False
+    if verb in _GIVE_VERBS | _PROVIDE_VERBS:
+        if not obj:
+            return True
+        return _usc_object_is_identity(obj)
+    if verb in _SHOW_VERBS:
+        if _usc_person_is_agent_of(tokens, verb_i):
+            return False
+        for j in range(verb_i + 1, min(len(tokens), verb_i + 7)):
+            if tokens[j] in _PERSON_NOUNS and _usc_person_is_action_subject(tokens, j):
+                return False
+        if _usc_has_source(tokens):
+            return _usc_object_is_identity(obj) or not obj
+        return _usc_object_is_identity(obj)
+    if verb in _KNOW_VERBS:
+        rest = tokens[verb_i + 1 : verb_i + 4]
+        if rest and rest[0] == "for":
+            return False
+        if "who" in tokens[max(0, verb_i - 2) : verb_i + 5]:
+            return True
+        return _usc_is_passive_verb(tokens, verb_i) or (
+            _usc_has_role(tokens) and not _usc_person_is_agent_of(tokens, verb_i)
+        )
+    if verb in _CONFIRM_VERBS:
+        window = tokens[verb_i : verb_i + 6]
+        if "by" in window and any(t in {"name", "names"} for t in window):
+            return True
+        return _usc_object_is_identity(obj)
+    if verb in (
+        _NAME_VERBS
+        | _LIST_VERBS
+        | _IDENTIFY_VERBS
+        | _CREDIT_ACT_VERBS
+        | _ATTRIBUTE_VERBS
+        | _ASSIGN_VERBS
+        | _SPECIFY_VERBS
+        | _TELL_VERBS
+        | _DISCLOSE_VERBS
+        | _ATTACH_VERBS
+        | _INCLUDE_VERBS
+    ):
+        if _usc_person_is_agent_of(tokens, verb_i):
+            return False
+        return True
+    return True
+
+
+def _usc_has_identity_negated_credit(
+    tokens: list[str], verbs: frozenset[str] | None = None
+) -> bool:
+    verbs = _CREDIT_VERBS if verbs is None else verbs
+    fail = {"fail", "fails", "failed", "failing"}
+    extra = {"naming", "identifying", "crediting", "listing"}
+    for i, tok in enumerate(tokens):
+        if tok not in _NEG_TOKENS and tok not in fail and tok not in {"nobody"}:
+            continue
+        window = tokens[i : i + 8]
+        for offset, verb in enumerate(window):
+            if verb not in verbs and verb not in extra:
+                continue
+            if _usc_credit_hit_is_identity(tokens, i + offset):
+                return True
+    return False
+
+
 def _usc_credit_object_is_stat(tokens: list[str]) -> bool:
     stats = {"miss", "misses", "sack", "sacks", "hit", "hits", "turnover", "turnovers"}
     for i, tok in enumerate(tokens):
@@ -5363,7 +5570,7 @@ def _usc_complement_is_gap(tokens: list[str]) -> bool:
         return False
     if any(t in _ANON_WORDS or t in _ABSENCE_STATIVE for t in words[:4]):
         return True
-    if _usc_has_negated_credit(words[:7], _ALL_CREDIT_VERBS):
+    if _usc_has_identity_negated_credit(tokens, _ALL_CREDIT_VERBS):
         return True
     return False
 
@@ -5397,19 +5604,46 @@ def _form_predicative(tokens: list[str]) -> bool:
 
 def _form_absence(tokens: list[str]) -> bool:
     naming = {"naming", "identifying", "crediting", "listing"}
+    triggers = {"missing", "lacks", "lack", "lacking", "no", "without"}
     for i, tok in enumerate(tokens):
         if tok == "without" and i + 1 < len(tokens) and tokens[i + 1] in naming:
             if _usc_starts_with_role(tokens[i + 2 : i + 8]):
                 return True
-        if tok in {"missing", "lacks", "lack", "lacking"}:
-            if _usc_starts_with_role(tokens[i + 1 : i + 8]):
+        if tok not in triggers:
+            continue
+        j = i + 1
+        saw_mod = False
+        while j < len(tokens) and tokens[j] in _DETS | _CREDIT_MODIFIERS:
+            if tokens[j] in _CREDIT_MODIFIERS:
+                saw_mod = True
+            j += 1
+        if j >= len(tokens):
+            continue
+        if tokens[j] in _IDENTITY_NOUNS:
+            return True
+        if saw_mod and tokens[j] in _PERSON_NOUNS:
+            return True
+        if tokens[j] not in _PERSON_NOUNS:
+            continue
+        after = _usc_after_person_mods(tokens, j)
+        if after < len(tokens) and tokens[after] in _IDENTITY_NOUNS:
+            return True
+        if _usc_person_is_action_subject(tokens, j):
+            continue
+        pred = _usc_after_person_mods(tokens, j)
+        if pred < len(tokens) and tokens[pred] in _COPULA:
+            comp = tokens[pred + 1 : pred + 6]
+            if any(t in _ANON_WORDS or t in _ABSENCE_STATIVE for t in comp):
                 return True
-        if tok == "no":
-            if _usc_starts_with_role(tokens[i + 1 : i + 8]):
-                return True
-        if tok == "without":
-            if _usc_starts_with_role(tokens[i + 1 : i + 8]):
-                return True
+            for offset, verb in enumerate(comp):
+                if verb in _ALL_CREDIT_VERBS and _usc_credit_hit_is_identity(
+                    tokens, pred + 1 + offset
+                ):
+                    return True
+        if any(t in _LISTING_VERBS for t in tokens[:i]):
+            return True
+        if _usc_has_source(tokens[:i]) or _usc_has_score(tokens[:i]):
+            return True
     return False
 
 
@@ -5418,7 +5652,7 @@ def _form_source_negation(tokens: list[str]) -> bool:
         return False
     if not (_usc_has_role(tokens) or _usc_has_score(tokens)):
         return False
-    if _usc_has_negated_credit(tokens, _ALL_CREDIT_VERBS):
+    if _usc_has_identity_negated_credit(tokens, _ALL_CREDIT_VERBS):
         return True
     leave = {"leave", "leaves", "left"}
     if any(t in _ANON_WORDS for t in tokens) and any(
@@ -5489,7 +5723,7 @@ def _form_credit_negation(tokens: list[str]) -> bool:
     if not has_role and not has_score:
         return False
     verbs = _ALL_CREDIT_VERBS if has_role else _CREDIT_VERBS
-    if not _usc_has_negated_credit(tokens, verbs):
+    if not _usc_has_identity_negated_credit(tokens, verbs):
         return False
     if _usc_credit_object_is_stat(tokens):
         return False

@@ -1173,6 +1173,123 @@ class FrozenScorerCredit(unittest.TestCase):
                 f"CLEAN expected: {sentence}",
             )
 
+    def test_b1_no_kicker_missed_stays_clean(self):
+        sentences = [
+            "No kicker missed a field goal in the second half.",
+            "No kicker missed a field goal.",
+            "No kickers missed a field goal in the second half.",
+            "No kicker has missed a field goal this season.",
+            "No kicker failed to convert a field goal.",
+            "Kansas City had no kicker miss a field goal.",
+            "No kicker missed a field goal in the second half, and Tucker made both.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_b1_on_field_absence_and_record_stay_clean(self):
+        sentences = [
+            "No kicker made a field goal in the fourth quarter.",
+            "No receiver caught a touchdown in the second half.",
+            "No player scored a touchdown in the second half.",
+            "No kicker attempted a field goal from 50 yards.",
+            "No kicker on either team missed a field goal.",
+            "Kansas City played without a kicker after the made field goal.",
+            "The Chiefs were missing a kicker when they scored a touchdown.",
+            "No kicker recorded a field goal in the fourth quarter.",
+            "Nobody recorded a touchdown in the second half.",
+            "No one recorded a touchdown in the second half.",
+            "The Chiefs did not record a touchdown in the second half.",
+            "No touchdown was recorded in the second half.",
+            "No kicker was given a chance at a field goal.",
+            "According to the box score, no kicker missed a field goal in the second half.",
+            "The box score shows no kicker missed a field goal.",
+            "The kicker did not provide a spark after the made field goal.",
+            "No kicker showed nerves on a field goal.",
+            "Tucker is not known for long field goals.",
+            "The Chiefs did not confirm the touchdown until replay.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_b1_identity_absence_still_flags(self):
+        sentences = [
+            "No kicker is named on the made field goals.",
+            "No kicker is listed for the made 43-yard field goal.",
+            "The scoring table does not record a kicker for the made 43-yard field goal.",
+            "The scoring table gives no name for the kicker on the made 43-yard field goal.",
+        ]
+        for sentence in sentences:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, sentence)
+            self.assertTrue(any(sentence in item for item in issues), issues)
+
+    def test_b1_absence_grid(self):
+        """Cross every absence trigger and person noun with on-field verbs."""
+        persons = (
+            "kicker",
+            "kickers",
+            "scorer",
+            "scorers",
+            "player",
+            "players",
+        )
+        verbs = (
+            "missed",
+            "made",
+            "attempted",
+            "recorded",
+            "showed",
+            "failed",
+        )
+        must_clean: list[str] = []
+        for person in persons:
+            for verb in verbs:
+                must_clean.append(
+                    f"No {person} {verb} a field goal in the second half."
+                )
+            must_clean.append(
+                f"Kansas City played without a {person} after the made field goal."
+            )
+            must_clean.append(
+                f"The Chiefs were missing a {person} when they scored a touchdown."
+            )
+            must_clean.append(
+                f"The Chiefs lack a {person} after the made field goal."
+            )
+            must_clean.append(
+                f"The Chiefs lacks a {person} after the made field goal."
+            )
+            must_clean.append(
+                f"Kansas City went the second half lacking a {person} after the made field goal."
+            )
+        for sentence in must_clean:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                f"CLEAN expected: {sentence}",
+            )
+
+    def test_b1_salvage_keeps_on_field_miss_sentence(self):
+        clean = "No kicker missed a field goal in the second half."
+        bad = _d("D4")
+        self.assertFalse(facts.sentence_fails_review(clean, LAST_SF, self.sf), clean)
+        self.assertTrue(facts.sentence_fails_review(bad, LAST_SF, self.sf), bad)
+        edition = _review(LAST_SF, clean, bad)
+        issues = _enabled_review(edition, LAST_SF, self.sf)
+        self.assertTrue(_unknown(issues), issues)
+        fixed = facts.repair_offending_copy(edition, issues, LAST_SF, self.sf)
+        text = facts.edition_text(fixed)
+        self.assertIn(clean, text)
+        self.assertNotIn(bad, text)
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):
@@ -1703,6 +1820,57 @@ class FrozenScorerCredit(unittest.TestCase):
         finally:
             facts._unknown_scorer_check_enabled = original
         print("G-5 always-skip AssertionError:", ctx.exception)
+
+    def test_qa2_m_absence_revert_killed(self):
+        original = facts._form_absence
+
+        def mutant(tokens):
+            naming = {"naming", "identifying", "crediting", "listing"}
+            for i, tok in enumerate(tokens):
+                if tok == "without" and i + 1 < len(tokens) and tokens[i + 1] in naming:
+                    if facts._usc_starts_with_role(tokens[i + 2 : i + 8]):
+                        return True
+                if tok in {"missing", "lacks", "lack", "lacking"}:
+                    if facts._usc_starts_with_role(tokens[i + 1 : i + 8]):
+                        return True
+                if tok == "no":
+                    if facts._usc_starts_with_role(tokens[i + 1 : i + 8]):
+                        return True
+                if tok == "without":
+                    if facts._usc_starts_with_role(tokens[i + 1 : i + 8]):
+                        return True
+            return False
+
+        facts._form_absence = mutant
+        try:
+            with self.assertRaises(AssertionError) as ctx:
+                self.test_b1_no_kicker_missed_stays_clean()
+        finally:
+            facts._form_absence = original
+        print("QA2 M-absence AssertionError:", ctx.exception)
+
+    def test_qa2_m_credit_negation_revert_killed(self):
+        original = facts._form_credit_negation
+
+        def mutant(tokens):
+            has_role = facts._usc_has_role(tokens)
+            has_score = facts._usc_has_score(tokens)
+            if not has_role and not has_score:
+                return False
+            verbs = facts._ALL_CREDIT_VERBS if has_role else facts._CREDIT_VERBS
+            if not facts._usc_has_negated_credit(tokens, verbs):
+                return False
+            if facts._usc_credit_object_is_stat(tokens):
+                return False
+            return True
+
+        facts._form_credit_negation = mutant
+        try:
+            with self.assertRaises(AssertionError) as ctx:
+                self.test_b1_on_field_absence_and_record_stay_clean()
+        finally:
+            facts._form_credit_negation = original
+        print("QA2 M-credit-negation AssertionError:", ctx.exception)
 
 
 if __name__ == "__main__":
