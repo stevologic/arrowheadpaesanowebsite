@@ -1566,6 +1566,87 @@ class FrozenScorerCredit(unittest.TestCase):
                 f"CLEAN expected: {sentence}",
             )
 
+    def test_source_has_no_kicker_ordinary_modifiers_flag(self):
+        sentences = [
+            "The scoring table has no kicker for the first field goal.",
+            "The scoring table has no kicker for the late field goal.",
+            "The scoring table has no kicker for the final field goal.",
+            "The scoring table has no kicker for the opening field goal.",
+            "The scoring table has no kicker for the longest field goal.",
+            "The scoring table has no kicker for the overtime field goal.",
+            "The scoring table has no kicker for the game-winning field goal.",
+            "The scoring table has no kicker for the second-half field goal.",
+            "The scoring table has no kicker for the field goal attempt.",
+            "The scoring table has no scorer for the touchdown run.",
+            "The box score has no kicker for the field goal in the fourth quarter.",
+            "The scoring table has no kicker for the field goal made in the fourth quarter.",
+            "The scoring table lists no kicker for the late field goal.",
+            "The made field goal has no kicker on the official record.",
+            "No kicker on the late field goal is named.",
+            "No kicker on the first field goal is listed.",
+            "No kicker for the overtime field goal was named.",
+            "No kicker named on the made field goals or the extra points.",
+            "No kicker named on the made field goals and the extra points.",
+            "No kicker listed for the first half field goals, second half field goals or overtime.",
+            "No kicker attached to the made field goals and the extra points is named.",
+            "No kicker attached to the touchdown scored in the second half is named.",
+            "No kicker attached to the made field goals could have been named.",
+        ]
+        for sentence in sentences:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, sentence)
+            self.assertTrue(any(sentence in item for item in issues), issues)
+
+    def test_source_has_no_kicker_action_predicates_stay_clean(self):
+        sentences = [
+            "No kicker on the roster in the second half missed a field goal.",
+            "No kicker in the NFL misses a field goal from there.",
+            "The box score shows no kicker on the roster missed a field goal.",
+            "The box score shows no kicker in the game missed a field goal.",
+            "No kicker listed on the roster and the depth chart missed a field goal.",
+            "No kicker on the home team has missed a field goal.",
+            "No kicker in the fourth quarter could make a field goal.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_ordinary_modifier_source_and_action_grid(self):
+        """Ordinary PP modifiers flag on identity forms and stay clean with an action verb."""
+        modifiers = (
+            "first",
+            "late",
+            "final",
+            "opening",
+            "longest",
+            "overtime",
+            "second-half",
+        )
+        must_flag: list[str] = []
+        must_clean: list[str] = []
+        for mod in modifiers:
+            must_flag.append(
+                f"The scoring table has no kicker for the {mod} field goal."
+            )
+            must_flag.append(
+                f"No kicker on the {mod} field goal is named."
+            )
+            must_clean.append(
+                f"No kicker on the {mod} roster missed a field goal."
+            )
+        for sentence in must_flag:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, f"FLAG expected: {sentence}")
+        for sentence in must_clean:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                f"CLEAN expected: {sentence}",
+            )
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):

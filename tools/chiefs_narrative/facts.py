@@ -5153,10 +5153,13 @@ _QUANTIFIERS = frozenset(
         "eight",
         "nine",
         "ten",
-        "half",
-        "own",
     }
 )
+_CONJUNCTIONS = frozenset({"and", "or", "nor"})
+_SUBORDINATORS = frozenset(
+    {"who", "which", "that", "because", "while", "when", "but"}
+)
+_AUX_CHAIN = _COPULA | _MODALS
 _ADVERBS = frozenset(
     {
         "never",
@@ -5591,6 +5594,8 @@ def _usc_starts_with_role(tokens: list[str]) -> bool:
 
 def _usc_after_person_mods(tokens: list[str], person_i: int) -> int:
     i = person_i + 1
+    if i < len(tokens) and tokens[i] in _PREP:
+        return _usc_consume_pp_chain(tokens, i)
     while i < len(tokens) and (tokens[i] in _PERSON_MOD_SKIP or tokens[i].isdigit()):
         i += 1
     return i
@@ -5641,6 +5646,8 @@ def _usc_consume_np(tokens: list[str], i: int) -> int:
             last_was_func = True
             i += 1
             continue
+        if tok in _CONJUNCTIONS:
+            break
         if last_was_func:
             saw_content = True
             last_was_func = False
@@ -5657,6 +5664,10 @@ def _usc_consume_np(tokens: list[str], i: int) -> int:
             and _usc_past_tense_shape(tok)
             and _usc_takes_object_or_particle(tokens, i)
         ):
+            if i > 0 and tokens[i - 1] in _SCORE_HEADS:
+                i += 1
+                last_was_func = False
+                continue
             break
         i += 1
     return i
@@ -5666,21 +5677,49 @@ def _usc_consume_prep_complement(tokens: list[str], i: int, prep: str) -> int:
     i = _usc_consume_np(tokens, i)
     if prep in {"after", "before"} and i < len(tokens):
         tok = tokens[i]
-        if tok not in _PREP | _COPULA | _MODALS:
+        if tok not in _PREP | _COPULA | _MODALS | _CONJUNCTIONS:
             if _usc_past_tense_shape(tok) or _usc_takes_object_or_particle(tokens, i):
                 i += 1
                 i = _usc_consume_np(tokens, i)
     return i
 
 
+def _usc_consume_pp_chain(tokens: list[str], i: int) -> int:
+    """Consume prepositional complements, including and/or/nor-linked NPs."""
+    while i < len(tokens):
+        if tokens[i] in _PREP:
+            prep = tokens[i]
+            i += 1
+            i = _usc_consume_prep_complement(tokens, i, prep)
+            continue
+        if tokens[i] not in _CONJUNCTIONS:
+            break
+        nxt = i + 1
+        if nxt >= len(tokens):
+            return nxt
+        if tokens[nxt] in _PREP:
+            i = nxt
+            continue
+        if (
+            tokens[nxt] in _DETS
+            or tokens[nxt] in _QUANTIFIERS
+            or tokens[nxt].isdigit()
+        ):
+            i = _usc_consume_np(tokens, nxt)
+            continue
+        if tokens[nxt] in _COPULA | _MODALS:
+            break
+        if _usc_past_tense_shape(tokens[nxt]) and _usc_takes_object_or_particle(
+            tokens, nxt
+        ):
+            break
+        i = _usc_consume_np(tokens, nxt)
+    return i
+
+
 def _usc_after_reduced_modifier(tokens: list[str], part_i: int) -> int:
     """Index after a reduced-passive participle and its PP complement."""
-    i = part_i + 1
-    while i < len(tokens) and tokens[i] in _PREP:
-        prep = tokens[i]
-        i += 1
-        i = _usc_consume_prep_complement(tokens, i, prep)
-    return i
+    return _usc_consume_pp_chain(tokens, part_i + 1)
 
 
 def _usc_no_person_subject_position(tokens: list[str], person_i: int) -> bool:
@@ -5702,6 +5741,37 @@ def _usc_no_person_subject_position(tokens: list[str], person_i: int) -> bool:
     return True
 
 
+def _usc_skip_aux_chain(tokens: list[str], i: int) -> int:
+    """Advance past copula/modal/adverb/negation auxiliaries."""
+    while i < len(tokens) and tokens[i] in _ADVERBS | _NEG_TOKENS | _AUX_CHAIN:
+        i += 1
+    return i
+
+
+def _usc_aux_credit_at(tokens: list[str], i: int) -> bool:
+    """True when tokens[i] starts a copula/aux credit, anon, or stative predicate."""
+    if i >= len(tokens) or tokens[i] not in _AUX_CHAIN:
+        return False
+    j = _usc_skip_aux_chain(tokens, i + 1)
+    return j < len(tokens) and (
+        tokens[j] in _CREDIT_PARTICIPLES
+        or tokens[j] in _ANON_WORDS
+        or tokens[j] in _ABSENCE_STATIVE
+    )
+
+
+def _usc_later_aux_credit(tokens: list[str], start: int) -> bool:
+    """True if a copula/aux credit predicate follows before a subordinator."""
+    i = start
+    while i < len(tokens):
+        if tokens[i] in _SUBORDINATORS:
+            return False
+        if _usc_aux_credit_at(tokens, i):
+            return True
+        i += 1
+    return False
+
+
 def _usc_following_is_noncredit_predicate(tokens: list[str], i: int) -> bool:
     """True when a main predicate follows, and it is not a credit/anon/stative predicate."""
     while i < len(tokens) and tokens[i] in _ADVERBS:
@@ -5709,21 +5779,17 @@ def _usc_following_is_noncredit_predicate(tokens: list[str], i: int) -> bool:
     if i >= len(tokens):
         return False
     tok = tokens[i]
-    if tok in _COPULA or tok in _MODALS:
-        j = i + 1
-        while j < len(tokens) and tokens[j] in _ADVERBS | _NEG_TOKENS | {
-            "been",
-            "being",
-        }:
-            j += 1
-        if j < len(tokens) and (
-            tokens[j] in _CREDIT_PARTICIPLES
-            or tokens[j] in _ANON_WORDS
-            or tokens[j] in _ABSENCE_STATIVE
-        ):
+    if tok in _CONJUNCTIONS:
+        return False
+    if tok in _AUX_CHAIN:
+        if _usc_aux_credit_at(tokens, i):
+            return False
+        if _usc_later_aux_credit(tokens, i + 1):
             return False
         return True
     if _usc_takes_object_or_particle(tokens, i):
+        if _usc_later_aux_credit(tokens, i + 1):
+            return False
         return True
     return False
 
@@ -5739,14 +5805,14 @@ def _usc_person_is_action_subject(tokens: list[str], person_i: int) -> bool:
     j = _usc_after_person_mods(tokens, person_i)
     if j >= len(tokens):
         return False
-    if tokens[j] in _COPULA | _IDENTITY_NOUNS | _PREP:
+    if tokens[j] in _IDENTITY_NOUNS | _PREP | _CONJUNCTIONS:
         return False
     if _usc_reduced_passive_shape(tokens, j):
         if not _usc_no_person_subject_position(tokens, person_i):
             return False
         k = _usc_after_reduced_modifier(tokens, j)
         return _usc_following_is_noncredit_predicate(tokens, k)
-    return True
+    return _usc_following_is_noncredit_predicate(tokens, j)
 
 
 def _usc_is_passive_verb(tokens: list[str], verb_i: int) -> bool:
@@ -6049,13 +6115,14 @@ def _form_absence(tokens: list[str]) -> bool:
         if _usc_person_is_action_subject(tokens, j):
             continue
         pred = _usc_after_person_mods(tokens, j)
-        if pred < len(tokens) and tokens[pred] in _COPULA:
-            comp = tokens[pred + 1 : pred + 6]
+        if pred < len(tokens) and tokens[pred] in _AUX_CHAIN:
+            k = _usc_skip_aux_chain(tokens, pred + 1)
+            comp = tokens[k : k + 6]
             if any(t in _ANON_WORDS or t in _ABSENCE_STATIVE for t in comp):
                 return True
             for offset, verb in enumerate(comp):
                 if verb in _ALL_CREDIT_VERBS and _usc_credit_hit_is_identity(
-                    tokens, pred + 1 + offset
+                    tokens, k + offset
                 ):
                     if _usc_credit_object_is_stat(tokens):
                         continue
