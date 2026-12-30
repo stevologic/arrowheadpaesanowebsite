@@ -425,13 +425,25 @@ class FrozenPost548PR2a(unittest.TestCase):
     def test_b7_remainder_12_flags(self):
         sentence = DROP7.replace("the other 11 attempts", "the other 12 attempts")
         issues = _of("attempts", self._sf(sentence))
-        self.assertTrue(issues, sentence)
+        self.assertTrue(
+            any(
+                "rushing remainder 12 disagrees with listed carries 11" in item
+                for item in issues
+            ),
+            issues,
+        )
         self.assertFalse(any("pass attempts 12" in item for item in issues), issues)
 
     def test_b8_remainder_10_flags(self):
         sentence = DROP7.replace("the other 11 attempts", "the other 10 attempts")
         issues = _of("attempts", self._sf(sentence))
-        self.assertTrue(issues, sentence)
+        self.assertTrue(
+            any(
+                "rushing remainder 10 disagrees with listed carries 11" in item
+                for item in issues
+            ),
+            issues,
+        )
         self.assertFalse(any("pass attempts 10" in item for item in issues), issues)
 
     def test_b9_mahomes_six_remainder_11_flags(self):
@@ -803,11 +815,11 @@ class FrozenPost548PR2a(unittest.TestCase):
     def test_e5_mutant_defender_uses_qb_total(self):
         original = facts._defender_sacks_for_claim
 
-        def mutant(sentence, match, recap):
-            name = facts._sack_named_defender(sentence, match, recap)
+        def mutant(text, match, recap):
+            name = facts._sack_named_defender(text, match, recap)
             if name:
                 return facts._official_sacks(recap, "kc_qb")
-            return original(sentence, match, recap)
+            return original(text, match, recap)
 
         facts._defender_sacks_for_claim = mutant
         try:
@@ -844,21 +856,17 @@ class FrozenPost548PR2a(unittest.TestCase):
         print("E7 AssertionError:", text)
 
     def test_e8_mutant_removes_prior_box_label(self):
-        original = facts._scope_label_map
+        original = facts._apply_prior_box_possession_scope
 
-        def mutant(recap, last_game, schedule=None):
-            return [
-                (lab, scope)
-                for lab, scope in original(recap, last_game, schedule)
-                if lab != "prior box"
-            ]
+        def mutant(sentence, recap, scope):
+            return scope
 
-        facts._scope_label_map = mutant
+        facts._apply_prior_box_possession_scope = mutant
         try:
             with self.assertRaises(AssertionError) as ctx:
                 self.test_d1_drop2_prior_no_possession_flag()
         finally:
-            facts._scope_label_map = original
+            facts._apply_prior_box_possession_scope = original
         text = str(ctx.exception)
         self.assertTrue(text, text)
         print("E8 AssertionError:", text)
@@ -948,6 +956,199 @@ class FrozenPost548PR2a(unittest.TestCase):
         dirty = "The prior box lists 32:22 of possession."
         self.assertEqual(_of("possession", self._prior(clean)), [])
         self.assertTrue(_of("possession", self._prior(dirty)))
+
+    # --- QA rework: scope, owner bind, remainder stop, curly fumbles, prior box
+
+    def test_qa_sack_scope_spans_keep_today(self):
+        sentences = (
+            "Gillotte has seven sacks over the past month.",
+            "Gillotte has seven sacks since Week 10.",
+            "Gillotte has seven sacks in December.",
+            "Gillotte has seven sacks in 15 games.",
+            "Gillotte has seven sacks over his last four outings.",
+            "Gillotte has seven sacks entering Sunday.",
+            "Gillotte has seven sacks coming into this game.",
+            "Gillotte has seven sacks for the year.",
+            "Gillotte posted seven sacks as a rookie.",
+            "Gillotte posted seven sacks in his rookie year.",
+            "Gillotte posted seven sacks in college.",
+            "Gillotte recorded seven sacks during the regular season.",
+            "Gillotte recorded seven sacks over the final month.",
+            "Gillotte recorded seven sacks in the last five weeks.",
+            "Gillotte recorded seven sacks across three games.",
+            "Gillotte recorded seven sacks against Denver.",
+            "Gillotte recorded seven sacks last week.",
+            "Gillotte recorded seven sacks before halftime.",
+            "Gillotte recorded one sack on the final drive.",
+            "In a 10th meeting with Allen, Jones has one sack and three tackles for loss in those games.",
+        )
+        for sentence in sentences:
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("sacks", self._sf(sentence)), [], sentence)
+        rousseau = "Gregory Rousseau, second in the league with 10 sacks, set the edge."
+        issues = _of("sacks", self._sf(rousseau))
+        self.assertFalse(
+            any("ESPN 0" in item for item in issues),
+            issues,
+        )
+
+    def test_qa_sack_scope_this_game_still_flags(self):
+        jones = (
+            "Chris Jones had two sacks, one of them the minus-9 on fourth down "
+            "that ended a Rams drive at Q4."
+        )
+        inside = (
+            "Karlaftis posted 2.5 sacks inside a defense that put seven "
+            "quarterback hits on Josh Johnson."
+        )
+        this_game = "Karlaftis has 2.5 sacks in this game and eight on the season."
+        during = "Gillotte posted three sacks during the game."
+        win = "Gillotte posted three sacks in the win."
+        on_qb = "Gillotte posted three sacks on Purdy."
+        for sentence in (jones, inside, this_game, during, win, on_qb):
+            with self.subTest(sentence=sentence):
+                self.assertTrue(_of("sacks", self._sf(sentence)), sentence)
+
+    def test_qa_sack_owner_verbs_bind_and_flag(self):
+        clean = (
+            "Gillotte logged two sacks.",
+            "Gillotte registered two sacks.",
+            "Gillotte tallied two sacks.",
+            "Gillotte produced two sacks.",
+            "Gillotte delivered two sacks.",
+            "Gillotte racked up two sacks.",
+            "Gillotte was credited with two sacks.",
+            "Gillotte came away with two sacks.",
+            "Gillotte finished the game with two sacks.",
+            "Gillotte had six tackles and two sacks.",
+        )
+        dirty = (
+            "Gillotte logged three sacks.",
+            "Gillotte registered three sacks.",
+            "Gillotte tallied three sacks.",
+            "Gillotte produced three sacks.",
+            "Gillotte delivered three sacks.",
+            "Gillotte racked up three sacks.",
+            "Gillotte was credited with three sacks.",
+            "Gillotte came away with three sacks.",
+            "Gillotte finished the game with three sacks.",
+            "Gillotte had six tackles and three sacks.",
+        )
+        for sentence in clean:
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("sacks", self._sf(sentence)), [], sentence)
+        for sentence in dirty:
+            with self.subTest(sentence=sentence):
+                issues = _of("sacks", self._sf(sentence))
+                self.assertTrue(
+                    any("sacks 3 disagrees with ESPN 2" in item for item in issues),
+                    issues or sentence,
+                )
+
+    def test_qa_sack_suffix_and_noncredit_and_unit(self):
+        issues = _of("sacks", self._sf("James Thompson Jr. posted two sacks."))
+        self.assertTrue(
+            any("sacks 2 disagrees with ESPN 0" in item for item in issues), issues
+        )
+        keep = (
+            "Bolton allowed three sacks.",
+            "Bolton took three sacks.",
+            "Bolton led a defense that had three sacks.",
+            "Bolton, who had 10 tackles, watched the defense pile up three sacks.",
+            "Bolton led a unit with three sacks.",
+        )
+        for sentence in keep:
+            with self.subTest(sentence=sentence):
+                issues = _of("sacks", self._sf(sentence))
+                self.assertFalse(
+                    any("ESPN 0" in item for item in issues),
+                    issues or sentence,
+                )
+        self.assertTrue(
+            _of("sacks", self._sf("Bolton posted three sacks.")),
+            "control: posted still binds Bolton",
+        )
+
+    def test_qa_sack_combined_falls_through(self):
+        coordinated = (
+            "Gillotte and Nwankpa had three sacks.",
+            "Gillotte, Nwankpa and Bolton had three sacks.",
+        )
+        for sentence in coordinated:
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("sacks", self._sf(sentence)), [], sentence)
+        for sentence in (
+            "Kansas City combined for four sacks.",
+            "The defense combined for five sacks.",
+            "Gillotte and Nwankpa combined for four sacks.",
+        ):
+            with self.subTest(sentence=sentence):
+                self.assertTrue(_of("sacks", self._sf(sentence)), sentence)
+        self.assertEqual(
+            _of("sacks", self._sf("Kansas City had 2.0 sacks.")),
+            [],
+        )
+        self.assertTrue(_of("sacks", self._sf("Kansas City had two sacks.")))
+
+    def test_qa_remainder_stops_at_list_and_accepts_forms(self):
+        week = (
+            "The team rushed 31 times, so the other 11 attempts — Mahomes five, "
+            "Johnson four, Allen one, Worthy one — helped in Week 16."
+        )
+        december = (
+            "The team rushed 31 times, so the other 11 attempts — Mahomes five, "
+            "Johnson four, Allen one, Worthy one — set up a December 27 win."
+        )
+        parens = (
+            "The team rushed 31 times, so the other 11 attempts were "
+            "Mahomes (5), Johnson (4), Allen (1), Worthy (1)."
+        )
+        with_n = (
+            "The team rushed 31 times, so the other 11 attempts were "
+            "Mahomes with five, Johnson with four, Allen with one, Worthy with one."
+        )
+        by_n = (
+            "The team rushed 31 times, so the other 11 attempts were "
+            "five by Mahomes, four by Johnson, one by Allen, one by Worthy."
+        )
+        for sentence in (week, december, parens, with_n, by_n):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("attempts", self._sf(sentence)), [], sentence)
+        dirty_week = week.replace("the other 11 attempts", "the other 12 attempts")
+        issues = _of("attempts", self._sf(dirty_week))
+        self.assertTrue(
+            any(
+                "rushing remainder 12 disagrees with listed carries 11" in item
+                for item in issues
+            ),
+            issues,
+        )
+        dirty_part = parens.replace("Mahomes (5)", "Mahomes (6)")
+        self.assertTrue(_of("attempts", self._sf(dirty_part)))
+
+    def test_qa_fumble_curly_nonplayer_owners_skip(self):
+        skip = (
+            "The Chiefs’ forced fumble sealed it.",
+            "Kansas City’s forced fumble sealed it.",
+            "San Francisco’s forced fumble hurt.",
+            "Sunday’s forced fumble sealed it.",
+            "Monday’s forced fumble sealed it.",
+            "Today’s forced fumble sealed it.",
+        )
+        for sentence in skip:
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("fumble", self._sf(sentence)), [], sentence)
+        self.assertTrue(_of("fumble", self._sf("Bolton’s forced fumble sealed it.")))
+        self.assertEqual(_of("fumble", self._sf("Gillotte’s forced fumble sealed it.")), [])
+
+    def test_qa_prior_box_first_downs_stay_last_game(self):
+        clean = "That prior box is a different file: 21 first downs."
+        self.assertEqual(_of("first", self._prior(clean)), [])
+        self.assertEqual(_of("possession", self._prior(clean)), [])
+        dirty_poss = "That prior box is a different file: 32:22 of possession."
+        self.assertTrue(_of("possession", self._prior(dirty_poss)))
+        passing = "That prior box is a different file: 195 net passing yards."
+        self.assertEqual(_of("passing", self._prior(passing)), [])
 
 
 if __name__ == "__main__":

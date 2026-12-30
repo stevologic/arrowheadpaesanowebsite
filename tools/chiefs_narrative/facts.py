@@ -793,12 +793,21 @@ _OWNER_VERBS = (
 )
 _TEAM_UNIT = r"(?:\s+(?:defense|defence|front))?"
 _PROPER_NAME = r"(?-i:[A-Z][A-Za-z''-]+(?:\s+[A-Z][A-Za-z''-]+)?)"
+_NAME_SUFFIX = r"(?:\s+(?:Jr|Sr|II|III|IV)\.?)?"
+_DEFENDER_PERSON = rf"({_PROPER_NAME}{_NAME_SUFFIX})"
 _RUSH_REMAINDER = re.compile(
     rf"\bthe\s+(?:other|remaining)\s+({_COUNT_NUM})\s+attempts\b",
     re.IGNORECASE,
 )
-_REMAINDER_PART = re.compile(
-    rf"\b({_PROPER_NAME})\s+({_COUNT_NUM})\b"
+_REMAINDER_ITEM = re.compile(
+    rf"\s*(?:and\s+)?"
+    rf"(?:"
+    rf"(?P<n1>{_PROPER_NAME})\s*\(\s*(?P<c1>{_COUNT_NUM})\s*\)|"
+    rf"(?P<n2>{_PROPER_NAME})\s+with\s+(?P<c2>{_COUNT_NUM})|"
+    rf"(?P<c3>{_COUNT_NUM})\s+by\s+(?P<n3>{_PROPER_NAME})|"
+    rf"(?P<n4>{_PROPER_NAME})\s+(?P<c4>{_COUNT_NUM})"
+    rf")"
+    rf"\s*(?:,|/|;|and\b|—|–|-)?",
 )
 # Halves are sack-only. `(?<![\d.])` still stops `2.5 sacks` from becoming `5`.
 _SACK_NUM = rf"(?:\d+\.\d+|{_COUNT_NUM})"
@@ -2039,8 +2048,6 @@ def _scope_label_map(
         assigned.setdefault(lab, "older")
     for lab in ("prior-week", "prior week", "prior game"):
         assigned.setdefault(lab, "prior")
-    if (recap or {}).get("prior"):
-        assigned.setdefault("prior box", "prior")
     known = set(assigned) | _KC_SCOPE
 
     def _add(label: str, scope: str) -> None:
@@ -2121,22 +2128,6 @@ def _scope_label_map(
     return sorted(assigned.items(), key=lambda item: len(item[0]), reverse=True)
 
 
-def _label_is_result_clause(text: str, start: int) -> bool:
-    """True when the opponent is the result of a prior win, not this box.
-
-    'After beating New England, Kansas City held the ball for 32:22 against
-    San Francisco' must not pull the last-game clock onto the prior box.
-    """
-    pre = text[max(0, start - 28) : start]
-    return bool(
-        re.search(
-            r"\b(?:beat(?:s|ing)?|defeated|win(?:ning)?\s+over)\s+(?:the\s+)?$",
-            pre,
-            re.I,
-        )
-    )
-
-
 def _claim_game_scope(
     text: str,
     claim_at: int,
@@ -2179,8 +2170,6 @@ def _claim_game_scope(
     for lab, scope in _scope_label_map(recap, last_game, schedule):
         for hit in re.finditer(_alias_pattern(lab), left, re.IGNORECASE):
             abs_start = left_origin + hit.start()
-            if _label_is_result_clause(text, abs_start):
-                continue
             hits.append(
                 (
                     abs_start,
@@ -7318,6 +7307,31 @@ def _claim_window(text: str, index: int) -> str:
     return _sentence_at(text, index)
 
 
+def _new_fumble_possessive_form(name: str) -> bool:
+    """True for curly or spaced possessives develop's fumble regex missed."""
+    token = name or ""
+    if "\u2019" in token or "\u2018" in token:
+        return True
+    return bool(re.search(r"'\s+s\b", token, re.I))
+
+
+def _recap_credit_player_lasts(recap: dict | None) -> set[str]:
+    lasts: set[str] = set()
+    for key in ("touches", "passing", "defensiveSacks", "leaders"):
+        for row in (recap or {}).get(key) or []:
+            if not isinstance(row, dict):
+                continue
+            last = _player_last(row.get("player") or "")
+            if last:
+                lasts.add(last)
+    for play in _plays(recap):
+        for field in ("player", "forcedBy", "recoveredBy", "interceptedBy"):
+            last = _player_last(play.get(field) or "")
+            if last:
+                lasts.add(last)
+    return lasts
+
+
 def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
     """Credit for forcing/recovering a turnover must match the play text."""
     plays = _plays(recap)
@@ -7326,6 +7340,7 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
     if not text or (not fumbles and not ints):
         return []
     official_force = _official_names(fumbles, "forcedBy", "recoveredBy")
+    recap_players = _recap_credit_player_lasts(recap)
     official_int = _official_names(ints, "interceptedBy")
     team_names = {
         "kc": "KC",
@@ -7413,6 +7428,12 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
             or last in passers
             or (role == "int" and last in targets)
             or last in _NOT_PLAYER_TOKENS
+        ):
+            return
+        if (
+            role == "fumble"
+            and _new_fumble_possessive_form(name)
+            and last not in recap_players
         ):
             return
         if last in _VENUE_CREDIT_TOKENS:
@@ -8485,6 +8506,15 @@ def _stat_is_rate_or_other_game(
     )
 
 
+def _apply_prior_box_possession_scope(
+    sentence: str, recap: dict | None, scope: str
+) -> str:
+    """'prior box' scopes possession only, not first downs or passing."""
+    if (recap or {}).get("prior") and re.search(r"\bprior box\b", sentence or "", re.I):
+        return "prior"
+    return scope
+
+
 def _possession_owner_after_clock(
     text: str, match: re.Match, aliases: dict[str, str]
 ) -> str:
@@ -8528,8 +8558,10 @@ def _check_box_clocks(
         if re.search(r"\bchant\b|\bbefore the\b.*\bpossession edge\b", sentence, re.I):
             continue
         clock = match.group(1)
-        scope = _claim_game_scope(
-            text, match.start(), recap, last_game, schedule
+        scope = _apply_prior_box_possession_scope(
+            sentence,
+            recap,
+            _claim_game_scope(text, match.start(), recap, last_game, schedule),
         )
         clause = _box_clause_at(text, match.start())
         explicit = _explicit_box_subject(clause, aliases)
@@ -9495,11 +9527,24 @@ def _rushes_by_player(recap: dict | None, *, with_carries: bool = False) -> dict
 
 
 def _remainder_parts(tail: str) -> list[tuple[str, int]]:
-    """Named carry counts listed after 'the other/remaining N attempts'."""
+    """Contiguous name+count list immediately after the remainder phrase."""
+    rest = tail or ""
+    rest = re.sub(r"^[ \t]*[—–\-:,]+[ \t]*", "", rest)
+    rest = re.sub(r"^\s*(?:were|was|are|is)\s+", "", rest, flags=re.I)
     parts: list[tuple[str, int]] = []
-    for match in _REMAINDER_PART.finditer(tail or ""):
-        name = (match.group(1) or "").strip()
-        claimed = _parse_count(match.group(2))
+    while rest:
+        rest = re.sub(r"^\s*(?:,|/|;|and\b|—|–|-)\s*", "", rest, flags=re.I)
+        if not rest:
+            break
+        hit = _REMAINDER_ITEM.match(rest)
+        if not hit:
+            break
+        name = (
+            hit.group("n1") or hit.group("n2") or hit.group("n3") or hit.group("n4") or ""
+        ).strip()
+        raw = hit.group("c1") or hit.group("c2") or hit.group("c3") or hit.group("c4")
+        claimed = _parse_count(raw)
+        rest = rest[hit.end() :]
         if not name or claimed is None:
             continue
         if _alias_team(name, {"kc": "KC", "chiefs": "KC", "kansas city": "KC"}):
@@ -10379,83 +10424,310 @@ def _same_defender(prose: str, official: str) -> bool:
     return True
 
 
-def _sack_claim_beyond_last_game(sentence: str, match) -> bool:
-    clause = _local_pressure_clause(sentence, match)
-    if _SEASON_SPAN.search(clause) or _PRESSURE_WINDOW.search(sentence):
-        return True
-    if _percent_sack_rate_skip(clause, match) or _season_rate_companion_skip(clause):
-        return True
-    if re.search(
-        r"\bcareer\b|"
-        r"\bin\s+(?:his|her|their)\s+last\b|"
-        r"\blast\s+(?:\w+\s+){0,2}games?\b|"
-        r"\bthrough\s+\w+\s+games?\b|"
-        r"\bthis\s+year\b|\blast\s+year\b",
-        clause,
-        re.I,
-    ):
-        return True
-    return False
+_SACK_MONTHS = (
+    r"january|february|march|april|may|june|july|august|"
+    r"september|october|november|december"
+)
+_SACK_NONCREDIT_VERB = re.compile(
+    r"\b(?:allowed|took|taken|given\s+up|gave\s+up|missed|avoided|"
+    r"needed|watched|surrendered|yielded|permitted)\b",
+    re.I,
+)
+_SACK_COORD_STAT = re.compile(
+    rf"(?:{_SACK_NUM}|{_COUNT_NUM}|\ba\b|\ban\b|once|twice)\s+"
+    rf"(?:\w+\s+){{0,3}}and\s+$",
+    re.I,
+)
+_SACK_AND_NEXT_COUNT = re.compile(
+    rf"\band\s+(?!them\b)(?:{_SACK_NUM}|{_COUNT_NUM})\b",
+    re.I,
+)
+_SACK_UNIT = r"(?:defense|defence|unit|front)"
 
 
-def _shared_or_combined_sack(sentence: str, match) -> bool:
+def _sack_match_windows(text: str, match) -> tuple[str, str, str]:
+    """Prefix after any earlier sack count, attached after-window, token."""
+    sent_start, sent_end = _sentence_span(text, match.start())
+    prefix = text[sent_start : match.start()]
+    after = text[match.end() : sent_end]
     token = match.group(0) or ""
-    rel = sentence.lower().rfind(token.lower()) if token else -1
-    prefix = sentence[:rel] if rel >= 0 else sentence
+    local = prefix
+    search_from = 0
+    while True:
+        prev = _SACK_COUNT.search(prefix, search_from)
+        if not prev or prev.start() >= len(prefix):
+            break
+        local = prefix[prev.end() :]
+        search_from = prev.end()
+        if prev.end() >= len(prefix):
+            break
+    stop = _SACK_AND_NEXT_COUNT.search(after)
+    if stop:
+        after = after[: stop.start()]
+    return local, after, token
+
+
+def _sack_this_game_labels(recap: dict | None) -> set[str]:
+    labels = set(_last_game_labels(None, recap))
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    if opp:
+        labels.add(opp.lower())
+    aliases = _team_aliases(None, recap)
+    for key, team in aliases.items():
+        if team == opp and key:
+            labels.add(key.lower())
+    for row in (recap or {}).get("passing") or []:
+        if not isinstance(row, dict):
+            continue
+        last = _player_last(row.get("player") or "")
+        if last and len(last) >= 4:
+            labels.add(last)
+    return {lab for lab in labels if lab and len(lab) >= 2}
+
+
+def _sack_against_other_opponent(window: str, recap: dict | None) -> bool:
+    hit = re.search(
+        r"\bagainst\s+(?:the\s+)?([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)",
+        window or "",
+    )
+    if not hit:
+        return False
+    named = hit.group(1).lower()
+    this_labels = _sack_this_game_labels(recap)
+    for lab in this_labels:
+        if named == lab or named.endswith(lab) or lab.endswith(named):
+            return False
+    return True
+
+
+def _sack_this_game_tie(window: str, recap: dict | None) -> bool:
     if re.search(
-        r"\b(?:combined|together|shared|split)\b.{0,28}$",
-        prefix,
+        r"\b(?:in this game|on sunday|during the game|"
+        r"in the (?:win|loss))\b",
+        window,
+        re.I,
+    ):
+        return True
+    hit = re.search(
+        r"\b(?:against|on)\s+(?:the\s+)?([A-Za-z][A-Za-z'-]+)",
+        window,
+        re.I,
+    )
+    if not hit:
+        return False
+    named = hit.group(1).lower()
+    return any(
+        named == lab or named.endswith(lab) or lab.endswith(named)
+        for lab in _sack_this_game_labels(recap)
+    )
+
+
+def _sack_modifier_beyond_last_game(prefix: str, after: str, token: str, recap) -> bool:
+    """Scope from the modifier on this count, not the rest of the sentence."""
+    window = f"{prefix[-80:]} {token} {after}"
+    if _season_rate_companion_skip(f"{token} {after}"):
+        return True
+    if re.search(
+        r"\b(?:entering|entered|coming into|arrived with|came in with)\b",
+        window,
         re.I,
     ):
         return True
     if re.search(
-        rf"{_PROPER_NAME}\s+and\s+{_PROPER_NAME}\s+$",
-        prefix,
+        r"\b(?:will|would|could|should|might|may|needs?\s+to)\b",
+        prefix[-48:] + " " + token,
+        re.I,
+    ):
+        return True
+    if re.search(
+        r"\b(?:did not|didn't|does not|doesn't|never|no longer)\b",
+        prefix[-40:],
+        re.I,
+    ):
+        return True
+    if re.search(
+        r"\bin the league\b|\bleague with\b|\bsecond in\b|\bled the league\b",
+        window,
+        re.I,
+    ):
+        return True
+    if _sack_against_other_opponent(after, recap) or _sack_against_other_opponent(
+        prefix[-48:], recap
+    ):
+        return True
+    this_game = _sack_this_game_tie(after, recap)
+    if not this_game and re.search(
+        r"\b(?:career|rookie|college|meetings?)\b|"
+        rf"\b(?:{_SACK_MONTHS})\b|"
+        r"\b(?:this|last|the)\s+(?:season|year)\b|"
+        r"\bfor the (?:season|year)\b|"
+        r"\bon the (?:season|year)\b|"
+        r"\bregular season\b|"
+        r"\blast week\b|"
+        r"\bprior game\b|"
+        r"\bthose games\b|"
+        r"\b(?:since|across|through)\b|"
+        r"\bover\s+(?:the|his|her|their|a)\b|"
+        r"\bin\s+(?:his|her|their)\s+last\b|"
+        r"\blast\s+(?:\w+\s+){0,2}(?:games?|outings?|weeks?|months?)\b|"
+        r"\b\d+\s+(?:games?|weeks?|months?|outings?|meetings?)\b|"
+        r"\bas a rookie\b|"
+        r"\brookie year\b",
+        after + " " + prefix[-64:],
+        re.I,
+    ):
+        return True
+    if re.search(
+        r"\b(?:before|after|at)\s+halftime\b|"
+        r"\bon the (?:final|opening|last|first)\s+drive\b|"
+        r"\bin (?:the\s+)?(?:opening|final|last)\s+series\b|"
+        r"\bin overtime\b|\bin ot\b|"
+        r"\bin the (?:first|second|third|fourth) quarter\b",
+        after,
+        re.I,
+    ):
+        return True
+    present = bool(
+        re.search(r"\b(?:has|have|leads)\b", token, re.I)
+        or re.search(
+            r"\b(?:has|have|leads)\b(?!\s+to\b)(?:\s+\w+){0,6}\s+$",
+            prefix,
+            re.I,
+        )
+    )
+    if present and not this_game:
+        return True
+    return False
+
+
+def _sack_strip_coord_stats(prefix: str) -> str:
+    work = prefix
+    while True:
+        stripped = _SACK_COORD_STAT.sub("", work)
+        if stripped == work:
+            return work
+        work = stripped
+
+
+def _sack_shared_subject(prefix: str) -> bool:
+    """Coordinated names sharing one verb, or combined/between-them.
+
+    The last name is often *in* the sack match (``Nwankpa had three sacks``),
+    so the prefix ends at ``and ``.
+    """
+    work = _sack_strip_coord_stats(prefix)
+    if re.search(
+        r"\b(?:combined|together|shared|split)\s+(?:for\s+)?$",
+        work,
+        re.I,
+    ):
+        return True
+    if re.search(r"\bbetween them\b", work, re.I):
+        return True
+    if re.search(
+        rf"{_DEFENDER_PERSON}(?:\s*,\s*{_DEFENDER_PERSON})*\s*,?\s+and\s+"
+        rf"(?:{_DEFENDER_PERSON}\s+)?$",
+        work,
+    ):
+        return True
+    if re.search(
+        rf"{_DEFENDER_PERSON}(?:\s*,\s*{_DEFENDER_PERSON})*\s*,?\s+and\s+"
+        rf"{_DEFENDER_PERSON}\s+",
+        work,
     ):
         return True
     return False
 
 
-def _sack_named_defender(sentence: str, match, recap: dict | None) -> str:
+def _sack_named_combined(prefix: str) -> bool:
+    """Two-plus named defenders sharing combined/between-them, not a club unit."""
+    work = _sack_strip_coord_stats(prefix)
+    if not (
+        re.search(
+            r"\b(?:combined|together|shared|split)\s+(?:for\s+)?$",
+            work,
+            re.I,
+        )
+        or re.search(r"\bbetween them\b", work, re.I)
+    ):
+        return False
+    if re.search(rf"\b(?:the\s+)?{_SACK_UNIT}\b", work, re.I):
+        return False
+    return bool(
+        re.search(
+            rf"{_DEFENDER_PERSON}(?:\s*,\s*{_DEFENDER_PERSON})*\s*,?\s+and\s+"
+            rf"{_DEFENDER_PERSON}",
+            work,
+        )
+    )
+
+
+def _sack_claim_beyond_last_game(text: str, match, recap: dict | None) -> bool:
+    prefix, after, token = _sack_match_windows(text, match)
+    if _percent_sack_rate_skip(prefix + token + after, match):
+        return True
+    return _sack_modifier_beyond_last_game(prefix, after, token, recap)
+
+
+def _sack_named_defender(text: str, match, recap: dict | None) -> str:
     """Named defender that owns this sack count, or ''."""
     groups = match.groupdict() if getattr(match, "re", None) and match.re.groupindex else {}
     if (groups.get("sack_qb") or "").strip():
         return ""
-    token = match.group(0) or ""
+    prefix, after, token = _sack_match_windows(text, match)
     if re.search(
         r"\b(?:was\s+)?sacked\b|\bwent down\b|\btaken down\b",
         token,
         re.I,
     ):
         return ""
-    rel = sentence.lower().rfind(token.lower()) if token else -1
-    prefix = sentence[:rel] if rel >= 0 else sentence
-    local_prefix = prefix
-    for prev in _SACK_COUNT.finditer(prefix):
-        local_prefix = prefix[prev.end() :]
-    # "two of the three sacks" — the three is a containing total, not this name.
-    if re.search(r"\bof\s+the\s+$", local_prefix, re.I):
+    if re.search(r"\bof\s+the\s+$", prefix, re.I):
         return ""
-    person = rf"({_PROPER_NAME})"
+    if _sack_shared_subject(prefix):
+        return ""
+    work = _sack_strip_coord_stats(prefix)
+    if _SACK_NONCREDIT_VERB.search(work[-48:] if len(work) > 48 else work):
+        return ""
+    if re.search(
+        rf"\b(?:the\s+)?{_SACK_UNIT}\b",
+        work,
+        re.I,
+    ) and not re.search(
+        r"\bled\s+the\s+(?:club|team)\s+with\s+$",
+        work,
+        re.I,
+    ):
+        return ""
     hits: list[tuple[int, str]] = []
     for poss in _POSSESSIVE_PRESSURE.finditer(prefix + token):
         if poss.end() <= len(prefix):
             continue
         hits.append((poss.start(), poss.group(1).strip()))
+    person = _DEFENDER_PERSON
     for pat in (
         rf"{person}\s+accounting\s+for\s+$",
         rf"{person}\s+accounted\s+for\s+$",
         rf"{person},?\s+who\b.{{0,72}}$",
-        rf"{person}\s+(?:led|leads)\b.{{0,48}}$",
-        rf"{person}\s+(?:posted|recorded|notched|had|has|got|collected|"
-        rf"finished\s+with)\s+$",
+        rf"{person}\s+led\s+the\s+(?:club|team)\s+with\s+$",
+        rf"{person}\s+{_OWNER_ADVERB}"
+        rf"(?:\w+(?:\s+\w+){{0,3}})\s+$",
     ):
-        found = re.search(pat, local_prefix)
-        if found:
-            hits.append((found.start(), found.group(1).strip()))
+        found = re.search(pat, work)
+        if not found:
+            continue
+        between = work[found.end(1) :]
+        if re.search(rf"\b(?:the\s+)?{_SACK_UNIT}\b", between, re.I) and not re.search(
+            r"\bled\s+the\s+(?:club|team)\s+with\s+$",
+            work,
+            re.I,
+        ):
+            continue
+        if _SACK_NONCREDIT_VERB.search(between):
+            continue
+        hits.append((found.start(), found.group(1).strip()))
     named = (groups.get("sack_owner") or "").strip()
     if named:
-        hits.append((len(local_prefix), named))
+        hits.append((len(work), named))
     if not hits:
         return ""
     raw = max(hits, key=lambda item: item[0])[1]
@@ -10470,14 +10742,14 @@ def _sack_named_defender(sentence: str, match, recap: dict | None) -> str:
     return peeled
 
 
-def _defender_sacks_for_claim(sentence: str, match, recap: dict | None):
+def _defender_sacks_for_claim(text: str, match, recap: dict | None):
     """Official last-game sacks for this defender count, or None to skip.
 
     None means keep today's path. 0 is a real table value and must flag.
     """
-    if _sack_claim_beyond_last_game(sentence, match):
+    if _sack_claim_beyond_last_game(text, match, recap):
         return None
-    name = _sack_named_defender(sentence, match, recap)
+    name = _sack_named_defender(text, match, recap)
     if not name:
         return None
     table = _defender_table(recap)
@@ -10503,9 +10775,7 @@ def _check_sack_counts(text: str, recap: dict | None) -> list[str]:
     by_player = _sacks_taken_by_player(recap)
     for match in _SACK_COUNT.finditer(text):
         sentence = _sentence_at(text, match.start())
-        if _shared_or_combined_sack(sentence, match) and _defender_table(recap):
-            continue
-        defender_official = _defender_sacks_for_claim(sentence, match, recap)
+        defender_official = _defender_sacks_for_claim(text, match, recap)
         if defender_official is not None:
             claimed = _match_count(match)
             if claimed is None or _sacks_equal(claimed, defender_official):
@@ -10516,10 +10786,19 @@ def _check_sack_counts(text: str, recap: dict | None) -> list[str]:
                 f"({match.group(0)!r})"
             )
             continue
+        prefix, _after, _token = _sack_match_windows(text, match)
+        if _sack_named_combined(prefix):
+            claimed = _match_count(match)
+            official = _official_sacks(recap, "opp_qb")
+            if claimed is None or official is None or _sacks_equal(claimed, official):
+                continue
+            issues.append(
+                f"sacks {claimed} disagrees with ESPN {official} "
+                f"({match.group(0)!r})"
+            )
+            continue
         claimed = _match_count(match)
-        # Half-sacks on a team or bare total were unparsed today. Keep that
-        # unless a named defender already bound this count.
-        if claimed is not None and claimed != int(claimed):
+        if re.search(r"\d+\.\d+", match.group(0) or ""):
             continue
         if _skip_pressure_claim(sentence, match, recap):
             continue
