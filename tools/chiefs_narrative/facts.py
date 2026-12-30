@@ -4855,29 +4855,118 @@ def _unknown_scorer_check_enabled(
     return True
 
 
-_NO_CREDIT_SCORER = re.compile(
-    r"\b(?:unknown|unnamed|unassigned|uncredited)\b"
-    r"|\b(?:does not name|doesn't name|do not name)\b"
-    r"|\bwithout a(?: named)?\b"
-    r"|\bwithout naming\b"
-    r"|\bleaves unnamed\b"
-    r"|\blisted without\b"
-    r"|\bnot confirmed by name\b",
+_ANONYMITY_WORD = re.compile(
+    r"\b(?:unknown|unnamed|unassigned|uncredited|unattributed|"
+    r"unidentified|anonymous|mystery|blank)\b",
     re.IGNORECASE,
 )
-_SCORER_ROLE = re.compile(
-    r"\b(?:kicker|kickers|scorer|scorers)\b"
-    r"|\b(?:field goals?|made kicks?|those makes|those rows)\b"
-    r"|\bscoring (?:table|wire)\b"
-    r"|\bunknown credit\b"
-    r"|\bof unknown credit\b",
+_CREDIT_CONCEPT = re.compile(
+    r"\b(?:names?|naming|credited?|credits|identif(?:y|ied|ies|ication)|"
+    r"attribut(?:e|ed|es|ion)|assign(?:ed|s|ment)?|list(?:ed|s|ing)?|"
+    r"specif(?:y|ied|ies|ication)|record(?:ed|s|ing)?|known?)\b",
     re.IGNORECASE,
 )
-_FUTURE_KICKER_CLAIM = re.compile(
-    r"\bthis edition does not name a\b.{0,40}\bkicker\b"
-    r"|\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
-    r"jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|"
-    r"dec(?:ember)?)\s+\d{1,2}\b.{0,24}\bkicker\b",
+_SCORER_OR_SCORE = re.compile(
+    r"\b(?:kickers?|scorers?|field[- ]goals?|touchdowns?|t[.]?d[.]?s?|"
+    r"made kicks?|those makes|those rows|those kicks|"
+    r"scoring (?:table|wire|rows?)|kick(?:ed)?)\b"
+    r"|\bunknown credit\b",
+    re.IGNORECASE,
+)
+_STRONG_LAST_GAME_SCORE = re.compile(
+    r"\b(?:made|scored|kicked)\b"
+    r"|\b\d{1,2}(?:-yard|\s+yards?)\b"
+    r"|\bQ[1-5]\s+\d{1,2}:\d{2}\b"
+    r"|\bscoring (?:table|wire|rows?)\b"
+    r"|\bthose (?:makes|rows|kicks)\b"
+    r"|\bmade kicks\b",
+    re.IGNORECASE,
+)
+_WEAK_LAST_GAME_SCORE = re.compile(
+    r"\b(?:field[- ]goals?|touchdowns?)\b",
+    re.IGNORECASE,
+)
+_FUTURE_KICKER_CONTEXT = re.compile(
+    r"\b(?:upcoming|next week|next game|will kick|going to kick)\b"
+    r"|\bthis (?:edition|preview)\b"
+    r"|\bfor next week\b"
+    r"|\bSunday['’]s (?:kicker|kickers)\b",
+    re.IGNORECASE,
+)
+_UNNAMED_NON_SCORER = re.compile(
+    r"\bunnamed\s+(?:source|sources|player|players|defender|defenders)\b",
+    re.IGNORECASE,
+)
+_UNKNOWN_NON_IDENTITY = re.compile(
+    r"\b(?:health|status|availability|weather|wind|packet|injury)\b.{0,28}"
+    r"\bunknown\b"
+    r"|\bunknown\b.{0,28}"
+    r"\b(?:health|status|availability|weather|wind|packet|injury)\b"
+    r"|\b(?:kicker|scorer)['’]s\s+\w+\s+is unknown\b"
+    r"|\bwhether\b.{0,100}\bis unknown\b"
+    r"|\bunknown in this packet\b",
+    re.IGNORECASE,
+)
+_WITHOUT_NON_IDENTITY = re.compile(
+    r"\bwithout a\s+(?:miss|turnover|sack|hit|stat)\b"
+    r"|\bwithout invented\b",
+    re.IGNORECASE,
+)
+_CREDITED_WITH_STAT = re.compile(
+    r"\bnot credited with a\s+(?:miss|sack|hit|turnover)\b",
+    re.IGNORECASE,
+)
+_ANONYMITY_HEAD = re.compile(
+    r"\b(?P<anon>unknown|unnamed|unassigned|uncredited|unattributed|"
+    r"unidentified|anonymous)\s+(?P<head>[A-Za-z][A-Za-z'-]*)",
+    re.IGNORECASE,
+)
+_PRED_ANONYMITY = re.compile(
+    r"(?P<subj>.{0,90}?)\s+"
+    r"(?:is|are|was|were|remains?|stay|stays|left|have|has)\s+"
+    r"(?:a\s+|still\s+|left\s+)?"
+    r"(?P<anon>unknown|unnamed|unassigned|uncredited|unattributed|"
+    r"unidentified|anonymous|mystery|blank)\b",
+    re.IGNORECASE,
+)
+_NEGATED_CREDIT = re.compile(
+    r"\b(?:do(?:es)?\s+not|doesn['’]t|do\s+not|not|never|no|nobody|"
+    r"no one|none|without)\b"
+    r".{0,48}?"
+    r"\b(?:names?|naming|credited?|identif(?:y|ied|ies)|attribut(?:e|ed)|"
+    r"assign(?:ed)?|list(?:ed)?|specif(?:y|ied)|record(?:ed)?|known?|"
+    r"confirmed by name)\b"
+    r"|"
+    r"\b(?:not|never)\s+(?:been\s+)?"
+    r"(?:named|credited|identified|attributed|assigned|listed|specified|"
+    r"recorded|known|confirmed)\b"
+    r"|"
+    r"\b(?:nobody|no one)\s+(?:is\s+|was\s+)?"
+    r"(?:credited|named|identified|assigned)\b"
+    r"|"
+    r"\bno\s+(?:name|credit)\s+is\s+given\b"
+    r"|"
+    r"\bnot credited to anyone\b"
+    r"|"
+    r"\bunclear who\b"
+    r"|"
+    r"\bwithout(?:\s+a)?\s+named\b"
+    r"|"
+    r"\bwithout naming\b"
+    r"|"
+    r"\blisted without\b"
+    r"|"
+    r"\bleaves unnamed\b"
+    r"|"
+    r"\bwithout a (?:named )?(?:kicker|scorer)\b"
+    r"|"
+    r"\bleft blank\b"
+    r"|"
+    r"\bfail(?:s|ed)? to\s+(?:name|identif|credit|list|specif|assign|record)",
+    re.IGNORECASE,
+)
+_AGAINST_TEAM = re.compile(
+    r"\b(?:against|vs\.?|versus)\s+",
     re.IGNORECASE,
 )
 _CLAIM_YARDS = re.compile(
@@ -4889,8 +4978,56 @@ _CLAIM_YARDS = re.compile(
 _CLAIM_CLOCK = re.compile(r"\bQ([1-5])\s+(\d{1,2}:\d{2})\b", re.IGNORECASE)
 _CLAIM_CLAUSE = re.compile(r",\s+(?:and|but)\s+|;\s+")
 _KICKER_OR_FG = re.compile(
-    r"\b(?:kicker|kickers|field goals?|made kicks?|those makes|kicks)\b",
+    r"\b(?:kicker|kickers|field[- ]goals?|made kicks?|those makes|kicks)\b",
     re.IGNORECASE,
+)
+_TOUCHDOWN_CLAIM = re.compile(
+    r"\b(?:touchdowns?|t[.]?d[.]?s?)\b",
+    re.IGNORECASE,
+)
+_GENERIC_SCORER_CLAIM = re.compile(
+    r"\b(?:scorers?|scoring (?:table|wire|rows?)|those rows)\b",
+    re.IGNORECASE,
+)
+_SCORER_HEADS = frozenset(
+    {
+        "kicker",
+        "kickers",
+        "scorer",
+        "scorers",
+        "kick",
+        "kicks",
+        "field",
+        "touchdown",
+        "touchdowns",
+        "td",
+        "tds",
+        "credit",
+        "make",
+        "makes",
+    }
+)
+_NON_SCORER_HEADS = frozenset(
+    {
+        "source",
+        "sources",
+        "player",
+        "players",
+        "defender",
+        "defenders",
+        "health",
+        "status",
+        "availability",
+        "weather",
+        "wind",
+        "packet",
+        "injury",
+        "miss",
+        "turnover",
+        "sack",
+        "hit",
+        "game",
+    }
 )
 
 
@@ -4928,20 +5065,224 @@ def _play_matches_hints(play: dict, yards: set[int], clocks: set[tuple]) -> bool
     return True
 
 
-def _unknown_scorer_candidates(sentence: str, plays: list[dict]) -> list[dict]:
+def _refers_to_last_game_score(sentence: str) -> bool:
+    """True when the sentence points at a completed last-game score."""
+    if _STRONG_LAST_GAME_SCORE.search(sentence or ""):
+        return True
+    if _WEAK_LAST_GAME_SCORE.search(sentence or "") and not _FUTURE_KICKER_CONTEXT.search(
+        sentence or ""
+    ):
+        return True
+    return False
+
+
+def _subject_is_scorer_identity(subject: str) -> bool:
+    blob = (subject or "").lower()
+    if _UNKNOWN_NON_IDENTITY.search(blob):
+        return False
+    if re.search(r"\bwhether\b", blob):
+        return False
+    if any(token in _NON_SCORER_HEADS for token in re.findall(r"[a-z']+", blob)):
+        if not _SCORER_OR_SCORE.search(blob) and "credit" not in blob:
+            return False
+        if re.search(
+            r"\b(?:health|status|availability|weather|wind|packet|source)\b",
+            blob,
+        ):
+            return False
+    return bool(_SCORER_OR_SCORE.search(blob) or re.search(r"\bcredit\b", blob))
+
+
+def _anonymity_binds_scorer(sentence: str) -> bool:
+    """Anonymity word attached to the scorer role or the made score."""
+    for match in _ANONYMITY_HEAD.finditer(sentence):
+        head = (match.group("head") or "").lower()
+        if head in _NON_SCORER_HEADS:
+            continue
+        if head in _SCORER_HEADS or _SCORER_OR_SCORE.search(head):
+            return True
+    for match in _PRED_ANONYMITY.finditer(sentence):
+        if _subject_is_scorer_identity(match.group("subj") or ""):
+            return True
+    if _UNKNOWN_NON_IDENTITY.search(sentence) or _UNNAMED_NON_SCORER.search(sentence):
+        remainder = _UNKNOWN_NON_IDENTITY.sub(" ", sentence)
+        remainder = _UNNAMED_NON_SCORER.sub(" ", remainder)
+        if remainder == sentence:
+            return False
+        return _anonymity_binds_scorer(remainder)
+    if re.search(
+        r"\b(?:kickers?|scorers?|field[- ]goals?|touchdowns?|those makes|"
+        r"those rows|made kicks?)\b.{0,48}\b"
+        r"(?:unknown|unnamed|unassigned|uncredited|unattributed|"
+        r"unidentified|anonymous|mystery|blank)\b",
+        sentence,
+        re.IGNORECASE,
+    ):
+        return True
+    if re.search(
+        r"\b(?:unknown|unnamed|unassigned|uncredited|unattributed|"
+        r"unidentified|anonymous)\b.{0,40}\b"
+        r"(?:kickers?|scorers?|field[- ]goals?|touchdowns?|makes|kicks|"
+        r"credit)\b",
+        sentence,
+        re.IGNORECASE,
+    ):
+        return True
+    return False
+
+
+def _negated_credit_binds_scorer(sentence: str) -> bool:
+    """Negated name/credit/identify (etc.) about who scored, not a stat."""
+    if _CREDITED_WITH_STAT.search(sentence):
+        return False
+    if _WITHOUT_NON_IDENTITY.search(sentence) and not _NEGATED_CREDIT.search(
+        re.sub(_WITHOUT_NON_IDENTITY, " ", sentence)
+    ):
+        return False
+    if not _NEGATED_CREDIT.search(sentence):
+        return False
+    if not _SCORER_OR_SCORE.search(sentence) and not re.search(
+        r"\b(?:anyone|name|credit)\b", sentence, re.IGNORECASE
+    ):
+        return False
+    if re.search(
+        r"\bwithout a\s+(?!named|kicker|scorer|name)",
+        sentence,
+        re.IGNORECASE,
+    ) and not re.search(
+        r"\bwithout(?:\s+a)?\s+named\b|\bwithout naming\b|"
+        r"\bwithout a (?:named )?(?:kicker|scorer)\b",
+        sentence,
+        re.IGNORECASE,
+    ):
+        if not re.search(
+            r"\b(?:not|never|no|nobody|no one|does not|doesn't)\b.{0,40}"
+            r"\b(?:name|credit|identif|attribut|assign|list|specif|record|known?)\b",
+            sentence,
+            re.IGNORECASE,
+        ):
+            return False
+    return True
+
+
+def _identity_gap_about_scorer(sentence: str) -> bool:
+    """No-credit / anonymity claim bound to who scored a made score."""
+    text = sentence or ""
+    if not _SCORER_OR_SCORE.search(text) and not re.search(
+        r"\b(?:nobody|no one|no name|no credit|unclear who)\b",
+        text,
+        re.IGNORECASE,
+    ):
+        return False
+    if _anonymity_binds_scorer(text) or _negated_credit_binds_scorer(text):
+        if _UNKNOWN_NON_IDENTITY.search(text) and not _anonymity_binds_scorer(
+            _UNKNOWN_NON_IDENTITY.sub(" ", text)
+        ) and not _negated_credit_binds_scorer(
+            _UNKNOWN_NON_IDENTITY.sub(" ", text)
+        ):
+            return False
+        if _UNNAMED_NON_SCORER.search(text) and not _anonymity_binds_scorer(
+            _UNNAMED_NON_SCORER.sub(" ", text)
+        ) and not _negated_credit_binds_scorer(text):
+            return False
+        return True
+    return False
+
+
+def _is_unknown_scorer_claim(sentence: str) -> bool:
+    """Reader-facing claim that a last-game scorer has no credit."""
+    text = (sentence or "").strip()
+    if not text:
+        return False
+    if not _refers_to_last_game_score(text):
+        return False
+    return _identity_gap_about_scorer(text)
+
+
+def _alias_at(text: str, pos: int, aliases: dict[str, str]) -> tuple[str, int] | None:
+    rest = text[pos:]
+    best: tuple[str, int] | None = None
+    for alias, team in aliases.items():
+        if not alias or not team:
+            continue
+        if rest.startswith(alias) and (
+            len(rest) == len(alias) or not rest[len(alias)].isalpha()
+        ):
+            if best is None or len(alias) > best[1]:
+                best = (team, len(alias))
+    return best
+
+
+def _score_owner_teams(
+    sentence: str, last_game: dict | None, recap: dict | None
+) -> set[str] | None:
+    """Teams named as owners of the scores. Against X is the opponent, not owner."""
+    aliases = _team_aliases(last_game, recap)
+    if not aliases:
+        return None
+    text = " ".join((sentence or "").lower().split())
+    against_teams: set[str] = set()
+    for match in _AGAINST_TEAM.finditer(text):
+        hit = _alias_at(text, match.end(), aliases)
+        if hit:
+            against_teams.add(hit[0])
+    owners: set[str] = set()
+    for alias, team in sorted(aliases.items(), key=lambda item: -len(item[0])):
+        if not alias or not team:
+            continue
+        for match in re.finditer(rf"(?<![a-z]){re.escape(alias)}(?![a-z])", text):
+            prefix = text[max(0, match.start() - 12) : match.start()]
+            if re.search(r"(?:against|vs\.?|versus)\s+$", prefix):
+                continue
+            owners.add(team)
+    if owners:
+        return owners
+    if not against_teams:
+        return None
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    inferred: set[str] = set()
+    for team in against_teams:
+        if team == "KC":
+            if opp:
+                inferred.add(opp)
+        else:
+            inferred.add("KC")
+    return inferred or None
+
+
+def _unknown_scorer_last_game(narrative: dict | None, recap: dict | None) -> dict:
+    review = (narrative or {}).get("lastGameReview") or {}
+    return {
+        "opponent": (review.get("opponent") or "").strip(),
+        "opponentAbbr": ((recap or {}).get("oppAbbr") or "").strip(),
+        "opponentShort": "",
+    }
+
+
+def _unknown_scorer_candidates(
+    sentence: str,
+    plays: list[dict],
+    last_game: dict | None = None,
+    recap: dict | None = None,
+) -> list[dict]:
     clauses = [
         clause
         for clause in _unknown_scorer_clauses(sentence)
-        if _NO_CREDIT_SCORER.search(clause)
+        if _identity_gap_about_scorer(clause)
     ]
     scope = " ".join(clauses) if clauses else sentence
     yards = _claim_yardages(scope)
     clocks = {(int(q), c) for q, c in _CLAIM_CLOCK.findall(scope)}
     want_fg = bool(_KICKER_OR_FG.search(scope))
-    if not yards and not clocks and not want_fg:
+    want_td = bool(_TOUCHDOWN_CLAIM.search(scope))
+    generic = bool(_GENERIC_SCORER_CLAIM.search(scope))
+    if not yards and not clocks and not want_fg and not want_td and not generic:
         yards = _claim_yardages(sentence)
         clocks = {(int(q), c) for q, c in _CLAIM_CLOCK.findall(sentence)}
         want_fg = bool(_KICKER_OR_FG.search(sentence))
+        want_td = bool(_TOUCHDOWN_CLAIM.search(sentence))
+        generic = bool(_GENERIC_SCORER_CLAIM.search(sentence))
+    owners = _score_owner_teams(sentence, last_game, recap)
     out = []
     for play in plays:
         if not isinstance(play, dict):
@@ -4950,12 +5291,19 @@ def _unknown_scorer_candidates(sentence: str, plays: list[dict]) -> list[dict]:
         if yards or clocks:
             if not _play_matches_hints(play, yards, clocks):
                 continue
-            if want_fg and kind != "fg":
+            if want_fg and not want_td and kind != "fg":
                 continue
-        elif want_fg:
+            if want_td and not want_fg and kind != "td":
+                continue
+        elif want_fg and not want_td:
             if kind != "fg":
                 continue
-        else:
+        elif want_td and not want_fg:
+            if kind != "td":
+                continue
+        elif not (generic or want_fg or want_td):
+            continue
+        if owners and _play_team(play) not in owners:
             continue
         out.append(play)
     return out
@@ -4966,6 +5314,7 @@ def _check_unknown_scorer(
     recap: dict | None,
     *,
     changed: bool | None = None,
+    last_game: dict | None = None,
 ) -> list[str]:
     """Flag a no-credit claim about a last-game score ESPN already named."""
     if not _unknown_scorer_check_enabled(narrative, changed=changed):
@@ -4978,6 +5327,7 @@ def _check_unknown_scorer(
     ]
     if not plays:
         return []
+    last = last_game or _unknown_scorer_last_game(narrative, recap)
     issues: list[str] = []
     seen: set[str] = set()
     for field in _edition_fields(narrative):
@@ -4988,13 +5338,11 @@ def _check_unknown_scorer(
             key = " ".join(text.lower().split())
             if key in seen:
                 continue
-            if not _NO_CREDIT_SCORER.search(text):
+            if not _is_unknown_scorer_claim(text):
                 continue
-            if not _SCORER_ROLE.search(text):
-                continue
-            if _FUTURE_KICKER_CLAIM.search(text):
-                continue
-            candidates = _unknown_scorer_candidates(text, plays)
+            candidates = _unknown_scorer_candidates(
+                text, plays, last_game=last, recap=recap
+            )
             credited = [
                 play
                 for play in candidates

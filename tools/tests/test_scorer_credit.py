@@ -2,17 +2,39 @@
 from __future__ import annotations
 
 import copy
+import inspect
+import io
 import json
 import re
 import subprocess
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 from pathlib import Path
+from unittest.mock import Mock
 
-from tools.chiefs_narrative import collect, facts, generate, known_errors, prompts
+from tools.chiefs_narrative import (
+    collect,
+    facts,
+    generate,
+    known_errors,
+    odds,
+    phase,
+    prompts,
+    providers,
+)
 from tools.tests import archive_replay
 from tools.tests.archive_replay import load_recap
+
+_CAMP_PHASE = {
+    "type": "training-camp",
+    "label": "Training Camp",
+    "mode": "camp",
+    "edition": "Test Camp Edition",
+}
+_NEXT = [{"opponent": "Denver Broncos", "homeAway": "home", "week": 1}]
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 A_PLAYS = json.loads(
@@ -841,6 +863,130 @@ class FrozenScorerCredit(unittest.TestCase):
         fixed = facts.repair_offending_copy(edition, issues, LAST_SF, self.sf)
         self.assertNotIn(sentence, facts.edition_text(fixed))
 
+    def test_class_paraphrases_flag_on_f_sf(self):
+        sentences = [
+            "The kicker on the made 43-yard field goal is not identified.",
+            "The scorer of the 33-yard kick remains a mystery.",
+            "Nobody is credited with the made field goals.",
+            "The field-goal kicker is left blank on the scoring table.",
+            "Kickers for those makes are not listed.",
+            "No name is given for the made Kansas City field goals.",
+            "The made field goals are unattributed.",
+            "Kansas City's made field goals have anonymous kickers.",
+            "It is unclear who kicked the made 43-yard field goal.",
+            "The made 43-yard field goal is not credited to anyone.",
+            "No credit is given for the made 43-yard field goal.",
+            "The touchdown scorer is unnamed.",
+        ]
+        for sentence in sentences:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, sentence)
+            self.assertTrue(any(sentence in item for item in issues), issues)
+
+    def test_class_binding_negatives_stay_clean(self):
+        sentences = [
+            "The kicker finished the game without a miss.",
+            "Kansas City won without a turnover and added two field goals.",
+            "The kicker's health is unknown after he made two field goals.",
+            "An unnamed source said the kicker practiced fully.",
+            "Whether the kicker can handle the wind is unknown.",
+            "Tucker is not credited with a miss in that quarter.",
+            "Justin Tucker made the 43-yard field goal.",
+            "Two unnamed Chiefs players are on the injury report.",
+            "The opponent's injury status is unknown in this packet.",
+            "Kickoff weather is unknown.",
+            "Travis Kelce's season-line in the box is seven catches, 100 yards, and a touchdown, which stands as his receiving line without rewriting the unknown row.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+
+    def test_class_future_kicker_paraphrases_stay_clean(self):
+        sentences = [
+            "This preview does not name Sunday's kicker.",
+            "This edition does not name Sunday's kicker.",
+            "This edition does not name the upcoming kicker.",
+            "The Chargers' kicker for next week is unknown.",
+            "The next game's kicker is not named in this edition.",
+            "This edition does not name a January 4 kicker.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.cin, LAST_CIN),
+                [],
+                sentence,
+            )
+        self.assertTrue(
+            self._flag(
+                "The Dec 21 made field goals have unknown kickers.",
+                self.cin,
+                LAST_CIN,
+            )
+        )
+
+    def test_class_mixed_team_unresolved_vs_resolved(self):
+        recap = {
+            "oppAbbr": "SF",
+            "scoringPlays": [
+                {
+                    "quarter": 1,
+                    "clock": "8:12",
+                    "type": "FG",
+                    "player": "Eddy Pineiro",
+                    "yards": 21,
+                    "team": "SF",
+                },
+                {
+                    "quarter": 2,
+                    "clock": "11:13",
+                    "type": "FG",
+                    "player": "",
+                    "yards": 43,
+                    "team": "KC",
+                },
+            ],
+            "scoring": [
+                "Q1 8:12 — SF Eddy Pineiro 21 Yd Field Goal",
+                "Q2 11:13 — KC 43 Yd Field Goal",
+            ],
+        }
+        self.assertTrue(
+            self._flag(
+                "San Francisco's made field goals have unknown kickers.",
+                recap,
+                LAST_SF,
+            )
+        )
+        self.assertEqual(
+            self._flag(
+                "Kansas City's made field goals have unknown kickers.",
+                recap,
+                LAST_SF,
+            ),
+            [],
+        )
+
+    def test_class_held_out_paraphrases(self):
+        flags = [
+            "Credit for the made 33-yard kick was never assigned.",
+            "The box score fails to identify who kicked the made field goals.",
+            "Whoever scored the 4-yard touchdown is not specified.",
+        ]
+        for sentence in flags:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, sentence)
+        self.assertEqual(
+            self._flag(
+                "The unnamed injury report did not mention the kicker's miss.",
+                self.sf,
+                LAST_SF,
+            ),
+            [],
+        )
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):
@@ -858,7 +1004,7 @@ class FrozenScorerCredit(unittest.TestCase):
         filled = facts._player_aliases(collect.resolve_recap_scorers(self.sf))
         added = set(filled) - set(stored)
         for key in ("eddy pineiro", "pineiro", "justin tucker", "tucker"):
-            self.assertIn(key, added | set(filled), filled)
+            self.assertIn(key, added, filled)
 
     def test_e3_timeline_seven_scoring_events_change(self):
         stored = [
@@ -1200,60 +1346,119 @@ class FrozenScorerCredit(unittest.TestCase):
     # --- G gating ---------------------------------------------------------
 
     def test_g1_real_callers_changed_and_generated_at(self):
-        gen = Path("tools/chiefs_narrative/generate.py").read_text(encoding="utf-8")
-        facts_src = Path("tools/chiefs_narrative/facts.py").read_text(encoding="utf-8")
-        self.assertIn(
-            "violations = facts.check_review(\n"
-            "        narrative,\n"
-            "        last,\n"
-            "        recap,\n"
-            "        schedule=schedule,\n"
-            "        copy_gates=True,\n"
-            "        roster=recap.get(\"kcRoster\") if isinstance(recap, dict) else None,\n"
-            "    )",
-            gen,
-        )
-        self.assertIn(
-            "violations = facts.check_review(\n"
-            "            narrative,\n"
-            "            last,\n"
-            "            recap,\n"
-            "            schedule=schedule,\n"
-            "            copy_gates=True,\n"
-            "            roster=recap.get(\"kcRoster\"),\n"
-            "        )",
-            gen,
-        )
-        self.assertIn(
-            "for item in check_review(probe, last_game, recap, schedule=schedule)",
-            facts_src,
-        )
-        post = (CUTOFF + timedelta(seconds=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        narrative = _review(LAST_SF, _d("D1"))
-        narrative["generatedAt"] = post
-        issues = _unknown(
-            facts.check_review(narrative, LAST_SF, self.sf, changed=None)
-        )
-        self.assertTrue(issues, "generate.py:1314/1404 omit changed; post-cutoff stamp runs")
-        probe_issues = _unknown(
-            facts.check_review(
+        claim = "The kicker on the made 43-yard field goal is not identified."
+        raw = {
+            "headline": "G-1 unique scorer-credit generate-path headline",
+            "dek": "A unique dek that does not clone any archived edition copy.",
+            "theEdge": "A unique edge about camp jobs, not last week's score.",
+            "lastGameReview": {
+                "lede": claim,
+                "opponent": LAST_SF["opponent"],
+                "result": "W",
+                "score": "KC 20–9",
+                "analysis": [{"body": claim}],
+            },
+            "currentState": {
+                "lede": "Camp jobs are still open along the offensive line."
+            },
+            "gamePlan": {
+                "lede": "Win the slot and keep the run game honest on early downs."
+            },
+        }
+        ph = dict(_CAMP_PHASE)
+        ph["lastGame"] = LAST_SF
+        captured: list[dict] = []
+        real_check = facts.check_review
+
+        def spy(narrative, last_game, recap, *args, **kwargs):
+            lineno = None
+            for frame in inspect.stack():
+                if frame.filename.endswith("chiefs_narrative/generate.py"):
+                    lineno = frame.lineno
+                    break
+            issues = real_check(narrative, last_game, recap, *args, **kwargs)
+            captured.append(
                 {
-                    "phase": {"type": "regular"},
-                    "lastGameReview": {
-                        "lede": _d("D1"),
-                        "opponent": LAST_SF["opponent"],
-                        "result": "W",
-                        "score": "",
-                    },
-                },
-                LAST_SF,
-                self.sf,
+                    "lineno": lineno,
+                    "changed": kwargs.get("changed", "OMITTED"),
+                    "generatedAt": (narrative or {}).get("generatedAt"),
+                    "unknown": _unknown(issues),
+                }
             )
+            return issues
+
+        llm = Mock(side_effect=[(raw, "grok"), (raw, "grok"), (raw, "grok")])
+        facts.check_review = spy
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                editions = root / "editions"
+                editions.mkdir()
+                archive = root / "archive.json"
+                archive.write_text("[]\n", encoding="utf-8")
+                with mock.patch.object(
+                    collect,
+                    "collect_all",
+                    return_value={"schedule": [], "news": [], "markets": {}},
+                ), mock.patch.object(
+                    collect, "fetch_game_recap", return_value=self.sf
+                ), mock.patch.object(
+                    collect, "prior_completed_game", return_value=None
+                ), mock.patch.object(
+                    phase, "detect", return_value=ph
+                ), mock.patch.object(
+                    phase, "next_games", return_value=_NEXT
+                ), mock.patch.object(
+                    phase, "any_live", return_value=False
+                ), mock.patch.object(
+                    odds, "collect_markets", return_value={}
+                ), mock.patch.object(
+                    providers, "generate_via_llm", llm
+                ), mock.patch.object(
+                    generate, "_render_diagrams"
+                ), mock.patch.object(
+                    generate, "_write_schedule"
+                ), mock.patch.object(
+                    generate, "_load_live_narrative", return_value={}
+                ), mock.patch.object(
+                    generate.config, "ARCHIVE_JSON", archive
+                ), mock.patch.object(
+                    generate.config, "EDITIONS_DIR", editions
+                ), mock.patch.object(
+                    generate.config, "NARRATIVE_JSON", root / "narrative.json"
+                ), mock.patch.object(
+                    generate.config, "WIRE_JSON", root / "wire.json"
+                ), mock.patch.object(
+                    generate.config, "REPAIR_JSON", root / "repair.json"
+                ):
+                    buf = io.StringIO()
+                    with redirect_stdout(buf):
+                        generate.build("grok", persist_schedule=False)
+        finally:
+            facts.check_review = real_check
+
+        first = [row for row in captured if row["lineno"] == 1314]
+        retry = [row for row in captured if row["lineno"] == 1404]
+        self.assertTrue(first, captured)
+        self.assertTrue(retry, captured)
+        for row in first + retry:
+            self.assertEqual(row["changed"], "OMITTED", row)
+            stamp = facts._parse_generated_at(row["generatedAt"])
+            self.assertIsNotNone(stamp, row)
+            self.assertGreater(stamp, CUTOFF, row)
+            self.assertTrue(row["unknown"], row)
+            self.assertTrue(
+                any(claim in item for item in row["unknown"]),
+                row["unknown"],
+            )
+        self.assertTrue(
+            facts.sentence_fails_review(claim, LAST_SF, self.sf),
+            "salvage probe must call check_review without generatedAt",
         )
-        self.assertTrue(probe_issues, "salvage probe missing generatedAt must run")
         print(
-            "G-1 generate.py:1314/1404 changed=None generatedAt=iso_now() "
-            "(fresh, after cutoff); salvage probe changed=None generatedAt missing."
+            "G-1 generate.py:1314/1404 reached; changed omitted; "
+            f"generatedAt={first[0]['generatedAt']!r}; unknown-scorer produced; "
+            "salvage probe sentence_fails_review True."
         )
 
     def test_g2_cutoff_equality_and_changed_true(self):
