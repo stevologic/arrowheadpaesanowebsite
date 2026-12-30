@@ -57,7 +57,10 @@ _WALK_PROSE_SHA = "de874106f4a0188cd7ed094c340313efea40ee3be17b8230cabb9d409117d
 _EDITION_TEXT_SHA = "0964fc83dd8493912c48872a9c2b35592198f63bb3d7b4f78a1b5d84a5591101"
 _EDITION_FIELDS_SHA = "36102aa4b96b8ebbf43653134a8687e3392812a7750e9e2466c9edd3d31377fe"
 _PROSE_TEXT_SHA = "195c0ebceefb5fcea0c3ce574842f7273a8d36e42e97d9df240b7705dfb29fc4"
-_CHECK_REVIEW_SHA = "d74d0fb10f934ec2b35c14d8e4d70cf3c361db126c2723999d43756ddf6c8d84"
+# Updated for scorer-credit: check_review recap block now calls
+# _check_unknown_scorer. Orphan-follower skip is still not in this
+# function; the other A20 pins are unchanged.
+_CHECK_REVIEW_SHA = "33fe9f357224f6109a5bd59c4d158438c08fd3928e7ce97b341d12a4965beda4"
 _ORPHAN_ISSUE_SHA = "b1d7c52ba76115c2291284893dd31bb32e80eac8a9841db6fee80a9832c7ee7a"
 _CORRECTION_SHA = "7337bff5729c9d7a99fb923c4aa070f763147d4b8d74acecae79026a0723edd3"
 

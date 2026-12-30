@@ -1,0 +1,159 @@
+{
+  "provenance": "Exact sentences from the named SHAs / published edition files. Tests must not use network.",
+  "D1": {
+    "id": "D1",
+    "sourceSha": "93e31b9adee341d0733bf5045eb12bd312c1b5a0",
+    "path": "lastGameReview.analysis[1].body",
+    "sentence": "The made Kansas City field goals, 43 yards at Q2 11:13 and 33 yards at Q2 3:44, are listed with unknown kickers, so they should not be assigned to Tucker or Harrison Butker."
+  },
+  "D2": {
+    "id": "D2",
+    "sourceSha": "93e31b9adee341d0733bf5045eb12bd312c1b5a0",
+    "path": "gamePlan.keys[3].body",
+    "sentence": "Harrison Butker remains on the roster; the made kicks against San Francisco are still uncredited in the scoring table, so the plan should not depend on a named kicker narrative."
+  },
+  "D3": {
+    "id": "D3",
+    "sourceSha": "93e31b9adee341d0733bf5045eb12bd312c1b5a0",
+    "path": "matchups[5].note",
+    "sentence": "The made Kansas City kicks of 43 and 33 yards are listed with unknown kickers, so this matchup is about operation, not a hero kicker."
+  },
+  "D4": {
+    "id": "D4",
+    "sourceSha": "93e31b9adee341d0733bf5045eb12bd312c1b5a0",
+    "path": "coaching[3].detail",
+    "sentence": "The made field goals are team scores with unknown kickers."
+  },
+  "D5": {
+    "id": "D5",
+    "sourceSha": "9aec5220a0f5c2a5aff9e2618c5634c8724dc381",
+    "path": "storyline.body[0]",
+    "sentence": "The made kicks stay unassigned because the scoring table does not name the kicker."
+  },
+  "D6": {
+    "id": "D6",
+    "sourceSha": "9aec5220a0f5c2a5aff9e2618c5634c8724dc381",
+    "path": "matchups[5].note",
+    "sentence": "Made field goals on Sunday are unassigned in the scoring table: 43 and 33 for Kansas City, 21, 53, and 41 for San Francisco."
+  },
+  "D7": {
+    "id": "D7",
+    "sourceSha": "9aec5220a0f5c2a5aff9e2618c5634c8724dc381",
+    "path": "debates[2]",
+    "sentence": "The scoring table does not name the made kicks."
+  },
+  "D8": {
+    "id": "D8",
+    "sourceSha": "049434064d78f073098e0d89575fab7620add2ee",
+    "path": "lastGameReview.takeaways[1].body",
+    "sentence": "Kansas City scored twice through the air, per Mahomes' two touchdown passes, and made two field goals whose scorers the table leaves unnamed."
+  },
+  "D9": {
+    "id": "D9",
+    "sourceSha": "049434064d78f073098e0d89575fab7620add2ee",
+    "path": "currentState.workOn[2].body",
+    "sentence": "Two touchdowns from the 4 and the 3, two made field goals of unknown credit, and Tucker's wide-right 33."
+  },
+  "D10": {
+    "id": "D10",
+    "sourceSha": "049434064d78f073098e0d89575fab7620add2ee",
+    "path": "matchups[5].note",
+    "sentence": "Made field goals in the 20-9 game are listed without a kicker."
+  },
+  "D11": {
+    "id": "D11",
+    "sourceSha": "87a9620183a67d51b75e6a985e2448dc5fd55095",
+    "path": "currentState.thinkAbout[2].body",
+    "sentence": "The made field goals of 27 and 48 yards are on the scoring table without a named kicker."
+  },
+  "D12": {
+    "id": "D12",
+    "sourceSha": "87a9620183a67d51b75e6a985e2448dc5fd55095",
+    "path": "gamePlan.keys[4].body",
+    "sentence": "Tucker\u2019s 27- and 48-yard range is not confirmed by name on those makes, but the miss from 68 is."
+  },
+  "D13": {
+    "id": "D13",
+    "sourceSha": "87a9620183a67d51b75e6a985e2448dc5fd55095",
+    "path": "matchups[5].note",
+    "sentence": "The scoring table credits Kansas City with field goals of 27 and 48 yards and does not name the kicker."
+  },
+  "D14": {
+    "id": "D14",
+    "sourceSha": "0a57fc9a6a1f0e2a1e91d84b5eeb5affe19606eb",
+    "path": "storyline.body[3]",
+    "sentence": "The scoring wire does not name the field-goal kicker."
+  },
+  "D15": {
+    "id": "D15",
+    "sourceSha": "0a57fc9a6a1f0e2a1e91d84b5eeb5affe19606eb",
+    "path": "lastGameReview.analysis[2].body",
+    "sentence": "The scoring wire lists that scorer as unknown, so the desk does not assign the 21 yards to a name."
+  },
+  "D16": {
+    "id": "D16",
+    "sourceSha": "0a57fc9a6a1f0e2a1e91d84b5eeb5affe19606eb",
+    "path": "currentState.workOn[3].body",
+    "sentence": "The unknown kicker on those rows means the staff, not the fan channel, assigns the leg."
+  },
+  "D17": {
+    "id": "D17",
+    "sourceSha": "0a57fc9a6a1f0e2a1e91d84b5eeb5affe19606eb",
+    "path": "matchups[5].note",
+    "sentence": "The Paycor scoring wire credits Kansas City with field goals of 41 and 32 without naming the kicker, and it credits Tucker with the extra point after Allen's touchdown."
+  },
+  "D18": {
+    "id": "D18",
+    "sourceSha": "0a57fc9a6a1f0e2a1e91d84b5eeb5affe19606eb",
+    "path": "personnel[0].detail",
+    "sentence": "The desk does not assign the unnamed Paycor field goals to either kicker."
+  },
+  "D19": {
+    "id": "D19",
+    "sourceSha": "0a57fc9a6a1f0e2a1e91d84b5eeb5affe19606eb",
+    "path": "debates[4]",
+    "sentence": "Paycor's Kansas City field goals are unnamed in the wire."
+  },
+  "D20": {
+    "id": "D20",
+    "sourceSha": "published data/narrative_editions/2026-12-21-0955.json",
+    "path": "matchups[5].note",
+    "sentence": "Do not assign the unnamed field goals to Butker or Tucker."
+  },
+  "D22": {
+    "id": "D22",
+    "sourceSha": "published data/narrative_editions/2026-12-07-0948.json",
+    "path": "currentState.workOn[3].body",
+    "sentence": "Arrowhead Addict\u2019s read of the debut is last week\u2019s story; this edition does not name a Paycor kicker."
+  },
+  "D23": {
+    "id": "D23",
+    "sourceSha": "published data/narrative_editions/2026-12-07-0948.json",
+    "path": "matchups[5].note",
+    "sentence": "This edition does not name a Dec 13 kicker."
+  },
+  "D24": {
+    "id": "D24",
+    "sourceSha": "published data/narrative_editions/2026-07-26-1216.json",
+    "path": "injuries[1].player",
+    "sentence": "Two unnamed Chiefs players"
+  },
+  "D25": {
+    "id": "D25",
+    "sourceSha": "published data/narrative_editions/2026-10-30-2130.json",
+    "path": "matchups[1].note",
+    "sentence": "Unnamed emerging defenders get respect without invented stat lines."
+  },
+  "D26": {
+    "id": "D26",
+    "sourceSha": "published data/narrative_editions/2026-12-21-0955.json",
+    "path": "matchups[5].note",
+    "sentence": "New England's three-point game is unknown in this packet, so the edge stays a push."
+  },
+  "D27": {
+    "id": "D27",
+    "sourceSha": "93e31b9adee341d0733bf5045eb12bd312c1b5a0",
+    "path": "editorNotes[1]",
+    "sentence": "Scoring-play distances of 4 and 3 are bound to the KC touchdown rows at Q3 9:15 and Q4 4:07. Made field goals stay with unknown kickers. Justin Tucker is credited only with the missed 33-yard attempt."
+  }
+}
