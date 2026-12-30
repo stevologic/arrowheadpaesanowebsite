@@ -1392,6 +1392,63 @@ class FrozenScorerCredit(unittest.TestCase):
             [],
         )
 
+    def test_reduced_passive_then_on_field_verb_stays_clean(self):
+        sentences = [
+            "No player listed on the injury report scored a touchdown.",
+            "No kicker listed on the roster missed a field goal.",
+            "No kicker known for long kicks missed the field goal.",
+            "No kicker shown on the broadcast missed the field goal.",
+            "No player named in the lineup caught a touchdown.",
+            "No kicker was credited with a miss on a field goal.",
+            "No kicker is credited with a miss on a field goal.",
+        ]
+        for sentence in sentences:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                sentence,
+            )
+        issues = self._flag(
+            "No kicker attached to the made field goals is named.",
+            self.sf,
+            LAST_SF,
+        )
+        self.assertTrue(issues)
+
+    def test_reduced_passive_then_on_field_grid(self):
+        """Participle modifier + later finite on-field verb stays clean."""
+        persons = ("kicker", "player")
+        participles = ("listed", "named", "shown", "known")
+        verbs = ("scored", "missed", "caught")
+        must_clean: list[str] = []
+        for person in persons:
+            for part in participles:
+                for verb in verbs:
+                    must_clean.append(
+                        f"No {person} {part} on the roster {verb} a touchdown."
+                    )
+        must_clean.extend(
+            [
+                "No kicker was credited with a miss on a field goal.",
+                "No kicker is credited with a miss on a field goal.",
+                "No kicker was credited with a sack on a field goal.",
+            ]
+        )
+        for sentence in must_clean:
+            self.assertEqual(
+                self._flag(sentence, self.sf, LAST_SF),
+                [],
+                f"CLEAN expected: {sentence}",
+            )
+        must_flag = [
+            "No kicker attached to the made field goals is named.",
+            "The made field goals went into the book with no kicker listed.",
+            "No kicker is named on the made field goals.",
+        ]
+        for sentence in must_flag:
+            issues = self._flag(sentence, self.sf, LAST_SF)
+            self.assertTrue(issues, f"FLAG expected: {sentence}")
+
     # --- E readers --------------------------------------------------------
 
     def test_e1_player_teams_filled_adds_kickers(self):

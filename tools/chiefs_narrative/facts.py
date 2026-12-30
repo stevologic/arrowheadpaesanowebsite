@@ -5111,6 +5111,48 @@ _NEG_TOKENS = frozenset(
 _SCORING_VERBS = frozenset(
     {"kicked", "kick", "scored", "score", "made", "make", "makes"}
 )
+_ON_FIELD_FINITE = frozenset(
+    {
+        "scored",
+        "score",
+        "scores",
+        "missed",
+        "miss",
+        "misses",
+        "caught",
+        "catch",
+        "catches",
+        "attempted",
+        "attempt",
+        "attempts",
+        "kicked",
+        "failed",
+        "fail",
+        "fails",
+        "played",
+        "play",
+        "plays",
+        "recorded",
+        "record",
+        "records",
+        "showed",
+        "converted",
+        "convert",
+        "converts",
+        "threw",
+        "throw",
+        "throws",
+        "ran",
+        "run",
+        "runs",
+        "rushed",
+        "rush",
+        "rushes",
+        "dropped",
+        "drop",
+        "drops",
+    }
+)
 _KNOW_DISCLOSE = frozenset(
     {
         "clear",
@@ -5398,6 +5440,31 @@ def _usc_reduced_passive_shape(tokens: list[str], verb_i: int) -> bool:
     return nxt >= len(tokens) or tokens[nxt] in _PREP | _COPULA
 
 
+def _usc_is_on_field_finite(tokens: list[str], i: int) -> bool:
+    """True for a finite on-field verb, not attributive 'made field goals'."""
+    if i >= len(tokens):
+        return False
+    tok = tokens[i]
+    if tok in {"made", "make", "makes"}:
+        nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+        if nxt in _SCORE_HEADS | {"field"}:
+            return False
+        return True
+    return tok in _ON_FIELD_FINITE
+
+
+def _usc_after_reduced_modifier(tokens: list[str], part_i: int) -> int:
+    """Index after a reduced-passive participle and its PP complement."""
+    i = part_i + 1
+    if i < len(tokens) and tokens[i] in _PREP:
+        i += 1
+    while i < len(tokens):
+        if tokens[i] in _COPULA or _usc_is_on_field_finite(tokens, i):
+            break
+        i += 1
+    return i
+
+
 def _usc_who_scored_clause(tokens: list[str]) -> bool:
     for i, tok in enumerate(tokens):
         if tok == "who" and any(v in _SCORING_VERBS for v in tokens[i + 1 : i + 4]):
@@ -5412,7 +5479,8 @@ def _usc_person_is_action_subject(tokens: list[str], person_i: int) -> bool:
     if tokens[j] in _COPULA | _IDENTITY_NOUNS | _PREP:
         return False
     if _usc_reduced_passive_shape(tokens, j):
-        return False
+        k = _usc_after_reduced_modifier(tokens, j)
+        return _usc_is_on_field_finite(tokens, k)
     return True
 
 
@@ -5475,6 +5543,13 @@ def _usc_credit_hit_is_identity(tokens: list[str], verb_i: int) -> bool:
         tokens[:verb_i]
     ):
         return True
+    if _usc_reduced_passive_shape(tokens, verb_i):
+        p = verb_i - 1
+        while p >= 0 and tokens[p] in _NEG_TOKENS | _DETS:
+            p -= 1
+        if p >= 0 and tokens[p] in _PERSON_NOUNS:
+            if _usc_person_is_action_subject(tokens, p):
+                return False
     verb = tokens[verb_i]
     obj = _usc_object_after_verb(tokens, verb_i)
     if verb in _RECORD_VERBS:
@@ -5683,6 +5758,12 @@ def _form_absence(tokens: list[str]) -> bool:
         if after < len(tokens) and tokens[after] in _IDENTITY_NOUNS:
             return True
         if after < len(tokens) and _usc_reduced_passive_shape(tokens, after):
+            if _usc_person_is_action_subject(tokens, j):
+                continue
+            if _usc_credit_object_is_stat(tokens):
+                continue
+            if not _usc_credit_hit_is_identity(tokens, after):
+                continue
             return True
         if _usc_person_is_action_subject(tokens, j):
             continue
@@ -5695,6 +5776,8 @@ def _form_absence(tokens: list[str]) -> bool:
                 if verb in _ALL_CREDIT_VERBS and _usc_credit_hit_is_identity(
                     tokens, pred + 1 + offset
                 ):
+                    if _usc_credit_object_is_stat(tokens):
+                        continue
                     return True
         if any(t in _LISTING_VERBS for t in tokens[:i]):
             return True
