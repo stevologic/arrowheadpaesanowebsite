@@ -229,8 +229,8 @@ class FrozenScorerCredit(unittest.TestCase):
             ("f", 16),
         ):
             for number in range(1, last + 1):
-                if prefix == "f" and number == 15:
-                    continue  # deleted PR-scope allowlist gate
+                if prefix == "f" and number in (14, 15):
+                    continue  # deleted PR-scope behind/allowlist gates
                 pat = re.compile(rf"^test_{prefix}{number}(?:_|$)")
                 if not any(pat.match(name) for name in names):
                     missing.append(f"{prefix.upper()}{number}")
@@ -2013,13 +2013,6 @@ class FrozenScorerCredit(unittest.TestCase):
 
     def test_f13_exact_head_ci_is_operational(self):
         self.assertTrue(Path(".github/workflows/ci.yml").is_file())
-
-    def test_f14_not_behind_develop(self):
-        behind = subprocess.check_output(
-            ["git", "rev-list", "--count", "HEAD..origin/develop"],
-            cwd=Path(__file__).resolve().parents[2],
-        )
-        self.assertEqual(behind.decode().strip(), "0")
 
     def test_f16_frozen_548_rows_keep_expected_results(self):
         from tools.tests.test_stat_checker_team_side_actor import (

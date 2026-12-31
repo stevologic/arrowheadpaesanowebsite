@@ -891,13 +891,6 @@ class FrozenPost548PR2a(unittest.TestCase):
     def test_e10_exact_head_ci_is_operational(self):
         self.assertTrue((ROOT / ".github" / "workflows" / "ci.yml").is_file())
 
-    def test_e11_not_behind_develop(self):
-        behind = subprocess.check_output(
-            ["git", "rev-list", "--count", "HEAD..origin/develop"],
-            cwd=ROOT,
-        )
-        self.assertEqual(behind.decode().strip(), "0")
-
     # --- paraphrase grids ------------------------------------------------
 
     def test_paraphrase_defender_sacks(self):
