@@ -797,7 +797,16 @@ _NAME_SUFFIX = r"(?:\s+(?:Jr|Sr|II|III|IV)\.?)?"
 _SACK_WEEKDAY_CAP = (
     r"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday"
 )
-_SACK_PERSON = rf"(?!{_SACK_WEEKDAY_CAP}\b){_PROPER_NAME}"
+_SACK_FUNC_CAP = (
+    r"The|A|An|If|When|Whenever|Though|Although|Because|While|After|Before|"
+    r"With|Without|As|For|So|And|But|Or|Yet|Nor|Once|Unless|Until|"
+    r"Whether|Should|Had|Were|Did|Does|Can|Could|May|Might|"
+    r"Through|During|Since|Despite|Unlike|Beyond|Given|Assuming|"
+    r"Provided|Suppose|Supposing"
+)
+_SACK_PERSON = (
+    rf"(?!(?:{_SACK_WEEKDAY_CAP}|{_SACK_FUNC_CAP})\b){_PROPER_NAME}"
+)
 _DEFENDER_PERSON = rf"({_SACK_PERSON}{_NAME_SUFFIX})"
 _RUSH_REMAINDER = re.compile(
     rf"\bthe\s+(?:other|remaining)\s+({_COUNT_NUM})\s+attempts\b",
@@ -7297,6 +7306,38 @@ def _sentence_span(text: str, index: int) -> tuple[int, int]:
     return start, end
 
 
+def _is_vs_dot(text: str, pos: int) -> bool:
+    """True for the period in 'vs.', not a sentence end."""
+    if pos <= 0 or pos >= len(text) or text[pos] != ".":
+        return False
+    return bool(re.search(r"(?i)\bvs$", text[max(0, pos - 3) : pos]))
+
+
+def _sack_clause_span(text: str, index: int) -> tuple[int, int]:
+    """Sentence span for sack checks; do not stop at the period in 'vs.'."""
+    start = 0
+    pos = text.rfind(".", 0, index)
+    while pos >= 0 and (
+        _is_initial_dot(text, pos)
+        or _is_decimal_dot(text, pos)
+        or _is_vs_dot(text, pos)
+    ):
+        pos = text.rfind(".", 0, pos)
+    if pos >= 0:
+        start = pos + 1
+    end = len(text)
+    pos = text.find(".", index)
+    while 0 <= pos < len(text) and (
+        _is_initial_dot(text, pos)
+        or _is_decimal_dot(text, pos)
+        or _is_vs_dot(text, pos)
+    ):
+        pos = text.find(".", pos + 1)
+    if pos >= 0:
+        end = pos
+    return start, end
+
+
 def _sentence_at(text: str, index: int) -> str:
     start, end = _sentence_span(text, index)
     return text[start:end].strip()
@@ -10471,6 +10512,62 @@ _SACK_NONCREDIT_VERB = re.compile(
     r"needed|watched|surrendered|yielded|permitted)\b",
     re.I,
 )
+_SACK_CREDIT_CORE = (
+    r"(?:posted|recorded|logged|registered|tallied|notched|got|gotten|"
+    r"collected|produced|delivered|added|contributed|supplied|amassed|"
+    r"totaled|totalled|"
+    r"racked\s+up|picked\s+up|chipped\s+in|put\s+up|piled\s+up|"
+    r"accounted\s+for|"
+    r"(?:was|were)\s+credited\s+with|"
+    r"finished(?:\s+the\s+game)?\s+with|"
+    r"came\s+away\s+with|"
+    r"ended(?:\s+the\s+game)?\s+with|"
+    r"left\s+with|"
+    r"led\s+the\s+(?:club|team)\s+with|"
+    r"(?:had|has)(?!\s+to\b))"
+)
+_SACK_CREDIT_ING = (
+    r"(?:posting|recording|logging|registering|tallying|notching|getting|"
+    r"collecting|producing|delivering|adding|contributing|supplying|"
+    r"amassing|totaling|totalling|"
+    r"racking\s+up|picking\s+up|chipping\s+in|putting\s+up|piling\s+up|"
+    r"accounting\s+for|"
+    r"being\s+credited\s+with|"
+    r"finishing(?:\s+the\s+game)?\s+with|"
+    r"coming\s+away\s+with|"
+    r"ending(?:\s+the\s+game)?\s+with|"
+    r"leaving\s+with|"
+    r"leading\s+the\s+(?:club|team)\s+with|"
+    r"having)"
+)
+_SACK_CREDIT_ANY = rf"(?:{_SACK_CREDIT_CORE}|{_SACK_CREDIT_ING})"
+_SACK_FUNC_WORDS = re.compile(
+    rf"^(?:{_SACK_FUNC_CAP})\s+",
+    re.I,
+)
+_SACK_SPAN_MARK = re.compile(
+    r"\b(?:seasons?|years?|career|rookie|college|playoffs?|"
+    r"games?|weeks?|counting|20\d{2})\b",
+    re.I,
+)
+_SACK_RANK_MARK = re.compile(
+    r"\b(?:in\s+the\s+(?:league|NFL|AFC|NFC)|"
+    r"NFL|league|rank(?:ed|ing)?s?|"
+    r"(?:second|third|fourth|fifth)\s+in\s+the|"
+    r"the\s+(?:most|least|best|worst)|"
+    r"career\s+high|season\s+high)\b",
+    re.I,
+)
+_SACK_PRESENT_CONT = re.compile(
+    r"\b(?:is|are|has|have|leads?|lead|leading|"
+    r"ranks?|ranking|sits?|sitting|remains?|remaining)\b",
+    re.I,
+)
+_SACK_PAST_VERB = re.compile(
+    r"^(?:[A-Za-z]+ed|got|led|left|came|won|hit|put|took|made|did|"
+    r"set|held|forced)\b",
+    re.I,
+)
 _SACK_WEEKDAY = (
     r"sunday|monday|tuesday|wednesday|thursday|friday|saturday"
 )
@@ -10490,12 +10587,6 @@ _SACK_SCOPE_PREP = re.compile(
     r"into|onto|with|without|each|allowed|taken)\b",
     re.I,
 )
-_SACK_FRONT_ADVERBIAL = re.compile(
-    r"^(?:in|on|at|against|during|after|before|over|since|from|for|"
-    r"as|last|this|versus|vs\.?|inside|coming|entering|week|"
-    r"sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b",
-    re.I,
-)
 _SACK_STAT_NOUN = (
     r"(?:(?:quarterback|QB)\s+)?(?:tackles?(?:\s+for\s+loss)?|hits?|"
     r"pressures?|hurries?|tfls?|ints?|interceptions?|fumbles?|"
@@ -10507,7 +10598,7 @@ _SACK_COORD_STAT = re.compile(
     re.I,
 )
 _SACK_AND_NEXT_COUNT = re.compile(
-    rf"\band\s+(?!them\b)(?:{_SACK_NUM}|{_COUNT_NUM})\b",
+    rf"\band\s+(?!them\b)(?:{_SACK_NUM}|{_COUNT_NUM})\s+sacks?\b",
     re.I,
 )
 _SACK_UNIT = r"(?:defense|defence|unit|front)"
@@ -10515,7 +10606,7 @@ _SACK_UNIT = r"(?:defense|defence|unit|front)"
 
 def _sack_match_windows(text: str, match) -> tuple[str, str, str]:
     """Prefix after any earlier sack count, attached after-window, token."""
-    sent_start, sent_end = _sentence_span(text, match.start())
+    sent_start, sent_end = _sack_clause_span(text, match.start())
     prefix = text[sent_start : match.start()]
     after = text[match.end() : sent_end]
     token = match.group(0) or ""
@@ -10547,9 +10638,15 @@ def _sack_this_game_labels(recap: dict | None) -> set[str]:
     for row in (recap or {}).get("passing") or []:
         if not isinstance(row, dict):
             continue
-        last = _player_last(row.get("player") or "")
+        player = (row.get("player") or "").strip()
+        if player:
+            labels.add(player.lower())
+        last = _player_last(player)
+        first = _player_first(player)
         if last and len(last) >= 4:
             labels.add(last)
+        if first and last:
+            labels.add(f"{first} {last}")
     return {lab for lab in labels if lab and len(lab) >= 2}
 
 
@@ -10563,14 +10660,38 @@ def _sack_name_is_this_game(name: str, recap: dict | None) -> bool:
     )
 
 
-def _sack_consume_this_game_entity(rest: str, recap: dict | None):
+def _sack_consume_labeled_entity(rest: str, labels: set[str]):
     body = re.sub(r"^(?:the\s+)", "", (rest or "").lstrip(), flags=re.I)
-    skipped = len(rest) - len(body)
-    for lab in sorted(_sack_this_game_labels(recap), key=len, reverse=True):
+    skipped = len(rest or "") - len(body)
+    for lab in sorted(labels, key=len, reverse=True):
+        if not lab:
+            continue
         hit = re.match(rf"{re.escape(lab)}\b", body, re.I)
         if hit:
             return rest[skipped + hit.end() :]
+    two = re.match(
+        r"([A-Za-z][A-Za-z''-]+)\s+([A-Za-z][A-Za-z''-]+)",
+        body,
+    )
+    if two and any(
+        two.group(2).lower() == lab or two.group(2).lower().endswith(lab)
+        for lab in labels
+        if lab
+    ):
+        return rest[skipped + two.end() :]
     return None
+
+
+def _sack_kc_labels(recap: dict | None) -> set[str]:
+    labels = {"kansas city", "chiefs", "kc", "kansas"}
+    for key, team in _team_aliases(None, recap).items():
+        if team == "KC" and key:
+            labels.add(key.lower())
+    return {lab for lab in labels if lab and len(lab) >= 2}
+
+
+def _sack_consume_this_game_entity(rest: str, recap: dict | None):
+    return _sack_consume_labeled_entity(rest, _sack_this_game_labels(recap))
 
 
 def _sack_consume_this_game_mod(rest: str, recap: dict | None):
@@ -10591,6 +10712,28 @@ def _sack_consume_this_game_mod(rest: str, recap: dict | None):
                 return None
             return consumed
         return rest
+    day_win = re.match(
+        rf"in\s+(?:{_SACK_WEEKDAY})['’]s\s+(?:win|victory|loss|defeat)\b",
+        start,
+        re.I,
+    )
+    if day_win:
+        return start[day_win.end() :]
+    score_win = re.match(
+        r"in\s+the\s+\d{1,2}\s*[-–]\s*\d{1,2}\s+(?:win|victory|loss|defeat)\b",
+        start,
+        re.I,
+    )
+    if score_win:
+        return start[score_win.end() :]
+    own = re.match(r"for\s+", start, re.I)
+    if own:
+        consumed = _sack_consume_labeled_entity(
+            start[own.end() :], _sack_kc_labels(recap)
+        )
+        if consumed is None:
+            return None
+        return consumed
     day = re.match(rf"(?:on\s+)?(?:{_SACK_WEEKDAY})\b", start, re.I)
     if day:
         return start[day.end() :]
@@ -10619,6 +10762,33 @@ def _sack_skip_coord_stat(rest: str):
     return rest[hit.end() :]
 
 
+def _sack_continuation_skips(rest: str) -> bool:
+    """True when a continuation is present/rank/span — keep develop."""
+    text = rest or ""
+    return bool(
+        _SACK_SPAN_MARK.search(text)
+        or _SACK_RANK_MARK.search(text)
+        or _SACK_PRESENT_CONT.search(text)
+    )
+
+
+def _sack_strip_function_owner(name: str) -> str:
+    work = (name or "").strip()
+    while True:
+        nxt = _SACK_FUNC_WORDS.sub("", work, count=1)
+        if nxt == work:
+            return work.strip()
+        work = nxt
+
+
+def _sack_is_prior_clause(front: str) -> bool:
+    """True for an earlier independent clause, not a leading adverbial."""
+    text = (front or "").strip().rstrip(",")
+    if re.search(r",\s+with$", text, re.I):
+        return True
+    return bool(re.search(rf"{_SACK_CREDIT_ANY}\b[\s\S]*\band$", text, re.I))
+
+
 def _sack_after_has_this_game(after: str, recap: dict | None) -> bool:
     rest = after or ""
     while rest.strip() and rest.strip()[0] in ",;:—–-.":
@@ -10643,14 +10813,31 @@ def _sack_after_allowed(
             rest = rest[1:].lstrip()
             if rest and _SACK_SCOPE_PREP.match(rest):
                 continue
+            if _sack_continuation_skips(rest):
+                return False
             return True
         if re.match(r"and\b", rest, re.I):
             after_stat = _sack_skip_coord_stat(rest)
             if after_stat is not None:
                 rest = after_stat
                 continue
-            return True
+            tail = re.sub(r"^and\s*", "", rest, flags=re.I)
+            tail = re.sub(r"^,?\s*at\s+[^,]+,\s*", "", tail, flags=re.I)
+            tail = tail.lstrip(" ,")
+            if re.match(rf"(?:{_SACK_NUM}|{_COUNT_NUM})\b", tail, re.I):
+                return True
+            if _sack_continuation_skips(tail):
+                return False
+            if re.match(r"(?:the|a|an)\b", tail, re.I):
+                return True
+            if _SACK_PAST_VERB.match(tail):
+                return True
+            if re.match(rf"{_PROPER_NAME}\s+\w+", tail):
+                return True
+            return False
         if possessive and not _SACK_SCOPE_PREP.match(rest):
+            if _sack_continuation_skips(rest):
+                return False
             return True
         consumed = _sack_consume_this_game_mod(rest, recap)
         if consumed is not None:
@@ -10664,6 +10851,7 @@ def _sack_after_allowed(
 
 
 def _sack_front_allowed(prefix: str, recap: dict | None, owner: str = "") -> bool:
+    owner = _sack_strip_function_owner(owner)
     people = list(re.finditer(_DEFENDER_PERSON, prefix or ""))
     if owner:
         front = (prefix or "").strip()
@@ -10671,10 +10859,10 @@ def _sack_front_allowed(prefix: str, recap: dict | None, owner: str = "") -> boo
         front = (prefix or "")[: people[-1].start()].strip()
     else:
         front = (prefix or "").strip()
-    front = re.sub(r"^(?:the|a|an)\s+\w+\s+", "", front, flags=re.I).strip(" ,")
+    front = re.sub(r"^(?:the|a|an)\s+\w+\s*", "", front, flags=re.I).strip(" ,")
     if not front:
         return True
-    if not _SACK_FRONT_ADVERBIAL.match(front):
+    if _sack_is_prior_clause(front):
         return True
     return _sack_after_allowed(front, recap)
 
@@ -10809,7 +10997,7 @@ def _sack_shared_sum_matches(text: str, match, recap: dict | None, claimed) -> b
 def _sack_claim_beyond_last_game(text: str, match, recap: dict | None) -> bool:
     """True → skip the defender table (keep develop). Allowlist, not denylist."""
     prefix, after, token = _sack_match_windows(text, match)
-    sent_start, sent_end = _sentence_span(text, match.start())
+    sent_start, sent_end = _sack_clause_span(text, match.start())
     full_after = text[match.end() : sent_end]
     if _percent_sack_rate_skip(prefix + token + full_after, match):
         return True
@@ -10823,7 +11011,7 @@ def _sack_claim_beyond_last_game(text: str, match, recap: dict | None) -> bool:
     if not _sack_after_allowed(full_after, recap, possessive=possessive):
         return True
     groups = match.groupdict() if getattr(match, "re", None) and match.re.groupindex else {}
-    owner = (groups.get("sack_owner") or "").strip()
+    owner = _sack_strip_function_owner((groups.get("sack_owner") or "").strip())
     sent_prefix = text[sent_start : match.start()]
     if not _sack_front_allowed(sent_prefix, recap, owner):
         return True
@@ -10869,15 +11057,11 @@ def _sack_named_defender(text: str, match, recap: dict | None) -> str:
             continue
         hits.append((poss.start(), poss.group(1).strip()))
     person = _DEFENDER_PERSON
+    credit = _SACK_CREDIT_ANY
     for pat in (
-        rf"{person}\s+accounting\s+for\s+$",
-        rf"{person}\s+accounted\s+for\s+$",
-        rf"{person},?\s+who\b.{{0,72}}$",
-        rf"{person}\s+led\s+the\s+(?:club|team)\s+with\s+$",
-        rf"{person}\s+{_OWNER_ADVERB}"
-        rf"(?:\w+(?:\s+\w+){{0,3}})\s+$",
-        rf"{person}\s+{_OWNER_ADVERB}\w+\s+"
-        rf"(?:a\s+)?(?:team|game|club|season)[- ]high\s+$",
+        rf"{person},?\s+who\s+{_OWNER_ADVERB}{credit}\b.{{0,72}}$",
+        rf"{person}\s+{_OWNER_ADVERB}{credit}\s+"
+        rf"(?:(?:a\s+)?(?:team|game|club|season)[- ]high\s+)?$",
     ):
         found = re.search(pat, work)
         if not found:
@@ -10892,7 +11076,7 @@ def _sack_named_defender(text: str, match, recap: dict | None) -> str:
         if _SACK_NONCREDIT_VERB.search(between):
             continue
         hits.append((found.start(), found.group(1).strip()))
-    named = (groups.get("sack_owner") or "").strip()
+    named = _sack_strip_function_owner((groups.get("sack_owner") or "").strip())
     if named:
         hits.append((len(work), named))
     if not hits:

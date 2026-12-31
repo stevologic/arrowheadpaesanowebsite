@@ -1011,12 +1011,59 @@ class FrozenPost548PR2a(unittest.TestCase):
             "Gillotte posted close to three sacks.",
             "Gillotte posted three sacks taken.",
             "Entering December, Gillotte posted seven sacks.",
+            "Gillotte had entered with seven sacks.",
+            "Through Week 15, Gillotte had seven sacks.",
+            "If Gillotte had seven sacks, the tape would look different.",
+            "When Gillotte had seven sacks, the edge was set.",
+            "Assuming Gillotte had seven sacks, the edge held.",
+            "Gillotte's seven sacks this season lead the team.",
+            "Gillotte's seven sacks lead the team.",
+            "Gillotte's seven sacks are the most in the league.",
+            "Gillotte's seven sacks ranked second in the NFL.",
+            "Gillotte's seven sacks were a career high.",
+            "Gillotte's seven sacks and 29 quarterback hits are the best on the tape.",
+            "Gillotte had seven sacks, the most in the NFL.",
+            "Gillotte had seven sacks and forced three fumbles last season.",
+            "Gillotte had seven sacks and counting.",
         )
         for sentence in sentences:
             with self.subTest(sentence=sentence):
                 self.assertEqual(_of("sacks", self._sf(sentence)), [], sentence)
+        # Non-credit verbs do not bind the defender table. Develop already
+        # flags the bare count against Mahomes' sacks-taken (ESPN 1).
+        develop_bare = (
+            "Gillotte entered Sunday with seven sacks.",
+            "Gillotte came into Sunday with seven sacks.",
+            "Gillotte arrived with seven sacks.",
+            "Gillotte brought seven sacks.",
+            "Gillotte carried seven sacks.",
+            "Gillotte sat at seven sacks.",
+            "Gillotte is at seven sacks.",
+            "Gillotte wanted seven sacks.",
+            "Gillotte prevented seven sacks.",
+            "Gillotte conceded seven sacks.",
+            "Gillotte faced seven sacks.",
+            "Gillotte toted seven sacks into December.",
+            "Gillotte, who entered Sunday with seven sacks, set the edge.",
+        )
+        for sentence in develop_bare:
+            with self.subTest(sentence=sentence):
+                self.assertEqual(
+                    _of("sacks", self._sf(sentence)),
+                    ["sacks 7 disagrees with ESPN 1 ('seven sacks')"],
+                    sentence,
+                )
         rousseau = "Gregory Rousseau, second in the league with 10 sacks, set the edge."
         issues = _of("sacks", self._sf(rousseau))
+        self.assertFalse(
+            any("ESPN 0" in item for item in issues),
+            issues,
+        )
+        published = (
+            "Rousseau's 10 sacks and 29 quarterback hits are the best "
+            "pass-rush proof on the tape."
+        )
+        issues = _of("sacks", self._sf(published))
         self.assertFalse(
             any("ESPN 0" in item for item in issues),
             issues,
@@ -1051,6 +1098,22 @@ class FrozenPost548PR2a(unittest.TestCase):
             "Gillotte posted seven sacks, and the defense closed it out."
         )
         game_high = "Gillotte posted a game-high three sacks."
+        including = (
+            "Gillotte posted three sacks, including the 13-yard sack that "
+            "ended a 49ers drive."
+        )
+        vs_dot = "Gillotte posted seven sacks vs. San Francisco."
+        brock = "Gillotte posted seven sacks against Brock Purdy."
+        sunday_win = "Gillotte posted seven sacks in Sunday's win."
+        score_win = "Gillotte posted seven sacks in the 20-9 win."
+        for_chiefs = "Gillotte posted seven sacks for the Chiefs."
+        for_kc = "Gillotte posted seven sacks for Kansas City."
+        who_logged = "Gillotte, who logged three sacks, set the edge."
+        and_forced_fumble = (
+            "Gillotte posted three sacks and, at Q3 10:30, forced a fumble."
+        )
+        score_loss = "Gillotte posted seven sacks in the 20-9 loss."
+        vs_49ers = "Gillotte posted seven sacks vs. the 49ers."
         for sentence in (
             jones,
             inside,
@@ -1070,6 +1133,17 @@ class FrozenPost548PR2a(unittest.TestCase):
             of_qb,
             and_defense,
             game_high,
+            including,
+            vs_dot,
+            brock,
+            sunday_win,
+            score_win,
+            for_chiefs,
+            for_kc,
+            who_logged,
+            and_forced_fumble,
+            score_loss,
+            vs_49ers,
         ):
             with self.subTest(sentence=sentence):
                 self.assertTrue(_of("sacks", self._sf(sentence)), sentence)
@@ -1086,6 +1160,22 @@ class FrozenPost548PR2a(unittest.TestCase):
             "Gillotte came away with two sacks.",
             "Gillotte finished the game with two sacks.",
             "Gillotte had six tackles and two sacks.",
+            "Gillotte collected two sacks.",
+            "Gillotte amassed two sacks.",
+            "Gillotte put up two sacks.",
+            "Gillotte piled up two sacks.",
+            "Gillotte totaled two sacks.",
+            "Gillotte picked up two sacks.",
+            "Gillotte chipped in two sacks.",
+            "Gillotte ended the game with two sacks.",
+            "Gillotte left with two sacks.",
+            "Gillotte supplied two sacks.",
+            "Gillotte contributed two sacks.",
+            "Gillotte accounted for two sacks.",
+            "Gillotte led the club with two sacks.",
+            "Gillotte led the team with two sacks.",
+            "Gillotte already posted two sacks.",
+            "Gillotte, who was credited with two sacks, set the edge.",
         )
         dirty = (
             "Gillotte logged three sacks.",
@@ -1098,6 +1188,22 @@ class FrozenPost548PR2a(unittest.TestCase):
             "Gillotte came away with three sacks.",
             "Gillotte finished the game with three sacks.",
             "Gillotte had six tackles and three sacks.",
+            "Gillotte collected three sacks.",
+            "Gillotte amassed three sacks.",
+            "Gillotte put up three sacks.",
+            "Gillotte piled up three sacks.",
+            "Gillotte totaled three sacks.",
+            "Gillotte picked up three sacks.",
+            "Gillotte chipped in three sacks.",
+            "Gillotte ended the game with three sacks.",
+            "Gillotte left with three sacks.",
+            "Gillotte supplied three sacks.",
+            "Gillotte contributed three sacks.",
+            "Gillotte accounted for three sacks.",
+            "Gillotte led the club with three sacks.",
+            "Gillotte led the team with three sacks.",
+            "Gillotte already posted three sacks.",
+            "Gillotte, who was credited with three sacks, set the edge.",
         )
         for sentence in clean:
             with self.subTest(sentence=sentence):
