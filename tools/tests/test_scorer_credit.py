@@ -205,8 +205,8 @@ def _resolve_by_index(recap: dict | None) -> dict:
 # New editions after this cutoff must not move the frozen e7 baseline.
 # Editions whose slug date is on or before the cutoff stay in the census.
 E7_CENSUS_CUTOFF = "2026-12-30"
-_E7_PR563_REF = "origin/cursor/salvage-2026-12-31-1815-03d7"
 _REPO_ROOT = Path(__file__).resolve().parents[2]
+_E7_CENSUS_1815 = FIXTURES / "e7_census" / "2026-12-31-1815.json"
 
 
 def e7_edition_stamp(name: str) -> datetime:
@@ -224,22 +224,7 @@ def e7_in_frozen_census(name: str) -> bool:
 
 
 def _e7_pr563_edition_json() -> str:
-    spec = f"{_E7_PR563_REF}:{archive_replay.EDITIONS / '2026-12-31-1815.json'}"
-    try:
-        return subprocess.check_output(["git", "show", spec], cwd=_REPO_ROOT, text=True)
-    except subprocess.CalledProcessError:
-        subprocess.check_call(
-            [
-                "git",
-                "fetch",
-                "--no-tags",
-                "--depth=1",
-                "origin",
-                "cursor/salvage-2026-12-31-1815-03d7",
-            ],
-            cwd=_REPO_ROOT,
-        )
-        return subprocess.check_output(["git", "show", spec], cwd=_REPO_ROOT, text=True)
+    return _E7_CENSUS_1815.read_text(encoding="utf-8")
 
 
 def _e7_donor_edition_json() -> str:
