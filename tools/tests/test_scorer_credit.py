@@ -206,7 +206,6 @@ def _resolve_by_index(recap: dict | None) -> dict:
 # Editions whose slug date is on or before the cutoff stay in the census.
 E7_CENSUS_CUTOFF = "2026-12-30"
 _E7_PR563_REF = "origin/cursor/salvage-2026-12-31-1815-03d7"
-_E7_PR563_PATH = "data/narrative_editions/2026-12-31-1815.json"
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -225,7 +224,7 @@ def e7_in_frozen_census(name: str) -> bool:
 
 
 def _e7_pr563_edition_json() -> str:
-    spec = f"{_E7_PR563_REF}:{_E7_PR563_PATH}"
+    spec = f"{_E7_PR563_REF}:{archive_replay.EDITIONS / '2026-12-31-1815.json'}"
     try:
         return subprocess.check_output(["git", "show", spec], cwd=_REPO_ROOT, text=True)
     except subprocess.CalledProcessError:
@@ -244,7 +243,7 @@ def _e7_pr563_edition_json() -> str:
 
 
 def _e7_donor_edition_json() -> str:
-    return (_REPO_ROOT / "data/narrative_editions/2026-12-30-0952.json").read_text(
+    return (archive_replay.EDITIONS / "2026-12-30-0952.json").read_text(
         encoding="utf-8"
     )
 
@@ -1876,7 +1875,7 @@ class FrozenScorerCredit(unittest.TestCase):
                 self.test_e7_archive_replay_baseline()
 
     def test_e7_c6_injected_issue_in_frozen_review_fails(self):
-        path = _REPO_ROOT / "data/narrative_editions/2026-10-05-0747.json"
+        path = archive_replay.EDITIONS / "2026-10-05-0747.json"
         edition = json.loads(path.read_text(encoding="utf-8"))
         edition["videoHook"] = "Kansas City had 28 first downs."
         with _e7_edition_overlay(
