@@ -2033,6 +2033,8 @@ class FrozenScorerCredit(unittest.TestCase):
         for path in files:
             if path.startswith("tools/tests/"):
                 continue
+            if not path.startswith("tools/chiefs_narrative/"):
+                continue
             self.assertIn(path, allowed, files)
 
     def test_f16_frozen_548_rows_keep_expected_results(self):

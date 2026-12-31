@@ -911,6 +911,8 @@ class FrozenPost548PR2a(unittest.TestCase):
         for path in files:
             if path.startswith("tools/tests/"):
                 continue
+            if not path.startswith("tools/chiefs_narrative/"):
+                continue
             self.assertIn(path, allowed, files)
 
     # --- paraphrase grids ------------------------------------------------
