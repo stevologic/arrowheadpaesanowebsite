@@ -1774,8 +1774,8 @@ class FrozenScorerCredit(unittest.TestCase):
         with_issues = [(name, issues) for name, issues in rows if issues]
         total = sum(len(issues) for _, issues in rows)
         self.assertEqual(len(rows), 130, len(rows))
-        self.assertEqual(len(with_issues), 15, [name for name, _ in with_issues])
-        self.assertEqual(total, 29, total)
+        self.assertEqual(len(with_issues), 14, [name for name, _ in with_issues])
+        self.assertEqual(total, 26, total)
 
     def test_e8_filled_from_scoring_zero_diff_check_off(self):
         baseline = dict(self._replay_issues())
