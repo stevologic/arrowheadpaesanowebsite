@@ -10772,6 +10772,65 @@ def _sack_continuation_skips(rest: str) -> bool:
     )
 
 
+def _sack_unrecognized_continuation_is_this_game() -> bool:
+    """Unrecognized comma/semicolon asides keep develop (not the table)."""
+    return False
+
+
+_SACK_ORDINAL = (
+    r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|"
+    r"\d+(?:st|nd|rd|th))"
+)
+_SACK_DOWN = r"(?:first|second|third|fourth)\s+down"
+_SACK_QUARTER_NAME = r"(?:first|second|third|fourth|q[1-4])\s+quarter"
+
+
+def _sack_ranking_scope(text: str) -> bool:
+    """Ranking language tied to a group/scope, not down-and-distance or plays."""
+    work = text or ""
+    work = re.sub(rf"\b{_SACK_DOWN}\b", " ", work, flags=re.I)
+    work = re.sub(rf"\b{_SACK_QUARTER_NAME}\b", " ", work, flags=re.I)
+    work = re.sub(r"\bled\s+to\b", " ", work, flags=re.I)
+    if re.search(r"\ba\s+(?:team|game|season)[- ]high\b", work, re.I):
+        return True
+    if re.search(r"\btied\s+for\b", work, re.I):
+        return True
+    rank = (
+        r"most|least|best|worst|tops?|high(?:est|er)?|lowest|"
+        r"tied\s+for|led|leading|ranked|ranks?|"
+        rf"{_SACK_ORDINAL}"
+    )
+    scope = (
+        r"team|club|defense|unit|league|NFL|AFC|NFC|Chiefs|roster|among"
+    )
+    return bool(
+        re.search(rf"\b(?:{rank})\b", work, re.I)
+        and re.search(rf"\b(?:{scope})\b", work, re.I)
+    )
+
+
+def _sack_play_detail_rest(rest: str):
+    """Leftover after a recognized play-detail aside, or None."""
+    text = (rest or "").lstrip(" ,")
+    if not text:
+        return None
+    if re.match(r"including\s+the\b", text, re.I):
+        return ""
+    if re.match(
+        rf"one of them\s+(?:the\b|in\s+the\s+{_SACK_QUARTER_NAME}\b|"
+        rf"on\s+{_SACK_DOWN}\b)",
+        text,
+        re.I,
+    ):
+        return ""
+    if re.match(rf"(?:the\s+)?{_SACK_ORDINAL}\s+on\s+{_SACK_DOWN}\b", text, re.I):
+        return ""
+    clock = re.match(r"at\s+Q[1-4]\s+\d{1,2}:\d{2},\s+", text, re.I)
+    if clock and _SACK_PAST_VERB.match(text[clock.end() :]):
+        return ""
+    return None
+
+
 def _sack_strip_function_owner(name: str) -> str:
     work = (name or "").strip()
     while True:
@@ -10811,32 +10870,53 @@ def _sack_after_allowed(
             return True
         if rest[0] in ",;:—–-":
             rest = rest[1:].lstrip()
+            if not rest:
+                return True
+            if re.match(r"and\b", rest, re.I):
+                continue
             if rest and _SACK_SCOPE_PREP.match(rest):
                 continue
-            if _sack_continuation_skips(rest):
+            play = _sack_play_detail_rest(rest)
+            if play is not None:
+                rest = play
+                continue
+            if _sack_ranking_scope(rest) or _sack_continuation_skips(rest):
                 return False
-            return True
+            if _SACK_PAST_VERB.match(rest) and not re.match(
+                r"^(?:tied|led|ranked)\b", rest, re.I
+            ):
+                rest = ""
+                continue
+            return _sack_unrecognized_continuation_is_this_game()
         if re.match(r"and\b", rest, re.I):
             after_stat = _sack_skip_coord_stat(rest)
             if after_stat is not None:
                 rest = after_stat
                 continue
             tail = re.sub(r"^and\s*", "", rest, flags=re.I)
-            tail = re.sub(r"^,?\s*at\s+[^,]+,\s*", "", tail, flags=re.I)
             tail = tail.lstrip(" ,")
+            play = _sack_play_detail_rest(tail)
+            if play is not None:
+                rest = play
+                continue
             if re.match(rf"(?:{_SACK_NUM}|{_COUNT_NUM})\b", tail, re.I):
                 return True
-            if _sack_continuation_skips(tail):
-                return False
             if re.match(r"(?:the|a|an)\b", tail, re.I):
-                return True
-            if _SACK_PAST_VERB.match(tail):
                 return True
             if re.match(rf"{_PROPER_NAME}\s+\w+", tail):
                 return True
             return False
         if possessive and not _SACK_SCOPE_PREP.match(rest):
-            if _sack_continuation_skips(rest):
+            if _sack_ranking_scope(rest) or _sack_continuation_skips(rest):
+                return False
+            past = _SACK_PAST_VERB.match(rest)
+            if not past:
+                return False
+            rest = rest[past.end() :]
+            if _sack_ranking_scope(rest) or _sack_continuation_skips(rest):
+                return False
+            rest = rest.strip()
+            if rest and rest[0] in ",;:—–-":
                 return False
             return True
         consumed = _sack_consume_this_game_mod(rest, recap)

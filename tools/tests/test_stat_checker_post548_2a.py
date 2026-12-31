@@ -1148,6 +1148,107 @@ class FrozenPost548PR2a(unittest.TestCase):
             with self.subTest(sentence=sentence):
                 self.assertTrue(_of("sacks", self._sf(sentence)), sentence)
 
+    def test_qa_sack_remainder_forms_still_flag(self):
+        forms = (
+            "Gillotte had three sacks.",
+            "Gillotte had three sacks vs. San Francisco.",
+            "Gillotte had six tackles and three sacks.",
+            "Gillotte had three sacks, and the defense closed it out.",
+            "Gillotte had three sacks, and Kansas City put the game away.",
+            "Gillotte had three sacks, including the 13-yard sack that ended a 49ers drive.",
+            "Gillotte had three sacks, one of them the minus-9 on fourth down that ended a Rams drive at Q4.",
+            "Gillotte had three sacks, the second on fourth down.",
+            "Gillotte had three sacks and, at Q3 10:30, forced a fumble.",
+            "Gillotte's three sacks traveled with the linebackers.",
+        )
+        for sentence in forms:
+            with self.subTest(sentence=sentence):
+                issues = _of("sacks", self._sf(sentence))
+                self.assertTrue(
+                    any("sacks 3 disagrees with ESPN 2" in item for item in issues),
+                    issues or sentence,
+                )
+
+    def test_qa_sack_play_detail_guards_true_and_one_off(self):
+        guards = (
+            (
+                "Gillotte had two sacks, including the one on third down that ended the drive.",
+                "Gillotte had three sacks, including the one on third down that ended the drive.",
+            ),
+            (
+                "Gillotte had two sacks, one of them in the first quarter.",
+                "Gillotte had three sacks, one of them in the first quarter.",
+            ),
+            (
+                "Gillotte had two sacks, including the 13-yard sack that led to a punt.",
+                "Gillotte had three sacks, including the 13-yard sack that led to a punt.",
+            ),
+            (
+                "Nwankpa had one sack in this game, the second on fourth down.",
+                "Nwankpa had two sacks in this game, the second on fourth down.",
+            ),
+        )
+        for clean, dirty in guards:
+            with self.subTest(sentence=clean):
+                self.assertEqual(_of("sacks", self._sf(clean)), [], clean)
+            with self.subTest(sentence=dirty):
+                self.assertTrue(_of("sacks", self._sf(dirty)), dirty)
+
+    def _f1_ranking_sf(self):
+        return (
+            "Gillotte had seven sacks, most on the team.",
+            "Gillotte had seven sacks, the second.",
+            "Gillotte had seven sacks, the tops.",
+            "Gillotte had seven sacks, first on the team.",
+            "Gillotte had seven sacks, third on the team.",
+            "Gillotte had seven sacks, tied for most.",
+            "Gillotte had seven sacks, best on the team.",
+            "Gillotte had seven sacks, highest on the team.",
+            "Gillotte had seven sacks, a team high.",
+            "Gillotte had seven sacks, on the club.",
+            "Gillotte had seven sacks, among Chiefs.",
+            "Gillotte had seven sacks; most on the team.",
+            "Gillotte's seven sacks, most on the team, led the defense.",
+            "Gillotte posted seven sacks, most on the team.",
+            "Gillotte recorded seven sacks, most on the team.",
+            "Nwankpa had seven sacks, most on the team.",
+            "Gillotte's three sacks led the team.",
+            "Gillotte's seven sacks led the team.",
+        )
+
+    def _f1_ranking_ne(self):
+        return (
+            "Chris Jones had seven sacks, most on the team.",
+            "Chris Jones posted seven sacks, most on the team.",
+            "Chris Jones recorded seven sacks, the tops.",
+            "Chris Jones's seven sacks, most on the team, led the defense.",
+            "Chris Jones's seven sacks led the team.",
+        )
+
+    def _assert_f1_ranking_grid(self):
+        for sentence in self._f1_ranking_sf():
+            self.assertEqual(_of("sacks", self._sf(sentence)), [], sentence)
+        for sentence in self._f1_ranking_ne():
+            self.assertEqual(_of("sacks", self._ne(sentence)), [], sentence)
+
+    def test_qa_sack_f1_ranking_grid_keeps_develop(self):
+        for sentence in self._f1_ranking_sf():
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("sacks", self._sf(sentence)), [], sentence)
+        for sentence in self._f1_ranking_ne():
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("sacks", self._ne(sentence)), [], sentence)
+
+    def test_qa_sack_f1_mutant_old_continuation_default(self):
+        original = facts._sack_unrecognized_continuation_is_this_game
+        facts._sack_unrecognized_continuation_is_this_game = lambda: True
+        try:
+            with self.assertRaises(AssertionError) as ctx:
+                self._assert_f1_ranking_grid()
+        finally:
+            facts._sack_unrecognized_continuation_is_this_game = original
+        self.assertTrue(str(ctx.exception), ctx.exception)
+
     def test_qa_sack_owner_verbs_bind_and_flag(self):
         clean = (
             "Gillotte logged two sacks.",
