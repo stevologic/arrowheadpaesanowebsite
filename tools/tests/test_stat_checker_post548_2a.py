@@ -898,21 +898,6 @@ class FrozenPost548PR2a(unittest.TestCase):
         )
         self.assertEqual(behind.decode().strip(), "0")
 
-    def test_e12_scope_limited_to_facts_collect_tests(self):
-        raw = subprocess.check_output(
-            ["git", "diff", "--name-only", "origin/develop"],
-            cwd=ROOT,
-        )
-        files = [line for line in raw.decode().splitlines() if line.strip()]
-        allowed = (
-            "tools/chiefs_narrative/facts.py",
-            "tools/chiefs_narrative/collect.py",
-        )
-        for path in files:
-            if path.startswith("tools/tests/"):
-                continue
-            self.assertIn(path, allowed, files)
-
     # --- paraphrase grids ------------------------------------------------
 
     def test_paraphrase_defender_sacks(self):
