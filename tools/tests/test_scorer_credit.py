@@ -1907,8 +1907,21 @@ class FrozenScorerCredit(unittest.TestCase):
             facts.check_review(edition, LAST_CIN, self.cin, changed=False)
         )
         self.assertEqual(gated, [])
+        # Frozen pre-salvage copy from develop 9df8739c. Live 12-21-0955 is
+        # the salvage; it must not be D20's forced must-flag fixture.
+        canary = json.loads(
+            (FIXTURES / "scorer_credit_d20_canary_2026-12-21-0955.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        # Cutoff still hides the frozen canary when unchanged. G-5 always-on
+        # gating must make this assertion fail.
+        canary_gated = _unknown(
+            facts.check_review(canary, LAST_CIN, self.cin, changed=False)
+        )
+        self.assertEqual(canary_gated, [])
         forced = _unknown(
-            facts.check_review(edition, LAST_CIN, self.cin, changed=True)
+            facts.check_review(canary, LAST_CIN, self.cin, changed=True)
         )
         self.assertTrue(forced, "D20 must flag when the check is on")
 
