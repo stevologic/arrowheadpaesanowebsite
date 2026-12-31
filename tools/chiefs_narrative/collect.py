@@ -181,6 +181,24 @@ def _to_int(value):
             return None
 
 
+def _to_float(value):
+    """Parse an ESPN count, keeping halves. Missing/unreadable values stay None."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, dict):
+        if value.get("value") is not None and value.get("value") != "":
+            return _to_float(value.get("value"))
+        return _to_float(value.get("displayValue"))
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return float(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
 def _broadcast_name(comp: dict) -> str:
     broadcasts = comp.get("broadcasts") or []
     if not broadcasts:
@@ -1050,6 +1068,7 @@ def parse_player_usage(box: dict | None) -> dict:
     """Per-player touches, pass attempts, sacks, and QB hits from the box."""
     passing = []
     qb_hits = {"KC": 0, "OPP": 0}
+    defensive_sacks: list[dict] = []
     usage: dict[tuple[str, str], dict] = {}
     for group in (box or {}).get("players") or []:
         if not isinstance(group, dict):
@@ -1126,6 +1145,15 @@ def parse_player_usage(box: dict | None) -> dict:
                 elif name == "defensive":
                     hits = _to_int(_stat_at(stats, index_by, "QBHits")) or 0
                     qb_hits[side] = qb_hits.get(side, 0) + hits
+                    sacks = _to_float(_stat_at(stats, index_by, "sacks", "SACKS"))
+                    if sacks is not None:
+                        defensive_sacks.append(
+                            {
+                                "player": player,
+                                "team": abbr or side,
+                                "sacks": sacks,
+                            }
+                        )
     touches = []
     for (player, team), slot in sorted(usage.items()):
         rushes = slot["rushes"]
@@ -1141,11 +1169,14 @@ def parse_player_usage(box: dict | None) -> dict:
             if slot.get("receivingYards"):
                 row["receivingYards"] = slot["receivingYards"]
             touches.append(row)
-    return {
+    out = {
         "touches": touches,
         "passing": passing,
         "qbHits": qb_hits,
     }
+    if defensive_sacks:
+        out["defensiveSacks"] = defensive_sacks
+    return out
 
 
 def prior_completed_game(schedule: list, last_game: dict | None) -> dict | None:
@@ -1285,6 +1316,8 @@ def recap_from_summary(data: dict | None, event_id: str = "") -> dict:
     recap["touches"] = usage["touches"]
     recap["passing"] = usage["passing"]
     recap["qbHits"] = usage["qbHits"]
+    if usage.get("defensiveSacks"):
+        recap["defensiveSacks"] = usage["defensiveSacks"]
     drive_counts = parse_drive_counts(data.get("drives"))
     if drive_counts["KC"] or drive_counts["OPP"]:
         recap["drives"] = drive_counts
