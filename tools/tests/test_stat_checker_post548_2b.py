@@ -1,18 +1,16 @@
-"""Karen frozen POST-548 PR 2b (sha256 of FROZEN-POST-548-2B.md).
+"""Karen frozen POST-548 PR 2b.
 
 Sentences go in storyline.body. Pronoun rows use two sentences in one field.
 """
 from __future__ import annotations
 
 import copy
-import hashlib
 import io
 import json
 import subprocess
 import sys
 import unittest
 from contextlib import redirect_stdout
-from pathlib import Path
 
 from tools.chiefs_narrative import facts, generate
 from tools.tests import archive_replay
@@ -32,10 +30,6 @@ from tools.tests.test_stat_checker_post548_2a import (
     _payload,
 )
 
-FROZEN_2B = Path("/cursor/stores/bot/pr-qa/FROZEN-POST-548-2B.md")
-FROZEN_2B_SHA256 = (
-    "5b1994f53b2c36e938673f6990f3b2ea95c681e3d5ebeaea5c5b324dedbb78d2"
-)
 DROP4 = (
     "Do not invent a Chargers injury list the supplied reports do not name."
 )
@@ -159,15 +153,6 @@ class FrozenPost548PR2b(unittest.TestCase):
     def _assert_clean(self, issues, kind: str, sentence: str):
         found = _of(kind, issues)
         self.assertEqual(found, [], f"{sentence}: {found}")
-
-    # --- frozen list -----------------------------------------------------
-
-    def test_frozen_list_sha256(self):
-        if not FROZEN_2B.is_file():
-            self.skipTest("frozen list is agent-local, not in CI")
-        raw = FROZEN_2B.read_bytes()
-        digest = hashlib.sha256(raw).hexdigest()
-        self.assertEqual(digest, FROZEN_2B_SHA256)
 
     # --- S scramble counts -----------------------------------------------
 

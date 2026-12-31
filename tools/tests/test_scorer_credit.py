@@ -2020,8 +2020,21 @@ class FrozenScorerCredit(unittest.TestCase):
         )
         self.assertEqual(behind.decode().strip(), "0")
 
-    def test_f15_scope_checked_outside_the_suite(self):
-        """F15 stays a named frozen row. The git-diff allowlist is not in the suite."""
+    def test_f15_scope_limited_to_collect_prompts_facts_tests(self):
+        raw = subprocess.check_output(
+            ["git", "diff", "--name-only", "origin/develop"],
+            cwd=Path(__file__).resolve().parents[2],
+        )
+        files = [line for line in raw.decode().splitlines() if line.strip()]
+        allowed = (
+            "tools/chiefs_narrative/collect.py",
+            "tools/chiefs_narrative/prompts.py",
+            "tools/chiefs_narrative/facts.py",
+        )
+        for path in files:
+            if path.startswith("tools/tests/"):
+                continue
+            self.assertIn(path, allowed, files)
 
     def test_f16_frozen_548_rows_keep_expected_results(self):
         from tools.tests.test_stat_checker_team_side_actor import (
