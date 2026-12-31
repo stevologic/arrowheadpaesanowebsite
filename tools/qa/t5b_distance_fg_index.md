@@ -6,13 +6,13 @@ Scope: all 130 `data/narrative_editions/*.json` plus `data/narrative.json`. Rend
 
 ESPN: `site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=ID` (made and missed FGs from PBP). Game bind: `lastGameReview.opponent` + score vs `data/schedule_2026.json`.
 
-Head at sweep: `2fbed7b493d9cef1396c2fb5c27a0f7766743bca`. Edits are the four WRONG unnamed team-credit rows below. e11 fixture and prior salvage copy were not touched.
+Head at sweep: `2fbed7b493d9cef1396c2fb5c27a0f7766743bca`. Three Preview-edition WRONG rows were edited. `2026-09-27-2304` `xsandos[3].why` is the same WRONG class but is a **legacy-pinned unsigned Review** (`scripts/review_legacy_editions.txt`); editing it breaks the pin SHA and fails CI `review_gate --pages`. Listed, **not edited**. e11 fixture and prior salvage copy were not touched.
 
 ## Counts (unique edition/field/yards/window)
 
 - unique rows: **1416** (distance-anchor hits; some fields match more than one regex)
 - OK: **1105**
-- WRONG unnamed team-credit (edited): **4 unique fields**
+- WRONG unnamed team-credit: **4 unique fields** (3 edited; 1 listed, not edited — legacy-pinned Review)
 - not-FG: **276**
 - unverifiable: **26**
 - HOLD-FOR-STEPHEN (headline/dek/lede needing a fix): **0**
@@ -25,7 +25,7 @@ Head at sweep: `2fbed7b493d9cef1396c2fb5c27a0f7766743bca`. Edits are the four WR
 | 2026-09-11-1503.json | `gamePlan.script[3]` | The Seattle 19-yard field goal is the warning. | KC Harrison Butker 19 GOOD Q4 12:01 (401873305) | WRONG | The Seattle 19-yard field goal → The Kansas City 19-yard field goal |
 | 2026-09-12-1410.json | `gamePlan.script[3]` | the Seattle 19-yarder is the look you are killing. | KC Harrison Butker 19 GOOD Q4 12:01 (401873305) | WRONG | the Seattle 19-yarder → the Kansas City 19-yarder |
 | 2026-09-12-1410.json | `strategies[3]` | Replace the Seattle 19-yard field goal with a red-zone mesh/leak package that actually scores. | KC Harrison Butker 19 GOOD Q4 12:01 (401873305) | WRONG | the Seattle 19-yard field goal → the Kansas City 19-yard field goal |
-| 2026-09-27-2304.json | `xsandos[3].why` | Kansas City settled for a 37-yarder and a 34-yarder in Miami and needed Kelce's 11-yarder to make it 24-10. | MIA Riley Patterson 37 GOOD Q3 10:10 (401872952) | WRONG | Kansas City settled for a 37-yarder and a 34-yarder in Miami → Kansas City settled for a 34-yarder in Miami after Miami's 37-yarder |
+| 2026-09-27-2304.json | `xsandos[3].why` | Kansas City settled for a 37-yarder and a 34-yarder in Miami and needed Kelce's 11-yarder to make it 24-10. | MIA Riley Patterson 37 GOOD Q3 10:10 (401872952); KC H.Butker 34 GOOD Q4 11:35 | WRONG | **not edited** — legacy-pinned unsigned Review (`scripts/review_legacy_editions.txt` sha256 `e28b8185…`). In-place fix would unpin and fail `review_gate --pages`. Proposed: settled for a 34-yarder in Miami after Miami's 37-yarder. |
 
 ## WRONG classifier noise reclassified (not edited)
 
@@ -1458,7 +1458,8 @@ OK unique listed: 1105
 3. **Generic/hypothetical kicks** (`who makes the 40-yarders`, `put the game on a 40-yard attempt`, `one miss from 41 is the difference between covering and sweating`) are not recitations of a bound play.
 4. **Named-kicker list pollution**: `made the 27- and 48-yard field goals, and he missed from 68` is correct; a naive result window can attach NG to 48 because 68 is missed in the same sentence. Named-kicker class; T5 already covers named kickers. Not expanded.
 5. **Same-distance both teams** (LAC 30 GOOD and KC 30 GOOD in 401873006) is unverifiable for team credit only when the copy does not name the team next to that distance; recitations that do name Los Angeles / Butker are OK.
-6. **Parenthetical FG lists without a yard word** (`Two field goals (37 and 34)` in `2026-09-27-2304` `lastGameReview.analysis[0].body` and `takeaways[2].body`) still credit both distances to KC. 37 is Miami (Patterson 37 GOOD Q3 10:10); 34 is KC (Butker 34 GOOD Q4 11:35). Same factual class, but it does not match the T5b yard/from/try/possessive anchors. Not expanded. Pre-existing `--check-edition` flags on that edition (`field-goal yardage [37, 34] mixes teams`; `Two Miami field goals`) are unchanged by this push (3 before / 3 after).
+6. **Parenthetical FG lists without a yard word** (`Two field goals (37 and 34)` in `2026-09-27-2304` `lastGameReview.analysis[0].body` and `takeaways[2].body`) still credit both distances to KC. 37 is Miami (Patterson 37 GOOD Q3 10:10); 34 is KC (Butker 34 GOOD Q4 11:35). Same factual class, but it does not match the T5b yard/from/try/possessive anchors. Not expanded.
+7. **Legacy-pinned unsigned Review**: `2026-09-27-2304` cannot take an in-place T5b copy fix without failing CI `review_gate --pages` (`scripts/review_legacy_editions.txt` requires exact bytes). Needs a human pin update or Karen signoff to ship the Miami 37 correction.
 
 Headline / dek / lede: none needed a T5b fix. Source-description rows: unedited.
 
