@@ -794,7 +794,11 @@ _OWNER_VERBS = (
 _TEAM_UNIT = r"(?:\s+(?:defense|defence|front))?"
 _PROPER_NAME = r"(?-i:[A-Z][A-Za-z''-]+(?:\s+[A-Z][A-Za-z''-]+)?)"
 _NAME_SUFFIX = r"(?:\s+(?:Jr|Sr|II|III|IV)\.?)?"
-_DEFENDER_PERSON = rf"({_PROPER_NAME}{_NAME_SUFFIX})"
+_SACK_WEEKDAY_CAP = (
+    r"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday"
+)
+_SACK_PERSON = rf"(?!{_SACK_WEEKDAY_CAP}\b){_PROPER_NAME}"
+_DEFENDER_PERSON = rf"({_SACK_PERSON}{_NAME_SUFFIX})"
 _RUSH_REMAINDER = re.compile(
     rf"\bthe\s+(?:other|remaining)\s+({_COUNT_NUM})\s+attempts\b",
     re.IGNORECASE,
@@ -818,8 +822,9 @@ _SACK_COUNT = re.compile(
     rf"\bsacked\s+(once|twice|{_SACK_NUM})(?:\s+times)?\b|"
     rf"\bwent down\s+(once|twice|{_SACK_NUM})(?:\s+times)?\s+for sacks\b|"
     rf"\b(?:was\s+)?taken down\s+(once|twice|{_SACK_NUM})(?:\s+times)?\b|"
-    rf"\b(?:The\s+)?(?P<sack_owner>{_PROPER_NAME})"
+    rf"\b(?:The\s+)?(?P<sack_owner>{_SACK_PERSON})"
     rf"{_TEAM_UNIT}\s+{_OWNER_VERBS}\s+"
+    rf"(?:(?:a\s+)?(?:team|game|club|season)[- ]high\s+)?"
     rf"(?P<sack_n>(?<!half\s)(?:a|an)|once|twice|{_SACK_NUM})\s+sacks?\b|"
     # Bare totals stay integers. `(?<![\d.])` on `_COUNT_NUM` so `2.5 sacks`
     # is not a `5 sacks` team total (run 45149121946 leftover). Named
@@ -8507,12 +8512,32 @@ def _stat_is_rate_or_other_game(
 
 
 def _apply_prior_box_possession_scope(
-    sentence: str, recap: dict | None, scope: str
+    sentence: str,
+    recap: dict | None,
+    scope: str,
+    clock_at: int = 0,
+    last_game: dict | None = None,
+    schedule=None,
 ) -> str:
-    """'prior box' scopes possession only, not first downs or passing."""
-    if (recap or {}).get("prior") and re.search(r"\bprior box\b", sentence or "", re.I):
-        return "prior"
-    return scope
+    """'prior box' scopes clocks after it, not a clock with its own last-game cue."""
+    if not (recap or {}).get("prior"):
+        return scope
+    hit = re.search(r"\bprior box\b", sentence or "", re.I)
+    if not hit:
+        return scope
+    if clock_at < hit.start():
+        return scope
+    suffix = sentence[hit.start() :]
+    local = _claim_game_scope(
+        suffix,
+        max(0, clock_at - hit.start()),
+        recap,
+        last_game,
+        schedule,
+    )
+    if local in {"last", "other", "older"}:
+        return local
+    return "prior"
 
 
 def _possession_owner_after_clock(
@@ -8558,10 +8583,14 @@ def _check_box_clocks(
         if re.search(r"\bchant\b|\bbefore the\b.*\bpossession edge\b", sentence, re.I):
             continue
         clock = match.group(1)
+        sent_start, _sent_end = _sentence_span(text, match.start())
         scope = _apply_prior_box_possession_scope(
             sentence,
             recap,
             _claim_game_scope(text, match.start(), recap, last_game, schedule),
+            match.start() - sent_start,
+            last_game,
+            schedule,
         )
         clause = _box_clause_at(text, match.start())
         explicit = _explicit_box_subject(clause, aliases)
@@ -9531,6 +9560,19 @@ def _remainder_parts(tail: str) -> list[tuple[str, int]]:
     rest = tail or ""
     rest = re.sub(r"^[ \t]*[—–\-:,]+[ \t]*", "", rest)
     rest = re.sub(r"^\s*(?:were|was|are|is)\s+", "", rest, flags=re.I)
+    rest = re.sub(r"^\s*\(\s*", "", rest)
+    for _ in range(6):
+        if _REMAINDER_ITEM.match(rest or ""):
+            break
+        skip = re.match(
+            r"^\s*(?:went|came|belonged|split|taken|to|from|by|"
+            r"between|among|of)\b\s*",
+            rest or "",
+            re.I,
+        )
+        if not skip:
+            break
+        rest = rest[skip.end() :]
     parts: list[tuple[str, int]] = []
     while rest:
         rest = re.sub(r"^\s*(?:,|/|;|and\b|—|–|-)\s*", "", rest, flags=re.I)
@@ -10424,14 +10466,40 @@ def _same_defender(prose: str, official: str) -> bool:
     return True
 
 
-_SACK_MONTHS = (
-    r"january|february|march|april|may|june|july|august|"
-    r"september|october|november|december"
-)
 _SACK_NONCREDIT_VERB = re.compile(
     r"\b(?:allowed|took|taken|given\s+up|gave\s+up|missed|avoided|"
     r"needed|watched|surrendered|yielded|permitted)\b",
     re.I,
+)
+_SACK_WEEKDAY = (
+    r"sunday|monday|tuesday|wednesday|thursday|friday|saturday"
+)
+_SACK_APPROX = re.compile(
+    r"\b(?:nearly|about|around|roughly|almost|close\s+to|"
+    r"fewer\s+than|less\s+than|at\s+least|more\s+than|"
+    r"up\s+to|another)\s+$",
+    re.I,
+)
+_SACK_TEAM_HIGH = re.compile(
+    r"(?:a\s+)?(?:team|game|club|season)[- ]high\s+$",
+    re.I,
+)
+_SACK_SCOPE_PREP = re.compile(
+    r"^(?:in|during|on|at|against|versus|vs\.?|over|for|as|since|"
+    r"from|inside|per|through|across|of|after|before|under|by|"
+    r"into|onto|with|without|each|allowed|taken)\b",
+    re.I,
+)
+_SACK_FRONT_ADVERBIAL = re.compile(
+    r"^(?:in|on|at|against|during|after|before|over|since|from|for|"
+    r"as|last|this|versus|vs\.?|inside|coming|entering|week|"
+    r"sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b",
+    re.I,
+)
+_SACK_STAT_NOUN = (
+    r"(?:(?:quarterback|QB)\s+)?(?:tackles?(?:\s+for\s+loss)?|hits?|"
+    r"pressures?|hurries?|tfls?|ints?|interceptions?|fumbles?|"
+    r"forced\s+fumbles?|passes?\s+defended|hurries)"
 )
 _SACK_COORD_STAT = re.compile(
     rf"(?:{_SACK_NUM}|{_COUNT_NUM}|\ba\b|\ban\b|once|twice)\s+"
@@ -10485,119 +10553,176 @@ def _sack_this_game_labels(recap: dict | None) -> set[str]:
     return {lab for lab in labels if lab and len(lab) >= 2}
 
 
-def _sack_against_other_opponent(window: str, recap: dict | None) -> bool:
-    hit = re.search(
-        r"\bagainst\s+(?:the\s+)?([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)",
-        window or "",
-    )
-    if not hit:
+def _sack_name_is_this_game(name: str, recap: dict | None) -> bool:
+    named = re.sub(r"^the\s+", "", (name or "").strip().lower())
+    if not named:
         return False
-    named = hit.group(1).lower()
-    this_labels = _sack_this_game_labels(recap)
-    for lab in this_labels:
-        if named == lab or named.endswith(lab) or lab.endswith(named):
-            return False
-    return True
-
-
-def _sack_this_game_tie(window: str, recap: dict | None) -> bool:
-    if re.search(
-        r"\b(?:in this game|on sunday|during the game|"
-        r"in the (?:win|loss))\b",
-        window,
-        re.I,
-    ):
-        return True
-    hit = re.search(
-        r"\b(?:against|on)\s+(?:the\s+)?([A-Za-z][A-Za-z'-]+)",
-        window,
-        re.I,
-    )
-    if not hit:
-        return False
-    named = hit.group(1).lower()
     return any(
         named == lab or named.endswith(lab) or lab.endswith(named)
         for lab in _sack_this_game_labels(recap)
     )
 
 
-def _sack_modifier_beyond_last_game(prefix: str, after: str, token: str, recap) -> bool:
-    """Scope from the modifier on this count, not the rest of the sentence."""
-    window = f"{prefix[-80:]} {token} {after}"
-    if _season_rate_companion_skip(f"{token} {after}"):
+def _sack_consume_this_game_entity(rest: str, recap: dict | None):
+    body = re.sub(r"^(?:the\s+)", "", (rest or "").lstrip(), flags=re.I)
+    skipped = len(rest) - len(body)
+    for lab in sorted(_sack_this_game_labels(recap), key=len, reverse=True):
+        hit = re.match(rf"{re.escape(lab)}\b", body, re.I)
+        if hit:
+            return rest[skipped + hit.end() :]
+    return None
+
+
+def _sack_consume_this_game_mod(rest: str, recap: dict | None):
+    """Consume one this-game modifier from the left, or None."""
+    text = rest or ""
+    lead = re.match(r"\s*", text)
+    start = text[lead.end() :] if lead else text
+    game = re.match(r"(?:in|during)\s+(?:this|the)\s+game\b", start, re.I)
+    if game:
+        return start[game.end() :]
+    win = re.match(r"in\s+the\s+(?:win|victory|loss|defeat)\b", start, re.I)
+    if win:
+        rest = start[win.end() :]
+        over = re.match(r"\s+(?:over|to|against)\s+", rest, re.I)
+        if over:
+            consumed = _sack_consume_this_game_entity(rest[over.end() :], recap)
+            if consumed is None:
+                return None
+            return consumed
+        return rest
+    day = re.match(rf"(?:on\s+)?(?:{_SACK_WEEKDAY})\b", start, re.I)
+    if day:
+        return start[day.end() :]
+    vs = re.match(r"(?:against|versus|vs\.?|on|of|at)\s+", start, re.I)
+    if vs:
+        rest_ent = start[vs.end() :]
+        consumed = _sack_consume_this_game_entity(rest_ent, recap)
+        if consumed is None:
+            return None
+        return consumed
+    inside = re.match(rf"inside\s+a\s+(?:{_SACK_UNIT})\b", start, re.I)
+    if inside:
+        return start[inside.end() :]
+    return None
+
+
+def _sack_skip_coord_stat(rest: str):
+    hit = re.match(
+        rf"and\s+(?:a|an|once|twice|{_SACK_NUM}|{_COUNT_NUM})\s+"
+        rf"{_SACK_STAT_NOUN}\b",
+        rest or "",
+        re.I,
+    )
+    if not hit:
+        return None
+    return rest[hit.end() :]
+
+
+def _sack_after_has_this_game(after: str, recap: dict | None) -> bool:
+    rest = after or ""
+    while rest.strip() and rest.strip()[0] in ",;:—–-.":
+        rest = rest.strip()[1:]
+    return _sack_consume_this_game_mod(rest, recap) is not None
+
+
+def _sack_after_allowed(
+    after: str, recap: dict | None, *, possessive: bool = False
+) -> bool:
+    """True when every modifier on this count is a this-game allowlist item."""
+    rest = after or ""
+    while True:
+        if re.match(r"^[ \t]*[\n\r]", rest or ""):
+            return True
+        rest = rest.strip()
+        if not rest:
+            return True
+        if rest[0] in ".!?":
+            return True
+        if rest[0] in ",;:—–-":
+            rest = rest[1:].lstrip()
+            if rest and _SACK_SCOPE_PREP.match(rest):
+                continue
+            return True
+        if re.match(r"and\b", rest, re.I):
+            after_stat = _sack_skip_coord_stat(rest)
+            if after_stat is not None:
+                rest = after_stat
+                continue
+            return True
+        if possessive and not _SACK_SCOPE_PREP.match(rest):
+            return True
+        consumed = _sack_consume_this_game_mod(rest, recap)
+        if consumed is not None:
+            rest = consumed
+            continue
+        if re.match(r"(?:that|which|who)\b", rest, re.I):
+            nxt = re.search(r"\band\b", rest)
+            rest = rest[nxt.start() :] if nxt else ""
+            continue
+        return False
+
+
+def _sack_front_allowed(prefix: str, recap: dict | None, owner: str = "") -> bool:
+    people = list(re.finditer(_DEFENDER_PERSON, prefix or ""))
+    if owner:
+        front = (prefix or "").strip()
+    elif people:
+        front = (prefix or "")[: people[-1].start()].strip()
+    else:
+        front = (prefix or "").strip()
+    front = re.sub(r"^(?:the|a|an)\s+\w+\s+", "", front, flags=re.I).strip(" ,")
+    if not front:
         return True
+    if not _SACK_FRONT_ADVERBIAL.match(front):
+        return True
+    return _sack_after_allowed(front, recap)
+
+
+def _sack_count_is_bare(prefix: str, token: str) -> bool:
+    """Approximate/bounded counts keep develop; team-high adjectives stay."""
+    head = prefix or ""
+    if _SACK_TEAM_HIGH.search(head):
+        return True
+    if _SACK_APPROX.search(head):
+        return False
     if re.search(
-        r"\b(?:entering|entered|coming into|arrived with|came in with)\b",
-        window,
+        r"\b(?:nearly|about|around|roughly|almost|close\s+to|"
+        r"fewer\s+than|less\s+than|at\s+least|more\s+than|"
+        r"up\s+to|another)\b",
+        token or "",
         re.I,
     ):
-        return True
-    if re.search(
-        r"\b(?:will|would|could|should|might|may|needs?\s+to)\b",
-        prefix[-48:] + " " + token,
-        re.I,
-    ):
-        return True
-    if re.search(
-        r"\b(?:did not|didn't|does not|doesn't|never|no longer)\b",
-        prefix[-40:],
-        re.I,
-    ):
-        return True
-    if re.search(
-        r"\bin the league\b|\bleague with\b|\bsecond in\b|\bled the league\b",
-        window,
-        re.I,
-    ):
-        return True
-    if _sack_against_other_opponent(after, recap) or _sack_against_other_opponent(
-        prefix[-48:], recap
-    ):
-        return True
-    this_game = _sack_this_game_tie(after, recap)
-    if not this_game and re.search(
-        r"\b(?:career|rookie|college|meetings?)\b|"
-        rf"\b(?:{_SACK_MONTHS})\b|"
-        r"\b(?:this|last|the)\s+(?:season|year)\b|"
-        r"\bfor the (?:season|year)\b|"
-        r"\bon the (?:season|year)\b|"
-        r"\bregular season\b|"
-        r"\blast week\b|"
-        r"\bprior game\b|"
-        r"\bthose games\b|"
-        r"\b(?:since|across|through)\b|"
-        r"\bover\s+(?:the|his|her|their|a)\b|"
-        r"\bin\s+(?:his|her|their)\s+last\b|"
-        r"\blast\s+(?:\w+\s+){0,2}(?:games?|outings?|weeks?|months?)\b|"
-        r"\b\d+\s+(?:games?|weeks?|months?|outings?|meetings?)\b|"
-        r"\bas a rookie\b|"
-        r"\brookie year\b",
-        after + " " + prefix[-64:],
-        re.I,
-    ):
-        return True
-    if re.search(
-        r"\b(?:before|after|at)\s+halftime\b|"
-        r"\bon the (?:final|opening|last|first)\s+drive\b|"
-        r"\bin (?:the\s+)?(?:opening|final|last)\s+series\b|"
-        r"\bin overtime\b|\bin ot\b|"
-        r"\bin the (?:first|second|third|fourth) quarter\b",
-        after,
-        re.I,
-    ):
-        return True
-    present = bool(
-        re.search(r"\b(?:has|have|leads)\b", token, re.I)
+        return False
+    return True
+
+
+def _sack_present_tense(prefix: str, token: str) -> bool:
+    return bool(
+        re.search(r"\b(?:has|have|leads)\b", token or "", re.I)
         or re.search(
             r"\b(?:has|have|leads)\b(?!\s+to\b)(?:\s+\w+){0,6}\s+$",
-            prefix,
+            prefix or "",
             re.I,
         )
     )
-    if present and not this_game:
+
+
+def _sack_modal_or_negated(prefix: str, token: str) -> bool:
+    window = (prefix or "")[-48:] + " " + (token or "")
+    if re.search(
+        r"\b(?:will|would|could|should|might|may|needs?\s+to)\b",
+        window,
+        re.I,
+    ):
         return True
-    return False
+    return bool(
+        re.search(
+            r"\b(?:did not|didn't|does not|doesn't|never|no longer)\b",
+            (prefix or "")[-40:],
+            re.I,
+        )
+    )
 
 
 def _sack_strip_coord_stats(prefix: str) -> str:
@@ -10639,34 +10764,74 @@ def _sack_shared_subject(prefix: str) -> bool:
     return False
 
 
-def _sack_named_combined(prefix: str) -> bool:
-    """Two-plus named defenders sharing combined/between-them, not a club unit."""
+def _sack_coordinated_names(prefix: str) -> list[str]:
     work = _sack_strip_coord_stats(prefix)
-    if not (
-        re.search(
-            r"\b(?:combined|together|shared|split)\s+(?:for\s+)?$",
-            work,
-            re.I,
-        )
-        or re.search(r"\bbetween them\b", work, re.I)
-    ):
-        return False
-    if re.search(rf"\b(?:the\s+)?{_SACK_UNIT}\b", work, re.I):
-        return False
-    return bool(
-        re.search(
-            rf"{_DEFENDER_PERSON}(?:\s*,\s*{_DEFENDER_PERSON})*\s*,?\s+and\s+"
-            rf"{_DEFENDER_PERSON}",
-            work,
-        )
+    hit = re.search(
+        rf"({_PROPER_NAME}{_NAME_SUFFIX}(?:\s*,\s*{_PROPER_NAME}{_NAME_SUFFIX})*"
+        rf"\s*,?\s+and\s+(?:{_PROPER_NAME}{_NAME_SUFFIX})?)",
+        work,
     )
+    if not hit:
+        return []
+    return [name.strip() for name in re.findall(_DEFENDER_PERSON, hit.group(1))]
+
+
+def _sack_shared_sum_matches(text: str, match, recap: dict | None, claimed) -> bool:
+    """True when every named defender binds and claimed == sum of their sacks."""
+    if claimed is None:
+        return False
+    prefix, _after, _token = _sack_match_windows(text, match)
+    if not _sack_shared_subject(prefix):
+        return False
+    names = _sack_coordinated_names(prefix)
+    groups = match.groupdict() if getattr(match, "re", None) and match.re.groupindex else {}
+    owner = (groups.get("sack_owner") or "").strip()
+    if owner and _player_last(owner) not in {_player_last(n) for n in names}:
+        names.append(owner)
+    if len(names) < 2:
+        return False
+    table = _defender_table(recap)
+    if not table:
+        return False
+    index = _index_player_values(
+        table,
+        lambda row: None if row.get("sacks") is None else float(row["sacks"]),
+    )
+    total = 0.0
+    for name in names:
+        bound = _lookup_player(index, name)
+        if bound is None:
+            return False
+        total += float(bound)
+    return _sacks_equal(claimed, total)
 
 
 def _sack_claim_beyond_last_game(text: str, match, recap: dict | None) -> bool:
+    """True → skip the defender table (keep develop). Allowlist, not denylist."""
     prefix, after, token = _sack_match_windows(text, match)
-    if _percent_sack_rate_skip(prefix + token + after, match):
+    sent_start, sent_end = _sentence_span(text, match.start())
+    full_after = text[match.end() : sent_end]
+    if _percent_sack_rate_skip(prefix + token + full_after, match):
         return True
-    return _sack_modifier_beyond_last_game(prefix, after, token, recap)
+    if _season_rate_companion_skip(f"{token} {full_after}"):
+        return True
+    if _sack_modal_or_negated(prefix, token):
+        return True
+    if not _sack_count_is_bare(prefix, token):
+        return True
+    possessive = bool(_POSSESSIVE_PRESSURE.search(prefix + token))
+    if not _sack_after_allowed(full_after, recap, possessive=possessive):
+        return True
+    groups = match.groupdict() if getattr(match, "re", None) and match.re.groupindex else {}
+    owner = (groups.get("sack_owner") or "").strip()
+    sent_prefix = text[sent_start : match.start()]
+    if not _sack_front_allowed(sent_prefix, recap, owner):
+        return True
+    if _sack_present_tense(prefix, token) and not _sack_after_has_this_game(
+        full_after, recap
+    ):
+        return True
+    return False
 
 
 def _sack_named_defender(text: str, match, recap: dict | None) -> str:
@@ -10711,6 +10876,8 @@ def _sack_named_defender(text: str, match, recap: dict | None) -> str:
         rf"{person}\s+led\s+the\s+(?:club|team)\s+with\s+$",
         rf"{person}\s+{_OWNER_ADVERB}"
         rf"(?:\w+(?:\s+\w+){{0,3}})\s+$",
+        rf"{person}\s+{_OWNER_ADVERB}\w+\s+"
+        rf"(?:a\s+)?(?:team|game|club|season)[- ]high\s+$",
     ):
         found = re.search(pat, work)
         if not found:
@@ -10786,18 +10953,9 @@ def _check_sack_counts(text: str, recap: dict | None) -> list[str]:
                 f"({match.group(0)!r})"
             )
             continue
-        prefix, _after, _token = _sack_match_windows(text, match)
-        if _sack_named_combined(prefix):
-            claimed = _match_count(match)
-            official = _official_sacks(recap, "opp_qb")
-            if claimed is None or official is None or _sacks_equal(claimed, official):
-                continue
-            issues.append(
-                f"sacks {claimed} disagrees with ESPN {official} "
-                f"({match.group(0)!r})"
-            )
-            continue
         claimed = _match_count(match)
+        if _sack_shared_sum_matches(text, match, recap, claimed):
+            continue
         if re.search(r"\d+\.\d+", match.group(0) or ""):
             continue
         if _skip_pressure_claim(sentence, match, recap):

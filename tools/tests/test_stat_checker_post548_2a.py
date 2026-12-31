@@ -858,7 +858,7 @@ class FrozenPost548PR2a(unittest.TestCase):
     def test_e8_mutant_removes_prior_box_label(self):
         original = facts._apply_prior_box_possession_scope
 
-        def mutant(sentence, recap, scope):
+        def mutant(sentence, recap, scope, clock_at=0, *args, **kwargs):
             return scope
 
         facts._apply_prior_box_possession_scope = mutant
@@ -981,6 +981,36 @@ class FrozenPost548PR2a(unittest.TestCase):
             "Gillotte recorded seven sacks before halftime.",
             "Gillotte recorded one sack on the final drive.",
             "In a 10th meeting with Allen, Jones has one sack and three tackles for loss in those games.",
+            "Gillotte posted seven sacks in 2025.",
+            "Gillotte posted seven sacks in Week 15.",
+            "Gillotte posted seven sacks in the playoffs.",
+            "Gillotte posted seven sacks during the second half.",
+            "Gillotte recorded seven sacks at Clemson.",
+            "Gillotte recorded seven sacks in Week 12.",
+            "Gillotte recorded seven sacks over two seasons.",
+            "Gillotte recorded seven sacks in the previous game.",
+            "Gillotte recorded seven sacks in the first half.",
+            "Gillotte recorded seven sacks versus Denver.",
+            "In 2025, Gillotte posted seven sacks.",
+            "Last week Gillotte posted seven sacks.",
+            "Gillotte posted seven sacks against San Francisco in his career.",
+            "Gillotte posted nearly three sacks.",
+            "Gillotte posted about three sacks.",
+            "Gillotte posted at least three sacks.",
+            "Gillotte posted more than three sacks.",
+            "Gillotte posted another three sacks.",
+            "Gillotte posted three sacks per game.",
+            "Gillotte posted three sacks each.",
+            "Gillotte posted three sacks allowed.",
+            "Coming off the bye, Gillotte posted seven sacks.",
+            "Gillotte posted seven sacks throughout 2024.",
+            "Gillotte posted seven sacks after the two-minute warning.",
+            "Gillotte posted roughly three sacks.",
+            "Gillotte posted fewer than three sacks.",
+            "Gillotte posted up to three sacks.",
+            "Gillotte posted close to three sacks.",
+            "Gillotte posted three sacks taken.",
+            "Entering December, Gillotte posted seven sacks.",
         )
         for sentence in sentences:
             with self.subTest(sentence=sentence):
@@ -1004,8 +1034,43 @@ class FrozenPost548PR2a(unittest.TestCase):
         this_game = "Karlaftis has 2.5 sacks in this game and eight on the season."
         during = "Gillotte posted three sacks during the game."
         win = "Gillotte posted three sacks in the win."
+        victory = "Gillotte posted three sacks in the victory over the 49ers."
         on_qb = "Gillotte posted three sacks on Purdy."
-        for sentence in (jones, inside, this_game, during, win, on_qb):
+        sunday = "Gillotte posted three sacks on Sunday."
+        vs_sf = "Gillotte posted three sacks versus San Francisco."
+        and_forced = (
+            "Gillotte posted three sacks and, at Q3 10:30, forced the late fumble."
+        )
+        team_high = "Gillotte posted a team-high three sacks."
+        in_this = "In this game, Gillotte posted seven sacks."
+        quietly = "Gillotte quietly posted seven sacks."
+        traveled = "Gillotte's seven sacks traveled 40 yards."
+        thursday = "On Thursday Gillotte posted seven sacks."
+        of_qb = "Gillotte posted seven sacks of Purdy."
+        and_defense = (
+            "Gillotte posted seven sacks, and the defense closed it out."
+        )
+        game_high = "Gillotte posted a game-high three sacks."
+        for sentence in (
+            jones,
+            inside,
+            this_game,
+            during,
+            win,
+            victory,
+            on_qb,
+            sunday,
+            vs_sf,
+            and_forced,
+            team_high,
+            in_this,
+            quietly,
+            traveled,
+            thursday,
+            of_qb,
+            and_defense,
+            game_high,
+        ):
             with self.subTest(sentence=sentence):
                 self.assertTrue(_of("sacks", self._sf(sentence)), sentence)
 
@@ -1073,17 +1138,33 @@ class FrozenPost548PR2a(unittest.TestCase):
         coordinated = (
             "Gillotte and Nwankpa had three sacks.",
             "Gillotte, Nwankpa and Bolton had three sacks.",
+            "Gillotte and Nwankpa combined for three sacks.",
         )
         for sentence in coordinated:
             with self.subTest(sentence=sentence):
                 self.assertEqual(_of("sacks", self._sf(sentence)), [], sentence)
+        ponder = "Elijah Ponder and Gabe Jacas combined for two sacks."
+        self.assertEqual(_of("sacks", self._ne(ponder)), [], ponder)
+        collected = "Between them, Ponder and Jacas collected two sacks."
+        self.assertEqual(_of("sacks", self._ne(collected)), [], collected)
         for sentence in (
             "Kansas City combined for four sacks.",
             "The defense combined for five sacks.",
-            "Gillotte and Nwankpa combined for four sacks.",
         ):
             with self.subTest(sentence=sentence):
                 self.assertTrue(_of("sacks", self._sf(sentence)), sentence)
+        four = "Gillotte and Nwankpa combined for four sacks."
+        issues = _of("sacks", self._sf(four))
+        self.assertFalse(
+            any("disagrees with ESPN 3" in item for item in issues),
+            issues,
+        )
+        totaled = "Gillotte and Nwankpa totaled four sacks."
+        totaled_issues = _of("sacks", self._sf(totaled))
+        self.assertFalse(
+            any("disagrees with ESPN 3" in item for item in totaled_issues),
+            totaled_issues,
+        )
         self.assertEqual(
             _of("sacks", self._sf("Kansas City had 2.0 sacks.")),
             [],
@@ -1125,6 +1206,34 @@ class FrozenPost548PR2a(unittest.TestCase):
         )
         dirty_part = parens.replace("Mahomes (5)", "Mahomes (6)")
         self.assertTrue(_of("attempts", self._sf(dirty_part)))
+        leadins = (
+            "The team rushed 31 times, and the other 11 attempts went to "
+            "Mahomes (5), Johnson (4), Allen (1) and Worthy (1).",
+            "The team rushed 31 times, and the other 11 attempts came from "
+            "Mahomes (5), Johnson (4), Allen (1) and Worthy (1).",
+            "The team rushed 31 times, and the other 11 attempts belonged to "
+            "Mahomes (5), Johnson (4), Allen (1) and Worthy (1).",
+            "The team rushed 31 times, and the other 11 attempts were split between "
+            "Mahomes (5), Johnson (4), Allen (1) and Worthy (1).",
+            "The team rushed 31 times, and the other 11 attempts were taken by "
+            "Mahomes (5), Johnson (4), Allen (1) and Worthy (1).",
+            "The team rushed 31 times, and the other 11 attempts ("
+            "Mahomes (5), Johnson (4), Allen (1), Worthy (1)) were complementary.",
+            "The team rushed 31 times, and the other 11 attempts were split among "
+            "Mahomes (5), Johnson (4), Allen (1) and Worthy (1).",
+            "The team rushed 31 times, so the other 11 attempts went to "
+            "Mahomes with five, Johnson with four, Allen with one, Worthy with one.",
+        )
+        for sentence in leadins:
+            with self.subTest(sentence=sentence):
+                self.assertEqual(_of("attempts", self._sf(sentence)), [], sentence)
+        dirty_lead = leadins[0].replace("the other 11 attempts", "the other 12 attempts")
+        self.assertTrue(
+            any(
+                "rushing remainder 12 disagrees with listed carries 11" in item
+                for item in _of("attempts", self._sf(dirty_lead))
+            )
+        )
 
     def test_qa_fumble_curly_nonplayer_owners_skip(self):
         skip = (
@@ -1149,6 +1258,35 @@ class FrozenPost548PR2a(unittest.TestCase):
         self.assertTrue(_of("possession", self._prior(dirty_poss)))
         passing = "That prior box is a different file: 195 net passing yards."
         self.assertEqual(_of("passing", self._prior(passing)), [])
+        both = (
+            "Kansas City held the ball for 32:22 against San Francisco after "
+            "the prior box showed 28:45 of possession."
+        )
+        self.assertEqual(_of("possession", self._prior(both)), [])
+        wrong_last = (
+            "Kansas City held the ball for 31:00 against San Francisco after "
+            "the prior box showed 28:45 of possession."
+        )
+        last_issues = _of("possession", self._prior(wrong_last))
+        self.assertTrue(any("31:00" in item for item in last_issues), last_issues)
+        self.assertFalse(any("28:45" in item for item in last_issues), last_issues)
+        wrong_prior = (
+            "Kansas City held the ball for 32:22 against San Francisco after "
+            "the prior box showed 27:38 of possession."
+        )
+        prior_issues = _of("possession", self._prior(wrong_prior))
+        self.assertTrue(any("27:38" in item for item in prior_issues), prior_issues)
+        self.assertFalse(any("32:22" in item for item in prior_issues), prior_issues)
+        flipped = (
+            "After 32:22 versus San Francisco, the prior box still listed "
+            "28:45 of possession."
+        )
+        self.assertEqual(_of("possession", self._prior(flipped)), [])
+        own_last = "The prior box showed 32:22 of possession against San Francisco."
+        self.assertEqual(_of("possession", self._prior(own_last)), [])
+        own_last_wrong = "The prior box showed 31:00 of possession against San Francisco."
+        own_wrong = _of("possession", self._prior(own_last_wrong))
+        self.assertTrue(any("31:00" in item for item in own_wrong), own_wrong)
 
 
 if __name__ == "__main__":
