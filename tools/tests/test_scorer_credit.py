@@ -6,10 +6,11 @@ import inspect
 import io
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 from pathlib import Path
@@ -199,6 +200,64 @@ def _resolve_by_index(recap: dict | None) -> dict:
         else:
             play["player"] = play.get("player") or ""
     return out
+
+
+# New editions after this cutoff must not move the frozen e7 baseline.
+# Editions whose slug date is on or before the cutoff stay in the census.
+E7_CENSUS_CUTOFF = "2026-12-30"
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_E7_CENSUS_1815 = FIXTURES / "e7_census" / "2026-12-31-1815.json"
+
+
+def e7_edition_stamp(name: str) -> datetime:
+    """Parse YYYY-MM-DD-HHMM from an edition filename. Fail loudly on junk."""
+    stem = Path(name).stem
+    try:
+        return datetime.strptime(stem, "%Y-%m-%d-%H%M")
+    except ValueError as exc:
+        raise ValueError(f"unparseable e7 census slug: {name}") from exc
+
+
+def e7_in_frozen_census(name: str) -> bool:
+    cutoff = datetime.strptime(E7_CENSUS_CUTOFF, "%Y-%m-%d").date()
+    return e7_edition_stamp(name).date() <= cutoff
+
+
+def _e7_pr563_edition_json() -> str:
+    return _E7_CENSUS_1815.read_text(encoding="utf-8")
+
+
+def _e7_donor_edition_json() -> str:
+    return (archive_replay.EDITIONS / "2026-12-30-0952.json").read_text(
+        encoding="utf-8"
+    )
+
+
+@contextmanager
+def _e7_edition_overlay(*, tracked=None, untracked=None, deleted=None):
+    """Temp copy of on-disk editions. Does not mutate the repo working tree."""
+    tracked = dict(tracked or {})
+    untracked = dict(untracked or {})
+    deleted = set(deleted or ())
+    editions_root = Path(archive_replay.EDITIONS)
+    if not editions_root.is_absolute():
+        editions_root = (_REPO_ROOT / editions_root).resolve()
+    orig_committed = set(archive_replay.committed_edition_names())
+    names = (orig_committed - deleted) | set(tracked)
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        for name in orig_committed - deleted:
+            if name in tracked:
+                continue
+            shutil.copy2(editions_root / name, dest / name)
+        for name, body in tracked.items():
+            (dest / name).write_text(body, encoding="utf-8")
+        for name, body in untracked.items():
+            (dest / name).write_text(body, encoding="utf-8")
+        with mock.patch.object(archive_replay, "EDITIONS", dest), mock.patch.object(
+            archive_replay, "committed_edition_names", lambda: set(names)
+        ):
+            yield dest
 
 
 class FrozenScorerCredit(unittest.TestCase):
@@ -1756,8 +1815,11 @@ class FrozenScorerCredit(unittest.TestCase):
         schedule = archive_replay.frozen_schedule()
         loaded = recaps if recaps is not None else archive_replay.recaps_by_event()
         rows = []
+        committed = archive_replay.committed_edition_names()
         for path in sorted(archive_replay.EDITIONS.glob("*.json")):
-            if path.name not in archive_replay.committed_edition_names():
+            if path.name not in committed:
+                continue
+            if not e7_in_frozen_census(path.name):
                 continue
             edition = json.loads(path.read_text(encoding="utf-8"))
             last = archive_replay.last_game_for_edition(edition, schedule)
@@ -1776,6 +1838,61 @@ class FrozenScorerCredit(unittest.TestCase):
         self.assertEqual(len(rows), 130, len(rows))
         self.assertEqual(len(with_issues), 14, [name for name, _ in with_issues])
         self.assertEqual(total, 26, total)
+
+    def test_e7_c3_post_cutoff_tracked_salvage_and_synthetic(self):
+        salvage = _e7_pr563_edition_json()
+        self.assertEqual(json.loads(salvage).get("slug"), "2026-12-31-1815")
+        with _e7_edition_overlay(tracked={"2026-12-31-1815.json": salvage}):
+            self.test_e7_archive_replay_baseline()
+        with _e7_edition_overlay(tracked={"2027-01-01-0000.json": _e7_donor_edition_json()}):
+            self.test_e7_archive_replay_baseline()
+
+    def test_e7_c4_untracked_daily_overlay_stays_frozen(self):
+        salvage = _e7_pr563_edition_json()
+        with _e7_edition_overlay(untracked={"2026-12-31-1815.json": salvage}):
+            rows = self._replay_issues()
+            self.assertEqual(len(rows), 130, len(rows))
+            self.test_e7_archive_replay_baseline()
+
+    def test_e7_c5_deleting_frozen_edition_fails(self):
+        with _e7_edition_overlay(deleted={"2026-12-30-0952.json"}):
+            with self.assertRaises(AssertionError):
+                self.test_e7_archive_replay_baseline()
+
+    def test_e7_c6_injected_issue_in_frozen_review_fails(self):
+        path = archive_replay.EDITIONS / "2026-10-05-0747.json"
+        edition = json.loads(path.read_text(encoding="utf-8"))
+        edition["videoHook"] = "Kansas City had 28 first downs."
+        with _e7_edition_overlay(
+            tracked={"2026-10-05-0747.json": json.dumps(edition)}
+        ):
+            with self.assertRaises(AssertionError):
+                self.test_e7_archive_replay_baseline()
+
+    def test_e7_c7_new_in_window_tracked_file_fails(self):
+        with _e7_edition_overlay(
+            tracked={"2026-12-30-2358.json": _e7_donor_edition_json()}
+        ):
+            with self.assertRaises(AssertionError) as ctx:
+                self.test_e7_archive_replay_baseline()
+            self.assertIn("131", str(ctx.exception))
+
+    def test_e7_c8_cutoff_boundary_slugs(self):
+        self.assertTrue(e7_in_frozen_census("2026-12-30-2359.json"))
+        self.assertFalse(e7_in_frozen_census("2026-12-31-0000.json"))
+        donor = _e7_donor_edition_json()
+        with _e7_edition_overlay(tracked={"2026-12-30-2359.json": donor}):
+            with self.assertRaises(AssertionError) as inside:
+                self.test_e7_archive_replay_baseline()
+            self.assertIn("131", str(inside.exception))
+        with _e7_edition_overlay(tracked={"2026-12-31-0000.json": donor}):
+            self.test_e7_archive_replay_baseline()
+
+    def test_e7_c9_malformed_slug_fails_loudly(self):
+        with _e7_edition_overlay(tracked={"not-a-date.json": "{}"}):
+            with self.assertRaises((AssertionError, ValueError)) as ctx:
+                self._replay_issues()
+            self.assertIn("not-a-date.json", str(ctx.exception))
 
     def test_e8_filled_from_scoring_zero_diff_check_off(self):
         baseline = dict(self._replay_issues())
