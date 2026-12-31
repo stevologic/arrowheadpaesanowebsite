@@ -824,7 +824,7 @@ def _salvage(
     )
     gone = facts.dropped_sentences(corrected, repaired)
     for sentence in gone:
-        print(f"  [writer] dropped sentence: {sentence}")
+        print(_dropped_sentence_log_line(sentence, leftover, corrected, gone))
     leftover = facts.check_review(
         repaired,
         check_last,
@@ -2354,6 +2354,72 @@ def main(argv=None) -> int:
     print(f"  generator: {narrative['generator']}")
     print(f"  diagrams: {len(narrative.get('xsandos', []))}")
     return 0
+
+
+def _drop_log_includes_reason() -> bool:
+    """P-548-8: print the drop issue. Mutant G7 returns False."""
+    return True
+
+
+def _issue_for_dropped_sentence(sentence: str, issues: list[str] | None):
+    text = (sentence or "").strip()
+    if not text:
+        return None
+    for item in issues or []:
+        if text in item:
+            return item
+        for snippet in facts.violation_snippets([item]):
+            if snippet and snippet in text:
+                return item
+    return None
+
+
+def _neighbor_drop_reason(
+    sentence: str,
+    gone: list[str],
+    issues: list[str] | None,
+    before,
+):
+    ordered = [
+        sent.strip()
+        for sent in facts._split_sentences(facts.edition_text(before))
+        if sent.strip()
+    ]
+    key = (sentence or "").strip()
+    idx = next((i for i, sent in enumerate(ordered) if sent == key), -1)
+    candidates: list[str] = []
+    if idx > 0:
+        candidates.append(ordered[idx - 1])
+    if 0 <= idx + 1 < len(ordered):
+        candidates.append(ordered[idx + 1])
+    if key in gone:
+        gi = gone.index(key)
+        if gi > 0:
+            candidates.append(gone[gi - 1])
+        if gi + 1 < len(gone):
+            candidates.append(gone[gi + 1])
+    for neigh in candidates:
+        if neigh not in gone:
+            continue
+        hit = _issue_for_dropped_sentence(neigh, issues)
+        if hit:
+            return neigh, hit
+    return None, None
+
+
+def _dropped_sentence_log_line(sentence, issues, before, gone) -> str:
+    if not _drop_log_includes_reason():
+        return f"  [writer] dropped sentence: {sentence}"
+    reason = _issue_for_dropped_sentence(sentence, issues)
+    if reason:
+        return f"  [writer] dropped sentence: {sentence} [{reason}]"
+    _neigh, nreason = _neighbor_drop_reason(sentence, gone, issues, before)
+    if nreason:
+        return (
+            f"  [writer] dropped sentence: {sentence} "
+            f"[removed with neighbor: {nreason}]"
+        )
+    return f"  [writer] dropped sentence: {sentence}"
 
 
 if __name__ == "__main__":
