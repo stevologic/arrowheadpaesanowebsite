@@ -1479,6 +1479,7 @@ _RECAP_FIXTURES = (
     (("seattle", "seahawks"), "espn_401873022_recap.json"),
     (("denver", "broncos"), "espn_401873033_recap.json"),
     (("denver", "broncos"), "espn_401872931_recap.json"),
+    (("san francisco", "49ers", "niners"), "espn_401873153_recap.json"),
 )
 # Same chain archive_replay uses: last-game fixture + prior-game fixture.
 _PRIOR_RECAP_FIXTURE = {

@@ -4213,6 +4213,31 @@ def _last_name_token(raw: str) -> str:
     return parts[-1].lower()
 
 
+def _reject_credit_token(raw: str) -> str:
+    """Last-name token for turnover credit, with possessive folding local to _reject.
+
+    Straight, curly, and spaced ``' s`` apostrophes strip as possessive.
+    ``Williams'`` keeps the name's trailing s. Do not change ``_last_name_token``.
+    """
+    token = (raw or "").strip()
+    if not token:
+        return ""
+    token = (
+        token.replace("\u2019", "'")
+        .replace("\u2018", "'")
+        .replace("`", "'")
+    )
+    token = re.sub(r"'\s+s\b", "'s", token, flags=re.I)
+    token = re.sub(r"'s$", "", token, flags=re.I)
+    if token.endswith("'"):
+        token = token[:-1]
+    token = token.replace(".", " ")
+    parts = [p for p in re.split(r"[^A-Za-z]+", token) if p]
+    if not parts:
+        return ""
+    return parts[-1].lower()
+
+
 def _is_kelce_three_yard_late(play: dict) -> bool:
     """ESPN 401873022 Q4 3:19 Kelce catch is 4th-and-10, not third-and-short."""
     if str(play.get("clock") or "") != "3:19":
@@ -4428,7 +4453,9 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
             passers.add(_last_name_token(names[0]))
 
     def _reject(name: str, role: str, snippet: str) -> None:
-        last = _last_name_token(name)
+        last = (
+            _reject_credit_token(name) if role == "int" else _last_name_token(name)
+        )
         if (
             not last
             or last in fumblers
