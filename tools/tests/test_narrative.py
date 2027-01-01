@@ -14749,16 +14749,22 @@ class Oct17CheckerGates(unittest.TestCase):
         issues = facts.check_review(
             self._review(possessive), self.LAST, recap
         )
-        self.assertTrue(
-            any("Nwankpa's" in item and "interceptor" in item for item in issues),
+        self.assertFalse(
+            any("turnover credit" in item for item in issues),
             issues,
         )
-        fixed, logs = facts.apply_fact_corrections(
-            self._review(possessive), issues, recap, self.LAST
+        bolton = "Bolton's interception at Q4 0:10 sealed it."
+        issues = facts.check_review(self._review(bolton), self.LAST, recap)
+        self.assertTrue(
+            any("turnover credit" in item and "Bolton" in item for item in issues),
+            issues,
+        )
+        fixed, _logs = facts.apply_fact_corrections(
+            self._review(bolton), issues, recap, self.LAST
         )
         blob = facts.edition_text(fixed)
         self.assertIn("Nwankpa interception", blob)
-        self.assertNotIn("Nwankpa's interception", blob)
+        self.assertNotIn("Bolton's interception", blob)
         self.assertEqual(facts.check_review(fixed, self.LAST, recap), [])
 
     TEAM_OWNED_52_MUST_FAIL = (
@@ -14820,3 +14826,77 @@ class Oct17CheckerGates(unittest.TestCase):
     def test_araiza_ran_for_12_is_not_team_rushing(self):
         sentence = "He also ran for 12 on a punt-formation snap."
         self.assertEqual(self._issues(sentence), [], sentence)
+
+
+class Port570PossessiveCredit(unittest.TestCase):
+    """P3 adversarial rows through generate.main(["--check-edition"])."""
+
+    def _run(self, sentence):
+        narrative = json.loads(config.NARRATIVE_JSON.read_text(encoding="utf-8"))
+        analysis = narrative["lastGameReview"].setdefault("analysis", [])
+        if analysis and isinstance(analysis[0], dict):
+            analysis[0]["body"] = (analysis[0].get("body") or "") + " " + sentence
+        else:
+            analysis.append({"body": sentence})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "narrative.json"
+            path.write_text(json.dumps(narrative, ensure_ascii=False) + "\n", encoding="utf-8")
+            err = io.StringIO()
+            out = io.StringIO()
+            with patch.object(config, "NARRATIVE_JSON", path), redirect_stdout(out):
+                from contextlib import redirect_stderr
+                with redirect_stderr(err):
+                    rc = generate.main(["--check-edition"])
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_p3a_right_interceptor_straight_possessive_passes(self):
+        rc, out, err = self._run("Tranquill's interception changed the field.")
+        self.assertNotIn("Tranquill", err)
+
+    def test_p3b_wrong_name_straight_possessive_flagged(self):
+        rc, out, err = self._run("Bolton's interception changed the field.")
+        self.assertTrue("Bolton's" in err and "interceptor" in err, err)
+
+    def test_p3c_curly_possessive_right_and_wrong_names(self):
+        rc_r, out_r, err_r = self._run("Tranquill’s interception changed the field.")
+        rc_w, out_w, err_w = self._run("Bolton’s interception changed the field.")
+        self.assertEqual(
+            ("Tranquill" in err_r, "Bolton" in err_w and "interceptor" in err_w),
+            (False, False),
+            (err_r, err_w),
+        )
+
+    def test_p3d_name_ending_in_s_possessives(self):
+        rc1, out1, err1 = self._run("Williams' interception changed the field.")
+        rc2, out2, err2 = self._run("Williams's interception changed the field.")
+        self.assertEqual(
+            (
+                "Williams'" in err1 and "interceptor" in err1,
+                "Williams's" in err2 and "interceptor" in err2,
+            ),
+            (False, False),
+            (err1, err2),
+        )
+
+    def test_p3e_team_possessives_match_main(self):
+        rc1, out1, err1 = self._run("Chiefs' interception changed the field.")
+        rc2, out2, err2 = self._run("49ers' interception changed the field.")
+        self.assertEqual(
+            (
+                "turnover credit" in err1 and "Chiefs" in err1,
+                "turnover credit" in err2 and "49ers" in err2,
+            ),
+            (False, False),
+            (err1, err2),
+        )
+
+    def test_p3f_non_name_tokens_never_match(self):
+        rc, out, err = self._run("It's interception changed the field.")
+        self.assertNotIn("It's is not who ESPN lists", err)
+
+    def test_p3g_fumble_possessive_output_matches_main(self):
+        rc, out, err = self._run("Gillotte's forced fumble changed the field.")
+        self.assertIn(
+            "turnover credit: Gillotte's is not who ESPN lists as forcing/recovering the fumble",
+            err,
+        )
