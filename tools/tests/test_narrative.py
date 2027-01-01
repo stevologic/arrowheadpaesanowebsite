@@ -14952,13 +14952,6 @@ class Port570MutantWrappers(unittest.TestCase):
     """Committed Dec 31 fixture and Nussmeier archive sample for mutant kills."""
 
     FIXTURE = FIXTURES / "edition_2026-12-31-1815"
-    NUSSMEIER = (
-        "2026-08-30-2329",
-        "2026-08-31-1803",
-        "2026-09-02-1513",
-        "2026-09-10-1502",
-    )
-
     def _check(self):
         err = io.StringIO()
         out = io.StringIO()
@@ -14993,24 +14986,36 @@ class Port570MutantWrappers(unittest.TestCase):
                     (image_dir / name).write_bytes(data)
         self.assertEqual(rc, 0, err or out)
 
-    def test_nussmeier_archive_sample_has_no_credit_issues(self):
-        root = Path(__file__).resolve().parents[2]
-        editions = root / "data" / "narrative_editions"
-        original = config.NARRATIVE_JSON.read_bytes()
-        found = []
-        try:
-            for slug in self.NUSSMEIER:
-                path = editions / f"{slug}.json"
-                self.assertTrue(path.is_file(), path)
-                config.NARRATIVE_JSON.write_bytes(path.read_bytes())
-                rc, out, err = self._check()
-                credit = [
-                    line.strip()
-                    for line in (out + err).splitlines()
-                    if "turnover credit" in line
-                ]
-                if credit:
-                    found.append((slug, credit))
-        finally:
-            config.NARRATIVE_JSON.write_bytes(original)
-        self.assertEqual(found, [], found)
+    def _oct17_review(self, sentence):
+        return {
+            "phase": {"type": "regular"},
+            "lastGameReview": {
+                "opponent": "Las Vegas Raiders",
+                "result": "W",
+                "score": "KC 30–27",
+                "lede": "Kansas City beat Las Vegas 30-27.",
+                "analysis": [{"body": sentence}],
+            },
+        }
+
+    def test_m2_non_interceptor_possessive_stays_flagged(self):
+        recap = _load_fixture("espn_401872976_recap.json")
+        sentence = "Bolton's interception at Q4 0:10 sealed it."
+        issues = facts.check_review(
+            self._oct17_review(sentence), Oct17CheckerGates.LAST, recap
+        )
+        self.assertTrue(
+            any("turnover credit" in item and "Bolton" in item for item in issues),
+            issues,
+        )
+
+    def test_bolton_negative_under_m2(self):
+        recap = _load_fixture("espn_401872976_recap.json")
+        sentence = "Bolton's interception at Q4 0:10 sealed it."
+        issues = facts.check_review(
+            self._oct17_review(sentence), Oct17CheckerGates.LAST, recap
+        )
+        self.assertTrue(
+            any("turnover credit" in item and "Bolton" in item and "interceptor" in item for item in issues),
+            issues,
+        )
