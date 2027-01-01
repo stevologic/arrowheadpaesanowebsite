@@ -13,8 +13,8 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "hugo-bin": "^0.167.0",
-    "three": "0.186.1"
+    "hugo-bin": "^0.171.2",
+    "three": "0.188.0"
   },
   "engines": {
     "node": ">=22.12.0"
