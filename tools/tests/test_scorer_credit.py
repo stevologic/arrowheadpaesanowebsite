@@ -1836,8 +1836,9 @@ class FrozenScorerCredit(unittest.TestCase):
         with_issues = [(name, issues) for name, issues in rows if issues]
         total = sum(len(issues) for _, issues in rows)
         self.assertEqual(len(rows), 130, len(rows))
-        self.assertEqual(len(with_issues), 15, [name for name, _ in with_issues])
-        self.assertEqual(total, 29, total)
+        # PR 2b adds intended scramble flags on 2026-12-07-0948 and 2026-12-29-0944.
+        self.assertEqual(len(with_issues), 17, [name for name, _ in with_issues])
+        self.assertEqual(total, 31, total)
 
     def test_e7_c3_post_cutoff_tracked_salvage_and_synthetic(self):
         salvage = _e7_pr563_edition_json()

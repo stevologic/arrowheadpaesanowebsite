@@ -4187,12 +4187,86 @@ def _check_fg_claims(
         if issue:
             issues.append(issue)
 
+    issues.extend(_check_fg_trip_claims(text, recap, last_game, aliases))
+
     for match in _TD_COUNT.finditer(text):
         issue = _count_issue(
             text, match, recap, "td", aliases, "touchdown count"
         )
         if issue:
             issues.append(issue)
+    return issues
+
+
+_FG_TRIP_COUNT = re.compile(
+    r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)"
+    r"(?:[ \t]+([A-Za-z][A-Za-z .'-]{0,24}?))?"
+    r"[ \t]+field[-\s]goal(?:[-\s]range)?[ \t]+trips?"
+    r"[ \t]+as[ \t]+(?:a[ \t]+)?field[-\s]goals?\b",
+    re.I,
+)
+
+
+def _fg_trip_claims_enabled() -> bool:
+    """P-548-6 indirect trips-as-field-goals matcher. Mutant G6 returns False."""
+    return True
+
+
+def _fg_trip_bound_team(
+    text: str, match, aliases: dict[str, str], recap: dict | None
+) -> str:
+    captured = _count_captured_team((match.group(2) or "").strip(), aliases)
+    if captured is None:
+        captured = ""
+    team = captured
+    if team:
+        return team
+    sentence = _sentence_at(text, match.start())
+    lead = re.match(
+        r"^(?:the\s+)?([A-Za-z][A-Za-z .’-]+?)\s+"
+        r"(?:scored|had|got|finished with|left|kicked)\b",
+        sentence.strip(),
+        re.I,
+    )
+    if lead:
+        team = _alias_team(lead.group(1), aliases)
+    if not team:
+        team = _explicit_box_subject(sentence, aliases)
+    return team or ""
+
+
+def _check_fg_trip_claims(
+    text: str, recap: dict, last_game: dict | None, aliases: dict[str, str]
+) -> list[str]:
+    if not text or not _fg_trip_claims_enabled():
+        return []
+    made = official_count_by_team(recap, "fg")
+    kc_n = int(made.get("KC") or 0)
+    opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
+    opp_n = int(made.get(opp) or 0) if opp else 0
+    combined = kc_n + opp_n
+    issues = []
+    for match in _FG_TRIP_COUNT.finditer(text):
+        claimed = _parse_count_word(match.group(1))
+        if claimed is None:
+            continue
+        team = _fg_trip_bound_team(text, match, aliases, recap)
+        if team:
+            official = int(made.get(team) or 0)
+            if claimed == official:
+                continue
+            issues.append(
+                f"{team} field-goal count {claimed} disagrees with ESPN "
+                f"{official} ({match.group(0)!r})"
+            )
+            continue
+        allowed = {kc_n, opp_n, combined}
+        if claimed in allowed:
+            continue
+        issues.append(
+            f"KC field-goal count {claimed} disagrees with ESPN "
+            f"{kc_n} ({match.group(0)!r})"
+        )
     return issues
 
 
@@ -5405,6 +5479,47 @@ _NP_STOP = _PREP | _COPULA | _NEG_TOKENS | frozenset(
     {"who", "that", "which", "and", "but", "or", "so"}
 )
 _CREDIT_MODIFIERS = frozenset({"named", "listed", "credited", "identified"})
+# Prenominal ordinals/adjectives before a past-participle score modifier
+# ("the second made field goal"). Mutant G9 returns an empty set.
+_USC_ORDINALS = frozenset(
+    {
+        "first",
+        "second",
+        "third",
+        "fourth",
+        "fifth",
+        "sixth",
+        "seventh",
+        "eighth",
+        "ninth",
+        "tenth",
+        "last",
+        "next",
+        "final",
+        "opening",
+    }
+)
+_USC_PRENOMINAL_ADJ = frozenset(
+    {
+        "late",
+        "winning",
+        "earlier",
+        "converted",
+        "scored",
+        "disputed",
+        "overturned",
+        "reviewed",
+        "controversial",
+        "longest",
+    }
+)
+
+
+def _usc_prenominal_mods() -> frozenset:
+    """Ordinals and adjectives that sit before a participle score modifier."""
+    return _USC_ORDINALS | _USC_PRENOMINAL_ADJ
+
+
 _PERSON_MOD_SKIP = _DETS | _PREP | _SCORE_HEADS | _SOURCE_HEADS | frozenset(
     {
         "either",
@@ -5582,7 +5697,7 @@ def _usc_has_score(tokens: list[str]) -> bool:
 
 def _usc_has_source(tokens: list[str]) -> bool:
     for i, tok in enumerate(tokens):
-        if tok in _SOURCE_HEADS:
+        if tok in _SOURCE_HEADS or tok == "recap":
             return True
         if tok == "box" and i + 1 < len(tokens) and tokens[i + 1] == "score":
             return True
@@ -5676,6 +5791,12 @@ def _usc_consume_np(tokens: list[str], i: int) -> int:
             last_was_func = True
             i += 1
             continue
+        if tok in _usc_prenominal_mods():
+            nxt = tokens[i + 1] if i + 1 < len(tokens) else ""
+            if nxt not in _DETS and nxt not in _QUANTIFIERS and not nxt.isdigit():
+                last_was_func = True
+                i += 1
+                continue
         if tok == "of":
             last_was_func = True
             i += 1
@@ -5694,7 +5815,8 @@ def _usc_consume_np(tokens: list[str], i: int) -> int:
         if saw_content and _usc_np_object_follows(tokens, i):
             break
         if saw_content and _usc_past_tense_shape(tok):
-            if i > 0 and tokens[i - 1] in _SCORE_HEADS:
+            prev = tokens[i - 1] if i > 0 else ""
+            if prev in _SCORE_HEADS or prev in _usc_prenominal_mods():
                 i += 1
                 last_was_func = False
                 continue
@@ -6152,6 +6274,29 @@ def _form_absence(tokens: list[str]) -> bool:
             if _usc_credited_with_stat_object(tokens, after):
                 continue
             return True
+        if after < len(tokens) and tokens[after] in _CREDIT_PARTICIPLES:
+            rest_i = after + 1
+            if rest_i < len(tokens) and (
+                tokens[rest_i] in _DETS
+                or tokens[rest_i] in _usc_prenominal_mods()
+            ) and _usc_has_score(tokens[rest_i:]):
+                k = rest_i
+                while k < len(tokens) and (
+                    tokens[k] in _DETS or tokens[k] in _usc_prenominal_mods()
+                ):
+                    k += 1
+                if k < len(tokens) and tokens[k] == "made":
+                    k += 1
+                if k < len(tokens) and tokens[k] in _SCORE_HEADS:
+                    k += 1
+                    if (
+                        tokens[k - 1] == "field"
+                        and k < len(tokens)
+                        and tokens[k] in {"goal", "goals"}
+                    ):
+                        k += 1
+                    if k < len(tokens) and _usc_past_tense_shape(tokens[k]):
+                        return True
         if _usc_person_is_action_subject(tokens, j):
             continue
         pred = _usc_after_person_mods(tokens, j)
@@ -6170,6 +6315,8 @@ def _form_absence(tokens: list[str]) -> bool:
         if any(t in _LISTING_VERBS for t in tokens[:i]):
             return True
         if _usc_has_source(tokens[:i]) or _usc_has_score(tokens[:i]):
+            return True
+        if _usc_has_source(tokens[j:]):
             return True
     return False
 
@@ -10809,15 +10956,21 @@ def _sack_ranking_scope(text: str) -> bool:
     )
 
 
+def _sack_2b_continuations_enabled() -> bool:
+    """N1/N2 asides and `and <past VP>` are this-game. Mutant G10 returns False."""
+    return True
+
+
 def _sack_play_detail_rest(rest: str):
     """Leftover after a recognized play-detail aside, or None."""
     text = (rest or "").lstrip(" ,")
     if not text:
         return None
-    if re.match(r"including\s+the\b", text, re.I):
+    if re.match(r"including\s+(?:the|one|a)\b", text, re.I):
         return ""
+    of_them = rf"(?:one|{_SACK_NUM}|{_COUNT_NUM}|both|two)\s+of them"
     if re.match(
-        rf"one of them\s+(?:the\b|in\s+the\s+{_SACK_QUARTER_NAME}\b|"
+        rf"{of_them}\s+(?:the\b|in\s+the\s+{_SACK_QUARTER_NAME}\b|"
         rf"on\s+{_SACK_DOWN}\b)",
         text,
         re.I,
@@ -10825,6 +10978,18 @@ def _sack_play_detail_rest(rest: str):
         return ""
     if re.match(rf"(?:the\s+)?{_SACK_ORDINAL}\s+on\s+{_SACK_DOWN}\b", text, re.I):
         return ""
+    if _sack_2b_continuations_enabled() and re.match(
+        r"both\s+in\s+the\s+(?:first|second)\s+half\b", text, re.I
+    ):
+        return ""
+    if _sack_2b_continuations_enabled():
+        which = re.match(r"(?:which|that)\s+", text, re.I)
+        if which:
+            vp = text[which.end() :]
+            if _SACK_PAST_VERB.match(vp) and not re.match(
+                r"^(?:tied|led|ranked)\b", vp, re.I
+            ):
+                return ""
     clock = re.match(r"at\s+Q[1-4]\s+\d{1,2}:\d{2},\s+", text, re.I)
     if clock and _SACK_PAST_VERB.match(text[clock.end() :]):
         return ""
@@ -10905,6 +11070,17 @@ def _sack_after_allowed(
                 return True
             if re.match(rf"{_PROPER_NAME}\s+\w+", tail):
                 return True
+            if _sack_2b_continuations_enabled():
+                then = re.match(r"then\s+", tail, re.I)
+                vp = tail[then.end() :] if then else tail
+                if (
+                    _SACK_PAST_VERB.match(vp)
+                    and not re.match(r"^(?:tied|led|ranked)\b", vp, re.I)
+                    and not _sack_ranking_scope(vp)
+                    and not _sack_continuation_skips(vp)
+                ):
+                    rest = ""
+                    continue
             return False
         if possessive and not _SACK_SCOPE_PREP.match(rest):
             if _sack_ranking_scope(rest) or _sack_continuation_skips(rest):
@@ -11197,6 +11373,129 @@ def _defender_sacks_for_claim(text: str, match, recap: dict | None):
     if leader and value is not None and _same_defender(name, leader):
         return value
     return None
+
+
+_SCRAMBLE_COUNT = re.compile(
+    rf"\bscrambled(?:\s+(?:up the middle|right end|left end))?"
+    rf"\s+(?P<verb_n>once|twice|{_COUNT_NUM})(?:\s+times)?"
+    rf"(?!\s+yards?|\s+yds?\b)\b"
+    rf"|\b(?P<noun_n>once|twice|{_COUNT_NUM})\s+scrambles?\b",
+    re.I,
+)
+_SCRAMBLE_PRIOR = re.compile(
+    r"\b(?:prior game|previous game|prior-game|last week)\b",
+    re.I,
+)
+
+
+def _scramble_use_rush_attempts() -> bool:
+    """Mutant G5: compare scramble counts with the QB's rushing attempts."""
+    return False
+
+
+def _scramble_qb_names(recap: dict | None) -> list[str]:
+    names = []
+    seen: set[str] = set()
+    for row in (recap or {}).get("passing") or []:
+        if not isinstance(row, dict):
+            continue
+        player = (row.get("player") or "").strip()
+        if not player:
+            continue
+        key = _player_full_key(player)
+        if key and key not in seen:
+            seen.add(key)
+            names.append(player)
+    return names
+
+
+def _scramble_name_in_text(text: str, qb_name: str) -> bool:
+    last = _player_last(qb_name)
+    if last and re.search(rf"\b{re.escape(last)}\b", text or "", re.I):
+        return True
+    first = _player_first(qb_name)
+    if first and last:
+        init = re.escape(first[0])
+        if re.search(rf"\b{init}\.{re.escape(last)}\b", text or "", re.I):
+            return True
+    return False
+
+
+def _official_scrambles(recap: dict | None, qb_name: str):
+    if not qb_name:
+        return None
+    if _scramble_use_rush_attempts():
+        index = _index_player_values(
+            (recap or {}).get("touches") or [],
+            lambda row: None if row.get("rushes") is None else int(row["rushes"]),
+        )
+        bound = _lookup_player(index, qb_name)
+        return None if bound is None else int(bound)
+    last = _player_last(qb_name)
+    if not last:
+        return None
+    n = 0
+    for play in _plays(recap):
+        text = play.get("text") or ""
+        low = text.lower()
+        if "kneel" in low or "scrambl" not in low:
+            continue
+        if re.search(rf"\b{re.escape(last)}\b", text, re.I):
+            n += 1
+    return n
+
+
+def _scramble_claim_out_of_scope(sentence: str, recap: dict | None) -> bool:
+    if _SEASON_SPAN.search(sentence or ""):
+        return True
+    if _SCRAMBLE_PRIOR.search(sentence or ""):
+        return True
+    prior = _prior_game_labels(recap)
+    low = (sentence or "").lower()
+    return any(lab and lab in low for lab in prior if len(lab) >= 4)
+
+
+def _check_scramble_counts(field: str, recap: dict | None) -> list[str]:
+    if not field or not _plays(recap):
+        return []
+    issues = []
+    last_qb = ""
+    qbs = _scramble_qb_names(recap)
+    for sentence in _split_sentences(field):
+        for qb in qbs:
+            if _scramble_name_in_text(sentence, qb):
+                last_qb = qb
+        for match in _SCRAMBLE_COUNT.finditer(sentence):
+            if _scramble_claim_out_of_scope(sentence, recap):
+                continue
+            claimed = _match_count(match)
+            if claimed is None:
+                continue
+            prefix = sentence[: match.start()]
+            named = [
+                qb
+                for qb in qbs
+                if _scramble_name_in_text(prefix, qb)
+                or _scramble_name_in_text(sentence[: match.end()], qb)
+            ]
+            if named:
+                owner = named[-1]
+            elif re.match(r"^(?:he|his)\b", sentence.strip(), re.I) or re.search(
+                r"\b(?:he|his)\b", prefix[-16:], re.I
+            ):
+                owner = last_qb
+            else:
+                owner = ""
+            if not owner:
+                continue
+            official = _official_scrambles(recap, owner)
+            if official is None or claimed == official:
+                continue
+            issues.append(
+                f"scrambles {claimed} disagrees with ESPN {official} "
+                f"({match.group(0)!r})"
+            )
+    return issues
 
 
 def _check_sack_counts(text: str, recap: dict | None) -> list[str]:
@@ -13127,6 +13426,7 @@ def check_review(
                 )
                 for field in _edition_fields(narrative):
                     issues.extend(_check_down_and_distance(field, recap))
+                    issues.extend(_check_scramble_counts(field, recap))
                 issues.extend(_check_box_leaders(text, recap))
     else:
         issues.extend(

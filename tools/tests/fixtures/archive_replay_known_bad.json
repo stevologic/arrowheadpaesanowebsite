@@ -1,8 +1,8 @@
 {
   "_note": "Legit archive exceptions only. 1552 is no longer clean: 117 on the ground is Walker, not team. Night idioms are not midday flags. Entire-24 claims are pinned. Salvage must leave every other line byte-identical. Do not edit signed Reviews 2026-10-21-1446, 2026-10-27-1915, 2026-10-28-1750.",
-  "editions": 75,
+  "editions": 77,
   "clean": 60,
-  "flagged": 15,
+  "flagged": 17,
   "issues": {
     "2026-08-07-1157.json": [
       "offseason phase while the slate still has upcoming regular/postseason games"
@@ -56,6 +56,12 @@
       "absolute claim: ESPN has 2 KC deep-middle misses, not a unique one ('The Rodriguez INT was the only deep-middle miss')",
       "team rushing 117 disagrees with ESPN 119 for prior IND ('Indianapolis was 117 on the ground; Miami was 88 and a stuff at the 12')"
     ],
+    "2026-12-07-0948.json": [
+      "scrambles 5 disagrees with ESPN 2 ('scrambled five times')"
+    ],
+    "2026-12-29-0944.json": [
+      "scrambles 5 disagrees with ESPN 2 ('scrambled five times')"
+    ],
     "2026-09-28-0142.json": [
       "garbled player initial ('L’Sneed'; use L. Sneed or the full first name)",
       "Walker also had end runs; do not write that the 70 were between the tackles ('between the tackles')",
@@ -100,6 +106,12 @@
       "The Rodriguez INT was the only deep-middle miss.",
       "Indianapolis was 117 on the ground; Miami was 88 and a stuff at the 12.",
       "Do not call it a night game — it was Sun Sep 27, 12:00 PM CT, midday, and the clock still looked like 2025."
+    ],
+    "2026-12-07-0948.json": [
+      "Mahomes scrambled five times, including an 11-yarder to the Los Angeles 18 late."
+    ],
+    "2026-12-29-0944.json": [
+      "Mahomes scrambled five times."
     ],
     "2026-09-28-0142.json": [
       "Karlaftis picked Willis two snaps of game clock later.",
