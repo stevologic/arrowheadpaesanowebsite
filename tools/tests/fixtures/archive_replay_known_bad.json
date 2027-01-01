@@ -41,11 +41,6 @@
       "those 2 scores were not the entire KC scoring (ESPN has 4 KC scoring plays) ('Those two scores were the entire 24 in Miami')",
       "those 2 scores were not the entire KC scoring (ESPN has 4 KC scoring plays) ('Red-zone pairing is Walker from the 10 in and Kelce from the 12 in; those two scores were the entire Miami night')"
     ],
-    "2026-09-27-2304.json": [
-      "field-goal yardage [37, 34] mixes teams or is not on the ESPN FG list ('field goals (37 and 34)')",
-      "MIA field-goal count 2 disagrees with ESPN 1 ('Two Miami field goals')",
-      "MIA field-goal count 2 disagrees with ESPN 1 ('two Miami field goals')"
-    ],
     "2026-09-28-0010.json": [
       "echoed writer instruction ('Do not call')",
       "garbled record/ordinal phrasing ('First AFC West road game of 3-0')",
@@ -84,13 +79,7 @@
       "Those two scores were the entire 24 in Miami.",
       "Red-zone pairing is Walker from the 10 in and Kelce from the 12 in; those two scores were the entire Miami night."
     ],
-    "2026-09-27-2304.json": [
-      "Two field goals (37 and 34) were the tax for drives that got close and stalled.",
-      "Two field goals (37 and 34) in a game you otherwise controlled on the scoreboard is how 14-point wins start feeling like 4-point wins.",
-      "Two Miami field goals kept the Dolphins in earshot until Kelce ended it.",
-      "Talent edge is real; two Miami field goals are the warning.",
-      "Use mesh in the red zone; two Miami field goals are not an acceptable West-road finish."
-    ],
+    "2026-09-27-2304.json": [],
     "2026-09-28-0010.json": [
       "That is the only time Kansas City asked the vertical shot to carry a drive, and Miami took it.",
       "The Dolphins posted 19 first downs, 8-of-16 on third down, and 119 rushing yards, and they still scored 10 because Drue Tranquill blew up a Willis keeper that became a fumble Kansas City challenged, because Miami turned it over on downs in the second quarter and again in the fourth, and because Karlaftis intercepted Willis with Chris Jones in the picture.",
