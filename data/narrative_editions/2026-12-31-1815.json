@@ -173,11 +173,11 @@
       },
       {
         "title": "Play Cover-2 until the Chargers prove they can throw over it",
-        "body": "Spagnuolo's shell from the San Francisco game is the template: take away the deep middle and the deep outs, rally Bolton and Tranquill, and let Williams, Mansoor Delane, Kristian Fulton, L'Jarius Sneed, and Roland-Wallace play with help. San Francisco still hit a 23-yarder to Robinson against Conner and a 22-yarder to George Kittle against Gilman. Cover-2 is not a magic erase. It is the call that keeps those from becoming touchdowns, which is what happened: Pineiro, not the end zone."
+        "body": "Spagnuolo's shell from the San Francisco game is the template: take away the deep middle and the deep outs, rally Bolton and Tranquill, and let Williams, Mansoor Delane, Kristian Fulton, and Roland-Wallace play with help, with L'Jarius Sneed Questionable. San Francisco still hit a 23-yarder to Robinson against Conner and a 22-yarder to George Kittle against Gilman. Cover-2 is not a magic erase. It is the call that keeps those from becoming touchdowns, which is what happened: Pineiro, not the end zone."
       },
       {
         "title": "Call the zone blitz as a change-up, and do not narrate it as a past takeaway",
-        "body": "Jones, Karlaftis, Gillotte, Felix Anudike-Uzomah, and R Mason Thomas can show heat. Dropping a lineman and rushing Bolton or Tranquill is the simulated pressure. Use it on a Chargers second-and-medium or a third-and-6, when a home quarterback wants to check a quick game. The San Francisco interceptions were Williams on a deep middle and Tranquill on a short middle. Those are coverage plays with their own play-list text. The blitz card is a call for SoFi, separate from that credit."
+        "body": "Jones, Karlaftis, and Gillotte can show heat, with R Mason Thomas Questionable. Dropping a lineman and rushing Bolton or Tranquill is the simulated pressure. Use it on a Chargers second-and-medium or a third-and-6, when a home quarterback wants to check a quick game. The San Francisco interceptions were Williams on a deep middle and Tranquill on a short middle. Those are coverage plays with their own play-list text. The blitz card is a call for SoFi, separate from that credit."
       },
       {
         "title": "Win the hidden yardage Toub already owns",
@@ -286,7 +286,7 @@
     },
     {
       "unit": "Secondary rally vs. Chargers explosives",
-      "chiefs": "Nohl Williams, L'Jarius Sneed, Kristian Fulton, Mansoor Delane, Alohi Gilman, Chamarri Conner",
+      "chiefs": "Nohl Williams, L'Jarius Sneed (Questionable), Kristian Fulton, Mansoor Delane, Alohi Gilman, Chamarri Conner",
       "opponent": "Los Angeles Chargers pass game",
       "edge": "PUSH",
       "note": "Williams intercepted a deep middle throw and was also nearby on an incompletion to George Kittle. Delane was in the area on a deep incompletion to Robinson. Conner allowed a 23-yard completion to Robinson in the tackle line, and Gilman was the defender on Kittle's 22-yarder. That is a push: the shell won the game, and the intermediate throws still existed."
@@ -416,7 +416,7 @@
       "title": "Cover-2 shell to keep the explosives in front",
       "situation": "First and second down against a Chargers offense that is healthier than the Week 6 group held to six points in a 22-6 Kansas City win, especially after a Kansas City score when the home side wants a shot.",
       "concept": "cover_two",
-      "why": "San Francisco managed 184 net passing yards and zero touchdowns, with the longest listed completions a 23-yarder to Robinson against Conner and a 22-yarder to Kittle against Gilman. Two deep, five under asks Williams, Sneed, Fulton, Delane, and Roland-Wallace to rally with help instead of living on an island. Bolton and Tranquill are the underneath hammers who already lived in the McCaffrey tackle lines.",
+      "why": "San Francisco managed 184 net passing yards and zero touchdowns, with the longest listed completions a 23-yarder to Robinson against Conner and a 22-yarder to Kittle against Gilman. Two deep, five under asks Williams, Fulton, Delane, and Roland-Wallace to rally with help instead of living on an island, with Sneed Questionable. Bolton and Tranquill are the underneath hammers who already lived in the McCaffrey tackle lines.",
       "coaching": "Spagnuolo’s point to Gilman and Conner is the intermediate crosser, not a panic about the deep ball. Williams just intercepted a deep middle throw at the 5 and should still have a safety over the top on standard downs. If the Chargers check the ball down, tackle. The 37 rushing yards allowed are the standard, and they came from rally tackles, not from a fantasy of zero completions.",
       "labels": {
         "x": "corner squat",
@@ -445,7 +445,7 @@
       "situation": "Third-and-6 to third-and-10 in the second quarter, after Cover-2 has been shown, against a Chargers protection that has had a quarter to get comfortable.",
       "concept": "zone_blitz",
       "why": "Jones, Karlaftis, and Gillotte just produced 8 team hits and a two-sack afternoon from Gillotte, including the forced fumble Tranquill recovered. A simulated pressure lets one of those linemen drop and sends Bolton or Tranquill. It is a call to use at SoFi because a healthier Chargers line, the Arrowhead Addict warning, will eventually sort a four-man rush.",
-      "coaching": "The dropped lineman has to be a real zone player, not a rusher who stops. Karlaftis or Omarr Norman-Lott can be that body if Spagnuolo wants the edges rushing. Tranquill, who intercepted the short middle throw on his own play-list credit, is a natural second-level rusher because he already triggers downhill. If the ball comes out hot, the five-under rules from the Cover-2 card still apply. Pressure that forces a checkdown is a successful call.",
+      "coaching": "The dropped lineman has to be a real zone player, not a rusher who stops. Karlaftis can be that body if Spagnuolo wants the edges rushing. Tranquill, who intercepted the short middle throw on his own play-list credit, is a natural second-level rusher because he already triggers downhill. If the ball comes out hot, the five-under rules from the Cover-2 card still apply. Pressure that forces a checkdown is a successful call.",
       "labels": {
         "x": "deep half",
         "z": "deep half",
@@ -548,7 +548,7 @@
     "Should Walker’s 20 carries stay the volume if the yards stay in the 60s? Arrowhead Addict says the explosives are the problem and that there is an address. Keeping the carries and adding catches is the compromise. Cutting him to a committee lead without a plan is how a road favorite becomes a 104-yard rushing team again.",
     "Does the Warner interception say Kelce should be used less? No. It says the throw has to move. Six for 60 is still the receiving lead. Mesh is the answer fans should argue for, not a reduced snap count for the best option on the roster.",
     "Was Reid right to kick late against San Francisco? The miss from 33 makes the conservative choice look expensive, and Toub did not offer the field as cover. Fans can still prefer the kick with an 11-point lead. The debate for SoFi is whether that preference survives a one-score game.",
-    "Are the Pro Bowl honors a distraction? Arrowhead Pride says five Chiefs were honored and Chiefs.com says five earned 2027 Pro Bowl honors, with two starting nods. Arrowhead Addict calls the selections and the snubs baffling. Those articles do not name the honorees here, so the useful debate is whether the club lets a Wednesday announcement change a Saturday preparation. It should not.",
+    "Are the Pro Bowl honors a distraction? Arrowhead Pride says five Chiefs were honored and Chiefs.com says five earned 2027 Pro Bowl honors, with two starting nods. Arrowhead Addict calls the selections and the snubs baffling. The useful debate is whether the club lets a Wednesday announcement change a Saturday preparation. It should not.",
     "How much bitterness should Tranquill’s history with the Chargers carry? Arrowhead Addict says he talked with reporters about a shift in that relationship before Week 17. The football use of that item is focus, not fuel. His interception and his recovery of Gillotte’s forced fumble are the recent tape. The call sheet should feature him because of those plays, not because of an old score."
   ],
   "sources": [
@@ -580,19 +580,19 @@
       "title": "Kenneth Walker's disappearing explosiveness is a problem Andy Reid can address",
       "publisher": "Arrowhead Addict",
       "url": "https://arrowheadaddict.com/kenneth-walker-disappearing-explosiveness-problem-andy-reid-can-address?utm_source=RSS",
-      "note": "Public frame for the 65-yard, 23-touch supporting file."
+      "note": "Public frame for the supporting file."
     },
     {
       "title": "Chiefs can clinch a playoff berth in Week 17 (but can also lose the AFC West)",
       "publisher": "Arrowhead Addict",
       "url": "https://arrowheadaddict.com/chiefs-can-clinch-playoff-berth-in-week-17-but-can-also-lose-afc-west?utm_source=RSS",
-      "note": "Stakes for the SoFi game without an invented tiebreaker math."
+      "note": "Stakes for the SoFi game."
     },
     {
       "title": "Chiefs' Pro Bowl selections are every bit as baffling as their biggest snubs",
       "publisher": "Arrowhead Addict",
       "url": "https://arrowheadaddict.com/chiefs-pro-bowl-selections-are-every-bit-as-baffling-their-biggest-snubs?utm_source=RSS",
-      "note": "Debate context; individual honorees are not named in that article."
+      "note": "Debate context."
     },
     {
       "title": "5 Chiefs honored as Pro Bowl selections for 2026 season",
@@ -628,7 +628,7 @@
       "title": "Dave Toub says poor field not to blame for Justin Tucker’s 34-yard miss",
       "publisher": "Arrowhead Pride",
       "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/220954/dave-toub-poor-field-blame-justin-tuckers-34-yard-miss",
-      "note": "Toub declines the field excuse; ESPN play list records the miss at 33 yards wide right."
+      "note": "Toub declines the field excuse."
     },
     {
       "title": "Chiefs coaches are excited to see what comes with Justin Reid’s return",
@@ -640,7 +640,7 @@
       "title": "Drue Tranquill opens up about the bitterness he once felt toward the Chargers",
       "publisher": "Arrowhead Addict",
       "url": "https://arrowheadaddict.com/drue-tranquill-opens-up-about-the-bitterness-he-once-felt-toward-chargers?utm_source=RSS",
-      "note": "Personal context before Week 17; football credit stays on the interception and the recovery."
+      "note": "Personal context before Week 17."
     },
     {
       "title": "Week 17 Injury Report | Chiefs vs. Chargers",
