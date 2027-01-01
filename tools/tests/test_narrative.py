@@ -15009,38 +15009,68 @@ class Port570MutantWrappers(unittest.TestCase):
             issues,
         )
 
-    def test_bolton_negative_under_m2(self):
-        import ast
-        import inspect
-        import textwrap
-
+    def test_bolton_interception_flagged_and_rewritten_to_nwankpa(self):
         recap = _load_fixture("espn_401872976_recap.json")
-        source = inspect.getsource(
-            Oct17CheckerGates.test_oct17_rewrites_are_article_and_possessive_credit
-        )
-        tree = ast.parse(textwrap.dedent(source))
-        sentences = [
-            node.value.value
-            for node in ast.walk(tree)
-            if isinstance(node, ast.Assign)
-            and any(
-                isinstance(target, ast.Name) and target.id == "bolton"
-                for target in node.targets
-            )
-            and isinstance(node.value, ast.Constant)
-            and isinstance(node.value.value, str)
-        ]
-        self.assertEqual(
-            len(sentences),
-            1,
-            "oct17 test has no Bolton negative sentence",
-        )
-        sentence = sentences[0]
-        self.assertEqual(sentence, "Bolton's interception at Q4 0:10 sealed it.")
-        issues = facts.check_review(
-            self._oct17_review(sentence), Oct17CheckerGates.LAST, recap
-        )
+        review = self._oct17_review("Bolton's interception at Q4 0:10 sealed it.")
+        issues = facts.check_review(review, Oct17CheckerGates.LAST, recap)
         self.assertTrue(
-            any("turnover credit" in item and "Bolton" in item and "interceptor" in item for item in issues),
+            any(
+                "turnover credit" in item
+                and "Bolton's" in item
+                and "interceptor" in item
+                for item in issues
+            ),
             issues,
         )
+        fixed, _logs = facts.apply_fact_corrections(
+            review, issues, recap, Oct17CheckerGates.LAST
+        )
+        rewritten = facts.edition_text(fixed)
+        self.assertIn("Nwankpa interception", rewritten)
+        self.assertNotIn("Bolton's interception", rewritten)
+
+    def test_m2_prime_dugger_non_interceptor_interception_flagged(self):
+        recap = _load_fixture("espn_401873153_recap.json")
+        narrative = json.loads((self.FIXTURE / "narrative.json").read_text(encoding="utf-8"))
+        narrative["lastGameReview"]["analysis"][0]["body"] += " Dugger's interception."
+        image_dir = config.PUBLIC_DIR / "images" / "narrative" / "2026-12-31-1815"
+        created = not image_dir.exists()
+        saved = {p.name: p.read_bytes() for p in image_dir.glob("*.svg")} if image_dir.exists() else {}
+        try:
+            image_dir.mkdir(parents=True, exist_ok=True)
+            for svg in self.FIXTURE.glob("*.svg"):
+                (image_dir / svg.name).write_bytes(svg.read_bytes())
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "narrative.json"
+                path.write_text(json.dumps(narrative, ensure_ascii=False), encoding="utf-8")
+                with patch.object(config, "NARRATIVE_JSON", path):
+                    selected = generate._recap_for_edition(narrative)
+                    self.assertEqual(str((selected or {}).get("eventId")), str(recap.get("eventId")))
+                    rc, out, err = self._check()
+        finally:
+            if created and image_dir.exists():
+                shutil.rmtree(image_dir)
+            else:
+                for name, data in saved.items():
+                    svg_path = image_dir / name
+                    svg_path.write_bytes(data)
+        self.assertEqual(rc, 1, err or out)
+        self.assertIn(
+            "turnover credit: Dugger's is not who ESPN lists as the interceptor",
+            err,
+        )
+
+    def test_m2_prime_fumble_possessive_only_recoverer_passes(self):
+        recap = _load_fixture("espn_401872931_recap.json")
+        wrong = facts._check_turnover_credit("Walker's recovered fumble changed the field.", recap)
+        right = facts._check_turnover_credit("Mahomes' recovered fumble changed the field.", recap)
+        self.assertTrue(
+            any(
+                "turnover credit" in item
+                and "Walker's" in item
+                and "fumble" in item
+                for item in wrong
+            ),
+            wrong,
+        )
+        self.assertEqual(right, [], right)
