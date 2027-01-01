@@ -14849,54 +14849,168 @@ class Port570PossessiveCredit(unittest.TestCase):
                     rc = generate.main(["--check-edition"])
         return rc, out.getvalue(), err.getvalue()
 
+    def _credit_lines(self, err):
+        return [line.strip() for line in err.splitlines() if "turnover credit" in line]
+
     def test_p3a_right_interceptor_straight_possessive_passes(self):
         rc, out, err = self._run("Tranquill's interception changed the field.")
-        self.assertNotIn("Tranquill", err)
+        self.assertFalse(any("Tranquill" in line for line in self._credit_lines(err)), err)
 
     def test_p3b_wrong_name_straight_possessive_flagged(self):
         rc, out, err = self._run("Bolton's interception changed the field.")
-        self.assertTrue("Bolton's" in err and "interceptor" in err, err)
+        self.assertTrue(
+            any("Bolton's" in line and "interceptor" in line for line in self._credit_lines(err)),
+            err,
+        )
 
     def test_p3c_curly_possessive_right_and_wrong_names(self):
-        rc_r, out_r, err_r = self._run("Tranquill’s interception changed the field.")
-        rc_w, out_w, err_w = self._run("Bolton’s interception changed the field.")
-        self.assertEqual(
-            ("Tranquill" in err_r, "Bolton" in err_w and "interceptor" in err_w),
-            (False, False),
-            (err_r, err_w),
+        rc_r, out_r, err_r = self._run("Tranquill\u2019s interception changed the field.")
+        rc_w, out_w, err_w = self._run("Bolton\u2019s interception changed the field.")
+        self.assertFalse(any("Tranquill" in line for line in self._credit_lines(err_r)), err_r)
+        self.assertTrue(
+            any("Bolton\u2019s" in line and "interceptor" in line for line in self._credit_lines(err_w)),
+            err_w,
         )
 
     def test_p3d_name_ending_in_s_possessives(self):
         rc1, out1, err1 = self._run("Williams' interception changed the field.")
         rc2, out2, err2 = self._run("Williams's interception changed the field.")
-        self.assertEqual(
-            (
-                "Williams'" in err1 and "interceptor" in err1,
-                "Williams's" in err2 and "interceptor" in err2,
-            ),
-            (False, False),
-            (err1, err2),
-        )
+        self.assertFalse(any("Williams" in line for line in self._credit_lines(err1)), err1)
+        self.assertFalse(any("Williams" in line for line in self._credit_lines(err2)), err2)
 
     def test_p3e_team_possessives_match_main(self):
         rc1, out1, err1 = self._run("Chiefs' interception changed the field.")
         rc2, out2, err2 = self._run("49ers' interception changed the field.")
-        self.assertEqual(
-            (
-                "turnover credit" in err1 and "Chiefs" in err1,
-                "turnover credit" in err2 and "49ers" in err2,
-            ),
-            (False, False),
-            (err1, err2),
-        )
+        self.assertFalse(any("Chiefs" in line for line in self._credit_lines(err1)), err1)
+        self.assertFalse(any("49ers" in line for line in self._credit_lines(err2)), err2)
 
     def test_p3f_non_name_tokens_never_match(self):
-        rc, out, err = self._run("It's interception changed the field.")
-        self.assertNotIn("It's is not who ESPN lists", err)
+        for sentence in (
+            "It's interception changed the field.",
+            "it's interception changed the field.",
+            "bolton's interception changed the field.",
+            "The interception changed the field.",
+        ):
+            rc, out, err = self._run(sentence)
+            added = [
+                line for line in self._credit_lines(err)
+                if "It's" in line or "it's" in line or "bolton" in line or "The is not" in line
+            ]
+            self.assertEqual(added, [], (sentence, err))
 
-    def test_p3g_fumble_possessive_output_matches_main(self):
+    def test_p3g_sack_and_touchdown_possessive_not_turnover_credit(self):
+        for sentence in (
+            "Gillotte's sack changed the field.",
+            "Walker's touchdown changed the field.",
+        ):
+            rc, out, err = self._run(sentence)
+            self.assertFalse(
+                any("sack" in line or "touchdown" in line for line in self._credit_lines(err)),
+                (sentence, err),
+            )
+
+    def test_p3_fumble_a_right_forcer_straight_possessive_passes(self):
         rc, out, err = self._run("Gillotte's forced fumble changed the field.")
-        self.assertIn(
-            "turnover credit: Gillotte's is not who ESPN lists as forcing/recovering the fumble",
+        self.assertFalse(any("Gillotte" in line for line in self._credit_lines(err)), err)
+
+    def test_p3_fumble_b_wrong_name_straight_possessive_flagged(self):
+        rc, out, err = self._run("Bolton's forced fumble changed the field.")
+        self.assertTrue(
+            any("Bolton's" in line and "fumble" in line for line in self._credit_lines(err)),
             err,
         )
+
+    def test_p3_fumble_c_curly_possessive_right_and_wrong_names(self):
+        rc_r, out_r, err_r = self._run("Gillotte\u2019s forced fumble changed the field.")
+        rc_w, out_w, err_w = self._run("Bolton\u2019s forced fumble changed the field.")
+        self.assertFalse(any("Gillotte" in line for line in self._credit_lines(err_r)), err_r)
+        # Develop parity: curly fumble forms that are not recap players are ignored.
+        self.assertFalse(any("Bolton" in line for line in self._credit_lines(err_w)), err_w)
+
+    def test_p3_fumble_d_name_ending_in_s_possessives(self):
+        rc1, out1, err1 = self._run("Williams' forced fumble changed the field.")
+        rc2, out2, err2 = self._run("Williams's forced fumble changed the field.")
+        self.assertTrue(any("Williams'" in line and "fumble" in line for line in self._credit_lines(err1)), err1)
+        self.assertTrue(any("Williams's" in line and "fumble" in line for line in self._credit_lines(err2)), err2)
+
+    def test_p3_fumble_e_team_possessives(self):
+        rc1, out1, err1 = self._run("Chiefs' forced fumble changed the field.")
+        rc2, out2, err2 = self._run("49ers' forced fumble changed the field.")
+        self.assertTrue(any("Chiefs'" in line and "fumble" in line for line in self._credit_lines(err1)), err1)
+        self.assertFalse(any("49ers" in line for line in self._credit_lines(err2)), err2)
+
+    def test_p3_fumble_f_non_name_tokens_never_match(self):
+        rc, out, err = self._run("It's forced fumble changed the field.")
+        self.assertFalse(any("It's" in line for line in self._credit_lines(err)), err)
+
+    def test_p3_fumble_g_sack_and_touchdown_stay_off_fumble_credit(self):
+        rc, out, err = self._run("Gillotte's sack changed the field.")
+        self.assertFalse(any("Gillotte" in line for line in self._credit_lines(err)), err)
+
+
+class Port570MutantWrappers(unittest.TestCase):
+    """Committed Dec 31 fixture and Nussmeier archive sample for mutant kills."""
+
+    FIXTURE = FIXTURES / "edition_2026-12-31-1815"
+    NUSSMEIER = (
+        "2026-08-30-2329",
+        "2026-08-31-1803",
+        "2026-09-02-1513",
+        "2026-09-10-1502",
+    )
+
+    def _check(self):
+        err = io.StringIO()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            from contextlib import redirect_stderr
+            with redirect_stderr(err):
+                rc = generate.main(["--check-edition"])
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_dec31_fixture_check_edition_exits_zero(self):
+        fixture_json = self.FIXTURE / "narrative.json"
+        self.assertTrue(fixture_json.is_file(), fixture_json)
+        original = config.NARRATIVE_JSON.read_bytes()
+        image_dir = config.PUBLIC_DIR / "images" / "narrative" / "2026-12-31-1815"
+        created = not image_dir.exists()
+        saved = {}
+        if image_dir.exists():
+            for path in image_dir.glob("*.svg"):
+                saved[path.name] = path.read_bytes()
+        try:
+            config.NARRATIVE_JSON.write_bytes(fixture_json.read_bytes())
+            image_dir.mkdir(parents=True, exist_ok=True)
+            for svg in self.FIXTURE.glob("*.svg"):
+                (image_dir / svg.name).write_bytes(svg.read_bytes())
+            rc, out, err = self._check()
+        finally:
+            config.NARRATIVE_JSON.write_bytes(original)
+            if created and image_dir.exists():
+                shutil.rmtree(image_dir)
+            else:
+                for name, data in saved.items():
+                    (image_dir / name).write_bytes(data)
+        self.assertEqual(rc, 0, err or out)
+
+    def test_nussmeier_archive_sample_has_no_credit_issues(self):
+        root = Path(__file__).resolve().parents[2]
+        editions = root / "data" / "narrative_editions"
+        original = config.NARRATIVE_JSON.read_bytes()
+        found = []
+        try:
+            for slug in self.NUSSMEIER:
+                path = editions / f"{slug}.json"
+                self.assertTrue(path.is_file(), path)
+                config.NARRATIVE_JSON.write_bytes(path.read_bytes())
+                rc, out, err = self._check()
+                credit = [
+                    line.strip()
+                    for line in (out + err).splitlines()
+                    if "turnover credit" in line
+                ]
+                if credit:
+                    found.append((slug, credit))
+        finally:
+            config.NARRATIVE_JSON.write_bytes(original)
+        self.assertEqual(found, [], found)

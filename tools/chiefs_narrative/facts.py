@@ -872,14 +872,16 @@ _FUMBLE_PAREN = re.compile(
     r"(?i:fumble)[^.!?]{0,40}\(([A-Z][A-Za-z''-]+)\)",
 )
 _FUMBLE_FORCED = re.compile(
-    r"\b([A-Z][A-Za-z''-]+)\s+"
+    r"\b([A-Z][A-Za-z''’-]+(?:['’]\s*s?)?)\s+"
     r"(?i:forced|recovered|caused|blew up)\b[^.!?]{0,48}(?i:fumble)\b"
     r"|(?i:fumble)[^.!?]{0,48}\b(?i:forced|recovered|caused)\s+by\s+"
-    r"([A-Z][A-Za-z''-]+)",
+    r"([A-Z][A-Za-z''’-]+(?:['’]\s*s?)?)",
 )
+# Possessive / curly / spaced-typo tails are captured so _reject can
+# normalize them locally. Do not fold those forms in _last_name_token.
 _INT_CREDIT = re.compile(
-    r"\b([A-Z][A-Za-z''-]+)\s+(?i:intercept(?:ed|ion)|INT)\b"
-    r"|\b(?i:intercept(?:ed|ion)|INT)\s+by\s+([A-Z][A-Za-z''-]+)",
+    r"\b([A-Z][A-Za-z-]+(?:['’]\s*s?)?)\s+(?i:intercept(?:ed|ion)|INT)\b"
+    r"|\b(?i:intercept(?:ed|ion)|INT)\s+by\s+([A-Z][A-Za-z''’-]+)",
 )
 _VENUE_CREDIT_TOKENS = frozenset(
     {
@@ -4404,6 +4406,31 @@ def _claim_window(text: str, index: int) -> str:
     return _sentence_at(text, index)
 
 
+def _new_fumble_possessive_form(name: str) -> bool:
+    """True for curly or spaced possessives develop's fumble regex missed."""
+    token = name or ""
+    if "\u2019" in token or "\u2018" in token:
+        return True
+    return bool(re.search(r"'\s+s\b", token, re.I))
+
+
+def _recap_credit_player_lasts(recap: dict | None) -> set[str]:
+    lasts: set[str] = set()
+    for key in ("touches", "passing", "defensiveSacks", "leaders"):
+        for row in (recap or {}).get(key) or []:
+            if not isinstance(row, dict):
+                continue
+            last = _player_last(row.get("player") or "")
+            if last:
+                lasts.add(last)
+    for play in _plays(recap):
+        for field in ("player", "forcedBy", "recoveredBy", "interceptedBy"):
+            last = _player_last(play.get(field) or "")
+            if last:
+                lasts.add(last)
+    return lasts
+
+
 def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
     """Credit for forcing/recovering a turnover must match the play text."""
     plays = _plays(recap)
@@ -4412,11 +4439,13 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
     if not text or (not fumbles and not ints):
         return []
     official_force = _official_names(fumbles, "forcedBy", "recoveredBy")
+    recap_players = _recap_credit_player_lasts(recap)
     official_int = _official_names(ints, "interceptedBy")
     team_names = {
         "kc": "KC",
         "chiefs": "KC",
         "kansas": "KC",
+        "city": "KC",
         "mia": "MIA",
         "miami": "MIA",
         "dolphins": "MIA",
@@ -4424,7 +4453,17 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
     opp = ((recap or {}).get("oppAbbr") or "").strip().upper()
     if opp:
         team_names[opp.lower()] = opp
+    for alias, team in _team_aliases(None, recap).items():
+        if not team:
+            continue
+        team_names[alias] = team
+        for part in alias.split():
+            if part in _WEAK_ALIAS_TOKENS and part != "city":
+                continue
+            if len(part) >= 3 or part.upper() in _NFL_ABBR:
+                team_names.setdefault(part, team)
     int_teams = set()
+    targets: set[str] = set()
     for play in ints:
         offense = (play.get("team") or "").upper()
         if offense == "KC":
@@ -4434,6 +4473,16 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         who = _last_name_token(play.get("interceptedBy") or "")
         if who:
             official_int.add(who)
+        target = _last_name_token(play.get("target") or "")
+        if target:
+            targets.add(target)
+        intended = re.search(
+            r"intended for\s+([A-Z]\.?[A-Za-z''-]+)",
+            play.get("text") or "",
+            re.I,
+        )
+        if intended:
+            targets.add(_last_name_token(intended.group(1)))
     fumblers = set()
     for play in fumbles:
         head = re.split(r"FUMBLES", play.get("text") or "", maxsplit=1, flags=re.I)[0]
@@ -4452,15 +4501,38 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         if names:
             passers.add(_last_name_token(names[0]))
 
-    def _reject(name: str, role: str, snippet: str) -> None:
+    def _possessive_neighbors(match) -> list[str]:
+        if match is None:
+            return []
+        prefix = text[max(0, match.start() - 64) : match.start()]
+        return [
+            hit.group(1)
+            for hit in re.finditer(
+                r"\b([A-Z][A-Za-z-]+)(?:['’]\s*s?)\s+",
+                prefix,
+            )
+        ]
+
+    def _reject(
+        name: str, role: str, snippet: str, match=None, *, follow_neighbors=True
+    ) -> None:
         last = (
-            _reject_credit_token(name) if role == "int" else _last_name_token(name)
+            _reject_credit_token(name)
+            if role in {"int", "fumble"}
+            else _last_name_token(name)
         )
         if (
             not last
             or last in fumblers
             or last in passers
+            or (role == "int" and last in targets)
             or last in _NOT_PLAYER_TOKENS
+        ):
+            return
+        if (
+            role == "fumble"
+            and _new_fumble_possessive_form(name)
+            and last not in recap_players
         ):
             return
         if last in _VENUE_CREDIT_TOKENS:
@@ -4478,6 +4550,21 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         if last in allowed:
             return
         if role == "int" and last in team_names:
+            if follow_neighbors:
+                for raw in _possessive_neighbors(match):
+                    neighbor = _reject_credit_token(raw)
+                    if (
+                        neighbor
+                        and neighbor not in team_names
+                        and neighbor not in _NOT_PLAYER_TOKENS
+                    ):
+                        _reject(
+                            raw,
+                            role,
+                            snippet,
+                            match=None,
+                            follow_neighbors=False,
+                        )
             if team_names[last] in int_teams:
                 return
             issues.append(
@@ -4503,7 +4590,7 @@ def _check_turnover_credit(text: str, recap: dict | None) -> list[str]:
         sentence = _sentence_at(text, match.start())
         if re.search(r"\bwiped\b|\bnullified\b|\bno play\b", sentence, re.I):
             continue
-        _reject(name, "int", match.group(0))
+        _reject(name, "int", match.group(0), match)
     return issues
 
 
