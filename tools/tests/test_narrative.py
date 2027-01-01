@@ -15010,8 +15010,33 @@ class Port570MutantWrappers(unittest.TestCase):
         )
 
     def test_bolton_negative_under_m2(self):
+        import ast
+        import inspect
+        import textwrap
+
         recap = _load_fixture("espn_401872976_recap.json")
-        sentence = "Bolton's interception at Q4 0:10 sealed it."
+        source = inspect.getsource(
+            Oct17CheckerGates.test_oct17_rewrites_are_article_and_possessive_credit
+        )
+        tree = ast.parse(textwrap.dedent(source))
+        sentences = [
+            node.value.value
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(
+                isinstance(target, ast.Name) and target.id == "bolton"
+                for target in node.targets
+            )
+            and isinstance(node.value, ast.Constant)
+            and isinstance(node.value.value, str)
+        ]
+        self.assertEqual(
+            len(sentences),
+            1,
+            "oct17 test has no Bolton negative sentence",
+        )
+        sentence = sentences[0]
+        self.assertEqual(sentence, "Bolton's interception at Q4 0:10 sealed it.")
         issues = facts.check_review(
             self._oct17_review(sentence), Oct17CheckerGates.LAST, recap
         )
