@@ -362,6 +362,26 @@ class FrozenCheckerCommaThousands(unittest.TestCase):
             [],
         )
 
+    def test_a2_swap_count_keeps_word_boundaries(self):
+        # `\b` around `_COUNT_NUM` so "four" inside "fourth" is not a second
+        # count, while grouped `1,169` still swaps as one token.
+        sentence = (
+            "Kansas City had 4 first downs against the fourth-ranked defense."
+        )
+        self.assertEqual(
+            facts._swap_count_in_sentence(sentence, 4, 21),
+            "Kansas City had 21 first downs against the fourth-ranked defense.",
+        )
+        self.assertEqual(
+            facts._swap_count_in_sentence(
+                "Kansas City had 1,169 rush yards.", 1169, 1170
+            ),
+            "Kansas City had 1170 rush yards.",
+        )
+        self.assertIsNone(
+            facts._swap_count_in_sentence("Kansas City had 1,5 rush yards.", 15, 104)
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

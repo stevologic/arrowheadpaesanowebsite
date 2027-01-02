@@ -14492,7 +14492,7 @@ def _format_count(n: int, like: str) -> str:
 def _swap_count_in_sentence(sentence: str, claimed: int, official: int) -> str | None:
     hits = [
         match
-        for match in re.finditer(rf"({_COUNT_NUM})", sentence or "", re.I)
+        for match in re.finditer(rf"\b({_COUNT_NUM})\b", sentence or "", re.I)
         if _parse_count(match.group(1)) == claimed
     ]
     if len(hits) != 1:
