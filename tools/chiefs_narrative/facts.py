@@ -27,6 +27,25 @@ from . import (
 _OF_LINE = re.compile(r"\d+\s*[-–]?\s*of\s*[-–]?\s*\d+", re.IGNORECASE)
 _SLASH_LINE = re.compile(r"\d+\s*/\s*\d+")
 
+# Valid thousands grouping only: 1-3 leading digits, then one or more ",ddd"
+# groups. A comma that is not a thousands separator must not glue digits
+# (`1,5` is not 15; `Jan. 2, 2027` is not 22027). `(?<!,)` blocks the
+# interior of `1,169` (`\b` matches after a comma). `(?!,\d)` blocks a
+# prefix of a grouped or invalid comma token (`1` from `1,169` / `1,5`).
+_THOUSANDS_GROUP = r"\d{1,3}(?:,\d{3})+"
+_THOUSANDS_BOUND = r"(?<!,)"
+_THOUSANDS_TAIL = r"(?!,\d)"
+_YARD_INT = rf"(?:{_THOUSANDS_GROUP}|\d{{2,3}})"
+_GAME_YARD_INT = rf"(?:{_THOUSANDS_GROUP}|\d{{3}})"
+_SMALL_INT = rf"(?:{_THOUSANDS_GROUP}|\d{{1,2}})"
+_ANY_INT = rf"(?:{_THOUSANDS_GROUP}|\d+)"
+_EXTRACT_NUMBER_RE = re.compile(
+    r"^(?P<sign>[-+])?\(?(?P<body>"
+    + _THOUSANDS_GROUP
+    + r"|\d+\.\d+|\d+)\)?\.?(?:-yards?)?$",
+    re.IGNORECASE,
+)
+
 # Game-score contexts only. Bare "3-0" / "6-11" (records) stay out.
 # Bare "lost 18-19" is first-down volume, not a final — require game/final/it/KC.
 # "N-M game" is handled separately: official score-afters still count,
@@ -54,9 +73,9 @@ _SCORE_PATTERNS = (
     ),
     # Bare leading "31-27, 189 on the ground…" is a box-score final.
     re.compile(
-        r"(?:^|(?<=[.!?]\s))(\d{1,2})\s*[–-]\s*(\d{1,2})\s*,"
-        r"(?=\s+\d{2,3}\s+on the ground|\s+\d{2,3}\s+(?:team\s+)?rush|"
-        r"\s+\d{1,2}:\d{2})",
+        rf"(?:^|(?<=[.!?]\s))(\d{{1,2}})\s*[–-]\s*(\d{{1,2}})\s*,"
+        rf"(?=\s+(?:{_YARD_INT})\s+on the ground|\s+(?:{_YARD_INT})\s+(?:team\s+)?rush|"
+        rf"\s+\d{{1,2}}:\d{{2}})",
         re.IGNORECASE | re.MULTILINE,
     ),
 )
@@ -76,9 +95,9 @@ _GAME_AS_SCORE = re.compile(
 # Scoring-play yardage only when the claim is a TD/FG. An "88-yard run"
 # or "11-yard catch" is not a scoring claim.
 _TD_YARDS = re.compile(
-    r"(?:from the (\d+)\b|"
-    r"(\d+)[-\s]yard(?:s)?\s+(?:TD|touchdown)\b|"
-    r"scored on a (\d+)[-\s]yard(?:s)?\s+run\b)",
+    rf"(?:from the {_THOUSANDS_BOUND}({_ANY_INT}){_THOUSANDS_TAIL}\b|"
+    rf"{_THOUSANDS_BOUND}({_ANY_INT}){_THOUSANDS_TAIL}[-\s]yard(?:s)?\s+(?:TD|touchdown)\b|"
+    rf"scored on a {_THOUSANDS_BOUND}({_ANY_INT}){_THOUSANDS_TAIL}[-\s]yard(?:s)?\s+run\b)",
     re.IGNORECASE,
 )
 _CLAUSE_BREAK = re.compile(
@@ -112,7 +131,8 @@ _RUSH_ATTEMPT_NEAR = re.compile(
 
 # Completions only: "20/24" or "20-of-24". A bare "24-10" is a score, not a line.
 _PASS_LINE = re.compile(
-    r"(\d{1,2})\s*(?:/|-of-)\s*(\d{1,2})(?:\s*,\s*(\d{2,3})\s*(?:YDS|yards))?",
+    rf"(\d{{1,2}})\s*(?:/|-of-)\s*(\d{{1,2}})"
+    rf"(?:\s*,\s*{_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}\s*(?:YDS|yards))?",
     re.IGNORECASE,
 )
 
@@ -180,21 +200,26 @@ _EDITION_KEYS = (
     "personnel",
 )
 
-_FG_YARD = re.compile(r"(\d{1,2})[-\s]yard(?:s)?\s+field goal", re.IGNORECASE)
+_FG_YARD = re.compile(
+    rf"{_THOUSANDS_BOUND}({_SMALL_INT}){_THOUSANDS_TAIL}[-\s]yard(?:s)?\s+field goal",
+    re.IGNORECASE,
+)
 _FG_LIST = re.compile(r"field goals?\s*\(([^)]+)\)", re.IGNORECASE)
 _FG_COUNT = re.compile(
-    r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)[ \t]+"
+    rf"{_THOUSANDS_BOUND}\b(one|two|three|four|five|six|seven|eight|nine|ten|"
+    rf"{_THOUSANDS_GROUP}|\d+){_THOUSANDS_TAIL}[ \t]+"
     r"([A-Za-z][A-Za-z ]{1,24}?)?[ \t]*field goals?\b",
     re.IGNORECASE,
 )
 # `(?<!:)` keeps "8:10 Las Vegas touchdown" as a clock, not 10 TDs.
 _TD_COUNT = re.compile(
-    r"(?<!:)\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)[ \t]+"
+    rf"(?<!:){_THOUSANDS_BOUND}\b(one|two|three|four|five|six|seven|eight|nine|ten|"
+    rf"{_THOUSANDS_GROUP}|\d+){_THOUSANDS_TAIL}[ \t]+"
     r"([A-Za-z][A-Za-z ]{1,24}?)?[ \t]*touchdowns?\b",
     re.IGNORECASE,
 )
 _YARD_NIGHT = re.compile(
-    r"\d+(?:\.\d+)?[-\s]yard(?:s)?\s+night\b",
+    rf"(?:{_THOUSANDS_GROUP}|\d+(?:\.\d+)?)[-\s]yard(?:s)?\s+night\b",
     re.IGNORECASE,
 )
 _FINISHED_NIGHT = re.compile(r"\bfinished the night\b", re.IGNORECASE)
@@ -289,19 +314,21 @@ _TEAM_GROUND = re.compile(
     r"\b((?:the\s+)?[A-Za-z][A-Za-z'’-]{1,20}"
     r"(?:\s+[A-Za-z][A-Za-z'’-]{1,20}){0,2})(?:['’]s)?"
     r"[ \t]+(?:was[ \t]+)?"
-    r"(\d{2,3})[ \t]+"
+    rf"{_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}[ \t]+"
     r"(?:on the ground|rush(?:ing)? yards)\b",
     re.IGNORECASE,
 )
 _GROUND_COPULA = frozenset({"is", "are", "was", "were", "be", "been", "am"})
 _TEAM_RUSH_YARDS = re.compile(
-    r"\b(\d{2,3})\s+(?:(?:team\s+)?rush(?:ing)?\s+yards|"
+    rf"{_THOUSANDS_BOUND}\b({_YARD_INT}){_THOUSANDS_TAIL}\s+"
+    r"(?:(?:team\s+)?rush(?:ing)?\s+yards|"
     r"yards on the ground|on the ground|"
     r"rushing(?!\s+attempts?))\b",
     re.IGNORECASE,
 )
 _RAN_FOR_YARDS = re.compile(
-    r"\b(?:ran|rushed) for (\d{2,3})(?:\s+yards)?\b",
+    rf"\b(?:ran|rushed) for {_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}"
+    r"(?:\s+yards)?\b",
     re.IGNORECASE,
 )
 _RUSH_SUBJECT_LEAD = re.compile(
@@ -326,7 +353,8 @@ _SCOPED_STAT_REWRITE = re.compile(
     re.IGNORECASE,
 )
 _TEAM_PASS_YARDS = re.compile(
-    r"\b(\d{2,3})\s+(?:net\s+)?passing yards\b",
+    rf"{_THOUSANDS_BOUND}\b({_YARD_INT}){_THOUSANDS_TAIL}\s+"
+    r"(?:net\s+)?passing yards\b",
     re.IGNORECASE,
 )
 _ABSOLUTE_CLAIM = re.compile(
@@ -354,7 +382,7 @@ _FIRST_ORDINAL = re.compile(
     re.IGNORECASE,
 )
 _NIGHT_IDIOM = re.compile(
-    r"\b\d+(?:\.\d+)?[-\s]?(?:point|tackle|yard)s?\s+nights?\b"
+    rf"\b(?:{_THOUSANDS_GROUP}|\d+(?:\.\d+)?)[-\s]?(?:point|tackle|yard)s?\s+nights?\b"
     r"|\bnightmare\b"
     r"|\bquarterback night\b"
     r"|\bfinished the night\b"
@@ -372,7 +400,7 @@ _NIGHT_THIS_GAME = re.compile(
     re.IGNORECASE,
 )
 _ENTIRE_SCORES = re.compile(
-    r"\bthose\s+(?P<count>one|two|three|four|\d+)\s+scores?\s+"
+    rf"\bthose\s+(?P<count>one|two|three|four|{_THOUSANDS_GROUP}|\d+){_THOUSANDS_TAIL}\s+scores?\s+"
     r"were\s+(?:the\s+entire|all of)\b"
     r"(?:[^0-9]{0,32}?(?P<points>\d{1,2}))?",
     re.IGNORECASE,
@@ -441,7 +469,8 @@ _TD_RUN_VERB = re.compile(
     re.IGNORECASE,
 )
 _KICKER_FROM = re.compile(
-    r"\b(?:butker|myers|the kicker)\b[^.!?]{0,32}\bfrom\s+(\d{1,2})\b",
+    rf"\b(?:butker|myers|the kicker)\b[^.!?]{{0,32}}\bfrom\s+"
+    rf"{_THOUSANDS_BOUND}({_SMALL_INT}){_THOUSANDS_TAIL}\b",
     re.IGNORECASE,
 )
 _FG_MAKE_CLAIM = re.compile(
@@ -454,7 +483,7 @@ _FG_MISS_CLAIM = re.compile(
     re.IGNORECASE,
 )
 _TOTAL_YARDS_CLAIM = re.compile(
-    r"\b(\d{2,3})\s+total yards\b",
+    rf"{_THOUSANDS_BOUND}\b({_YARD_INT}){_THOUSANDS_TAIL}\s+total yards\b",
     re.IGNORECASE,
 )
 _FIRST_LEAD = re.compile(
@@ -481,22 +510,29 @@ _QUARTER_CLOCK = re.compile(
     re.IGNORECASE,
 )
 _PLAYER_RUSH_YARDS = re.compile(
-    r"\b([A-Za-z][A-Za-z .’-]+?)\s+(?:ran|rushed)\s+for\s+(\d{2,3})\s+yards\b"
-    r"|\b([A-Za-z][A-Za-z .’-]+?)\s+had\s+(\d{2,3})\s+rushing yards\b"
-    r"|\b([A-Za-z][A-Za-z .’-]+?)\s+had\s+(\d{2,3})\s+yards\b",
+    rf"\b([A-Za-z][A-Za-z .’-]+?)\s+(?:ran|rushed)\s+for\s+"
+    rf"{_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}\s+yards\b"
+    rf"|\b([A-Za-z][A-Za-z .’-]+?)\s+had\s+"
+    rf"{_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}\s+rushing yards\b"
+    rf"|\b([A-Za-z][A-Za-z .’-]+?)\s+had\s+"
+    rf"{_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}\s+yards\b",
     re.IGNORECASE,
 )
 _PLAYER_CARRY_LINE = re.compile(
-    r"\b(?P<name>[A-Za-z][A-Za-z .’-]+?)\s+"
-    r"(?:"
-    r"carried\s+(?P<c1>\d{1,2})\s+times\s+for\s+(?P<y1>\d{2,3})\s+yards"
-    r"|"
-    r"finished with\s+(?P<y2>\d{2,3})\s+yards\s+on\s+(?P<c2>\d{1,2})\s+carries"
-    r"|"
-    r"had\s+(?P<c3>\d{1,2})\s+carries\s+for\s+(?P<y3>\d{2,3})\s+yards"
-    r"|"
-    r"ran\s+(?P<c4>\d{1,2})\s+times\s+for\s+(?P<y4>\d{2,3})\s+yards"
-    r")\b",
+    rf"\b(?P<name>[A-Za-z][A-Za-z .’-]+?)\s+"
+    rf"(?:"
+    rf"carried\s+{_THOUSANDS_BOUND}(?P<c1>{_SMALL_INT}){_THOUSANDS_TAIL}\s+times\s+for\s+"
+    rf"{_THOUSANDS_BOUND}(?P<y1>{_YARD_INT}){_THOUSANDS_TAIL}\s+yards"
+    rf"|"
+    rf"finished with\s+{_THOUSANDS_BOUND}(?P<y2>{_YARD_INT}){_THOUSANDS_TAIL}\s+yards\s+on\s+"
+    rf"{_THOUSANDS_BOUND}(?P<c2>{_SMALL_INT}){_THOUSANDS_TAIL}\s+carries"
+    rf"|"
+    rf"had\s+{_THOUSANDS_BOUND}(?P<c3>{_SMALL_INT}){_THOUSANDS_TAIL}\s+carries\s+for\s+"
+    rf"{_THOUSANDS_BOUND}(?P<y3>{_YARD_INT}){_THOUSANDS_TAIL}\s+yards"
+    rf"|"
+    rf"ran\s+{_THOUSANDS_BOUND}(?P<c4>{_SMALL_INT}){_THOUSANDS_TAIL}\s+times\s+for\s+"
+    rf"{_THOUSANDS_BOUND}(?P<y4>{_YARD_INT}){_THOUSANDS_TAIL}\s+yards"
+    rf")\b",
     re.IGNORECASE,
 )
 _WIN_MARGIN = re.compile(
@@ -553,14 +589,17 @@ _POSSESSION_CLOCK = re.compile(
     r"\b(\d{1,2}:\d{2})\b(?!\s*(?:AM|PM))(?:\s+(?:of\s+)?(?:possession|clock))?",
     re.IGNORECASE,
 )
-_FIRST_DOWNS = re.compile(r"\b(\d{1,2})\s+first downs?\b", re.IGNORECASE)
+_FIRST_DOWNS = re.compile(
+    rf"{_THOUSANDS_BOUND}\b({_SMALL_INT}){_THOUSANDS_TAIL}\s+first downs?\b",
+    re.IGNORECASE,
+)
 _FIRST_DOWN_VOLUME = re.compile(
-    r"first-down volume\s*\((\d{1,2})\)",
+    rf"first-down volume\s*\({_THOUSANDS_BOUND}({_SMALL_INT}){_THOUSANDS_TAIL}\)",
     re.IGNORECASE,
 )
 _OWN_FIRST_DOWNS = re.compile(
     r"\b(?:posting|posted|had|has|putting up|put up)\s+"
-    r"(\d{1,2})\s+of (?:its|their|our) own\b",
+    rf"{_THOUSANDS_BOUND}({_SMALL_INT}){_THOUSANDS_TAIL}\s+of (?:its|their|our) own\b",
     re.IGNORECASE,
 )
 _POSSESSION_HELD = re.compile(
@@ -666,7 +705,8 @@ _GAME_CLOCK_AFTER = re.compile(
     re.IGNORECASE,
 )
 _HAD_ON_GAMEDAY = re.compile(
-    r"\b(?:had|only)\s+(\d{1,2})\s+on\s+"
+    r"\b(?:had|only)\s+"
+    rf"{_THOUSANDS_BOUND}({_SMALL_INT}){_THOUSANDS_TAIL}\s+on\s+"
     r"(?:Sunday|Monday|Thursday|Friday|Saturday|gameday)\b",
     re.IGNORECASE,
 )
@@ -684,7 +724,7 @@ _RATE_OR_OTHER_GAME = re.compile(
 )
 _COMPARISON_TAIL = re.compile(
     r"\b(?:the\s+)?([A-Za-z][A-Za-z .’-]+?)['’]s?\s+"
-    r"(\d{1,2})\s+and\s+(\d{1,2}:\d{2})\b"
+    rf"{_THOUSANDS_BOUND}({_SMALL_INT}){_THOUSANDS_TAIL}\s+and\s+(\d{{1,2}}:\d{{2}})\b"
 )
 _AGAINST_OTHER_TEAM = re.compile(
     r"\bagainst\s+(?:the\s+)?[A-Z][A-Za-z][A-Za-z'’.-]*"
@@ -706,7 +746,10 @@ _SCRIPT_OPENER = re.compile(
     re.IGNORECASE,
 )
 _CARD_HEADING_KEYS = ("title", "topic", "unit", "segment")
-_GAME_YARDS = re.compile(r"\b(\d{3})[-\s]yard(?:s)?\b", re.IGNORECASE)
+_GAME_YARDS = re.compile(
+    rf"{_THOUSANDS_BOUND}\b({_GAME_YARD_INT}){_THOUSANDS_TAIL}[-\s]yard(?:s)?\b",
+    re.IGNORECASE,
+)
 _NEVER_PLAY_CLAIM = re.compile(
     r"\bnever\s+(?:threw|completed|ran|scored|allowed|asked|hit|found|"
     r"targeted|connected)\b",
@@ -721,13 +764,15 @@ _TEEN_WORDS = (
 )
 _TENS_WORDS = "twenty|thirty|forty"
 _HYPHEN_NUM = rf"(?:{_TENS_WORDS})-(?:{_ONES_WORDS})"
-# Longest match first so "twenty-two touches" is 22, not "two touches".
+# Longest match first so "twenty-two touches" is 22, not "two touches",
+# and so "1,169" is not the prefix "1".
 _NUM_TOKEN = (
-    rf"{_HYPHEN_NUM}|\d{{1,3}}|{_TEEN_WORDS}|{_TENS_WORDS}|zero|{_ONES_WORDS}"
+    rf"{_HYPHEN_NUM}|{_THOUSANDS_GROUP}|\d{{1,3}}|{_TEEN_WORDS}|{_TENS_WORDS}|zero|{_ONES_WORDS}"
 )
 # One decimal guard for every count regex: a lookbehind so `2.5 sacks`
-# is not an integer `5 sacks`. Do not also skip on `text[start-1] == '.'`.
-_COUNT_NUM = rf"(?<![\d.])(?:{_NUM_TOKEN})"
+# is not an integer `5 sacks`. Comma is in the same class so `169` is
+# not read out of `1,169`. Do not also skip on `text[start-1] == '.'`.
+_COUNT_NUM = rf"(?<![\d.,])(?:{_NUM_TOKEN}){_THOUSANDS_TAIL}"
 _NUMBER_WORDS = {
     "zero": 0,
     "one": 1,
@@ -1631,7 +1676,8 @@ _SCORE_BECAME = re.compile(
     re.IGNORECASE,
 )
 _SEQUENCE_SCORE = re.compile(
-    r"(?:from the (\d+)\b|(\d+)[-\s]yard(?:s)?\s+(?:TD|touchdown|field goal)\b"
+    rf"(?:from the {_THOUSANDS_BOUND}({_ANY_INT}){_THOUSANDS_TAIL}\b|"
+    rf"{_THOUSANDS_BOUND}({_ANY_INT}){_THOUSANDS_TAIL}[-\s]yard(?:s)?\s+(?:TD|touchdown|field goal)\b"
     r"|(\d{1,2})\s*[–-]\s*(\d{1,2}))",
     re.IGNORECASE,
 )
@@ -2617,10 +2663,15 @@ def _leader_stat_yards(recap: dict | None, category: str) -> dict[str, int]:
             continue
         if needle not in (row.get("category") or "").lower():
             continue
-        hit = re.search(r"(\d{2,3})\s*YDS", row.get("value") or "", re.I)
+        hit = re.search(
+            rf"{_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}\s*YDS",
+            row.get("value") or "",
+            re.I,
+        )
         player = row.get("player") or ""
-        if player and hit:
-            rows.append({"player": player, "yards": int(hit.group(1))})
+        yards = _extract_number(hit.group(1)) if hit else None
+        if player and isinstance(yards, int):
+            rows.append({"player": player, "yards": yards})
     if "rush" in needle:
         for row in (recap or {}).get("touches") or []:
             if not isinstance(row, dict):
@@ -2628,12 +2679,11 @@ def _leader_stat_yards(recap: dict | None, category: str) -> dict[str, int]:
             raw = row.get("rushingYards")
             if raw in (None, ""):
                 continue
-            try:
+            parsed = _extract_number(str(raw).strip())
+            if isinstance(parsed, int):
                 rows.append(
-                    {"player": row.get("player") or "", "yards": int(raw)}
+                    {"player": row.get("player") or "", "yards": parsed}
                 )
-            except (TypeError, ValueError):
-                continue
     return _index_player_values(rows, lambda item: item.get("yards"))
 
 
@@ -2919,17 +2969,18 @@ def _kick_yards_from_fg_text(text: str) -> int | None:
     """Kick distance from FG language, never a drive or play-yard total."""
     match = _FG_YARD.search(text or "")
     if match:
-        try:
-            return int(match.group(1))
-        except (TypeError, ValueError):
-            return None
-    yarder = re.search(r"\b(\d{1,2})\s*yarder\b", text or "", re.I)
+        parsed = _extract_number(match.group(1))
+        if isinstance(parsed, int):
+            return parsed
+    yarder = re.search(
+        rf"{_THOUSANDS_BOUND}\b({_SMALL_INT}){_THOUSANDS_TAIL}\s*yarder\b",
+        text or "",
+        re.I,
+    )
     if not yarder:
         return None
-    try:
-        return int(yarder.group(1))
-    except (TypeError, ValueError):
-        return None
+    parsed = _extract_number(yarder.group(1))
+    return parsed if isinstance(parsed, int) else None
 
 
 def official_missed_fg_kick_yards_by_team(
@@ -2998,10 +3049,48 @@ def official_missed_fg_yards(recap: dict | None) -> set[int]:
     return out
 
 
+def _extract_number(token: str | None):
+    """Parse an extracted count. Valid thousands grouping only.
+
+    Accepts an optional sign, wrapping parentheses, a trailing period,
+    and a hyphenated ``-yard`` / ``-yards`` suffix. Invalid comma groups
+    (``1,5``, ``1,16``, ``12,3456``) return None rather than a stripped
+    or partial integer. Decimals such as ``1.5`` stay decimals.
+    """
+    raw = (token or "").strip().strip("\"'")
+    if not raw:
+        return None
+    hit = _EXTRACT_NUMBER_RE.fullmatch(raw)
+    if not hit:
+        return None
+    body = hit.group("body") or ""
+    sign = -1 if hit.group("sign") == "-" else 1
+    if "," in body:
+        if not re.fullmatch(_THOUSANDS_GROUP, body):
+            return None
+        value: int | float = int(body.replace(",", ""))
+    elif "." in body:
+        try:
+            value = float(body)
+        except (TypeError, ValueError):
+            return None
+        if value.is_integer():
+            value = int(value)
+    else:
+        try:
+            value = int(body)
+        except (TypeError, ValueError):
+            return None
+    return sign * value
+
+
 def _parse_count_word(raw: str):
     token = (raw or "").strip().lower()
     if token in _WORD_COUNTS:
         return _WORD_COUNTS[token]
+    parsed = _extract_number(token)
+    if parsed is not None:
+        return parsed
     try:
         return int(token)
     except (TypeError, ValueError):
@@ -3091,13 +3180,14 @@ def _count_captured_team(team_raw: str, aliases: dict[str, str]) -> str | None:
 
 
 def _box_yards_int(raw) -> int | None:
-    token = str(raw or "").replace(",", "").strip()
-    if not token:
+    parsed = _extract_number(str(raw or "").strip())
+    if parsed is None:
         return None
-    try:
-        return int(token)
-    except (TypeError, ValueError):
-        return None
+    if isinstance(parsed, float) and parsed.is_integer():
+        return int(parsed)
+    if isinstance(parsed, int):
+        return parsed
+    return None
 
 
 def official_box_yards_by_team(
@@ -3914,9 +4004,8 @@ def _check_td_yards(
     seen: set[tuple[str, int, str]] = set()
     for match in _TD_YARDS.finditer(text):
         raw = match.group(1) or match.group(2) or match.group(3)
-        try:
-            yards = int(raw)
-        except (TypeError, ValueError):
+        yards = _extract_number(raw)
+        if not isinstance(yards, int):
             continue
         if _other_club_contest(text, match, recap, last_game, schedule):
             continue
@@ -4010,10 +4099,10 @@ def _check_entire_score_claim(
         raw = (match.group("count") or "").lower()
         claimed = _SCORE_COUNT_WORDS.get(raw)
         if claimed is None:
-            try:
-                claimed = int(raw)
-            except (TypeError, ValueError):
+            parsed = _extract_number(raw)
+            if not isinstance(parsed, int):
                 continue
+            claimed = parsed
         sentence = _sentence_at(text, match.start())
         points = match.group("points")
         team = "KC"
@@ -4090,9 +4179,8 @@ def _check_fg_claims(
             )
 
     for match in _FG_YARD.finditer(text):
-        try:
-            yards = int(match.group(1))
-        except (TypeError, ValueError):
+        yards = _extract_number(match.group(1))
+        if not isinstance(yards, int):
             continue
         bound = _bound_team(text, match.start(), match.end(), aliases, players)
         team = bound or _score_team_for_yards(recap, "fg", yards)
@@ -4153,9 +4241,8 @@ def _check_fg_claims(
             )
 
     for match in _KICKER_FROM.finditer(text):
-        try:
-            yards = int(match.group(1))
-        except (TypeError, ValueError):
+        yards = _extract_number(match.group(1))
+        if not isinstance(yards, int):
             continue
         sentence = _sentence_at(text, match.start())
         token = match.group(0)
@@ -4320,7 +4407,7 @@ _WINDOW_COUNT_NUMBER_WORDS = (
     "nine",
     "ten",
 )
-_WINDOW_COUNT_DIGIT = r"\d+"
+_WINDOW_COUNT_DIGIT = rf"(?:{_THOUSANDS_GROUP}|\d+){_THOUSANDS_TAIL}"
 _WINDOW_COUNT_NOUNS = (
     "touchdowns",
     "touchdown",
@@ -4356,7 +4443,7 @@ _WINDOW_COUNT_NOUNS = (
     "completion",
 )
 _WINDOW_SCORING_COUNT = re.compile(
-    r"(?<!:)(?<![\w-])("
+    r"(?<!:)(?<![\w,-])("
     + "|".join(_WINDOW_COUNT_NUMBER_WORDS)
     + r"|"
     + _WINDOW_COUNT_DIGIT
@@ -5454,9 +5541,9 @@ _AGAINST_TEAM = re.compile(
     re.IGNORECASE,
 )
 _CLAIM_YARDS = re.compile(
-    r"\b(\d{1,2})(?:-yard|\s+yards?)\b"
-    r"|\b(\d{1,2})-(?=\s+and\s+\d{1,2}-yard\b)"
-    r"|\b(\d{1,2})(?=\s+and\s+\d{1,2}\s+yards?\b)",
+    rf"{_THOUSANDS_BOUND}\b({_SMALL_INT}){_THOUSANDS_TAIL}(?:-yard|\s+yards?)\b"
+    rf"|{_THOUSANDS_BOUND}\b({_SMALL_INT}){_THOUSANDS_TAIL}-(?=\s+and\s+(?:{_SMALL_INT})-yard\b)"
+    rf"|{_THOUSANDS_BOUND}\b({_SMALL_INT}){_THOUSANDS_TAIL}(?=\s+and\s+(?:{_SMALL_INT})\s+yards?\b)",
     re.IGNORECASE,
 )
 _CLAIM_CLOCK = re.compile(r"\bQ([1-5])\s+(\d{1,2}:\d{2})\b", re.IGNORECASE)
@@ -5480,8 +5567,9 @@ def _claim_yardages(text: str) -> set[int]:
     for hit in _CLAIM_YARDS.findall(text or ""):
         parts = hit if isinstance(hit, tuple) else (hit,)
         for part in parts:
-            if part:
-                out.add(int(part))
+            parsed = _extract_number(part)
+            if isinstance(parsed, int):
+                out.add(parsed)
     return out
 
 
@@ -6545,10 +6633,8 @@ def _parse_pass_line(value: str):
         return None
     yds = None
     if match.group(3):
-        try:
-            yds = int(match.group(3))
-        except (TypeError, ValueError):
-            yds = None
+        parsed = _extract_number(match.group(3))
+        yds = parsed if isinstance(parsed, int) else None
     return comp, att, yds
 
 
@@ -6570,8 +6656,8 @@ def _bound_pass_matches(text: str, last_name: str):
         return
     name = re.escape(last_name)
     token = (
-        r"(\d{1,2})\s*(?:/|-of-)\s*(\d{1,2})"
-        r"(?:\s*,\s*(\d{2,3})\s*(?:YDS|yards))?"
+        rf"(\d{{1,2}})\s*(?:/|-of-)\s*(\d{{1,2}})"
+        rf"(?:\s*,\s*{_THOUSANDS_BOUND}({_YARD_INT}){_THOUSANDS_TAIL}\s*(?:YDS|yards))?"
     )
     patterns = (
         # "Mahomes went 20-of-24" / "Mahomes was 20/24" / "Mahomes' 20-of-24"
@@ -6822,10 +6908,8 @@ def _resolve_timeline_event(span: str, events: list[dict], prefer_last: bool = F
     if score:
         raw_yards = score.group(1) or score.group(2)
         if raw_yards:
-            try:
-                yards = int(raw_yards)
-            except (TypeError, ValueError):
-                yards = None
+            parsed = _extract_number(raw_yards)
+            yards = parsed if isinstance(parsed, int) else None
             low = score.group(0).lower()
             if "field goal" in low:
                 want_kind = "fg"
@@ -7232,8 +7316,13 @@ def _official_names(plays: list[dict], *fields: str) -> set[str]:
 
 
 def _parse_count(token: str | None):
-    raw = (token or "").strip().lower().replace(",", "")
+    extracted = _extract_number(token)
+    if extracted is not None:
+        return extracted
+    raw = (token or "").strip().lower()
     if not raw:
+        return None
+    if "," in raw:
         return None
     if raw.isdigit():
         return int(raw)
@@ -7787,9 +7876,8 @@ def _check_team_yards(
         return token or "team", None
 
     for match in _TEAM_GROUND.finditer(text):
-        try:
-            yards = int(match.group(2))
-        except (TypeError, ValueError):
+        yards = _extract_number(match.group(2))
+        if not isinstance(yards, int):
             continue
         if _player_last(match.group(1)) in players:
             continue
@@ -7819,9 +7907,8 @@ def _check_team_yards(
     for match in list(_TEAM_RUSH_YARDS.finditer(text)) + list(
         _RAN_FOR_YARDS.finditer(text)
     ):
-        try:
-            yards = int(match.group(1))
-        except (TypeError, ValueError):
+        yards = _extract_number(match.group(1))
+        if not isinstance(yards, int):
             continue
         sentence = _sentence_at(text, match.start())
         if not re.search(r"\bteam\s+rush", match.group(0), re.I):
@@ -7829,7 +7916,7 @@ def _check_team_yards(
                 continue
             if re.search(
                 r"\b(?:the\s+)?miami\s+box\b|"
-                r"\bmiami['’]s\s+\d+\s+rush\b",
+                rf"\bmiami['’]s\s+(?:{_YARD_INT}|\d+)\s+rush\b",
                 sentence,
                 re.I,
             ) and yards == last_rush.get("KC"):
@@ -8024,9 +8111,8 @@ def _check_team_yards(
         )
 
     for match in _TEAM_PASS_YARDS.finditer(text):
-        try:
-            yards = int(match.group(1))
-        except (TypeError, ValueError):
+        yards = _extract_number(match.group(1))
+        if not isinstance(yards, int):
             continue
         # Player passing lines ("246 yards") sit next to a completion mark.
         window = text[max(0, match.start() - 40) : match.end()]
@@ -8121,10 +8207,9 @@ def _check_team_yards(
             or match.group("y3")
             or match.group("y4")
         )
-        try:
-            carries = int(raw_carries)
-            yards = int(raw_yards)
-        except (TypeError, ValueError):
+        carries = _extract_number(raw_carries)
+        yards = _extract_number(raw_yards)
+        if not isinstance(carries, int) or not isinstance(yards, int):
             continue
         official_carries = _lookup_player(rushes, name)
         official_yards = _lookup_player(rush_yards, name)
@@ -8143,14 +8228,26 @@ def _check_team_yards(
 
 
 def _box_int(block: dict | None, key: str):
-    raw = (block or {}).get(key) or ""
-    match = re.search(r"\d+", str(raw))
+    raw = (block or {}).get(key)
+    if raw in (None, ""):
+        return None
+    parsed = _extract_number(str(raw).strip())
+    if isinstance(parsed, float) and parsed.is_integer():
+        return int(parsed)
+    if isinstance(parsed, int):
+        return parsed
+    match = re.search(
+        rf"{_THOUSANDS_BOUND}({_ANY_INT}){_THOUSANDS_TAIL}",
+        str(raw),
+    )
     if not match:
         return None
-    try:
-        return int(match.group(0))
-    except (TypeError, ValueError):
-        return None
+    extracted = _extract_number(match.group(1))
+    if isinstance(extracted, float) and extracted.is_integer():
+        return int(extracted)
+    if isinstance(extracted, int):
+        return extracted
+    return None
 
 
 def _box_clocks(recap: dict | None) -> dict[str, set[str]]:
@@ -8837,9 +8934,8 @@ def _check_box_clocks(
             continue
         fd_hits.append(match)
     for match in fd_hits:
-        try:
-            claimed = int(match.group(1))
-        except (TypeError, ValueError):
+        claimed = _extract_number(match.group(1))
+        if not isinstance(claimed, int):
             continue
         sentence = _sentence_at(text, match.start())
         if re.search(
@@ -8979,9 +9075,8 @@ def _check_box_clocks(
         team = _alias_team(hit.group(1), aliases)
         if not team:
             continue
-        try:
-            claimed_fd = int(hit.group(2))
-        except (TypeError, ValueError):
+        claimed_fd = _extract_number(hit.group(2))
+        if not isinstance(claimed_fd, int):
             continue
         clock = hit.group(3)
         if team == "KC":
@@ -9019,9 +9114,8 @@ def _check_box_clocks(
     prior_pass = _box_int(prior, "netPassingYards")
     kc_pass = _box_int(kc, "netPassingYards")
     for match in _GAME_YARDS.finditer(text):
-        try:
-            yards = int(match.group(1))
-        except (TypeError, ValueError):
+        yards = _extract_number(match.group(1))
+        if not isinstance(yards, int):
             continue
         sentence = _sentence_at(text, match.start()).lower()
         tail = text[match.end() : match.end() + 16].lower()
@@ -9065,9 +9159,8 @@ def _check_box_clocks(
     older_total_map = official_box_yards_by_team(recap, "total", "older")
     aliases = _team_aliases(last_game, recap, schedule)
     for match in _TOTAL_YARDS_CLAIM.finditer(text):
-        try:
-            yards = int(match.group(1))
-        except (TypeError, ValueError):
+        yards = _extract_number(match.group(1))
+        if not isinstance(yards, int):
             continue
         scope = _bound_claim_scope(
             text, match.start(), recap, last_game, schedule
@@ -10453,13 +10546,16 @@ def _sack_leader_entry(recap: dict | None) -> tuple[str, float | None]:
             continue
         player = (row.get("player") or "").strip()
         raw = str(row.get("value") or "").strip()
-        hit = re.search(r"\d+(?:\.\d+)?", raw)
-        if not player or not hit:
+        parsed = _extract_number(raw)
+        if parsed is None:
+            hit = re.search(
+                rf"{_THOUSANDS_BOUND}({_THOUSANDS_GROUP}|\d+\.\d+|\d+){_THOUSANDS_TAIL}",
+                raw,
+            )
+            parsed = _extract_number(hit.group(1)) if hit else None
+        if not player or parsed is None:
             continue
-        try:
-            return player, float(hit.group(0))
-        except (TypeError, ValueError):
-            return player, None
+        return player, float(parsed)
     return "", None
 
 
@@ -14396,7 +14492,7 @@ def _format_count(n: int, like: str) -> str:
 def _swap_count_in_sentence(sentence: str, claimed: int, official: int) -> str | None:
     hits = [
         match
-        for match in re.finditer(rf"\b({_NUM_TOKEN})\b", sentence or "", re.I)
+        for match in re.finditer(rf"\b({_COUNT_NUM})\b", sentence or "", re.I)
         if _parse_count(match.group(1)) == claimed
     ]
     if len(hits) != 1:
@@ -14495,17 +14591,33 @@ _BOX_SUBJECT_ROLE = re.compile(
     re.I,
 )
 _BOX_KIND_PATTERNS = (
-    re.compile(r"\d+\s+first downs\b", re.I),
-    re.compile(r"(?<!:)\d+\s+rush(?:ing)?(?:\s+yards)?\b", re.I),
-    re.compile(r"(?<!:)\d+\s+(?:net\s+)?pass(?:ing)?(?:\s+yards)?\b", re.I),
-    re.compile(r"\d+\s+total yards\b", re.I),
+    re.compile(rf"{_THOUSANDS_BOUND}(?:{_SMALL_INT}|\d+){_THOUSANDS_TAIL}\s+first downs\b", re.I),
+    re.compile(
+        rf"(?<!:){_THOUSANDS_BOUND}(?:{_YARD_INT}|\d+){_THOUSANDS_TAIL}\s+rush(?:ing)?(?:\s+yards)?\b",
+        re.I,
+    ),
+    re.compile(
+        rf"(?<!:){_THOUSANDS_BOUND}(?:{_YARD_INT}|\d+){_THOUSANDS_TAIL}\s+(?:net\s+)?pass(?:ing)?(?:\s+yards)?\b",
+        re.I,
+    ),
+    re.compile(rf"{_THOUSANDS_BOUND}(?:{_YARD_INT}|\d+){_THOUSANDS_TAIL}\s+total yards\b", re.I),
     re.compile(rf"(?:{_COUNT_NUM})\s+drives\b", re.I),
     re.compile(r"\d{1,2}:\d{2}\s+(?:of\s+)?possession\b", re.I),
 )
-_BOX_FD = re.compile(r"\b(\d{1,2})\s+first downs\b", re.I)
-_BOX_RUSH = re.compile(r"(?<!:)\b(\d{2,3})\s+rush(?:ing)?(?:\s+yards)?\b", re.I)
-_BOX_PASS = re.compile(r"(?<!:)\b(\d{2,3})\s+(?:net\s+)?pass(?:ing)?(?:\s+yards)?\b", re.I)
-_BOX_TOTAL = re.compile(r"\b(\d{2,3})\s+total yards\b", re.I)
+_BOX_FD = re.compile(
+    rf"{_THOUSANDS_BOUND}\b({_SMALL_INT}){_THOUSANDS_TAIL}\s+first downs\b", re.I
+)
+_BOX_RUSH = re.compile(
+    rf"(?<!:){_THOUSANDS_BOUND}\b({_YARD_INT}){_THOUSANDS_TAIL}\s+rush(?:ing)?(?:\s+yards)?\b",
+    re.I,
+)
+_BOX_PASS = re.compile(
+    rf"(?<!:){_THOUSANDS_BOUND}\b({_YARD_INT}){_THOUSANDS_TAIL}\s+(?:net\s+)?pass(?:ing)?(?:\s+yards)?\b",
+    re.I,
+)
+_BOX_TOTAL = re.compile(
+    rf"{_THOUSANDS_BOUND}\b({_YARD_INT}){_THOUSANDS_TAIL}\s+total yards\b", re.I
+)
 _BOX_DRIVES = re.compile(rf"\b({_COUNT_NUM})\s+drives\b", re.I)
 _BOX_CLOCK = re.compile(r"\b(\d{1,2}:\d{2})\b(?!\s*(?:AM|PM))", re.I)
 
@@ -14660,7 +14772,8 @@ def _is_multi_stat_box(sentence: str) -> bool:
 
 
 _TWO_COUNT_FIRST_DOWNS = re.compile(
-    r"\b\d{1,2}\s+and\s+\d{1,2}\s+first downs?\b",
+    rf"{_THOUSANDS_BOUND}\b{_SMALL_INT}{_THOUSANDS_TAIL}\s+and\s+"
+    rf"{_THOUSANDS_BOUND}{_SMALL_INT}{_THOUSANDS_TAIL}\s+first downs?\b",
     re.IGNORECASE,
 )
 
@@ -15017,13 +15130,21 @@ def _claimed_box_stats(sentence: str) -> list[tuple[str, object]]:
     text = sentence or ""
     stats: list[tuple[str, object]] = []
     for match in _BOX_FD.finditer(text):
-        stats.append(("firstDowns", int(match.group(1))))
+        parsed = _extract_number(match.group(1))
+        if isinstance(parsed, int):
+            stats.append(("firstDowns", parsed))
     for match in _BOX_RUSH.finditer(text):
-        stats.append(("rushingYards", int(match.group(1))))
+        parsed = _extract_number(match.group(1))
+        if isinstance(parsed, int):
+            stats.append(("rushingYards", parsed))
     for match in _BOX_PASS.finditer(text):
-        stats.append(("netPassingYards", int(match.group(1))))
+        parsed = _extract_number(match.group(1))
+        if isinstance(parsed, int):
+            stats.append(("netPassingYards", parsed))
     for match in _BOX_TOTAL.finditer(text):
-        stats.append(("totalYards", int(match.group(1))))
+        parsed = _extract_number(match.group(1))
+        if isinstance(parsed, int):
+            stats.append(("totalYards", parsed))
     for match in _BOX_DRIVES.finditer(text):
         count = _parse_count(match.group(1))
         if count is not None:
@@ -15398,7 +15519,8 @@ def _fg_claim_team(
 def _claimed_miss_count(sentence: str, yards: int) -> int | None:
     """Count bound to this ``from Y`` miss claim. None when it is ambiguous."""
     token = (
-        r"(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+)"
+        rf"(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|"
+        rf"{_THOUSANDS_GROUP}|\d+){_THOUSANDS_TAIL}"
     )
     bound = re.search(
         rf"\b({token})\s+miss(?:es)?\b.{{0,24}}\bfrom\s+{yards}\b"
