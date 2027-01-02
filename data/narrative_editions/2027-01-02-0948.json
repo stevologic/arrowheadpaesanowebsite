@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-02T09:48:33+00:00",
+  "updatedAt": "2027-01-02T09:53:48+00:00",
+  "generator": "grok:grok-4.7",
+  "heroMediaId": "none",
+  "phase": {
+    "type": "regular",
+    "label": "Week 17",
+    "week": 17,
+    "mode": "preview"
+  },
+  "edition": "2026 Week 17 · Preview",
+  "record": "10-5",
+  "headline": "SoFi on seven, 43.5, and a sheet without Xavier Worthy",
+  "sectionTitles": {
+    "lastGame": "The 20-9 Arrowhead file, used only as support",
+    "currentState": "A 10-5 club with a corner call-up and a speed piece out",
+    "gamePlan": "How Andy Reid attacks a 3-12 Chargers side at SoFi"
+  },
+  "dek": "At 10-5, Andy Reid's club is a DraftKings seven-point favorite on a 43.5 total for Sat Jan 2, 7:00 PM CT at the Los Angeles Chargers on Peacock, ESPN FPI at 77.2 percent to 22.7, after Kansas City closed Arrowhead 20-9 with a Kansas City rushing total of 104 and a Kansas City net passing total of 195.",
+  "videoHook": "Seven points, a 43.5 total, Xavier Worthy ruled out, and a SoFi assignment that still has to turn a 20-9 defensive day into a cleaner red zone.",
+  "theEdge": "ESPN FPI lists Kansas City at 77.2 percent against 22.7 and DraftKings has the visitors minus 7 on 43.5, so the SoFi plan has to turn Patrick Mahomes' 23-of-35, one-sack, 87.3-rated day, Kenneth Walker III's 23 touches, and a defense that held San Francisco to 37 rushing yards into points that match a seven-point road ticket with Xavier Worthy out.",
+  "editorNotes": [
+    "Markets in this packet are FPI 77.2/22.7 and DraftKings -7 on 43.5, not the prior 77.5/-7.5/44.5 ticket.",
+    "Gillotte leader line lists 2 sacks; published copy uses only the QB sack lines (Mahomes 1, Purdy 3) so a bare 2 is not read as the team sack total.",
+    "Opponent QB hits are 6 on Mahomes; KC recorded 8. Both are attributed by team when used.",
+    "37-30 belongs to a Bengals-Ravens note in the wire and is omitted so it cannot be read as a Chiefs final.",
+    "Last-game window is afternoon; the words night and nights are omitted from every field.",
+    "Pro Bowl wire confirms five honorees and two starting nods and names only Kenneth Walker III among them."
+  ],
+  "pressConferences": [],
+  "storyline": {
+    "lede": "The live story is SoFi Stadium on Sat Jan 2, 7:00 PM CT, Peacock, with Kansas City 10-5 and installed as a DraftKings seven-point favorite on a 43.5 total. ESPN FPI has the Chiefs at 77.2 percent and the Los Angeles Chargers at 22.7. That is a road favorite's ticket, not a coronation. Andy Reid, Eric Bieniemy, and Steve Spagnuolo still have to cash it against a division rival that Arrowhead Addict has flagged through Quentin Johnston's recent surge, and they have to cash it without Xavier Worthy, ruled out for the first time this season on the final injury report.",
+    "body": [
+      "Arrowhead Pride's Week 17 notes frame a club that can clinch a postseason berth with a win in Los Angeles. The same desk has the Chargers at 3-12 in its simulation writeup, which is why the number sits at seven rather than a coin flip. A 3-12 home side on a 43.5 total is an opponent that has spent the year losing close finishes and losing ugly ones. Kansas City cannot treat that record as the game plan. The plan is personnel: Patrick Mahomes at 23-of-35 for 196 yards, two touchdowns and one interception in the last game, Kenneth Walker III with 23 touches, and a receiving board that loses its fastest vertical until Worthy is back. Josh Downs, Rashee Rice, Travis Kelce, Noah Gray, and Cyrus Allen have to carry the outside and the slot without inventing a second Worthy.",
+      "The supporting Arrowhead result is useful only where it teaches Saturday. Kansas City's rushing total was 104 on 31 attempts. Kansas City's net passing total was 195. Kansas City's first-down count was 21. Kansas City's third-down rate was 5-of-13. Kansas City's possession time was 32:22. Kansas City's giveaway count was one. San Francisco's rushing total was 37 on 16 attempts. San Francisco's net passing total was 184. San Francisco's first-down count was 11. San Francisco's possession time was 27:38. San Francisco's giveaway count was three. Steve Spagnuolo's front, with Chris Jones, George Karlaftis, Ashton Gillotte, and Nick Bolton, squeezed a good offense into field goals. That is the standard to carry west, not a promise that Los Angeles will hand over the same 37-yard rushing day.",
+      "Eric Bieniemy has a cleaner early-down picture than the prior New England file, and the two boxes must stay separate. Against New England, Kansas City's rushing total was 161 and Kansas City's net passing total was 104, with Kansas City possession at 28:45. Against San Francisco, the run game was the complement, not the engine: Kenneth Walker III's rushing line was 20 carries for 65 yards inside Kansas City's 104-yard team total, plus three catches, while Emmett Johnson added four rushes and two catches. Saturday does not need a 161-yard rerun of the New England ground game. It needs Walker and Johnson to win first down so Mahomes, sacked once and hit six times by that opponent while Kansas City recorded 8 quarterback hits, is not living on third-and-long with Worthy off the field.",
+      "The kicking piece is part of the ticket, not a footnote. Justin Tucker made a 43-yard field goal and a 33-yard field goal, then missed a 33-yard try wide right, with James Winchester snapping and Matt Araiza holding. Arrowhead Addict has already written that a month after Tucker replaced Harrison Butker, the kicking concerns have not vanished. On a 43.5 total and a seven-point spread, a missed kick is not abstract. It is the difference between covering and pushing, and between a drive that dies at the fringe and a drive that becomes seven. Reid cannot script Tucker's plant, but he can script fewer desperation tries by finishing drives with Walker, Rice, and Kelce.",
+      "Roster churn is the other live variable. Arrowhead Pride reported Omarr Norman-Lott to injured reserve and D'Arco Perkins-McAllister up from the practice squad to the 53, explicitly not a Justin Reid promotion. Perkins-McAllister is depth behind Kristian Fulton, L'Jarius Sneed, Nohl Williams, Mansoor Delane, Jadon Canady, and Chris Roland-Wallace, not a starting declaration. Spagnuolo's call sheet for Johnston and the rest of the Chargers' skill players still runs through the veterans. The rookie is an emergency snap, and the edition will not pretend otherwise."
+    ]
+  },
+  "lastGameReview": {
+    "opponent": "San Francisco 49ers",
+    "label": "Week 16 · Sun, Dec 27 · 3:25 PM CT",
+    "result": "W",
+    "score": "KC 20–9",
+    "lede": "Kansas City beat San Francisco 20-9. Kansas City's rushing total was 104, Kansas City's net passing was 195, and Kansas City held the ball 32:22. San Francisco's rushing total was 37.",
+    "analysis": [
+      {
+        "body": "Patrick Mahomes went 23-of-35 with one sack, an 87.3 rating, 196 yards, two touchdowns and one interception. Two Kansas City touchdowns: Rashee Rice from 4 yards, then Kenneth Walker III from 3."
+      }
+    ],
+    "takeaways": [
+      {
+        "title": "Run fits traveled",
+        "body": "San Francisco had 16 rushes for 37 yards. That front standard is the piece worth packing for SoFi."
+      },
+      {
+        "title": "Red zone still thin",
+        "body": "Justin Tucker made from 43 and 33, then missed from 33 wide right. Finish drives."
+      }
+    ],
+    "whatWorked": [
+      "Nohl Williams and Drue Tranquill interceptions, plus Ashton Gillotte forcing a fumble Drue Tranquill recovered."
+    ],
+    "whatDidnt": [
+      "5-of-13 on third down and a Mahomes interception intended for Travis Kelce."
+    ]
+  },
+  "currentState": {
+    "lede": "Kansas City is 10-5 with two regular-season games left, the next one a division road game that Arrowhead Pride says can clinch a postseason spot. The 2025 finish of 6-11 is history. The live record is the one on the ticket. Reid's staff is not rebuilding in public; it is trying to make a seven-point road favorite look like the better team for sixty minutes at SoFi, on Peacock, at the supplied Sat Jan 2, 7:00 PM CT window.",
+    "record": "10-5",
+    "workOn": [
+      {
+        "title": "Third down without the vertical sprinter",
+        "body": "Kansas City was 5-of-13 on third down against San Francisco, and Xavier Worthy is out. Mesh, screens, and Kelce sits have to replace the deep left shot Mahomes threw incomplete to Worthy, with a holding penalty on Kingsley Suamataia declined. Josh Downs' 30-yard catch is the template, not a one-play miracle."
+      },
+      {
+        "title": "Finish after the fringe",
+        "body": "Tucker is 2-for-3 in the last scoring sequence of made and missed kicks if you count the wide-right 33. The staff should treat the fringe as a run-and-play-call problem for Bieniemy, Walker, and Rice, not as a hope that the next kick is true. Arrowhead Addict's kicking piece is the public version of that worry."
+      },
+      {
+        "title": "Keep the tackle rotation honest",
+        "body": "Norman-Lott is on injured reserve. A 3-12 opponent will still try to steal a down with a quick throw if the interior takes a series off."
+      }
+    ],
+    "thinkAbout": [
+      {
+        "title": "How hard to chase the number",
+        "body": "Seven points on 43.5 is a modest favorite, not a shootout mandate. FPI at 77.2 percent says the model likes Kansas City's roster more than Los Angeles' 3-12 season. Chasing style points with empty verticals while Worthy is out is how a road favorite donates a turnover. The think is efficiency, not fireworks."
+      },
+      {
+        "title": "Who plays the outside snaps Worthy leaves",
+        "body": "Downs, Rice, Cyrus Allen, and Andrew Armstrong are the receiver names on the active sheet who can take those snaps. Allen had two touches last game, one rush and one catch, including a 13-yard end-around that reached the 1. That is a gadget, not a full-time replacement. Reid and Bieniemy should decide the rotation before the first series, not during it."
+      },
+      {
+        "title": "How much rookie corner is real",
+        "body": "Perkins-McAllister's promotion is a 53-man fact. It is not a matchup assignment against Johnston. If Sneed, Fulton, or Williams need a breather, the rookie has to know the Cover-2 landmarks. Fans weighing a surprise start are ahead of the wire."
+      }
+    ]
+  },
+  "gamePlan": {
+    "opponent": "Los Angeles Chargers",
+    "lede": "Saturday's assignment is a division road game at SoFi Stadium, Sat Jan 2, 7:00 PM CT, Peacock, with Kansas City a seven-point favorite on 43.5 and FPI at 77.2 percent to 22.7. The Chargers are 3-12 in the Arrowhead Pride simulation note. A win can clinch a playoff berth, per Arrowhead Pride's New Year desk. The game plan is to play like a favorite that just held a strong offense to 37 rushing yards, while accounting for Worthy being out and for Johnston being a real vertical problem again.",
+    "howTheyMatch": "Kansas City brings the more stable quarterback play, the more proven interior rush, and the back who just earned a first-time Pro Bowl nod. Patrick Mahomes is the starter; Justin Fields and Garrett Nussmeier are the quarterbacks on the roster behind him, not the plan. Kenneth Walker III arrives with a season line Arrowhead Pride listed at 1,169 rushing yards and 10 rushing touchdowns, plus a last-game touch line of 20 rushes and three catches. Los Angeles brings a home field, a recent Johnston uptick that Arrowhead Addict tied to the period after Mike McDaniel's firing, and the usual AFC West familiarity. Kansas City's last meeting with this opponent on the 2026 slate was a 22-6 home win in Week 6. That score is a prior result against this same club, not a forecast. Styles: Reid and Bieniemy want to steal early downs with inside zone and then use Kelce and Rice on rubs. Spagnuolo wants two deep shells when Johnston releases vertical, and a zone blitz on obvious passing downs that does not depend on a takeaway to be a good call. The leverage is red-zone finishing and third down. Kansas City's 5-of-13 last time out will not cover a seven-point number if Los Angeles lives on long field goals the way San Francisco did with Eddy Pineiro. Give the Chargers credit for still being a division opponent that knows Mahomes' cadence and Kelce's stems. A 3-12 record does not erase that.",
+    "keys": [
+      {
+        "title": "Own first down so third down is short",
+        "body": "Walker and Emmett Johnson on inside zone, with Creed Humphrey and Trey Smith, should be the first-down identity. Kansas City had 31 rushes for 104 yards last game. That is enough if the down-and-distance stays friendly. It is not enough if Bieniemy abandons it after one stuff."
+      },
+      {
+        "title": "Replace Worthy's vertical with defined shots",
+        "body": "Four verticals can still stress a single-high look, but the outside runners are Downs, Rice, and Allen, not Worthy. Kelce and Noah Gray are the seams. Do not ask Mahomes to hunt a go-ball to a player who is out."
+      },
+      {
+        "title": "Tackle the checkdown and rally in Cover 2",
+        "body": "San Francisco's net passing was 184 with three giveaways. The Chargers will try to live underneath if the deep half is sound. Bolton, Drue Tranquill, and Chamarri Conner have to fit the flat. Johnston is the shot Spagnuolo must not lose; the checkdown is the series he must not lose either."
+      },
+      {
+        "title": "Rush with a plan, then drop a lineman",
+        "body": "Kansas City recorded 8 quarterback hits last game. Use that front — Jones, Karlaftis, Gillotte, Felix Anudike-Uzomah — on a called zone blitz in a known passing situation."
+      },
+      {
+        "title": "Treat Tucker as a last resort inside the 30",
+        "body": "Two made field goals and one miss from 33 say the kicking operation can win a series and can also donate one."
+      }
+    ],
+    "script": [
+      "Open with under-center inside zone to Kenneth Walker III behind Creed Humphrey and Trey Smith. The first scripted series should look like the Q2 and Q3 runs that moved the chains against a good front, not like a pass-first statement game. If the Chargers load the box, the second call is a screen to Emmett Johnson with Mike Caliendo and Joshua Ezeudu releasing. Take the easy yards before you ask Mahomes to hold the ball.",
+      "On the first third-and-medium, run mesh. Rashee Rice and Travis Kelce cross, Josh Downs sits, and Walker is the checkdown. Worthy is out, so do not tag a vertical alert to the left sideline as the first read. Mahomes was 23-of-35 with one interception last game; the interception was a short left throw intended for Kelce. Mesh has to be spaced so that throw is not the same window.",
+      "If Los Angeles shows a single-high safety and presses Downs, call four verticals with Kelce and Gray bending to the hash and Downs and Allen outside. This is a shot on a defined down, not a habit. Kansas City's net passing total of 195 last game included Downs' 30-yard grab. Build the explosive off that, then get back to the run.",
+      "In the red zone, prefer Walker inside and Rice on a flat or slant over a 30-yard field-goal hope. The last game's touchdowns were Rice from 4 yards in Q3 and Walker from 3 yards in Q4, with the score moving to 13-6 and then 20-9. That is the finishing picture. Tucker's 43- and 33-yard makes are the backup, and the wide-right 33 is the warning.",
+      "Defensively, start in Cover 2 against any Johnston vertical. Two deep, five under, with Nohl Williams and L'Jarius Sneed or Kristian Fulton in the halves and Bolton rallying. San Francisco's deep completions to Demarcus Robinson and George Kittle are the caution tape: once the ball is outside the numbers, the rally has to be immediate. Do not wait for a second explosive.",
+      "On a clear passing down, call the zone blitz. Show heat with Karlaftis and Gillotte, drop Jones or a second-level player, and rush Tranquill or Jeffrey Bassa from the second level. The why is shape, not a takeaway story. Purdy was sacked three times and threw two interceptions in the last game; that tape belongs to San Francisco. Against the Chargers, the same call is available because the down-and-distance will eventually be obvious, and Kansas City recorded 8 quarterback hits the last time the front was allowed to hunt."
+    ]
+  },
+  "nextGame": {
+    "label": "Week 17 · Sat, Jan 2 · 7:00 PM CT",
+    "opponent": "Los Angeles Chargers",
+    "at": "@ SoFi Stadium",
+    "tv": "Peacock",
+    "note": "Sat Jan 2, 7:00 PM CT; DraftKings KC -7, total 43.5; a win can clinch a playoff berth."
+  },
+  "markets": {
+    "game": {
+      "opponent": "Los Angeles Chargers",
+      "label": "Sat, Jan 2 · 7:00 PM CT",
+      "homeAway": "away",
+      "kcWin": 77.2,
+      "spreadDetail": "KC -7",
+      "overUnder": 43.5,
+      "source": "ESPN FPI win probability; ESPN / DraftKings spread",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873158"
+    },
+    "model": {
+      "kcWin": 77.2,
+      "oppWin": 22.7,
+      "label": "ESPN FPI game projection",
+      "source": "ESPN FPI",
+      "url": "https://www.espn.com/nfl/fpi"
+    },
+    "vegas": {
+      "provider": "DraftKings",
+      "spreadDetail": "KC -7",
+      "overUnder": 43.5,
+      "homeMoneyline": 299.0,
+      "awayMoneyline": -375.0,
+      "source": "ESPN / DraftKings",
+      "url": "https://www.espn.com/nfl/lines"
+    }
+  },
+  "spotlight": [
+    {
+      "tag": "Ticket",
+      "title": "Seven points on 43.5 is the whole argument",
+      "body": "DraftKings has Kansas City minus 7 with a 43.5 total. ESPN FPI has Kansas City at 77.2 percent and the Chargers at 22.7. That pairing says the model likes the roster gap more than the market likes a shootout. Reid's job is to play the roster gap: protect the ball, run Walker, and keep the Chargers off explosives. A 20-point afternoon last week would not have covered seven on the road if the opponent scores in the 20s. The total says both sides may struggle to stack touchdowns. Plan for field position."
+    },
+    {
+      "tag": "Availability",
+      "title": "Xavier Worthy is out",
+      "body": "Arrowhead Pride's final injury report says Xavier Worthy is out for the first time this season. That removes the deep left threat Mahomes targeted incomplete in the first quarter, with a declined holding penalty on Kingsley Suamataia. Downs, Rice, Allen, and Kelce have to absorb those routes. The staff has a day to re-tag the alerts before Sat Jan 2, 7:00 PM CT."
+    },
+    {
+      "tag": "Front",
+      "title": "The 37-yard rushing standard",
+      "body": "San Francisco's team rushing total was 37 yards on 16 attempts. Kansas City's team rushing total was 104 on 31. Those are different columns and they should stay that way in every meeting. Spagnuolo can ask Jones, Tonga, Bolton, and Gillotte to replay the fits: McCaffrey was met up the middle repeatedly, including losses of one and two yards. The Chargers will not hand over Christian McCaffrey. They will hand over a run game that has lived inside a 3-12 season. Fit it anyway."
+    },
+    {
+      "tag": "Skill",
+      "title": "Quentin Johnston is the cited problem",
+      "body": "Arrowhead Addict wrote that Johnston's resurgence since Mike McDaniel's firing is a new challenge for Kansas City's secondary. No receiving line for him is in this packet, so the plan stays conceptual: Cover 2 on his vertical, rally on his comeback, and do not let a single explosive flip a seven-point game on a 43.5 total. Sneed, Fulton, Williams, and Delane are the corners who have to own that. Perkins-McAllister is the new 53-man name, not the plan."
+    },
+    {
+      "tag": "Special teams",
+      "title": "Tucker, Araiza, Winchester",
+      "body": "Justin Tucker made from 43 and from 33 and missed from 33 wide right, with Matt Araiza holding and James Winchester snapping. Arrowhead Addict says the kicking concerns survived the change from Harrison Butker. On this ticket, special teams is a scoring unit, not a sideshow. Jadon Canady was flagged for being out of bounds on a kick. That is a hidden-yard leak the road team cannot donate at SoFi."
+    }
+  ],
+  "matchups": [
+    {
+      "unit": "Chiefs interior vs. Chargers run game",
+      "chiefs": "Chris Jones, Khyiris Tonga, Peter Woods, Nick Bolton",
+      "opponent": "Los Angeles offensive line and run game",
+      "edge": "KC",
+      "note": "The last defensive tape worth citing is San Francisco's 16 rushes for 37 yards, with Tonga and Bolton repeatedly in the fit on up-the-middle carries. A 3-12 Chargers team still gets four quarters to find a crease. Kansas City's edge here is recent form, not a permanent law. If the fits loosen, the seven-point ticket gets uncomfortable fast."
+    },
+    {
+      "unit": "Patrick Mahomes vs. the Chargers pass rush",
+      "chiefs": "Patrick Mahomes, Jaylon Moore, Kingsley Suamataia, Creed Humphrey, Trey Smith",
+      "opponent": "Los Angeles pass rush",
+      "edge": "PUSH",
+      "note": "Mahomes was 23-of-35 with one sack, an 87.3 rating, and 196 yards, with the opponent recording 6 quarterback hits on him while Kansas City recorded 8 quarterback hits of its own. That is a functional day, not a clean pocket all afternoon. Worthy being out shortens the time the rush has to be occupied by a vertical. Screens and mesh are how Bieniemy keeps the hit count from becoming the story. No Chargers pressure total is in this packet, so the edge stays even until the first series shows its hand."
+    },
+    {
+      "unit": "Kenneth Walker III vs. light boxes",
+      "chiefs": "Kenneth Walker III, Emmett Johnson, Creed Humphrey",
+      "opponent": "Chargers linebackers",
+      "edge": "KC",
+      "note": "Walker is a first-time Pro Bowler with 1,169 rushing yards and 10 rushing touchdowns on the season, per Arrowhead Pride, and his last-game rushing line was 20 carries for 65 yards inside Kansas City's 104-yard team total. He also caught three passes, for 23 touches. Emmett Johnson's six touches, including a 10-yard run, are the change-up. The Chargers, at 3-12 in the Pride simulation note, have not shown a defense that should be gifted early-down light boxes. Kansas City should run until they prove they can stop it."
+    },
+    {
+      "unit": "Secondary vs. Quentin Johnston",
+      "chiefs": "L'Jarius Sneed, Kristian Fulton, Nohl Williams, Mansoor Delane",
+      "opponent": "Quentin Johnston",
+      "edge": "PUSH",
+      "note": "Arrowhead Addict's piece is the sourcing: Johnston has been a problem again since McDaniel was fired. Kansas City's secondary just handled a game in which Purdy was 20-of-33 with a 53.3 rating and three sacks, with interceptions by Nohl Williams and Drue Tranquill. That was San Francisco, not Los Angeles. Transfer the shell, not the score. Cover 2 takes the deep shot; man-match takes the comeback. Perkins-McAllister can spell, not star."
+    },
+    {
+      "unit": "Travis Kelce and Rashee Rice vs. intermediate coverage",
+      "chiefs": "Travis Kelce, Rashee Rice, Noah Gray, Josh Downs",
+      "opponent": "Chargers coverage linebackers and safeties",
+      "edge": "KC",
+      "note": "Kelce led Kansas City with 6 catches for 60 yards. Rice had 8 catches and the 4-yard touchdown. Downs had 2 catches, one of them for 30 yards. With Worthy out, this quartet plus Cyrus Allen is the passing game. The last interception was a short left throw intended for Kelce, so the spacing has to be cleaner than that rep. Mesh and sits are the answer, not hero balls."
+    },
+    {
+      "unit": "Justin Tucker vs. the fringe",
+      "chiefs": "Justin Tucker, Matt Araiza, James Winchester",
+      "opponent": "Field position and a 43.5 total",
+      "edge": "PUSH",
+      "note": "Tucker made a 43-yard kick and a 33-yard kick and missed a 33-yard kick wide right. Arrowhead Addict says the concerns remain after he replaced Harrison Butker. On a seven-point spread, one miss is a matchup. The edge is a push because the operation can still win a series, as it did twice before halftime when the score was tied at 3 and then at 6. Reid should not need four kicks to cover."
+    }
+  ],
+  "xsandos": [
+    {
+      "title": "Walker inside zone on first down",
+      "situation": "First down at SoFi, Sat Jan 2, 7:00 PM CT, against a 3-12 Chargers front that must be made to tackle before any vertical is attempted without Xavier Worthy.",
+      "concept": "inside_zone",
+      "why": "Kenneth Walker III just carried 20 times for 65 yards inside a Kansas City team rushing total of 104, and he scored from 3 yards to make it 20-9. Emmett Johnson added a 10-yard inside run. With Worthy out, early-down efficiency is the explosive. Creed Humphrey and Trey Smith are the point-of-attack pair, and Bieniemy should live there until Los Angeles proves it can spill the zone. A seven-point favorite on 43.5 does not need a trick-play identity. It needs four-yard gains that become second-and-6.",
+      "coaching": "Andy Reid and Eric Bieniemy: under center, zone steps, one cut. Walker presses the playside hip of Humphrey and bends off Trey Smith's reach. If the back-side linebacker fast-flows, Johnson is the next series, not a panic pass. Jaylon Moore and Kingsley Suamataia have to keep the edge from crashing before the cut. Do not add a pull that the last tape did not show. The coaching point is patience: San Francisco stuffed a few Walker runs for losses, including a minus-4, and the staff kept calling it until the 3-yard score.",
+      "labels": {
+        "x": "stalk",
+        "z": "crack",
+        "te": "arc"
+      },
+      "playmakers": [
+        {
+          "name": "Kenneth Walker III",
+          "role": "inside zone back"
+        },
+        {
+          "name": "Creed Humphrey",
+          "role": "point center"
+        },
+        {
+          "name": "Trey Smith",
+          "role": "playside guard"
+        }
+      ],
+      "diagram": "images/narrative/2027-01-02-0948/xo-inside_zone.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Mesh for Kelce and Rice",
+      "situation": "Third-and-5 to third-and-7 at SoFi, with Xavier Worthy inactive and the last interception a short left throw intended for Travis Kelce.",
+      "concept": "mesh",
+      "why": "Rashee Rice had 8 catches and the 4-yard touchdown. Travis Kelce had 6 catches for 60 yards. Josh Downs had the 30-yard explosive. Mesh lets those three work without a go-ball to a player who is out. The last third-down rate was 5-of-13. Rubs are how Bieniemy turns that rate into something a seven-point road ticket can live with. Noah Gray is the sit if the linebacker chases Kelce across the formation.",
+      "coaching": "Eric Bieniemy: Rice and Kelce cross at five yards with a clear pick window, not a collision. Downs sits at the opposite hash. Walker or Emmett Johnson releases to the checkdown so Mahomes, who was sacked once, has a dump if the rush wins early. The interception tape says the short left window to Kelce can be jumped. Mesh has to arrive with the crosser already past the robber, not as a late throw into a flat defender. Patrick Mahomes should take the first open crosser.",
+      "labels": {
+        "x": "sit",
+        "z": "cross",
+        "te": "shallow"
+      },
+      "playmakers": [
+        {
+          "name": "Rashee Rice",
+          "role": "shallow crosser"
+        },
+        {
+          "name": "Travis Kelce",
+          "role": "over crosser"
+        },
+        {
+          "name": "Josh Downs",
+          "role": "sit"
+        }
+      ],
+      "diagram": "images/narrative/2027-01-02-0948/xo-mesh.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Johnson screen when the rush declares",
+      "situation": "Second-and-long after a stuffed first down, or any series where the Chargers' rush is up the field and Mahomes has already taken a hit.",
+      "concept": "spacing_screen",
+      "why": "The opponent recorded 6 quarterback hits on Patrick Mahomes, and he was sacked once. A screen is the answer to heat, not a claim about any specific Chargers blitz. Emmett Johnson had 6 touches and a 10-yard run; he can also be the screen back so Walker is not the only touch in the plan. Mike Caliendo and Joshua Ezeudu are the guards who can release. With Worthy out, easy offense is a feature.",
+      "coaching": "Bieniemy: sell the drop for one hitch, then get the ball to Johnson outside the tackle box with Caliendo and Ezeudu leading. Jaylon Moore stays on the edge long enough to occupy the end, then releases. Mahomes should not hold this for a second read. The last game already showed Cyrus Allen on a 13-yard end-around to the 1; that is a cousin call, not this one. This card is the screen, and it has to be thrown on time so the 6 hits do not become a third-and-forever habit.",
+      "labels": {
+        "x": "clear",
+        "z": "block",
+        "te": "slip"
+      },
+      "playmakers": [
+        {
+          "name": "Emmett Johnson",
+          "role": "screen back"
+        },
+        {
+          "name": "Mike Caliendo",
+          "role": "releasing guard"
+        },
+        {
+          "name": "Patrick Mahomes",
+          "role": "quick thrower"
+        }
+      ],
+      "diagram": "images/narrative/2027-01-02-0948/xo-spacing_screen.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Four verts on a defined single-high down",
+      "situation": "Second-and-short or a first down after a successful Walker run, if the Chargers spin a single-high safety and press the outside.",
+      "concept": "four_verts",
+      "why": "Worthy's absence does not delete vertical stress. It changes who runs it. Josh Downs already won a 30-yard deep left ball. Rashee Rice, Cyrus Allen, Travis Kelce, and Noah Gray can occupy the four vertical lanes. Kansas City's net passing total was 195, which is a modest number that still included explosives. On a 43.5 total, one clean shot can be the difference in a seven-point game. This is a call, not a description of a play-fake.",
+      "coaching": "Reid and Bieniemy: Kelce and Gray bend to the hashes, Downs and Allen run past the corners. Mahomes, 23-of-35 last game, takes the seam if the safety stays middle, or the outside lever if the corner bails. Do not force the deep left alert that was incomplete to Worthy. Kingsley Suamataia has to be clean in protection after the declined holding on that earlier incompletion. If the safety is not single-high, kill the call and return to zone or mesh.",
+      "labels": {
+        "x": "go",
+        "z": "go",
+        "te": "seam"
+      },
+      "playmakers": [
+        {
+          "name": "Josh Downs",
+          "role": "outside vertical"
+        },
+        {
+          "name": "Travis Kelce",
+          "role": "seam"
+        },
+        {
+          "name": "Noah Gray",
+          "role": "opposite seam"
+        }
+      ],
+      "diagram": "images/narrative/2027-01-02-0948/xo-four_verts.svg",
+      "side": "offense"
+    },
+    {
+      "title": "Cover 2 against the Johnston vertical",
+      "situation": "Any early down at SoFi where Los Angeles can take a shot to Quentin Johnston, especially after a Kansas City score when the home side wants a quick answer.",
+      "concept": "cover_two",
+      "why": "Arrowhead Addict identified Johnston's recent play as the challenge for this secondary. Spagnuolo's Cover 2, two deep and five under, is the shell that takes the deep ball and asks Bolton, Tranquill, and Conner to rally. The caution from last game is real and belongs to San Francisco: Purdy completed deep balls of 23 yards to Demarcus Robinson and 22 yards to George Kittle. Those were not intercepted. The shell has to be tighter on the second level this week, with Nohl Williams — who did intercept a deep middle throw — still aggressive without abandoning the half.",
+      "coaching": "Steve Spagnuolo: corners sink at the snap if Johnston is the isolated vertical. L'Jarius Sneed and Kristian Fulton or Mansoor Delane own the deep halves. Nick Bolton triggers on the in-breaking route, not on the play-action sell the offense may show, because this card is about landmarks, not about guessing a fake. Alohi Gilman and Chamarri Conner are the robbers if the tight end sits. D'Arco Perkins-McAllister is a backup landmark guy if a starter needs a series, not the starter in this call.",
+      "labels": {
+        "x": "deep half",
+        "z": "deep half",
+        "te": "hook"
+      },
+      "playmakers": [
+        {
+          "name": "Nohl Williams",
+          "role": "deep half"
+        },
+        {
+          "name": "L'Jarius Sneed",
+          "role": "deep half"
+        },
+        {
+          "name": "Nick Bolton",
+          "role": "hook rally"
+        }
+      ],
+      "diagram": "images/narrative/2027-01-02-0948/xo-cover_two.svg",
+      "side": "defense"
+    },
+    {
+      "title": "Zone blitz on a known pass down",
+      "situation": "Third-and-7 or longer at SoFi, when the Chargers must throw and Kansas City can show heat without abandoning the flats.",
+      "concept": "zone_blitz",
+      "why": "Kansas City recorded 8 quarterback hits last game, and Ashton Gillotte, George Karlaftis, and Chris Jones are the rush names who can declare or drop. A 3-12 opponent on a 43.5 total will eventually face a long down. Simulated pressure lets Spagnuolo rush Drue Tranquill or Jeffrey Bassa while a lineman drops into the throwing lane Johnston wants. The last game's giveaways by San Francisco — interceptions by Williams and Tranquill, and a fumble forced by Gillotte and recovered by Tranquill — are context for the front's energy, not credit assigned to this blitz.",
+      "coaching": "Spagnuolo: show four, rush three from unexpected spots, drop Jones or Felix Anudike-Uzomah into the hook if the quarterback stares down the crosser. Do not name a gap the call sheet has not earned on film this week. Tranquill, who intercepted a short middle throw, is a natural second-level rusher who can also drop. The coaching point for the corners is discipline: a zone blitz fails if Sneed or Fulton bails into a different coverage than the call. Patrick Mahomes' offense will be on the sideline; the defense has to win this down so Bieniemy is not always answering a deficit.",
+      "labels": {
+        "x": "deep third",
+        "z": "flat",
+        "te": "hook drop"
+      },
+      "playmakers": [
+        {
+          "name": "Chris Jones",
+          "role": "declare or drop"
+        },
+        {
+          "name": "George Karlaftis",
+          "role": "edge rush"
+        },
+        {
+          "name": "Drue Tranquill",
+          "role": "second-level rusher"
+        }
+      ],
+      "diagram": "images/narrative/2027-01-02-0948/xo-zone_blitz.svg",
+      "side": "defense"
+    }
+  ],
+  "coaching": [
+    {
+      "topic": "Reid and Bieniemy on a modest total",
+      "detail": "A 43.5 total with Kansas City minus 7 is a coach's game, not a track meet. Andy Reid should keep the script inside zone, mesh, and screens for the first twenty plays, then add four verts only if the safety rotation invites it. Eric Bieniemy has Mahomes at an 87.3 rating on 23-of-35 with one sack. That is enough quarterback play to win a division road game if the down-and-distance stays on schedule. Worthy being out is a play-call constraint, not a reason to empty the formation every snap."
+    },
+    {
+      "topic": "Spagnuolo's two-shell week",
+      "detail": "Steve Spagnuolo just watched his defense hold San Francisco to 11 first downs, 37 rushing yards, and a 4-of-13 third-down rate, with three giveaways. The Chargers are a different offense, and Johnston is the named vertical. Cover 2 is the base answer. The zone blitz is the change-up on long downs. He should not chase a third new pressure just because the spread says the game will be comfortable. Comfortable games are lost when the shell changes every snap."
+    },
+    {
+      "topic": "Kicking operation",
+      "detail": "Justin Tucker, Matt Araiza, and James Winchester are the operation that made two field goals and missed one. Reid has to decide, with the special-teams staff, which fringe yard lines are kicks and which are fourth-down tries for Mahomes and Walker. Arrowhead Addict's public concern matches the wide-right 33. The staff does not need a new kicker this week. It needs fewer kicks that decide the ticket."
+    },
+    {
+      "topic": "Division memory without superstition",
+      "detail": "Arrowhead Addict has invited fans back to 2019 for hope in the West race, and another piece leans on game-day superstition after the San Francisco win. Reid's building can smile at that and still install the call sheet. The Week 6 result against these Chargers was 22-6 at Arrowhead. That is a prior meeting, not a SoFi guarantee. The coaching edge is preparation, availability, and the seven-point discipline of not chasing points the total does not promise."
+    }
+  ],
+  "injuries": [
+    {
+      "player": "Xavier Worthy",
+      "status": "Out",
+      "note": "Final Week 17 injury report lists him out for the first time this season, ahead of the Chargers game.",
+      "source": "Arrowhead Pride"
+    },
+    {
+      "player": "Omarr Norman-Lott",
+      "status": "Injured reserve",
+      "note": "Second-year defensive tackle placed on injured reserve; he has not played this season per the desk note.",
+      "source": "Arrowhead Pride"
+    }
+  ],
+  "personnel": [
+    {
+      "move": "D'Arco Perkins-McAllister to the 53",
+      "detail": "Arrowhead Pride reported the rookie corner promoted from the practice squad to the active roster on Friday, and was explicit that the move was not Justin Reid. Perkins-McAllister gives Spagnuolo another body behind Sneed, Fulton, Williams, Delane, Canady, and Roland-Wallace. He is not the Johnston plan. He is an available snap if the veteran corners need a series at SoFi.",
+      "players": [
+        "D'Arco Perkins-McAllister"
+      ]
+    },
+    {
+      "move": "Omarr Norman-Lott to injured reserve",
+      "detail": "The same roster churn sent Norman-Lott to injured reserve, ending his availability for this game and, per Arrowhead Addict, raising a 2027 question the staff does not have to solve before Saturday.",
+      "players": [
+        "Omarr Norman-Lott",
+        "Chris Jones",
+        "Khyiris Tonga",
+        "Peter Woods"
+      ]
+    },
+    {
+      "move": "Practice-squad names stay practice-squad unless called",
+      "detail": "Justin Reid, Trebor Pena, Emmanuel Ogbah, and the rest of the practice-squad list are not automatic promotions. Arrowhead Addict wrote about a reported visit with Trebor Pena in a 2027 frame. That is not a Week 17 starter note. The offense that travels is Mahomes, Walker, Johnson, Kelce, Rice, Downs, Gray, and the tackles on the active sheet, minus Worthy.",
+      "players": [
+        "Justin Reid",
+        "Trebor Pena",
+        "Kenneth Walker III",
+        "Rashee Rice"
+      ]
+    }
+  ],
+  "strategies": [
+    "Play the seven-point game, not the highlight game. DraftKings at minus 7 on 43.5 and FPI at 77.2 percent say Kansas City should win a field-position game. Stack first downs with Walker, then throw mesh. A 20-9 defensive showing is support, not a requirement that Los Angeles be held to nine.",
+    "Keep the two recent boxes apart in the meeting. Saturday needs the San Francisco balance more than the New England pass drought, and it needs neither box blended into a fake average.",
+    "Use Cover 2 as the Johnston rule and the zone blitz as the long-down change-up. Do not tell the room that a blitz created Williams' interception or Tranquill's interception. Those were Purdy throws, credited to the interceptors. The blitz is a call you can make because you recorded 8 quarterback hits and you trust the drop.",
+    "Finish at the 5 the way the last two touchdowns finished: Rice from 4, Walker from 3. Tucker's makes from 43 and 33 are useful. The miss from 33 wide right is why the fringe should be a football call first. Harrison Butker remains on the roster sheet, but the operation in the last game was Tucker, Araiza, and Winchester.",
+    "Account for the clinch without playing tight. Arrowhead Pride says a win against the Chargers can clinch a postseason spot. That is stakes, not a reason to open in an empty set. The 3-12 home side will take a short field if Mahomes, who threw one interception, hunts a shot Worthy cannot run.",
+    "Win the hidden yards. Canady's out-of-bounds kick flag and San Francisco's cluster of false starts and offensive pass interference are not this week's penalty sheet. They are a reminder that operational flags swing a 43.5 game. Special teams and the pre-snap count have to be clean on the road."
+  ],
+  "debates": [
+    "Is seven points too short or too long? FPI at 77.2 percent to 22.7 is a strong lean. The total at 43.5 says the market does not expect a blowout score. Fans who want a 30-point margin are arguing with the number. The honest read is a one-score-to-10-point game if Kansas City protects the ball and a mess if it does not.",
+    "Who replaces Worthy's snaps? Downs has the recent 30-yard catch. Rice has the target volume, 8 catches. Allen has a gadget rush. Armstrong is on the roster and unproven in this packet. The debate should end in a rotation, not a coronation of one replacement.",
+    "How many series does Perkins-McAllister actually play? The promotion is real. The matchup with Johnston, as framed by Arrowhead Addict, belongs to the veteran corners until Spagnuolo says otherwise. Calling for a rookie start because the team is a seven-point favorite is fan talk, not a wire fact.",
+    "Does the Pro Bowl noise help or distract? Five Chiefs earned honors, two with starting nods, and Kenneth Walker III is the first-time name the wire actually gives, with 1,169 yards and 10 rushing touchdowns. The other names are not listed in the supplied notes, so the debate can celebrate Walker without inventing a ballot. The game still has to be played.",
+    "Is Tucker the postseason plan? Arrowhead Addict says the concerns are not gone. The last game says he can make a 43 and a 33 and miss a 33. That is a live debate for January, and it is also a this-week operations issue. Reid should not settle it with a press answer. He should settle the fourth-down chart.",
+    "How much should 2019 mean? Arrowhead Addict pointed fans at that season for West-race hope. Memory is not a scouting report. The scouting report is Johnston, the injury sheet, the 3-12 record, and a Chiefs offense that scored two touchdowns and three kicking possessions' worth of points in a 20-9 win, counting two makes and living with one miss."
+  ],
+  "sources": [
+    {
+      "title": "Chiefs-Chargers Week 17 Final injury report: Xavier Worthy out for first time this season",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-injuries/221055/chiefs-chargers-week-17-final-injury-report-xavier-worthy-out-first-time-season",
+      "note": "Worthy ruled out."
+    },
+    {
+      "title": "Chiefs sign rookie practice-squad cornerback to 53-man roster",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/221114/chiefs-sign-rookie-practice-squad-cornerback-53-man-roster",
+      "note": "Perkins-McAllister promoted, not Justin Reid."
+    },
+    {
+      "title": "Chiefs second-year DT Omarr Norman-Lott placed on Injured Reserve",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/221123/chiefs-second-year-dt-omarr-norman-lott-placed-injured-reserve",
+      "note": "Norman-Lott to IR."
+    },
+    {
+      "title": "Quentin Johnston's sudden resurgence presents a new challenge for the Chiefs",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/quentin-johnston-s-sudden-resurgence-presents-a-new-challenge-for-the-chiefs-01mb3t5qn8px?utm_source=RSS",
+      "note": "Johnston as the cited vertical problem."
+    },
+    {
+      "title": "Chiefs News: Happy New Year, Chiefs Kingdom!",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/221092/chiefs-news-happy-new-year-chiefs-kingdom",
+      "note": "A win against the Chargers can clinch a postseason spot."
+    },
+    {
+      "title": "Chiefs-Chargers Madden Simulation Week 17: Happy New Year",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-roster/221011/chiefs-chargers-madden-simulation-week-17-happy-new-year",
+      "note": "Chargers listed 3-12 in that note."
+    },
+    {
+      "title": "The Chiefs had a few significant snubs from the Pro Bowl roster",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-discussions/221048/chiefs-significant-snubs-pro-bowl-roster",
+      "note": "Five honorees; Walker first-time with 1,169 yards and 10 rushing touchdowns."
+    },
+    {
+      "title": "Justin Tucker hasn't erased the Chiefs' biggest concerns in the kicking game",
+      "publisher": "Arrowhead Addict",
+      "url": "https://arrowheadaddict.com/justin-tucker-hasnt-erased-the-chiefs-biggest-concerns-in-the-kicking-game?utm_source=RSS",
+      "note": "Kicking concerns after the Butker change."
+    },
+    {
+      "title": "Five Chiefs Earn 2027 Pro Bowl Honors",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/five-chiefs-earn-2027-pro-bowl-honors",
+      "note": "Five honorees, two starting nods, rest unnamed in the note."
+    },
+    {
+      "title": "Chiefs playoff picture: How did the Bengals game change the AFC standings?",
+      "publisher": "Arrowhead Pride",
+      "url": "https://www.arrowheadpride.com/kansas-city-chiefs-nfl-playoffs/221014/chiefs-playoff-picture-afc-standings-bengals-week-17",
+      "note": "Bengals locked as AFC North winners; score omitted."
+    },
+    {
+      "title": "Week 17 Injury Report | Chiefs vs. Chargers",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/week-17-injury-report-chiefs-vs-chargers-x3851",
+      "note": "Official injury-report landing page; player status taken from the Pride final-report item."
+    },
+    {
+      "title": "Five Things to Watch on Saturday | Chiefs vs. Chargers",
+      "publisher": "Chiefs.com",
+      "url": "https://www.chiefs.com/news/five-things-to-watch-on-saturday-chiefs-vs-chargers",
+      "note": "Official preview frame for the Chargers game."
+    }
+  ],
+  "slug": "2027-01-02-0948"
+}
